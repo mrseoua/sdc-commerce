@@ -1,4 +1,37 @@
 {
-  "categories": [],
+  "categories": [
+    {
+      "slug": "gazobeton",
+      "name": "Газобетон"
+    },
+    {
+      "slug": "cegla",
+      "name": "Цегла"
+    },
+    {
+      "slug": "trotuarna-plytka",
+      "name": "Тротуарна плитка"
+    },
+    {
+      "slug": "pokrivlia",
+      "name": "Покрівля"
+    },
+    {
+      "slug": "cement",
+      "name": "Цемент"
+    },
+    {
+      "slug": "budivelni-sumishi",
+      "name": "Будівельні суміші"
+    },
+    {
+      "slug": "uteplennia",
+      "name": "Системи утеплення фасадів"
+    },
+    {
+      "slug": "armatura",
+      "name": "Арматура"
+    }
+  ],
   "products": []
 }
