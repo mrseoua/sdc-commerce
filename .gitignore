@@ -1,0 +1,28 @@
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+wp-config.php
+wp-config-local.php
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+# WordPress runtime and private data
+/wp-admin/
+/wp-includes/
+/wp-content/uploads/
+/wp-content/cache/
+/wp-content/upgrade/
+/wp-content/backups/
+*.sql
+*.sql.gz
+*.log
+# Local dependencies and editor files
+node_modules/
+vendor/
+.DS_Store
+.idea/
+.vscode/
