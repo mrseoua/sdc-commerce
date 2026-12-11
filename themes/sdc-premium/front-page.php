@@ -1,5 +1,21 @@
 <?php
 defined('ABSPATH') || exit;
+// Keep the previous homepage available until every approved artwork file is installed.
+$sdc_artwork = ['hero','gazobeton','cegla','trotuarna-plytka','pokrivlia','cement','budivelni-sumishi','uteplennia','armatura','calculator','delivery','showroom'];
+$sdc_ready = true;
+foreach ($sdc_artwork as $sdc_image) {
+    if (!is_readable(get_template_directory() . '/assets/' . $sdc_image . '.webp')) {
+        $sdc_ready = false;
+        break;
+    }
+}
+if ($sdc_ready && is_readable(get_template_directory() . '/premium-home.php')) {
+    require get_template_directory() . '/premium-home.php';
+    return;
+}
+?>
+<?php
+defined('ABSPATH') || exit;
 $shop = function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : home_url('/');
 $cart = function_exists('wc_get_cart_url') ? wc_get_cart_url() : $shop;
 $account = function_exists('wc_get_page_permalink') ? wc_get_page_permalink('myaccount') : $shop;
