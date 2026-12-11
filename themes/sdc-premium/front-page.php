@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 $sdc_artwork = ['hero','gazobeton','cegla','trotuarna-plytka','pokrivlia','cement','budivelni-sumishi','uteplennia','armatura','calculator','delivery','showroom'];
 $sdc_ready = true;
 foreach ($sdc_artwork as $sdc_image) {
-    if (!is_readable(get_template_directory() . '/assets/' . $sdc_image . '.webp')) {
+    if (!is_readable(get_template_directory() . '/' . $sdc_image . '.webp')) {
         $sdc_ready = false;
         break;
     }
