@@ -1,0 +1,9 @@
+/*
+Theme Name: SDC Premium
+Description: Lightweight WooCommerce storefront foundation.
+Version: 0.1.0
+Requires PHP: 8.2
+Text Domain: sdc-premium
+*/
+:root{color-scheme:light;--sdc-ink:#191e23;--sdc-accent:#ed782e}
+*{box-sizing:border-box}body{margin:0;background:#f6f5f2;color:var(--sdc-ink);font:16px/1.6 system-ui,sans-serif}a{color:inherit}img{max-width:100%;height:auto}.sdc-shell{max-width:1200px;margin:auto;padding:24px}.sdc-header{background:var(--sdc-ink);color:#fff}.sdc-brand{font-size:28px;font-weight:800;text-decoration:none}.sdc-main{min-height:60vh}.sdc-footer{border-top:1px solid #ddd}
