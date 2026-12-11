@@ -1,0 +1,17 @@
+{
+  "categories": [
+    {
+      "slug": "sdc-test-catalog",
+      "name": "Тестова категорія SDC"
+    }
+  ],
+  "products": [
+    {
+      "sku": "SDC-TEST-001",
+      "name": "Тестовий товар SDC",
+      "categories": [
+        "sdc-test-catalog"
+      ]
+    }
+  ]
+}
