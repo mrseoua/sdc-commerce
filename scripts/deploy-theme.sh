@@ -15,9 +15,13 @@ if [[ -e "$dest" ]]; then
   [[ -z "$(find "$dest" -type l -print -quit)" ]]
 fi
 [[ -z "$(find "$src" -type l -print -quit)" ]]
-find "$src" -type f -name '*.php' -exec php -l {} \;
-# Check every PHP file individually and stop on any failed lint.
-while IFS= read -r -d '' file; do php -l "$file" >/dev/null || exit 1; done < <(find "$src" -type f -name '*.php' -print0)
+# Batch lint without process substitution (/dev/fd is unavailable on some shared hosts).
+# GNU find returns nonzero if any batched -exec invocation fails.
+find "$src" -type f -name '*.php' -exec bash -c '
+  for file in "$@"; do
+    php -l "$file" || exit 1
+  done
+' bash {} +
 mkdir -p -- "$dest"
 cp -R -- "$src/." "$dest/"
 printf 'SDC theme deployed: %s\n' "$(git -C "$repo" rev-parse --short HEAD)"
