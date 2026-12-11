@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 $shop = function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : home_url('/');
 $cart = function_exists('wc_get_cart_url') ? wc_get_cart_url() : $shop;
 $account = function_exists('wc_get_page_permalink') ? wc_get_page_permalink('myaccount') : $shop;
-$assets = trailingslashit(get_template_directory_uri()) . 'assets/';
+$assets = trailingslashit(get_template_directory_uri());
 $cats = [
  'gazobeton'=>'Газобетон', 'cegla'=>'Цегла', 'trotuarna-plytka'=>'Тротуарна плитка', 'pokrivlia'=>'Покрівля',
  'cement'=>'Цемент', 'budivelni-sumishi'=>'Будівельні суміші', 'uteplennia'=>'Системи утеплення фасадів', 'armatura'=>'Арматура',
