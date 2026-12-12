@@ -46,10 +46,13 @@ jobs:
           count=0
           while IFS= read -r -d '' file; do
             rel=${file#"$root/"}
-            if ! check_file "$rel"; then
-              echo "::error::Artwork unavailable or checksum mismatch: $rel"
-              exit 1
-            fi
+            until check_file "$rel"; do
+              if (( SECONDS >= deadline )); then
+                echo "::error::Artwork unavailable or checksum mismatch: $rel"
+                exit 1
+              fi
+              sleep 15
+            done
             echo "Verified: $rel"
             count=$((count+1))
           done < <(find "$root" -type f \( -iname '*.webp' -o -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) -print0)
