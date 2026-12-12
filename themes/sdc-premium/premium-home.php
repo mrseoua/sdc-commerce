@@ -63,7 +63,7 @@ $icon = static function ($name) {
 </div><nav class="sp-nav" aria-label="Головна навігація"><div class="sp-wrap"><a href="#sp-categories">Будматеріали</a><a href="#sp-calculator">Рішення для будівництва</a><a href="<?php echo esc_url($shop); ?>">Усі товари</a><a href="#sp-calculator">Калькулятори</a><a href="#sp-delivery">Доставка</a><a href="#sp-about">Про SDC</a></div></nav></div>
 </header>
 <main id="content">
-<section class="sp-hero" aria-labelledby="sp-h1"><img class="sp-hero-art" src="<?php echo esc_url($assets.'hero.webp'); ?>" alt="" width="695" height="353" fetchpriority="high" decoding="async"><div class="sp-wrap">
+<section class="sp-hero" aria-labelledby="sp-h1"><img class="sp-hero-art" src="<?php echo esc_url($assets.'hero.webp'); ?>" alt="" width="1672" height="941" fetchpriority="high" decoding="async"><div class="sp-wrap">
 <div class="sp-hero-copy"><h1 id="sp-h1">Будуємо<br>надійне<br><em>майбутнє.</em></h1><p>Будівельні матеріали для дому, ремонту та великих проєктів — від фундаменту до покрівлі.</p><div class="sp-hero-buttons"><a class="sp-btn" href="#sp-categories">Перейти в каталог <?php $icon('arrow'); ?></a><a class="sp-btn sp-outline" href="#sp-about">Про SDC</a></div></div>
 <div class="sp-benefits"><div><?php $icon('cube'); ?><span>Широкий<br>асортимент</span></div><div><?php $icon('award'); ?><span>Вибір<br>матеріалів</span></div><div><?php $icon('truck'); ?><span>Доставка<br>по регіону</span></div></div>
 </div></section>
