@@ -21,17 +21,26 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   while(true){
    const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000});
    if(response?.status()===429)throw Error('Staging host returned HTTP 429; live verification blocked, not a UI test failure.');
-   if(response?.ok()&&await page.locator('#sp-mega[data-menu-version="7"].is-enhanced').count())break;
-   if(Date.now()>=deadline)throw Error('V7 not yet observed on live staging');
+   if(response?.ok()&&await page.locator('#sp-mega[data-menu-version="8"].is-enhanced').count())break;
+   if(Date.now()>=deadline)throw Error('V8 not yet observed on live staging');
    await delay(60000);
   }
   assert.equal(await page.locator('[data-home-grid] [data-home-category]').count(),16,'homepage photo grid preserved');
  }
  await page.locator('#sp-catalog-trigger').click();
- const menu=page.locator('#sp-mega[data-menu-version="7"].is-enhanced');
+ const menu=page.locator('#sp-mega[data-menu-version="8"].is-enhanced');
  await menu.waitFor({state:'visible'});
  assert.equal(await menu.locator('[data-mm-row]').count(),roots.length);
  assert.equal(await menu.locator('img').count(),0,'no photo cards in dropdown');
+ const typography=await menu.evaluate(e=>{
+  const style=s=>getComputedStyle(e.querySelector(s));
+  return {root:parseFloat(style('.sdc-mm-row>a').fontSize),child:parseFloat(style('.sdc-mm-child').fontSize),nested:parseFloat(style('.sdc-mm-sub-list a').fontSize),rail:style('.sdc-mm-rail').backgroundColor,stage:style('.sdc-mm-stage').backgroundColor};
+ });
+ assert.ok(typography.root>=16&&typography.child>=18&&typography.nested>=16,'readable menu typography');
+ assert.equal(typography.rail,'rgb(36, 35, 33)');
+ assert.equal(typography.stage,'rgb(245, 241, 235)');
+ console.log('PASS: larger typography and contrasting panels',typography);
+
  assert.equal(await menu.locator('[data-mm-panel]:visible').count(),1);
  const slugs=await menu.locator('[data-mm-child]').evaluateAll(els=>els.map(e=>e.dataset.mmChild));
  assert.deepEqual([...new Set(slugs)].sort(),nested.map(c=>c.slug).sort(),'all nested category links');
@@ -70,7 +79,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  assert.deepEqual(errors,[]);
  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  await mobile.goto(url,{waitUntil:'domcontentloaded'});
- const m=mobile.locator('#sp-mega[data-menu-version="7"].is-enhanced');
+ const m=mobile.locator('#sp-mega[data-menu-version="8"].is-enhanced');
  await mobile.locator('#sp-catalog-trigger').tap();await m.waitFor({state:'visible'});
  await m.locator('.sdc-mm-rail').waitFor({state:'visible'});
  assert.equal(await m.locator('.sdc-mm-stage').isVisible(),false);

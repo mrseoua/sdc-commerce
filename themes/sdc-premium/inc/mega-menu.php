@@ -37,7 +37,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
 ?>
 <details class="sp-catalog" id="sp-catalog">
  <summary class="sp-btn sp-catalog-trigger" id="sp-catalog-trigger"><span class="sp-menu-symbol"><?php $icon('menu'); ?></span><span>Каталог товарів</span><svg class="sp-mega-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
- <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="7">
+ <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="8">
   <div class="sdc-mm-top"><div class="sdc-mm-brand"><span>SDC / MATERIALS</span><strong>Каталог матеріалів</strong></div><label class="sdc-mm-search"><?php $icon('search'); ?><input type="search" data-mega-search placeholder="Знайти категорію" aria-label="Знайти категорію"></label><a class="sdc-mm-all" href="<?php echo esc_url($shop); ?>">Усі товари <?php $icon('arrow'); ?></a><button type="button" data-mega-close class="sdc-mm-close" aria-label="Закрити каталог">×</button></div>
   <div class="sdc-mm-layout">
    <div class="sdc-mm-rail">
