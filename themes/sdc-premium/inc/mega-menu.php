@@ -1,61 +1,73 @@
 <?php
 defined('ABSPATH') || exit;
-// Real WooCommerce taxonomy only; synthetic/default categories stay out of navigation.
-$menu_items = [];
-$all_terms = taxonomy_exists('product_cat') ? get_terms(['taxonomy'=>'product_cat','hide_empty'=>false]) : [];
-if (is_wp_error($all_terms)) $all_terms=[];
-$default_cat=(int)get_option('default_product_cat');
-$by_parent=[];$by_slug=[];
-foreach($all_terms as $term){
- if((int)$term->term_id===$default_cat || str_starts_with($term->slug,'sdc-test-')) continue;
- $by_parent[(int)$term->parent][]=$term;$by_slug[$term->slug]=$term;
-}
-foreach($sdc_directions as $slug=>$direction){
- if(isset($by_slug[$slug]) && (int)$by_slug[$slug]->parent===0) $menu_items[$slug]=$by_slug[$slug];
-}
-foreach($by_parent[0]??[] as $term) if(!isset($menu_items[$term->slug])) $menu_items[$term->slug]=$term;
-
+[$menu_items,$by_parent]=sdc_catalog_tree_data($sdc_directions);
 $menu_url=static function($term){$url=get_term_link($term);return is_wp_error($url)?'':$url;};
+$menu_items=array_filter($menu_items,static fn($term)=>$menu_url($term)!=='');
+$first_slug=array_key_first($menu_items);
+$symbols=[
+ 'cegla'=>'M3 5h18v14H3zM3 12h18M9 5v7m6 0v7',
+ 'budivelni-bloky'=>'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
+ 'trotuarna-plytka'=>'M3 3h18v18H3zM3 9h18M3 15h18M9 3v6m6 0v6m-6 0v6',
+ 'pokrivlia'=>'M2 12 12 3l10 9M5 10v10h14V10M9 20v-7h6v7',
+ 'klinkerna-plytka'=>'M3 4h18v16H3zM3 12h18M11 4v8m3 0v8',
+ 'budivelni-sumishi'=>'M7 3h10l3 6-2 12H6L4 9zM4 9h16M9 14h6',
+ 'cement-ta-sypuchi'=>'M6 3h12l-2 4 3 13H5L8 7zM8 7h8M9 14h6',
+ 'uteplennia'=>'m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',
+ 'profnastyl-ta-shtakhetnyk'=>'M3 21V4l3-2 3 2v17M9 21V4l3-2 3 2v17M15 21V4l3-2 3 2v17',
+ 'vodostichni-systemy'=>'M3 4h18M5 4v5a7 7 0 0 0 14 0V4M15 15v6',
+ 'mansardni-vikna-ta-skhody'=>'M4 3h16v18H4zM12 3v18M4 12h16',
+ 'fasadni-paneli'=>'M3 3h18v18H3zM3 9h18M3 15h18',
+ 'hipsokarton-ta-lystovi-materialy'=>'M5 4h14v12H5zM3 8v12h14',
+ 'materialy-dlia-pechei-ta-kaminiv'=>'M12 2c1 5 6 7 6 12a6 6 0 0 1-12 0c0-3 2-5 4-7 0 3 1 4 2 5 1-3 1-6 0-10z',
+ 'armatura'=>'M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18',
+ 'lakofarbovi-materialy'=>'M3 4h14v5H3zM17 6h4v6h-9v9',
+];
+$menu_icon=static function($slug)use($symbols){echo '<svg class="sdc-mm-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'.esc_attr($symbols[$slug]??'M3 7l9-4 9 4v10l-9 4-9-4z'). '"/></svg>';};
+$branch_names=static function($term,$depth=0)use(&$branch_names,$by_parent){
+    $names=[$term->name];
+    if($depth<8)foreach($by_parent[(int)$term->term_id]??[] as $child)$names=array_merge($names,$branch_names($child,$depth+1));
+    return $names;
+};
+$render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$menu_url){
+    if($depth>8||!$terms)return;
+    echo '<ul class="sdc-mm-sub-list">';
+    foreach($terms as $term){$url=$menu_url($term);if(!$url)continue;echo '<li><a data-mm-child="'.esc_attr($term->slug).'" href="'.esc_url($url).'">'.esc_html($term->name).'</a>';$render_nested($by_parent[(int)$term->term_id]??[],$depth+1);echo '</li>';}
+    echo '</ul>';
+};
 ?>
 <details class="sp-catalog" id="sp-catalog">
  <summary class="sp-btn sp-catalog-trigger" id="sp-catalog-trigger"><span class="sp-menu-symbol"><?php $icon('menu'); ?></span><span>Каталог товарів</span><svg class="sp-mega-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
- <nav class="sp-mega sp-mega-v3" id="sp-mega" aria-label="Каталог товарів" data-menu-version="6">
- <div class="sp-mega-shell">
-  <div class="sp-mega-top"><div class="sp-mega-intro"><span class="sp-mega-kicker"><i></i> SDC / MATERIALS</span><h2>Каталог <em>матеріалів.</em></h2></div>
-   <div class="sp-mega-controls"><label class="sp-mega-search"><?php $icon('search'); ?><input type="search" data-mega-search placeholder="Знайти категорію" aria-label="Знайти категорію"></label><a class="sp-mega-all" href="<?php echo esc_url($shop); ?>">Усі товари <?php $icon('arrow'); ?></a><button type="button" class="sp-mega-close" aria-label="Закрити каталог" data-mega-close>×</button></div>
-  </div>
-  <div class="sp-mega-layout">
-   <aside class="sp-mega-sidebar">
-    <div class="sp-mega-side-heading">НАПРЯМИ <span><?php echo count($menu_items); ?></span></div>
-    <button type="button" class="sp-mega-side-all" data-mega-reset>Усі категорії <span>↗</span></button>
-    <?php sdc_render_catalog_tree($menu_items,$by_parent,'menu'); ?>
-    <div class="sp-mega-side-services"><a href="<?php echo esc_url($home_section('sp-calculator')); ?>"><?php $icon('cube'); ?> Калькулятори <?php $icon('arrow'); ?></a><a href="<?php echo esc_url($home_section('sp-delivery')); ?>"><?php $icon('truck'); ?> Доставка <?php $icon('arrow'); ?></a></div>
-   </aside>
-   <div class="sp-mega-stage">
-    <div class="sp-mega-stage-top"><span data-mega-status aria-live="polite"><?php echo count($menu_items); ?> напрямів</span><span>ВІД ФУНДАМЕНТУ ДО ПОКРІВЛІ</span></div>
-    <div class="sp-mega-details" data-mega-details>
-    <?php foreach($menu_items as $slug=>$term):$url=$menu_url($term);if(!$url)continue;$children=$by_parent[(int)$term->term_id]??[];if(!$children)continue;?>
-     <section class="sp-mega-detail-panel" id="sp-detail-<?php echo (int)$term->term_id; ?>" data-mega-panel="<?php echo esc_attr($slug); ?>">
-      <div class="sp-mega-detail-head"><div><small>ПІДКАТЕГОРІЇ</small><h3><?php echo esc_html($term->name); ?></h3></div><a href="<?php echo esc_url($url); ?>">Уся категорія ↗</a><button type="button" data-mega-back aria-label="Закрити підкатегорії">×</button></div>
-      <div class="sp-mega-child-grid"><?php foreach($children as $child):$child_url=$menu_url($child);if(!$child_url)continue;?><div><a href="<?php echo esc_url($child_url); ?>"><?php echo esc_html($child->name); ?> ↗</a><?php foreach($by_parent[(int)$child->term_id]??[] as $grandchild):$grand_url=$menu_url($grandchild);if(!$grand_url)continue;?><a class="sp-mega-grandchild" href="<?php echo esc_url($grand_url); ?>"><?php echo esc_html($grandchild->name); ?></a><?php endforeach;?></div><?php endforeach;?></div>
-     </section>
-    <?php endforeach;?>
-    </div>
-    <div class="sp-mega-gallery" data-mega-gallery>
-    <?php $i=0;foreach($menu_items as $slug=>$term): $url=$menu_url($term);if(!$url)continue;$i++;$children=$by_parent[(int)$term->term_id]??[];$direction=$sdc_directions[$slug]??['label'=>'Каталог матеріалів','image'=>''];$image=$direction['image'];$search_names=[];foreach($children as $child){$search_names[]=$child->name;foreach($by_parent[(int)$child->term_id]??[] as $grandchild)$search_names[]=$grandchild->name;}?>
-     <article class="sp-mega-card" data-mega-card data-card-slug="<?php echo esc_attr($slug); ?>" data-search="<?php echo esc_attr($term->name.' '.$direction['label'].' '.implode(' ',$search_names)); ?>">
-      <a class="sp-mega-card-link" href="<?php echo esc_url($url); ?>" data-mega-target="<?php echo esc_attr($slug); ?>">
-       <?php if($image!==''): ?><img src="<?php echo esc_url($assets.$image); ?>" alt="" loading="lazy" decoding="async"><?php else: ?><span class="sp-mega-material-placeholder" aria-hidden="true"><i></i><i></i><i></i></span><?php endif; ?>
-       <span class="sp-mega-num"><?php echo esc_html(str_pad((string)$i,2,'0',STR_PAD_LEFT)); ?></span>
-       <span class="sp-mega-card-copy"><span class="sp-mega-card-label"><?php echo esc_html($direction['label']); ?></span><strong><?php echo esc_html($term->name); ?></strong></span><span class="sp-mega-arrow"><?php $icon('arrow'); ?></span>
-      </a>
-      <?php if($children): ?><button type="button" class="sp-mega-card-footer" data-mega-detail="<?php echo esc_attr($slug); ?>" aria-expanded="false" aria-controls="sp-detail-<?php echo (int)$term->term_id; ?>"><span>Підкатегорії</span><span><?php echo count($children); ?> <b>+</b></span></button><?php else: ?><a class="sp-mega-card-footer" href="<?php echo esc_url($url); ?>"><span>Переглянути</span><span>↗</span></a><?php endif; ?>
-     </article>
+ <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="7">
+  <div class="sdc-mm-top"><div class="sdc-mm-brand"><span>SDC / MATERIALS</span><strong>Каталог матеріалів</strong></div><label class="sdc-mm-search"><?php $icon('search'); ?><input type="search" data-mega-search placeholder="Знайти категорію" aria-label="Знайти категорію"></label><a class="sdc-mm-all" href="<?php echo esc_url($shop); ?>">Усі товари <?php $icon('arrow'); ?></a><button type="button" data-mega-close class="sdc-mm-close" aria-label="Закрити каталог">×</button></div>
+  <div class="sdc-mm-layout">
+   <div class="sdc-mm-rail">
+    <div class="sdc-mm-rail-title">НАПРЯМИ <span data-mega-status><?php echo count($menu_items); ?></span></div>
+    <ul class="sdc-mm-root-list">
+    <?php foreach($menu_items as $slug=>$term): $url=$menu_url($term);$kids=$by_parent[(int)$term->term_id]??[]; ?>
+     <li class="sdc-mm-row" data-mm-row="<?php echo esc_attr($slug); ?>" data-mm-search="<?php echo esc_attr(implode(' ',$branch_names($term))); ?>">
+      <a data-mega-side="<?php echo esc_attr($slug); ?>" data-mega-target="<?php echo esc_attr($slug); ?>" href="<?php echo esc_url($url); ?>"><?php $menu_icon($slug); ?><span><?php echo esc_html($term->name); ?></span></a>
+      <?php if($kids): ?><button type="button" class="sdc-mm-next" data-mm-open="<?php echo esc_attr($slug); ?>" aria-label="<?php echo esc_attr('Підкатегорії: '.$term->name); ?>" aria-expanded="false" aria-controls="sdc-mm-panel-<?php echo (int)$term->term_id; ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><?php endif; ?>
+     </li>
     <?php endforeach; ?>
-    </div>
-    <p class="sp-mega-empty" data-mega-empty hidden>Категорії не знайдено. Спробуйте інший запит.</p>
-
+    </ul>
+    <p class="sdc-mm-empty" data-mega-empty hidden>Категорії не знайдено.</p>
+   </div>
+   <div class="sdc-mm-stage">
+   <button type="button" class="sdc-mm-back" data-mm-back>← Усі категорії</button>
+   <?php foreach($menu_items as $slug=>$term):$url=$menu_url($term);$kids=$by_parent[(int)$term->term_id]??[];?>
+    <section class="sdc-mm-panel" id="sdc-mm-panel-<?php echo (int)$term->term_id; ?>" data-mm-panel="<?php echo esc_attr($slug); ?>">
+     <div class="sdc-mm-panel-kicker"><?php echo esc_html($sdc_directions[$slug]['label']??'Каталог матеріалів'); ?></div>
+     <h2><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($term->name); ?></a></h2>
+     <?php if($kids): ?><div class="sdc-mm-children">
+     <?php foreach($kids as $child):$child_url=$menu_url($child);if(!$child_url)continue;?>
+      <div class="sdc-mm-group"><a class="sdc-mm-child" data-mm-child="<?php echo esc_attr($child->slug); ?>" href="<?php echo esc_url($child_url); ?>"><?php echo esc_html($child->name); ?><span aria-hidden="true">↗</span></a><?php $render_nested($by_parent[(int)$child->term_id]??[]); ?></div>
+     <?php endforeach;?>
+     </div><?php endif; ?>
+     <a class="sdc-mm-category-all" href="<?php echo esc_url($url); ?>">Переглянути всю категорію <?php $icon('arrow'); ?></a>
+    </section>
+   <?php endforeach;?>
    </div>
   </div>
- </div></nav>
+  <div class="sdc-mm-bottom"><a href="<?php echo esc_url($home_section('sp-calculator')); ?>"><?php $icon('cube'); ?> Калькулятори</a><a href="<?php echo esc_url($home_section('sp-delivery')); ?>"><?php $icon('truck'); ?> Доставка та консультація</a></div>
+ </nav>
 </details>
