@@ -22,6 +22,18 @@ find "$src" -type f -name '*.php' -exec bash -c '
     php -l "$file" || exit 1
   done
 ' bash {} +
+# Upgrade the existing local CLI importer, without editing the Cron wrapper.
+# Only the explicitly managed staging file is replaced, atomically.
+[[ "$base" == "/home/fv630979/sdc-dev.mrseo.com.ua" ]]
+importer="$repo/scripts/import-catalog-v2.php"
+[[ -f "$importer" && ! -L "$importer" && ! -L "$base/catalog-import.php" ]]
+php -l "$importer"
 mkdir -p -- "$dest"
 cp -R -- "$src/." "$dest/"
+if ! cmp -s "$importer" "$base/catalog-import.php"; then
+  tmp="$(mktemp "$base/.catalog-import.XXXXXX")"
+  trap 'rm -f -- "$tmp"' EXIT
+  install -m 700 -- "$importer" "$tmp"
+  mv -f -- "$tmp" "$base/catalog-import.php"
+fi
 printf 'SDC theme deployed: %s\n' "$(git -C "$repo" rev-parse --short HEAD)"
