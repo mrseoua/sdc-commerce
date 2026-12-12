@@ -1,0 +1,75 @@
+name: Verify SDC staging catalog
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'catalog/current.json'
+      - '.github/workflows/verify-staging-catalog.yml'
+permissions:
+  contents: read
+concurrency:
+  group: sdc-staging-catalog
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint importer and confirm synthetic catalog in staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          php -l scripts/import-catalog-v2.php
+          php -l themes/sdc-premium/inc/catalog-seo.php
+          bash -n scripts/deploy-theme.sh
+          python3 - <<'PY'
+          import hashlib, json, pathlib, time, urllib.parse, urllib.request
+          root = pathlib.Path('.')
+          manifest = (root/'catalog/current.json').read_bytes()
+          data = json.loads(manifest)
+          expected = {p['sku'] for p in data['products'] if p.get('fixture') is True}
+          if not expected:
+              print('No synthetic fixtures in this manifest; live import not asserted.')
+              raise SystemExit(0)
+          if expected != {'SDC-TEST-001', 'SDC-TEST-MEDIA-002'}:
+              raise SystemExit('Unexpected fixture set')
+          digest = hashlib.sha256(manifest).hexdigest()
+          origin = 'https://www.sdc-dev.mrseo.com.ua'
+          url = origin + '/wp-content/themes/sdc-premium/catalog-smoke-receipt.json'
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect())
+          def fetch(u, limit):
+              req = urllib.request.Request(u, headers={'Cache-Control':'no-cache', 'User-Agent':'SDC-staging-QA/2'})
+              with opener.open(req, timeout=15) as r:
+                  if r.status != 200: raise ValueError('HTTP status')
+                  b = r.read(limit+1)
+                  if len(b)>limit: raise ValueError('Response too large')
+                  return b
+          deadline = time.monotonic()+425
+          while True:
+              try:
+                  r = json.loads(fetch(url+'?sha='+digest, 20000))
+                  assert r['schema']==2 and r['verified'] is True and r['manifest_sha256']==digest
+                  assert set(r['fixtures'])==expected
+                  assert r['fixtures']['SDC-TEST-001']['id']==13
+                  assert r['fixtures']['SDC-TEST-MEDIA-002']['id']!=13
+                  urls = set()
+                  for sku, v in r['fixtures'].items():
+                      assert v['verified'] is True and type(v['id']) is int and v['id']>0
+                      u = urllib.parse.urlsplit(v['image_url'])
+                      assert u.scheme=='https' and u.netloc=='www.sdc-dev.mrseo.com.ua' and u.path.startswith('/wp-content/uploads/') and not u.query and not u.fragment
+                      assert v['image_url'] not in urls
+                      urls.add(v['image_url'])
+                      img=fetch(v['image_url'], 8388608)
+                      assert img== (root/'themes/sdc-premium/media-transfer-check.webp').read_bytes()
+                      print('Verified fixture: '+sku+' #'+str(v['id'])+' — image bytes match')
+                  print('SDC catalog v2 staging smoke test: PASS')
+                  break
+              except Exception as e:
+                  if time.monotonic()>=deadline: raise SystemExit('Staging receipt/media check failed: '+str(e))
+                  time.sleep(15)
+          PY
