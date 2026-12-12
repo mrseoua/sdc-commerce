@@ -19,7 +19,7 @@ $menu_url=static function($term){$url=get_term_link($term);return is_wp_error($u
 ?>
 <details class="sp-catalog" id="sp-catalog">
  <summary class="sp-btn sp-catalog-trigger" id="sp-catalog-trigger"><span class="sp-menu-symbol"><?php $icon('menu'); ?></span><span>Каталог товарів</span><svg class="sp-mega-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
- <nav class="sp-mega sp-mega-v3" id="sp-mega" aria-label="Каталог товарів" data-menu-version="3">
+ <nav class="sp-mega sp-mega-v3" id="sp-mega" aria-label="Каталог товарів" data-menu-version="4">
  <div class="sp-mega-shell">
   <div class="sp-mega-top"><div class="sp-mega-intro"><span class="sp-mega-kicker"><i></i> SDC / MATERIALS</span><h2>Каталог <em>матеріалів.</em></h2></div>
    <div class="sp-mega-controls"><label class="sp-mega-search"><?php $icon('search'); ?><input type="search" data-mega-search placeholder="Знайти категорію" aria-label="Знайти категорію"></label><a class="sp-mega-all" href="<?php echo esc_url($shop); ?>">Усі товари <?php $icon('arrow'); ?></a><button type="button" class="sp-mega-close" aria-label="Закрити каталог" data-mega-close>×</button></div>
@@ -28,11 +28,7 @@ $menu_url=static function($term){$url=get_term_link($term);return is_wp_error($u
    <aside class="sp-mega-sidebar">
     <div class="sp-mega-side-heading">НАПРЯМИ <span><?php echo count($menu_items); ?></span></div>
     <button type="button" class="sp-mega-side-all" data-mega-reset>Усі категорії <span>↗</span></button>
-    <div class="sp-mega-side-list">
-    <?php $i=0;foreach($menu_items as $slug=>$term): $url=$menu_url($term);if(!$url)continue;$i++; ?>
-     <a class="sp-mega-side-link" data-mega-side="<?php echo esc_attr($slug); ?>" href="<?php echo esc_url($url); ?>"><small><?php echo esc_html(str_pad((string)$i,2,'0',STR_PAD_LEFT)); ?></small><span><?php echo esc_html($term->name); ?></span><span aria-hidden="true">›</span></a>
-    <?php endforeach; ?>
-    </div>
+    <?php sdc_render_catalog_tree($menu_items,$by_parent,'menu'); ?>
     <div class="sp-mega-side-services"><a href="<?php echo esc_url($home_section('sp-calculator')); ?>"><?php $icon('cube'); ?> Калькулятори <?php $icon('arrow'); ?></a><a href="<?php echo esc_url($home_section('sp-delivery')); ?>"><?php $icon('truck'); ?> Доставка <?php $icon('arrow'); ?></a></div>
    </aside>
    <div class="sp-mega-stage">

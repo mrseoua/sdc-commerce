@@ -22,7 +22,6 @@
  function openPanel(slug,button){const panel=panels.find(p=>p.dataset.megaPanel===slug);if(!panel)return false;const wasOpen=!panel.hidden;hidePanels();if(wasOpen&&button)return true;panel.hidden=false;lastButton=button||null;buttons.filter(b=>b.dataset.megaDetail===slug).forEach(b=>b.setAttribute('aria-expanded','true'));reveal(panel);if(button)panel.querySelector('[data-mega-back]')?.focus({preventScroll:true});return true;}
  search?.addEventListener('input',()=>{hidePanels();selected='';sides.forEach(a=>a.classList.remove('is-active'));filter();});
  mega.querySelector('[data-mega-reset]')?.addEventListener('click',reset);
- sides.forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;const slug=a.dataset.megaSide;const card=cards.find(c=>c.dataset.cardSlug===slug);if(!card)return;e.preventDefault();if(search)search.value='';filter();hidePanels();selected=slug;sides.forEach(s=>s.classList.toggle('is-active',s===a));reveal(card);card.querySelector('a[data-mega-target]')?.focus({preventScroll:true});}));
  buttons.forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.megaDetail,b)));
  mega.querySelectorAll('[data-mega-back]').forEach(b=>b.addEventListener('click',()=>{hidePanels();lastButton?.focus();}));
  details.addEventListener('toggle',()=>{if(details.open){reset();fit();}else reset();});
@@ -32,5 +31,6 @@
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&details.open){e.preventDefault();close(true);}});
  document.addEventListener('focusin',e=>{if(details.open&&!details.contains(e.target)&&!e.target.closest('[data-sp-open-catalog]'))close();});
  window.addEventListener('resize',fit,{passive:true});
- mega.querySelectorAll('a[href]:not([data-mega-side])').forEach(a=>a.addEventListener('click',()=>close()));
+ // Category links are normal links: never cancel or hide their target before navigation.
+ mega.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>close()));
 })();
