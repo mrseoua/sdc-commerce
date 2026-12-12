@@ -1,4 +1,4 @@
-<?php defined('ABSPATH') || exit; ?>
+<?php defined('ABSPATH') || exit; require get_template_directory().'/inc/store-context.php'; ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -8,11 +8,7 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<header class="sdc-header"><div class="sdc-shell">
-<?php if (has_custom_logo()) { the_custom_logo(); } else { ?>
-<a class="sdc-brand" href="<?php echo esc_url(home_url('/')); ?>"><?php bloginfo('name'); ?></a>
-<?php } ?>
-</div></header>
+<?php require get_template_directory().'/inc/store-header.php'; ?>
 <main id="content" class="sdc-shell sdc-main">
 <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
 <article <?php post_class(); ?>>

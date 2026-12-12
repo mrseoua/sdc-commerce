@@ -13,3 +13,9 @@ add_action('wp_enqueue_scripts', static function () {
 });
 
 require_once get_template_directory() . '/inc/catalog-seo.php';
+
+add_action('wp_enqueue_scripts',static function(){
+ $dir=get_template_directory();$uri=get_template_directory_uri();
+ wp_enqueue_style('sdc-store-header',$uri.'/assets/store-header.css',['sdc-premium'],(string)filemtime($dir.'/assets/store-header.css'));
+ wp_enqueue_script('sdc-store-header',$uri.'/assets/store-header.js',[],(string)filemtime($dir.'/assets/store-header.js'),true);
+});

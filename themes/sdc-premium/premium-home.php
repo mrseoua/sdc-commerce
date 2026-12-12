@@ -1,34 +1,6 @@
 <?php
 defined('ABSPATH') || exit;
-$shop = function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : home_url('/');
-$cart = function_exists('wc_get_cart_url') ? wc_get_cart_url() : $shop;
-$account = function_exists('wc_get_page_permalink') ? wc_get_page_permalink('myaccount') : $shop;
-$assets = trailingslashit(get_template_directory_uri());
-$cats = [
- 'gazobeton'=>'Газобетон', 'cegla'=>'Цегла', 'trotuarna-plytka'=>'Тротуарна плитка', 'pokrivlia'=>'Покрівля',
- 'cement'=>'Цемент', 'budivelni-sumishi'=>'Будівельні суміші', 'uteplennia'=>'Системи утеплення фасадів', 'armatura'=>'Арматура',
-];
-$category_url = static function ($slug, $name) {
- $term = get_term_by('slug', $slug, 'product_cat');
- if ($term) { $url = get_term_link($term); if (!is_wp_error($url)) return $url; }
- return add_query_arg(['s'=>$name,'post_type'=>'product'], home_url('/'));
-};
-$icon = static function ($name) {
- $paths = [
- 'menu'=>'<path d="M4 6h16M4 12h16M4 18h16"/>',
- 'search'=>'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
- 'pin'=>'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/>',
- 'user'=>'<circle cx="12" cy="7" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
- 'cart'=>'<path d="M2 4h3l3 12h11l2-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>',
- 'phone'=>'<path d="m5 3 4 1 2 5-3 2c1 3 3 5 6 6l2-3 5 2 1 4c-7 5-22-10-17-17z"/>',
- 'clock'=>'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
- 'cube'=>'<path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4m-9 4v10"/>',
- 'award'=>'<circle cx="12" cy="9" r="6"/><path d="m8 14-2 7 6-3 6 3-2-7"/>',
- 'truck'=>'<path d="M2 4h13v13H2zM15 8h4l3 5v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
- 'arrow'=>'<path d="M3 12h17m-6-6 6 6-6 6"/>',
- ];
- echo '<svg class="sp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $paths[$name] . '</svg>';
-};
+require get_template_directory().'/inc/store-context.php';
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -52,16 +24,7 @@ $icon = static function ($name) {
 <body <?php body_class('sdc-premium-home'); ?>>
 <?php wp_body_open(); ?>
 <a class="sp-skip" href="#content">Перейти до вмісту</a>
-<header>
-<div class="sp-top"><div class="sp-wrap"><span class="sp-top-label">Будівельні матеріали для дому, ремонту та великих проєктів</span><div class="sp-top-right"><a id="sp-phone" href="tel:+380675644002"><?php $icon('phone'); ?><span id="sp-phone-text">067 564 40 02</span></a><a href="#sp-delivery">Контакти</a><span class="sp-hours"><?php $icon('clock'); ?>Пн–Пт 09:00–18:00 · Сб 09:00–14:00</span></div></div></div>
-<div class="sp-header"><div class="sp-wrap sp-mainbar">
-<?php if(has_custom_logo()): ?><div class="sp-logo"><?php the_custom_logo(); ?></div><?php else: ?><a class="sp-logo" href="<?php echo esc_url(home_url('/')); ?>" aria-label="SDC">SDC<span class="sp-logo-mark" aria-hidden="true"></span></a><?php endif; ?>
-<a class="sp-btn" href="#sp-categories"><?php $icon('menu'); ?> Каталог товарів</a>
-<form class="sp-search" role="search" action="<?php echo esc_url(home_url('/')); ?>" method="get"><button type="submit" aria-label="Пошук"><?php $icon('search'); ?></button><input type="search" name="s" aria-label="Пошук товарів" placeholder="Пошук товарів, брендів, категорій…"><input type="hidden" name="post_type" value="product"></form>
-<div class="sp-city"><?php $icon('pin'); ?><select id="sp-city" aria-label="Місто для контактів"><option value="kr">Кривий Ріг</option><option value="dn">Дніпро</option></select></div>
-<div class="sp-actions"><a href="<?php echo esc_url($account); ?>" aria-label="Особистий кабінет"><?php $icon('user'); ?></a><a href="<?php echo esc_url($cart); ?>" aria-label="Кошик"><?php $icon('cart'); ?><span class="sp-count"><?php echo function_exists('WC') && WC()->cart ? esc_html((string) WC()->cart->get_cart_contents_count()) : '0'; ?></span></a></div>
-</div><nav class="sp-nav" aria-label="Головна навігація"><div class="sp-wrap"><a href="#sp-categories">Будматеріали</a><a href="#sp-calculator">Рішення для будівництва</a><a href="<?php echo esc_url($shop); ?>">Усі товари</a><a href="#sp-calculator">Калькулятори</a><a href="#sp-delivery">Доставка</a><a href="#sp-about">Про SDC</a></div></nav></div>
-</header>
+<?php require get_template_directory().'/inc/store-header.php'; ?>
 <main id="content">
 <section class="sp-hero" aria-labelledby="sp-h1"><img class="sp-hero-art" src="<?php echo esc_url($assets.'hero.webp'); ?>" alt="" width="1672" height="941" fetchpriority="high" decoding="async"><div class="sp-wrap">
 <div class="sp-hero-copy"><h1 id="sp-h1">Будуємо<br>надійне<br><em>майбутнє.</em></h1><p>Будівельні матеріали для дому, ремонту та великих проєктів — від фундаменту до покрівлі.</p><div class="sp-hero-buttons"><a class="sp-btn" href="#sp-categories">Перейти в каталог <?php $icon('arrow'); ?></a><a class="sp-btn sp-outline" href="#sp-about">Про SDC</a></div></div>
@@ -79,10 +42,7 @@ $icon = static function ($name) {
 <footer class="sp-footer"><div class="sp-wrap"><strong>SDC</strong><span>Будівельні матеріали · Кривий Ріг · Дніпро</span><a href="<?php echo esc_url($shop); ?>">Каталог</a><a href="#sp-delivery">Контакти</a></div></footer>
 <script>
 (function(){
- const city=document.getElementById('sp-city'), phone=document.getElementById('sp-phone'), phoneText=document.getElementById('sp-phone-text');
- const contacts={kr:['+380675644002','067 564 40 02'],dn:['+380675422003','067 542 20 03']};
- function update(){const c=contacts[city.value]||contacts.kr;phone.href='tel:'+c[0];phoneText.textContent=c[1];try{localStorage.setItem('sdc_contact_city',city.value)}catch(e){}}
- try{const saved=localStorage.getItem('sdc_contact_city');if(saved&&contacts[saved])city.value=saved}catch(e){}city.addEventListener('change',update);update();
+
  const form=document.getElementById('sp-calc-form'),out=document.getElementById('sp-calc-result');
  form.addEventListener('submit',function(e){e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form),n=k=>Number(d.get(k)),area=n('length')*n('height')-n('openings'),face=n('blockLength')*n('blockHeight')/1000000;
  if(!(area>0&&face>0)){out.textContent='Перевірте площу стіни та розміри блока.';return}
