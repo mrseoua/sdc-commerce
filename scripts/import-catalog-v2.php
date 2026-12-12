@@ -82,7 +82,17 @@ $import_image=static function($spec,$sku,$fixture)use($base,$fail){
 try{
     $raw=file_get_contents($file);
     $data=json_decode($raw,true,32,JSON_THROW_ON_ERROR);
-    $keys($data,['categories','products']);
+    $keys($data,['categories','products','structure_version']);
+    $structure=($data['structure_version']??'')==='sdc-unified-v1';
+    if(isset($data['structure_version'])&&!$structure)$fail('Unknown structure version.');
+    // Exact, one-time migration of empty staging seed categories only.
+    $approved_seed_moves=[
+        'gazobeton'=>['Газобетон','','Газобетон','budivelni-bloky'],
+        'cement'=>['Цемент','','Цемент','cement-ta-sypuchi'],
+        'uteplennia'=>['Системи утеплення фасадів','','Утеплення та ізоляція',''],
+        'armatura'=>['Арматура','','Композитна арматура та сітка',''],
+    ];
+    $seed_changes=[];
     if(!isset($data['categories'],$data['products'])||!is_array($data['categories'])||!array_is_list($data['categories'])||!is_array($data['products'])||!array_is_list($data['products'])||count($data['categories'])>100||count($data['products'])>100)$fail('Expected lists, maximum 100 categories/products per batch.');
     $seen=[];$ids=[];$skus=[];$existing=[];$image_count=0;
     foreach($data['categories'] as $c){
@@ -94,7 +104,14 @@ try{
         if(isset($c['seo']))$check_seo($c['seo']);
         $term=get_term_by('slug',$c['slug'],'product_cat');
         if($term){
-            if($term->name!==$c['name']||(int)$term->parent!==($parent===''?0:($ids[$parent]??-1)))$fail('Existing category conflict: '.$c['slug']);
+            if($term->name!==$c['name']||(int)$term->parent!==($parent===''?0:($ids[$parent]??-1))){
+                $rule=$approved_seed_moves[$c['slug']]??null;
+                if(!$structure||!$rule||$term->name!==$rule[0]||(int)$term->parent!==0||$c['name']!==$rule[2]||$parent!==$rule[3])$fail('Existing category conflict: '.$c['slug']);
+                $objects=get_objects_in_term((int)$term->term_id,'product_cat');
+                $children=get_terms(['taxonomy'=>'product_cat','parent'=>(int)$term->term_id,'hide_empty'=>false,'fields'=>'ids']);
+                if(is_wp_error($objects)||is_wp_error($children)||!empty($objects)||!empty($children))$fail('Refusing to restructure non-empty seed category: '.$c['slug']);
+                $seed_changes[$c['slug']]=true;
+            }
             $ids[$c['slug']]=(int)$term->term_id;
         }
         $seen[$c['slug']]=true;
@@ -153,6 +170,13 @@ try{
             $term=get_term($ids[$s],'product_cat');
             if(!$term||is_wp_error($term)||$term->slug!==$s)$fail('Category readback mismatch.');
         }
+        if(isset($seed_changes[$s])){
+            $parent=$c['parent']??'';
+            $r=wp_update_term($ids[$s],'product_cat',['name'=>$c['name'],'slug'=>$s,'parent'=>$parent===''?0:$ids[$parent]]);
+            if(is_wp_error($r))$fail('Seed structure update failed: '.$r->get_error_code());
+        }
+        $actual=get_term($ids[$s],'product_cat');
+        if(!$actual||is_wp_error($actual)||$actual->slug!==$s||$actual->name!==$c['name']||(int)$actual->parent!==(!empty($c['parent'])?$ids[$c['parent']]:0))$fail('Category structure readback failed: '.$s);
         if(isset($c['description'])){
             $r=wp_update_term($ids[$s],'product_cat',['description'=>wp_kses_post($c['description'])]);
             if(is_wp_error($r))$fail('Category description update failed.');
@@ -210,6 +234,20 @@ try{
         if(!$tmp)$fail('Receipt temp failed.');
         $receipt=['schema'=>2,'manifest_sha256'=>hash('sha256',$raw),'fixtures'=>$fixtures,'verified'=>true];
         if(file_put_contents($tmp,wp_json_encode($receipt),LOCK_EX)===false||!chmod($tmp,0644)||!rename($tmp,$dir.'/catalog-smoke-receipt.json')){if(is_file($tmp))unlink($tmp);$fail('Receipt write failed.');}
+    }
+    if($structure){
+        $dir=realpath(get_template_directory());
+        if($dir!==$base.'/www/wp-content/themes/sdc-premium')$fail('Unexpected structure receipt directory.');
+        $terms=[];
+        foreach($data['categories'] as $c){
+            $term=get_term($ids[$c['slug']],'product_cat');
+            $url=get_term_link($term);
+            if(is_wp_error($url))$fail('Category URL unavailable.');
+            $terms[]=['slug'=>$term->slug,'name'=>$term->name,'parent'=>$c['parent']??'','id'=>(int)$term->term_id,'url'=>$url];
+        }
+        $receipt=['schema'=>'sdc-unified-v1','manifest_sha256'=>hash('sha256',$raw),'categories'=>$terms,'verified'=>true];
+        $tmp=tempnam($dir,'.sdc-structure-');
+        if(!$tmp||file_put_contents($tmp,wp_json_encode($receipt),LOCK_EX)===false||!chmod($tmp,0644)||!rename($tmp,$dir.'/catalog-structure-receipt.json')){if($tmp&&is_file($tmp))unlink($tmp);$fail('Structure receipt write failed.');}
     }
     WP_CLI::success('SDC catalog v2 verified: '.wp_json_encode($counts));
 }catch(Throwable $e){WP_CLI::error('Catalog import stopped; earlier writes may remain: '.$e->getMessage());}

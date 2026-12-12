@@ -4,10 +4,9 @@ $shop = function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop')
 $cart = function_exists('wc_get_cart_url') ? wc_get_cart_url() : $shop;
 $account = function_exists('wc_get_page_permalink') ? wc_get_page_permalink('myaccount') : $shop;
 $assets = trailingslashit(get_template_directory_uri());
-$cats = [
- 'gazobeton'=>'Газобетон', 'cegla'=>'Цегла', 'trotuarna-plytka'=>'Тротуарна плитка', 'pokrivlia'=>'Покрівля',
- 'cement'=>'Цемент', 'budivelni-sumishi'=>'Будівельні суміші', 'uteplennia'=>'Системи утеплення фасадів', 'armatura'=>'Арматура',
-];
+require get_template_directory().'/inc/catalog-directions.php';
+$cats=[];
+foreach($sdc_featured as $slug)$cats[$slug]=$sdc_directions[$slug]['name'];
 $category_url = static function ($slug, $name) {
  $term = get_term_by('slug', $slug, 'product_cat');
  if ($term) { $url = get_term_link($term); if (!is_wp_error($url)) return $url; }

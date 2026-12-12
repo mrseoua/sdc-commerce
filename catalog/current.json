@@ -1,104 +1,410 @@
 {
   "categories": [
     {
-      "slug": "gazobeton",
-      "name": "Газобетон"
-    },
-    {
       "slug": "cegla",
       "name": "Цегла"
+    },
+    {
+      "slug": "riadova-tsehla",
+      "name": "Рядова цегла",
+      "parent": "cegla"
+    },
+    {
+      "slug": "klinkerna-tsehla",
+      "name": "Клінкерна цегла",
+      "parent": "cegla"
+    },
+    {
+      "slug": "keramichna-tsehla",
+      "name": "Керамічна цегла",
+      "parent": "cegla"
+    },
+    {
+      "slug": "oblytsiuvalna-tsehla",
+      "name": "Облицювальна цегла",
+      "parent": "cegla"
+    },
+    {
+      "slug": "sylikatna-tsehla",
+      "name": "Силікатна цегла",
+      "parent": "cegla"
+    },
+    {
+      "slug": "vohnetryvka-tsehla",
+      "name": "Вогнетривка цегла",
+      "parent": "cegla"
+    },
+    {
+      "slug": "pichna-tsehla",
+      "name": "Пічна цегла",
+      "parent": "cegla"
+    },
+    {
+      "slug": "tsehla-ruchnoho-formuvannia",
+      "name": "Цегла ручного формування",
+      "parent": "cegla"
+    },
+    {
+      "slug": "budivelni-bloky",
+      "name": "Будівельні блоки"
+    },
+    {
+      "slug": "gazobeton",
+      "name": "Газобетон",
+      "parent": "budivelni-bloky"
+    },
+    {
+      "slug": "keramichni-bloky",
+      "name": "Керамічні блоки",
+      "parent": "budivelni-bloky"
     },
     {
       "slug": "trotuarna-plytka",
       "name": "Тротуарна плитка"
     },
     {
+      "slug": "betonna-brukivka",
+      "name": "Бетонна бруківка",
+      "parent": "trotuarna-plytka"
+    },
+    {
+      "slug": "klinkerna-brukivka",
+      "name": "Клінкерна бруківка",
+      "parent": "trotuarna-plytka"
+    },
+    {
       "slug": "pokrivlia",
       "name": "Покрівля"
     },
     {
-      "slug": "cement",
-      "name": "Цемент"
+      "slug": "metalocherepytsia",
+      "name": "Металочерепиця",
+      "parent": "pokrivlia"
+    },
+    {
+      "slug": "keramichna-cherepytsia",
+      "name": "Керамічна черепиця",
+      "parent": "pokrivlia"
+    },
+    {
+      "slug": "bitumna-cherepytsia",
+      "name": "Бітумна черепиця",
+      "parent": "pokrivlia"
+    },
+    {
+      "slug": "kompozytna-cherepytsia",
+      "name": "Композитна черепиця",
+      "parent": "pokrivlia"
+    },
+    {
+      "slug": "tsementno-pishchana-cherepytsia",
+      "name": "Цементно-піщана черепиця",
+      "parent": "pokrivlia"
+    },
+    {
+      "slug": "slantseva-pokrivlia",
+      "name": "Сланцева покрівля",
+      "parent": "pokrivlia"
+    },
+    {
+      "slug": "aksesuary-dlia-pokrivli",
+      "name": "Аксесуари для покрівлі",
+      "parent": "pokrivlia"
+    },
+    {
+      "slug": "pokrivelni-membrany",
+      "name": "Покрівельні мембрани",
+      "parent": "aksesuary-dlia-pokrivli"
+    },
+    {
+      "slug": "pokrivelna-ventyliatsiia",
+      "name": "Покрівельна вентиляція",
+      "parent": "aksesuary-dlia-pokrivli"
+    },
+    {
+      "slug": "klinkerna-plytka",
+      "name": "Клінкерна плитка"
+    },
+    {
+      "slug": "fasadna-plytka",
+      "name": "Фасадна плитка",
+      "parent": "klinkerna-plytka"
+    },
+    {
+      "slug": "plytka-pid-tsehlu",
+      "name": "Плитка під цеглу",
+      "parent": "klinkerna-plytka"
+    },
+    {
+      "slug": "plytka-dlia-pidvikon",
+      "name": "Плитка для підвіконь",
+      "parent": "klinkerna-plytka"
+    },
+    {
+      "slug": "elementy-dlia-ohorozhi",
+      "name": "Елементи для огорожі",
+      "parent": "klinkerna-plytka"
+    },
+    {
+      "slug": "pidlohova-plytka",
+      "name": "Підлогова плитка",
+      "parent": "klinkerna-plytka"
+    },
+    {
+      "slug": "plytka-dlia-skhodynok",
+      "name": "Плитка для сходинок",
+      "parent": "klinkerna-plytka"
+    },
+    {
+      "slug": "plytka-ruchnoho-formuvannia",
+      "name": "Плитка ручного формування",
+      "parent": "klinkerna-plytka"
     },
     {
       "slug": "budivelni-sumishi",
       "name": "Будівельні суміші"
     },
     {
+      "slug": "hidroizoliatsiia",
+      "name": "Гідроізоляція",
+      "parent": "budivelni-sumishi"
+    },
+    {
+      "slug": "klei-dlia-plytky",
+      "name": "Клей для плитки",
+      "parent": "budivelni-sumishi"
+    },
+    {
+      "slug": "shtukaturky",
+      "name": "Штукатурки",
+      "parent": "budivelni-sumishi"
+    },
+    {
+      "slug": "dekoratyvni-shtukaturky",
+      "name": "Декоративні штукатурки",
+      "parent": "shtukaturky"
+    },
+    {
+      "slug": "gruntovky",
+      "name": "Ґрунтовки",
+      "parent": "budivelni-sumishi"
+    },
+    {
+      "slug": "tsementna-stiazhka",
+      "name": "Цементна стяжка",
+      "parent": "budivelni-sumishi"
+    },
+    {
+      "slug": "klei-dlia-hazobetonu",
+      "name": "Клей для газобетону",
+      "parent": "budivelni-sumishi"
+    },
+    {
+      "slug": "sumishi-dlia-utepliuvacha",
+      "name": "Суміші для утеплювача",
+      "parent": "budivelni-sumishi"
+    },
+    {
+      "slug": "tsementno-pishchani-sumishi",
+      "name": "Цементно-піщані суміші",
+      "parent": "budivelni-sumishi"
+    },
+    {
+      "slug": "klei-dlia-teploizoliatsii",
+      "name": "Клей для теплоізоляції",
+      "parent": "budivelni-sumishi"
+    },
+    {
+      "slug": "cement-ta-sypuchi",
+      "name": "Цемент та сипучі матеріали"
+    },
+    {
+      "slug": "cement",
+      "name": "Цемент",
+      "parent": "cement-ta-sypuchi"
+    },
+    {
+      "slug": "cement-m400",
+      "name": "Цемент М400",
+      "parent": "cement"
+    },
+    {
+      "slug": "cement-m500",
+      "name": "Цемент М500",
+      "parent": "cement"
+    },
+    {
+      "slug": "sypuchi-materialy",
+      "name": "Сипучі матеріали",
+      "parent": "cement-ta-sypuchi"
+    },
+    {
+      "slug": "pisok-u-mishkakh",
+      "name": "Пісок у мішках",
+      "parent": "sypuchi-materialy"
+    },
+    {
+      "slug": "shchebin-u-mishkakh",
+      "name": "Щебінь у мішках",
+      "parent": "sypuchi-materialy"
+    },
+    {
       "slug": "uteplennia",
-      "name": "Системи утеплення фасадів"
+      "name": "Утеплення та ізоляція"
+    },
+    {
+      "slug": "mineralna-vata",
+      "name": "Мінеральна вата",
+      "parent": "uteplennia"
+    },
+    {
+      "slug": "pinoplast",
+      "name": "Пінопласт",
+      "parent": "uteplennia"
+    },
+    {
+      "slug": "profnastyl-ta-shtakhetnyk",
+      "name": "Профнастил та штахетник"
+    },
+    {
+      "slug": "profnastyl",
+      "name": "Профнастил",
+      "parent": "profnastyl-ta-shtakhetnyk"
+    },
+    {
+      "slug": "shtakhetnyk",
+      "name": "Штахетник",
+      "parent": "profnastyl-ta-shtakhetnyk"
+    },
+    {
+      "slug": "vodostichni-systemy",
+      "name": "Водостічні системи"
+    },
+    {
+      "slug": "mansardni-vikna-ta-skhody",
+      "name": "Мансардні вікна та сходи"
+    },
+    {
+      "slug": "mansardni-vikna",
+      "name": "Мансардні вікна",
+      "parent": "mansardni-vikna-ta-skhody"
+    },
+    {
+      "slug": "skhody-na-horyshche",
+      "name": "Сходи на горище",
+      "parent": "mansardni-vikna-ta-skhody"
+    },
+    {
+      "slug": "fasadni-paneli",
+      "name": "Фасадні панелі"
+    },
+    {
+      "slug": "hipsokarton-ta-lystovi-materialy",
+      "name": "Гіпсокартон та листові матеріали"
+    },
+    {
+      "slug": "hipsokarton",
+      "name": "Гіпсокартон",
+      "parent": "hipsokarton-ta-lystovi-materialy"
+    },
+    {
+      "slug": "vohnestiikyi-hipsokarton",
+      "name": "Вогнестійкий гіпсокартон",
+      "parent": "hipsokarton"
+    },
+    {
+      "slug": "stinovyi-hipsokarton",
+      "name": "Стіновий гіпсокартон",
+      "parent": "hipsokarton"
+    },
+    {
+      "slug": "stelovyi-hipsokarton",
+      "name": "Стельовий гіпсокартон",
+      "parent": "hipsokarton"
+    },
+    {
+      "slug": "profil-dlia-hipsokartonu",
+      "name": "Профіль для гіпсокартону",
+      "parent": "hipsokarton-ta-lystovi-materialy"
+    },
+    {
+      "slug": "shtukaturni-maiaky",
+      "name": "Штукатурні маяки",
+      "parent": "hipsokarton-ta-lystovi-materialy"
+    },
+    {
+      "slug": "osb-plyty",
+      "name": "OSB плити",
+      "parent": "hipsokarton-ta-lystovi-materialy"
+    },
+    {
+      "slug": "materialy-dlia-pechei-ta-kaminiv",
+      "name": "Матеріали для печей та камінів"
+    },
+    {
+      "slug": "plyty-dlia-pechi",
+      "name": "Плити для печі",
+      "parent": "materialy-dlia-pechei-ta-kaminiv"
+    },
+    {
+      "slug": "izoliatsiia-dlia-kamina",
+      "name": "Ізоляція для каміна",
+      "parent": "materialy-dlia-pechei-ta-kaminiv"
+    },
+    {
+      "slug": "teploizoliatsiinyi-karton",
+      "name": "Теплоізоляційний картон",
+      "parent": "materialy-dlia-pechei-ta-kaminiv"
+    },
+    {
+      "slug": "vohnetryvni-sumishi",
+      "name": "Вогнетривкі суміші",
+      "parent": "materialy-dlia-pechei-ta-kaminiv"
+    },
+    {
+      "slug": "vohnetryvni-shnury",
+      "name": "Вогнетривкі шнури",
+      "parent": "materialy-dlia-pechei-ta-kaminiv"
+    },
+    {
+      "slug": "termostiiki-hermetyky",
+      "name": "Термостійкі герметики",
+      "parent": "materialy-dlia-pechei-ta-kaminiv"
+    },
+    {
+      "slug": "klei-dlia-kaminiv-ta-pechei",
+      "name": "Клей для камінів та печей",
+      "parent": "materialy-dlia-pechei-ta-kaminiv"
+    },
+    {
+      "slug": "pichna-shpaklivka",
+      "name": "Пічна шпаклівка",
+      "parent": "materialy-dlia-pechei-ta-kaminiv"
     },
     {
       "slug": "armatura",
-      "name": "Арматура"
+      "name": "Композитна арматура та сітка"
     },
     {
-      "slug": "sdc-test-catalog",
-      "name": "Тестова категорія SDC",
-      "description": "Технічна тестова категорія. Не є пропозицією товарів.",
-      "seo": {
-        "title": "SDC — тестова категорія",
-        "description": "Технічна перевірка SEO-полів категорії."
-      }
+      "slug": "kompozytna-armatura",
+      "name": "Композитна арматура",
+      "parent": "armatura"
+    },
+    {
+      "slug": "kompozytna-sitka",
+      "name": "Композитна сітка",
+      "parent": "armatura"
+    },
+    {
+      "slug": "lakofarbovi-materialy",
+      "name": "Лакофарбові матеріали"
+    },
+    {
+      "slug": "akrylova-emal",
+      "name": "Акрилова емаль",
+      "parent": "lakofarbovi-materialy"
     }
   ],
-  "products": [
-    {
-      "sku": "SDC-TEST-001",
-      "mode": "update",
-      "fixture": true,
-      "name": "Тестовий товар SDC — перевірка оновлення",
-      "categories": [
-        "sdc-test-catalog"
-      ],
-      "description": "<p>Синтетичний тест оновлення каталогу. Не є реальним товаром.</p>",
-      "short_description": "Технічний тест.",
-      "attributes": [
-        {
-          "name": "Тестова характеристика",
-          "values": [
-            "Перевірено"
-          ]
-        }
-      ],
-      "images": [
-        {
-          "fixture": "media-transfer-check.webp",
-          "alt": "Тестова ілюстрація SDC — оновлення"
-        }
-      ],
-      "seo": {
-        "title": "SDC — перевірка оновлення товару",
-        "description": "Технічний тест метаданих, зображення та характеристик."
-      }
-    },
-    {
-      "sku": "SDC-TEST-MEDIA-002",
-      "mode": "upsert",
-      "fixture": true,
-      "name": "Тестовий товар SDC — медіа",
-      "categories": [
-        "sdc-test-catalog"
-      ],
-      "description": "<p>Синтетичний тест створення товару з фотографією. Не продається.</p>",
-      "attributes": [
-        {
-          "name": "Тестова характеристика",
-          "values": [
-            "Медіа"
-          ]
-        }
-      ],
-      "images": [
-        {
-          "fixture": "media-transfer-check.webp",
-          "alt": "Тестова ілюстрація SDC — медіа"
-        }
-      ],
-      "seo": {
-        "title": "SDC — перевірка медіа",
-        "description": "Технічний тест створення товару з ілюстрацією."
-      }
-    }
-  ]
+  "products": [],
+  "structure_version": "sdc-unified-v1"
 }

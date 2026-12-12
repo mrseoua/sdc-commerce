@@ -10,20 +10,11 @@ foreach($all_terms as $term){
  if((int)$term->term_id===$default_cat || str_starts_with($term->slug,'sdc-test-')) continue;
  $by_parent[(int)$term->parent][]=$term;$by_slug[$term->slug]=$term;
 }
-foreach($cats as $slug=>$name){
- if(isset($by_slug[$slug])) $menu_items[$slug]=$by_slug[$slug];
+foreach($sdc_directions as $slug=>$direction){
+ if(isset($by_slug[$slug]) && (int)$by_slug[$slug]->parent===0) $menu_items[$slug]=$by_slug[$slug];
 }
 foreach($by_parent[0]??[] as $term) if(!isset($menu_items[$term->slug])) $menu_items[$term->slug]=$term;
-$menu_labels=[
- 'gazobeton'=>['Стінові матеріали','Матеріали для зведення зовнішніх та внутрішніх стін.'],
- 'cegla'=>['Кладка та фасад','Цегла для будівництва й оздоблення.'],
- 'trotuarna-plytka'=>['Благоустрій','Покриття для дворів, доріжок і відкритих просторів.'],
- 'pokrivlia'=>['Покрівельні матеріали','Матеріали для облаштування даху.'],
- 'cement'=>['Основи будівництва','В’яжучі матеріали для будівельних робіт.'],
- 'budivelni-sumishi'=>['Ремонт та оздоблення','Суміші для будівельних і ремонтних робіт.'],
- 'uteplennia'=>['Теплоізоляція','Матеріали для утеплення фасадів.'],
- 'armatura'=>['Конструкційні матеріали','Матеріали для армування конструкцій.'],
-];
+
 $menu_url=static function($term){$url=get_term_link($term);return is_wp_error($url)?'':$url;};
 ?>
 <details class="sp-catalog" id="sp-catalog">
@@ -35,10 +26,10 @@ $menu_url=static function($term){$url=get_term_link($term);return is_wp_error($u
    <div class="sp-mega-controls"><label class="sp-mega-search"><?php $icon('search'); ?><input type="search" data-mega-search placeholder="Знайти категорію" aria-label="Знайти категорію"></label><a class="sp-mega-all" href="<?php echo esc_url($shop); ?>">Усі товари <?php $icon('arrow'); ?></a><button type="button" class="sp-mega-close" aria-label="Закрити каталог" data-mega-close>×</button></div>
   </div>
   <div class="sp-mega-gallery" data-mega-gallery>
-  <?php $menu_index=0; foreach($menu_items as $slug=>$term): $url=$menu_url($term);if(!$url)continue; $children=$by_parent[(int)$term->term_id]??[];$label=$menu_labels[$slug]??['Каталог матеріалів',''];$menu_index++;?>
-   <article class="sp-mega-card" data-mega-card data-search="<?php echo esc_attr($term->name.' '.$label[0].' '.implode(' ',array_map(static fn($t)=>$t->name,$children))); ?>">
+  <?php $menu_index=0; foreach($menu_items as $slug=>$term): $url=$menu_url($term);if(!$url)continue; $children=$by_parent[(int)$term->term_id]??[];$direction=$sdc_directions[$slug]??['label'=>'Каталог матеріалів','image'=>''];$label=[$direction['label']];$image=$direction['image'];$menu_index++;?>
+   <article class="sp-mega-card<?php echo $image===''?' sp-mega-card-compact':''; ?>" data-mega-card data-search="<?php echo esc_attr($term->name.' '.$label[0].' '.implode(' ',array_map(static fn($t)=>$t->name,$children))); ?>">
     <a class="sp-mega-card-link" href="<?php echo esc_url($url); ?>" data-mega-target="<?php echo esc_attr($slug); ?>">
-     <?php if(isset($cats[$slug])): ?><img src="<?php echo esc_url($assets.$slug.'.webp'); ?>" alt="" loading="lazy" decoding="async" width="1000" height="750"><?php else: ?><span class="sp-mega-placeholder"><?php $icon('cube'); ?></span><?php endif; ?>
+     <?php if($image!==''): ?><img src="<?php echo esc_url($assets.$image); ?>" alt="" loading="lazy" decoding="async"><?php else: ?><span class="sp-mega-placeholder"><?php $icon('cube'); ?></span><?php endif; ?>
      <span class="sp-mega-num"><?php echo esc_html(str_pad((string)$menu_index,2,'0',STR_PAD_LEFT)); ?></span>
      <span class="sp-mega-card-copy"><span class="sp-mega-card-label"><?php echo esc_html($label[0]); ?></span><strong><?php echo esc_html($term->name); ?></strong></span>
      <span class="sp-mega-arrow"><?php $icon('arrow'); ?></span>
