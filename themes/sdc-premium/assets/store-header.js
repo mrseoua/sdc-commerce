@@ -25,7 +25,7 @@
   mega.classList.remove('is-drilled');choose(rows[0]?.dataset.mmRow||null);mega.scrollTop=0;if(rail)rail.scrollTop=0;
  }
  function fit(){if(!details.open)return;const top=mega.getBoundingClientRect().top;mega.style.setProperty('--sdc-menu-max',Math.max(100,window.innerHeight-Math.max(0,top)-12)+'px');}
- function close(focus=false){cancel();details.open=false;if(focus)trigger.focus();}
+ function close(focus=false){cancel();details.open=false;reset();if(focus)trigger.focus();}
  function filter(){
   cancel();const q=(search?.value||'').trim().toLocaleLowerCase('uk');const found=rows.filter(row=>{const match=(row.dataset.mmSearch||'').toLocaleLowerCase('uk').includes(q);row.hidden=!match;return match;});
   if(empty)empty.hidden=found.length>0;if(status)status.textContent=String(found.length);
@@ -43,7 +43,7 @@
  back?.addEventListener('click',()=>{mega.classList.remove('is-drilled');choose(active);lastControl?.focus({preventScroll:true});});
  search?.addEventListener('input',filter);
  mega.querySelector('[data-mega-close]')?.addEventListener('click',()=>close(true));
- details.addEventListener('toggle',()=>{if(details.open){reset();fit();}else cancel();});
+ details.addEventListener('toggle',()=>{if(details.open){fit();}else reset();});
  document.querySelectorAll('[data-sp-open-catalog]').forEach(link=>link.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return;e.preventDefault();details.open=true;trigger.focus();fit();}));
  document.addEventListener('pointerdown',e=>{if(details.open&&!details.contains(e.target)&&!e.target.closest('[data-sp-open-catalog]'))close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&details.open){e.preventDefault();if(mobile.matches&&mega.classList.contains('is-drilled')){mega.classList.remove('is-drilled');choose(active);lastControl?.focus({preventScroll:true});}else close(true);}});

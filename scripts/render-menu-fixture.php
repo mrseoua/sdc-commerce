@@ -17,6 +17,7 @@ foreach($data['categories'] as $i=>$c){$id=$i+1;$ids[$c['slug']]=$id;$fixture_te
 require $root.'/themes/sdc-premium/inc/catalog-directions.php';
 require $root.'/themes/sdc-premium/inc/catalog-tree.php';
 $shop='https://www.sdc-dev.mrseo.com.ua/shop/';
+$assets='themes/sdc-premium/';
 $home_section=static fn($id)=>'#'.$id;
 $icon=static function($name){echo '<svg class="sp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';};
 ?>
