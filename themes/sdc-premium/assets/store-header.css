@@ -204,3 +204,18 @@
 @media(max-width:760px){.sp-site-header .sdc-mm-flow .sp-mega-v7{max-height:var(--sdc-menu-max,72vh)}.sp-site-header .sdc-mm-flow .sdc-mm-top,.sp-site-header .sdc-mm-flow .sdc-mm-bottom{padding-inline:14px}.sp-site-header .sdc-mm-flow .sdc-mm-rail{padding:8px 12px}.sp-site-header .sdc-mm-flow .sdc-mm-stage{padding:18px 16px}.sp-site-header .sdc-mm-flow .sdc-mm-child{font-size:19px}.sp-site-header .sp-catalog-trigger{gap:6px;padding:9px 10px;font-size:12px}.sp-site-header .sp-catalog-trigger .sp-mega-chevron{width:12px}}
 @media(max-width:370px){.sp-site-header .sp-catalog-trigger{padding:9px 7px;font-size:11px}.sp-site-header .sp-catalog-trigger .sp-mega-chevron{display:none}}
 @media(prefers-reduced-motion:reduce){.sp-site-header .sdc-mm-flow{transition:none!important}}
+
+/* V12 — overlay catalog with calm backdrop. Page geometry never changes. */
+.sp-site-header>.sp-top{position:relative;z-index:5}
+.sp-site-header:has(>.sdc-mm-flow[data-open])::after{content:"";position:fixed;inset:0;background:rgba(18,17,16,.64);z-index:1;animation:sdcBackdropIn .18s ease-out}
+@keyframes sdcBackdropIn{from{opacity:0}to{opacity:1}}
+.sp-site-header>.sdc-mm-flow{position:absolute;top:100%;left:0;right:0;z-index:6;pointer-events:none;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .22s cubic-bezier(.2,.7,.3,1),opacity .18s,visibility 0s linear .22s}
+.sp-site-header>.sdc-mm-flow[data-open]{pointer-events:auto;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .22s cubic-bezier(.2,.7,.3,1),opacity .18s,visibility 0s}
+.sp-site-header .sdc-mm-flow-inner{max-width:1480px;width:100%;margin-inline:auto}
+.sp-site-header .sdc-mm-flow .sp-mega-v7{box-shadow:none;border-bottom:1px solid #b9aa9a}
+.sp-site-header .sdc-mm-flow .sdc-mm-layout{grid-template-columns:minmax(300px,340px) minmax(0,1fr)}
+.sp-site-header .sdc-mm-flow .sdc-mm-rail{padding-left:16px}
+.sp-site-header .sdc-mm-flow .sdc-mm-stage{padding:30px clamp(24px,3vw,48px)}
+@media(min-width:761px) and (max-width:1000px){.sp-site-header .sdc-mm-flow .sdc-mm-layout{grid-template-columns:minmax(255px,295px) minmax(0,1fr)}.sp-site-header .sdc-mm-flow .sdc-mm-stage{padding:22px}}
+@media(max-width:760px){.sp-site-header .sdc-mm-flow .sdc-mm-rail{padding:8px 12px}.sp-site-header .sdc-mm-flow .sdc-mm-stage{padding:18px 16px}}
+@media(prefers-reduced-motion:reduce){.sp-site-header:has(>.sdc-mm-flow[data-open])::after{animation:none!important}.sp-site-header>.sdc-mm-flow{transition:none!important}}

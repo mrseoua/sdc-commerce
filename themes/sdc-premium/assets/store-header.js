@@ -30,7 +30,7 @@
  function open(){if(isOpen())return;reset();details.setAttribute('data-open','');details.inert=false;details.setAttribute('aria-hidden','false');trigger.setAttribute('aria-expanded','true');fit();}
  function close(focus=false){if(!isOpen())return;cancel();if(focus||details.contains(document.activeElement))trigger.focus({preventScroll:true});details.inert=true;details.setAttribute('aria-hidden','true');details.removeAttribute('data-open');trigger.setAttribute('aria-expanded','false');}
  trigger.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return;e.preventDefault();if(isOpen())close();else open();});
- trigger.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();if(isOpen())close();else open();}});
+ trigger.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();if(isOpen())close();else open();}else if(e.key==='ArrowDown'||(e.key==='Tab'&&!e.shiftKey&&isOpen())){e.preventDefault();open();(search||rows[0]?.querySelector('a'))?.focus();}});
  function filter(){
   cancel();const q=(search?.value||'').trim().toLocaleLowerCase('uk');const found=rows.filter(row=>{const match=(row.dataset.mmSearch||'').toLocaleLowerCase('uk').includes(q);row.hidden=!match;return match;});
   if(empty)empty.hidden=found.length>0;if(status)status.textContent=String(found.length);
