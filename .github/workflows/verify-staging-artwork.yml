@@ -1,0 +1,56 @@
+name: Verify SDC staging artwork
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'themes/sdc-premium/**.webp'
+      - 'themes/sdc-premium/**.png'
+      - 'themes/sdc-premium/**.jpg'
+      - 'themes/sdc-premium/**.jpeg'
+      - '.github/workflows/verify-staging-artwork.yml'
+permissions:
+  contents: read
+concurrency:
+  group: sdc-staging-artwork
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the existing staging cron and compare live bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          base='https://www.sdc-dev.mrseo.com.ua/wp-content/themes/sdc-premium'
+          root='themes/sdc-premium'
+          probe='media-transfer-check.webp'
+          tmp=$(mktemp)
+          trap 'rm -f "$tmp"' EXIT
+          check_file() {
+            local rel="$1"
+            [[ "$rel" =~ ^[a-zA-Z0-9_./-]+$ ]] || return 1
+            curl --proto '=https' --silent --show-error --fail --connect-timeout 8 --max-time 20 --output "$tmp" "$base/$rel" && cmp -s "$root/$rel" "$tmp"
+          }
+          test -f "$root/$probe"
+          deadline=$((SECONDS+360))
+          until check_file "$probe"; do
+            if (( SECONDS >= deadline )); then
+              echo "::error::Staging probe not delivered or unreachable; check Cron and DNS."
+              exit 1
+            fi
+            sleep 15
+          done
+          count=0
+          while IFS= read -r -d '' file; do
+            rel=${file#"$root/"}
+            if ! check_file "$rel"; then
+              echo "::error::Artwork unavailable or checksum mismatch: $rel"
+              exit 1
+            fi
+            echo "Verified: $rel"
+            count=$((count+1))
+          done < <(find "$root" -type f \( -iname '*.webp' -o -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) -print0)
+          echo "SDC staging artwork verified: $count files"
