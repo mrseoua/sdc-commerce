@@ -21,18 +21,17 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   while(true){
    const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000});
    if(response?.status()===429)throw Error('Staging host returned HTTP 429; live verification blocked, not a UI test failure.');
-   if(response?.ok()&&await page.locator('#sp-mega[data-menu-version="9"].is-enhanced').count())break;
-   if(Date.now()>=deadline)throw Error('V9 not yet observed on live staging');
+   if(response?.ok()&&await page.locator('#sp-mega[data-menu-version="10"].is-enhanced').count())break;
+   if(Date.now()>=deadline)throw Error('V10 not yet observed on live staging');
    await delay(60000);
   }
   assert.equal(await page.locator('[data-home-grid] [data-home-category]').count(),16,'homepage photo grid preserved');
  }
  await page.locator('#sp-catalog-trigger').click();
- const menu=page.locator('#sp-mega[data-menu-version="9"].is-enhanced');
+ const menu=page.locator('#sp-mega[data-menu-version="10"].is-enhanced');
  await menu.waitFor({state:'visible'});
  assert.equal(await menu.locator('[data-mm-row]').count(),roots.length);
- assert.equal(await menu.locator('[data-mm-art] img').count(),roots.length,'one thematic photo per category');
- assert.equal(await menu.locator('[data-mm-art]:visible').count(),1,'only active category artwork visible');
+ assert.equal(await menu.locator('img, [data-mm-art]').count(),0,'no images in catalog dropdown');
  const typography=await menu.evaluate(e=>{
   const style=s=>getComputedStyle(e.querySelector(s));
   return {root:parseFloat(style('.sdc-mm-row>a').fontSize),child:parseFloat(style('.sdc-mm-child').fontSize),nested:parseFloat(style('.sdc-mm-sub-list a').fontSize),rail:style('.sdc-mm-rail').backgroundColor,stage:style('.sdc-mm-stage').backgroundColor};
@@ -51,12 +50,10 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  await page.waitForTimeout(120);assert.ok(await first.isVisible(),'hover delay prevents flicker');
  const next=menu.locator('[data-mm-panel="budivelni-bloky"]');
  await next.waitFor({state:'visible'});
- const artwork=next.locator('[data-mm-art] img');
- await artwork.evaluate(async img=>{img.loading='eager';await img.decode();});
- assert.ok(await artwork.evaluate(img=>img.naturalWidth>=350&&img.naturalHeight>=260),'thematic image loads');
- assert.equal(await menu.locator('[data-mm-art]:visible').count(),1);
- const linkBox=await next.locator('[data-mm-child="gazobeton"]').boundingBox(),artBox=await artwork.boundingBox();
- assert.ok(artBox.y>=linkBox.y+linkBox.height,'image below navigation');
+ const groupStyle=await next.locator('.sdc-mm-group').first().evaluate(el=>{const s=getComputedStyle(el);return {background:s.backgroundColor,top:s.borderTopWidth,bottom:s.borderBottomWidth};});
+ assert.equal(groupStyle.background,'rgba(0, 0, 0, 0)');
+ assert.equal(groupStyle.top,'0px');
+ assert.equal(groupStyle.bottom,'1px');
  const rail=await menu.locator('.sdc-mm-rail').boundingBox(),panel=await next.boundingBox();
  assert.ok(panel.x>=rail.x+rail.width-1,'panel to right of rail');
  assert.ok(panel.x+panel.width<=1441,'panel fits viewport');
@@ -86,7 +83,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  assert.deepEqual(errors,[]);
  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  await mobile.goto(url,{waitUntil:'domcontentloaded'});
- const m=mobile.locator('#sp-mega[data-menu-version="9"].is-enhanced');
+ const m=mobile.locator('#sp-mega[data-menu-version="10"].is-enhanced');
  await mobile.locator('#sp-catalog-trigger').tap();await m.waitFor({state:'visible'});
  await m.locator('.sdc-mm-rail').waitFor({state:'visible'});
  assert.equal(await m.locator('.sdc-mm-stage').isVisible(),false);

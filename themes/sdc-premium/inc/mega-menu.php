@@ -37,7 +37,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
 ?>
 <details class="sp-catalog" id="sp-catalog">
  <summary class="sp-btn sp-catalog-trigger" id="sp-catalog-trigger"><span class="sp-menu-symbol"><?php $icon('menu'); ?></span><span>Каталог товарів</span><svg class="sp-mega-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
- <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="9">
+ <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="10">
   <div class="sdc-mm-top"><div class="sdc-mm-brand"><span>SDC / MATERIALS</span><strong>Каталог матеріалів</strong></div><label class="sdc-mm-search"><?php $icon('search'); ?><input type="search" data-mega-search placeholder="Знайти категорію" aria-label="Знайти категорію"></label><a class="sdc-mm-all" href="<?php echo esc_url($shop); ?>">Усі товари <?php $icon('arrow'); ?></a><button type="button" data-mega-close class="sdc-mm-close" aria-label="Закрити каталог">×</button></div>
   <div class="sdc-mm-layout">
    <div class="sdc-mm-rail">
@@ -54,22 +54,19 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
    </div>
    <div class="sdc-mm-stage">
    <button type="button" class="sdc-mm-back" data-mm-back>← Усі категорії</button>
-   <?php foreach($menu_items as $slug=>$term):$url=$menu_url($term);$kids=$by_parent[(int)$term->term_id]??[];$art=$sdc_directions[$slug]['image']??'';$sparse=count($branch_names($term))<=5;?>
-    <section class="sdc-mm-panel<?php echo $sparse?' sdc-mm-panel-sparse':''; ?>" id="sdc-mm-panel-<?php echo (int)$term->term_id; ?>" data-mm-panel="<?php echo esc_attr($slug); ?>">
+   <?php foreach($menu_items as $slug=>$term):$url=$menu_url($term);$kids=$by_parent[(int)$term->term_id]??[];?>
+    <section class="sdc-mm-panel" id="sdc-mm-panel-<?php echo (int)$term->term_id; ?>" data-mm-panel="<?php echo esc_attr($slug); ?>">
+     <div class="sdc-mm-panel-heading"><div class="sdc-mm-panel-title">
      <div class="sdc-mm-panel-kicker"><?php echo esc_html($sdc_directions[$slug]['label']??'Каталог матеріалів'); ?></div>
      <h2><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($term->name); ?></a></h2>
+     </div><a class="sdc-mm-category-all" href="<?php echo esc_url($url); ?>">Уся категорія <?php $icon('arrow'); ?></a></div>
      <?php if($kids): ?><div class="sdc-mm-children">
      <?php foreach($kids as $child):$child_url=$menu_url($child);if(!$child_url)continue;?>
       <div class="sdc-mm-group"><a class="sdc-mm-child" data-mm-child="<?php echo esc_attr($child->slug); ?>" href="<?php echo esc_url($child_url); ?>"><?php echo esc_html($child->name); ?><span aria-hidden="true">↗</span></a><?php $render_nested($by_parent[(int)$child->term_id]??[]); ?></div>
      <?php endforeach;?>
      </div><?php endif; ?>
-     <a class="sdc-mm-category-all" href="<?php echo esc_url($url); ?>">Переглянути всю категорію <?php $icon('arrow'); ?></a>
-     <?php if($art!==''): ?>
-     <a class="sdc-mm-art" data-mm-art="<?php echo esc_attr($slug); ?>" href="<?php echo esc_url($url); ?>" aria-label="<?php echo esc_attr('Переглянути категорію: '.$term->name); ?>">
-      <img src="<?php echo esc_url($assets.$art); ?>" alt="" loading="lazy" decoding="async">
-      <span class="sdc-mm-art-caption"><small>SDC / MATERIALS</small><strong><?php echo esc_html($term->name); ?></strong></span><span class="sdc-mm-art-arrow"><?php $icon('arrow'); ?></span>
-     </a>
-     <?php endif; ?>
+
+
     </section>
    <?php endforeach;?>
    </div>
