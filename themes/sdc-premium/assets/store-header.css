@@ -58,3 +58,25 @@
 /* Identical subcategory tile geometry with optional real imagery. */
 .sdc-child-tiles{align-items:stretch}.sdc-child-tile,.sdc-child-tile:has(img){aspect-ratio:4/3;min-height:0;align-items:flex-end;position:relative;isolation:isolate;display:flex;gap:8px;background:#282420;color:white;padding:15px;border-radius:4px;overflow:hidden;font-size:clamp(16px,1.6vw,22px);letter-spacing:-.025em}.sdc-child-tile:not(:has(img)){background:linear-gradient(135deg,#4b3b2e,#282420 75%)}.sdc-child-tile:not(:has(img)):before{content:"";position:absolute;inset:15% 10% 30% 35%;z-index:-1;background:linear-gradient(135deg,#d09b6a25,#a26c3d08);border:1px solid #ca9b6f35;transform:skewY(-10deg)}.sdc-child-tile span{overflow-wrap:anywhere}.sdc-child-tile .sp-icon{flex:none;color:#ff9b61}.sdc-child-tile:focus-visible{outline:3px solid #e95b0b;outline-offset:2px}.sdc-child-tile img{transition:transform .35s}.sdc-child-tile:hover img{transform:scale(1.04)}
 @media(max-width:620px){.sdc-child-tile,.sdc-child-tile:has(img){padding:10px;font-size:15px}}
+
+/* V6: native hover flyout, independent of scripts and old accordion state. */
+.sdc-tree-flyout{display:none}
+@media(min-width:761px) and (any-hover:hover) and (any-pointer:fine){
+ .sp-mega-v3 .sp-mega-sidebar{position:relative;top:auto;max-height:none;overflow:visible;z-index:12}
+ .sp-mega-v3 .sp-mega-layout{align-items:start}
+ .sp-mega-v3 .sdc-catalog-tree{overflow:visible;max-height:none}
+ .sdc-catalog-sidebar{position:relative;z-index:3;overflow:visible}
+ .sdc-catalog-tree>.sdc-tree-level-0>.sdc-tree-node.has-children>.sdc-tree-branch{display:none}
+ .sdc-catalog-tree>.sdc-tree-level-0>.sdc-tree-node.has-children>.sdc-tree-link:after{content:"›";position:absolute;right:9px;top:7px;color:#ef8b4d;font-size:20px;line-height:1;pointer-events:none}
+ .sdc-catalog-tree>.sdc-tree-level-0>.sdc-tree-node.has-children:hover>.sdc-tree-link,.sdc-catalog-tree>.sdc-tree-level-0>.sdc-tree-node.has-children:focus-within>.sdc-tree-link{color:#ffac75!important;background:#e95b0b1a;border-color:#ed782e55}
+ .sdc-catalog-sidebar .sdc-catalog-tree>.sdc-tree-level-0>.sdc-tree-node.has-children:hover>.sdc-tree-link,.sdc-catalog-sidebar .sdc-catalog-tree>.sdc-tree-level-0>.sdc-tree-node.has-children:focus-within>.sdc-tree-link{color:#a4410a!important}
+ .sdc-tree-flyout{position:absolute;left:calc(100% + 12px);top:0;z-index:30;width:clamp(360px,43vw,650px);max-width:calc(100vw - 300px);box-sizing:border-box;color:#f5f1ea;background:#26221e;border:1px solid #8a5738;border-left:3px solid #ed782e;border-radius:0 6px 6px 0;box-shadow:0 18px 50px #0009;padding:18px;transform-origin:left center}
+ .sdc-tree-flyout:before{content:"";position:absolute;right:100%;width:16px;top:0;bottom:0;background:transparent}
+ .sdc-tree-node:hover>.sdc-tree-flyout,.sdc-tree-node:focus-within>.sdc-tree-flyout{display:block;animation:sdcRailSlide .18s ease-out}
+ .sdc-tree-node:hover{z-index:20}.sdc-tree-node:focus-within{z-index:19}
+ .sdc-flyout-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #ffffff1f}
+ .sdc-flyout-head>div{display:grid;gap:3px}.sdc-flyout-head small{font-size:10px;letter-spacing:.12em;color:#f4ac80;font-weight:700}.sdc-flyout-head strong{font-size:24px;line-height:1.1;letter-spacing:-.035em;color:#fff}.sdc-flyout-head>a{font-size:12px;color:#ffb184!important;white-space:nowrap}
+ .sdc-flyout-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sdc-flyout-group{min-width:0;background:#ffffff06;border:1px solid #ffffff18;border-radius:3px;padding:9px 10px}.sdc-flyout-group:hover{border-color:#ed782e77}.sdc-flyout-group>a{display:flex;justify-content:space-between;align-items:start;gap:7px;font-size:13px;line-height:1.35;color:#f1ebe4!important;text-decoration:none;font-weight:650;overflow-wrap:anywhere}.sdc-flyout-group>a span{color:#ff9a5d}.sdc-flyout-group>a:hover{color:#ffab75!important}.sdc-flyout-group>.sdc-flyout-grandchild{font-size:12px;color:#c9bbae!important;font-weight:400;padding:5px 0 0 6px}
+}
+@keyframes sdcRailSlide{from{opacity:0;transform:translateX(-9px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.sdc-tree-flyout{animation:none!important}}

@@ -19,7 +19,7 @@ $menu_url=static function($term){$url=get_term_link($term);return is_wp_error($u
 ?>
 <details class="sp-catalog" id="sp-catalog">
  <summary class="sp-btn sp-catalog-trigger" id="sp-catalog-trigger"><span class="sp-menu-symbol"><?php $icon('menu'); ?></span><span>Каталог товарів</span><svg class="sp-mega-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
- <nav class="sp-mega sp-mega-v3" id="sp-mega" aria-label="Каталог товарів" data-menu-version="5">
+ <nav class="sp-mega sp-mega-v3" id="sp-mega" aria-label="Каталог товарів" data-menu-version="6">
  <div class="sp-mega-shell">
   <div class="sp-mega-top"><div class="sp-mega-intro"><span class="sp-mega-kicker"><i></i> SDC / MATERIALS</span><h2>Каталог <em>матеріалів.</em></h2></div>
    <div class="sp-mega-controls"><label class="sp-mega-search"><?php $icon('search'); ?><input type="search" data-mega-search placeholder="Знайти категорію" aria-label="Знайти категорію"></label><a class="sp-mega-all" href="<?php echo esc_url($shop); ?>">Усі товари <?php $icon('arrow'); ?></a><button type="button" class="sp-mega-close" aria-label="Закрити каталог" data-mega-close>×</button></div>

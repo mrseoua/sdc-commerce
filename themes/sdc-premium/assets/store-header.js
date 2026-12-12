@@ -12,7 +12,7 @@
  const sides=Array.from(mega.querySelectorAll('[data-mega-side]')),panels=Array.from(mega.querySelectorAll('[data-mega-panel]')),buttons=Array.from(mega.querySelectorAll('[data-mega-detail]'));
  const search=mega.querySelector('[data-mega-search]'),empty=mega.querySelector('[data-mega-empty]'),status=mega.querySelector('[data-mega-status]');
  const stage=mega.querySelector('.sp-mega-stage'),layer=mega.querySelector('[data-mega-details]'),sidebar=mega.querySelector('.sp-mega-sidebar');
- const desktop=window.matchMedia('(min-width: 761px) and (hover: hover) and (pointer: fine)');
+ const desktop=window.matchMedia('(min-width: 761px) and (any-hover: hover) and (any-pointer: fine)');
  let active=null,anchor=null,lastButton=null,hideTimer=null,showTimer=null;
  mega.classList.add('is-enhanced');
  panels.forEach(p=>p.hidden=true);
@@ -45,12 +45,9 @@
    return true;
  }
  function scheduleHide(){clearTimeout(showTimer);clearTimeout(hideTimer);hideTimer=setTimeout(()=>{if(layer?.contains(document.activeElement))return;hidePanels();},280);}
+ // Sidebar hover is handled by CSS; no click interception or JS pointer detection.
  sides.forEach(a=>{
-   const row=a.closest('.sdc-tree-node'),branch=row?.querySelector(':scope > .sdc-tree-branch'),summary=branch?.querySelector(':scope > summary');
-   row?.addEventListener('pointerenter',()=>{if(!desktop.matches||!details.open)return;cancelTimers();showTimer=setTimeout(()=>openPanel(a.dataset.megaSide,a),90);});
-   row?.addEventListener('pointerleave',()=>{if(desktop.matches)scheduleHide();});
-   summary?.addEventListener('click',e=>{if(!desktop.matches)return;e.preventDefault();if(active===a.dataset.megaSide)hidePanels();else openPanel(a.dataset.megaSide,a,true);});
-   summary?.addEventListener('keydown',e=>{if(desktop.matches&&e.key==='ArrowRight'){e.preventDefault();openPanel(a.dataset.megaSide,a,true);}});
+   a.addEventListener('pointerenter',()=>{if(active)hidePanels();});
  });
  layer?.addEventListener('pointerenter',cancelTimers);layer?.addEventListener('pointerleave',()=>{if(desktop.matches)scheduleHide();});
  layer?.addEventListener('focusin',cancelTimers);

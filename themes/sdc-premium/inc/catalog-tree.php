@@ -29,6 +29,22 @@ function sdc_render_catalog_tree(array $roots,array $children,string $prefix='me
                 $render($kids,$depth+1);
                 echo '</details>';
             }
+            // Independent CSS flyout for desktop mouse/keyboard; native details remain for touch.
+            if($depth===0&&$kids){
+                echo '<div class="sdc-tree-flyout" data-tree-flyout="'.esc_attr($term->slug).'" aria-label="'.esc_attr($term->name).'">';
+                echo '<div class="sdc-flyout-head"><div><small>ПІДКАТЕГОРІЇ</small><strong>'.esc_html($term->name).'</strong></div><a href="'.esc_url($url).'">Уся категорія ↗</a></div>';
+                echo '<div class="sdc-flyout-links">';
+                foreach($kids as $child){
+                    $child_url=get_term_link($child);if(is_wp_error($child_url))continue;
+                    echo '<div class="sdc-flyout-group"><a href="'.esc_url($child_url).'" data-flyout-slug="'.esc_attr($child->slug).'">'.esc_html($child->name).'<span aria-hidden="true">↗</span></a>';
+                    foreach($children[(int)$child->term_id]??[] as $grand){
+                        $grand_url=get_term_link($grand);if(is_wp_error($grand_url))continue;
+                        echo '<a class="sdc-flyout-grandchild" href="'.esc_url($grand_url).'" data-flyout-slug="'.esc_attr($grand->slug).'">'.esc_html($grand->name).'</a>';
+                    }
+                    echo '</div>';
+                }
+                echo '</div></div>';
+            }
             echo '</li>';
         }
         echo '</ul>';
