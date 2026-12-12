@@ -3,8 +3,16 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
 const origin='https://www.sdc-dev.mrseo.com.ua';
 (async()=>{const browser=await chromium.launch({headless:true});const page=await browser.newPage({viewport:{width:1440,height:900}});try{
  const deadline=Date.now()+360000;
- while(true){try{const r=await page.request.get(origin+'/wp-content/themes/sdc-premium/assets/store-header.js?qa='+Date.now(),{timeout:15000});if(r.ok()&&(await r.body()).equals(fs.readFileSync('themes/sdc-premium/assets/store-header.js')))break;}catch(e){}if(Date.now()>deadline)throw Error('Updated menu JS not delivered');await new Promise(r=>setTimeout(r,10000));}
- await page.goto(origin+'/?menuqa='+Date.now(),{waitUntil:'domcontentloaded'});await page.locator('[data-home-grid="16-v2"]').waitFor({state:'visible'});
+ while(true){
+  try{
+   const response=await page.goto(origin+'/?menuqa='+Date.now(),{waitUntil:'domcontentloaded',timeout:20000});
+   if(response?.ok()&&await page.locator('#sp-mega[data-menu-version="4"].is-enhanced').count()&&await page.locator('[data-home-grid="16-v2"]').count())break;
+   console.log('Waiting for live V4 markup and working JS, HTTP '+response?.status());
+  }catch(e){console.log('Staging probe: '+e.message);}
+  if(Date.now()>deadline)throw Error('Updated live homepage and menu not available');
+  await new Promise(r=>setTimeout(r,10000));
+ }
+ await page.locator('[data-home-grid="16-v2"]').waitFor({state:'visible'});
  const homeCards=page.locator('[data-home-grid] [data-home-category]');
  assert.equal(await homeCards.count(),16,'all 16 homepage categories');
  assert.equal(await page.locator('.sp-secondary-catalog').count(),0);
