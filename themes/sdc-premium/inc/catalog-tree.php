@@ -25,7 +25,7 @@ function sdc_render_catalog_tree(array $roots,array $children,string $prefix='me
             echo '<li class="sdc-tree-node'.($kids?' has-children':'').($expanded?' is-branch':'').'">';
             echo '<a class="sdc-tree-link'.($current===$id?' is-current':'').'" href="'.esc_url($url).'" data-tree-slug="'.esc_attr($term->slug).'"'.($depth===0&&$prefix==='menu'?' data-mega-side="'.esc_attr($term->slug).'"':'').($current===$id?' aria-current="page"':'').'>'.esc_html($term->name).'</a>';
             if($kids){
-                echo '<details class="sdc-tree-branch" data-tree-branch="'.esc_attr($term->slug).'"'.($expanded?' open':'').'><summary aria-label="'.esc_attr(sprintf(__('Підкатегорії: %s','sdc-premium'),$term->name)).'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary>';
+                echo '<details class="sdc-tree-branch" data-tree-branch="'.esc_attr($term->slug).'"'.($expanded&&$prefix!=='menu'?' open':'').'><summary aria-label="'.esc_attr(sprintf(__('Підкатегорії: %s','sdc-premium'),$term->name)).'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary>';
                 $render($kids,$depth+1);
                 echo '</details>';
             }

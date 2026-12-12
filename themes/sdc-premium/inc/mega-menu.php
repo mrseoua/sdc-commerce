@@ -19,7 +19,7 @@ $menu_url=static function($term){$url=get_term_link($term);return is_wp_error($u
 ?>
 <details class="sp-catalog" id="sp-catalog">
  <summary class="sp-btn sp-catalog-trigger" id="sp-catalog-trigger"><span class="sp-menu-symbol"><?php $icon('menu'); ?></span><span>Каталог товарів</span><svg class="sp-mega-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
- <nav class="sp-mega sp-mega-v3" id="sp-mega" aria-label="Каталог товарів" data-menu-version="4">
+ <nav class="sp-mega sp-mega-v3" id="sp-mega" aria-label="Каталог товарів" data-menu-version="5">
  <div class="sp-mega-shell">
   <div class="sp-mega-top"><div class="sp-mega-intro"><span class="sp-mega-kicker"><i></i> SDC / MATERIALS</span><h2>Каталог <em>матеріалів.</em></h2></div>
    <div class="sp-mega-controls"><label class="sp-mega-search"><?php $icon('search'); ?><input type="search" data-mega-search placeholder="Знайти категорію" aria-label="Знайти категорію"></label><a class="sp-mega-all" href="<?php echo esc_url($shop); ?>">Усі товари <?php $icon('arrow'); ?></a><button type="button" class="sp-mega-close" aria-label="Закрити каталог" data-mega-close>×</button></div>
@@ -33,6 +33,14 @@ $menu_url=static function($term){$url=get_term_link($term);return is_wp_error($u
    </aside>
    <div class="sp-mega-stage">
     <div class="sp-mega-stage-top"><span data-mega-status aria-live="polite"><?php echo count($menu_items); ?> напрямів</span><span>ВІД ФУНДАМЕНТУ ДО ПОКРІВЛІ</span></div>
+    <div class="sp-mega-details" data-mega-details>
+    <?php foreach($menu_items as $slug=>$term):$url=$menu_url($term);if(!$url)continue;$children=$by_parent[(int)$term->term_id]??[];if(!$children)continue;?>
+     <section class="sp-mega-detail-panel" id="sp-detail-<?php echo (int)$term->term_id; ?>" data-mega-panel="<?php echo esc_attr($slug); ?>">
+      <div class="sp-mega-detail-head"><div><small>ПІДКАТЕГОРІЇ</small><h3><?php echo esc_html($term->name); ?></h3></div><a href="<?php echo esc_url($url); ?>">Уся категорія ↗</a><button type="button" data-mega-back aria-label="Закрити підкатегорії">×</button></div>
+      <div class="sp-mega-child-grid"><?php foreach($children as $child):$child_url=$menu_url($child);if(!$child_url)continue;?><div><a href="<?php echo esc_url($child_url); ?>"><?php echo esc_html($child->name); ?> ↗</a><?php foreach($by_parent[(int)$child->term_id]??[] as $grandchild):$grand_url=$menu_url($grandchild);if(!$grand_url)continue;?><a class="sp-mega-grandchild" href="<?php echo esc_url($grand_url); ?>"><?php echo esc_html($grandchild->name); ?></a><?php endforeach;?></div><?php endforeach;?></div>
+     </section>
+    <?php endforeach;?>
+    </div>
     <div class="sp-mega-gallery" data-mega-gallery>
     <?php $i=0;foreach($menu_items as $slug=>$term): $url=$menu_url($term);if(!$url)continue;$i++;$children=$by_parent[(int)$term->term_id]??[];$direction=$sdc_directions[$slug]??['label'=>'Каталог матеріалів','image'=>''];$image=$direction['image'];$search_names=[];foreach($children as $child){$search_names[]=$child->name;foreach($by_parent[(int)$child->term_id]??[] as $grandchild)$search_names[]=$grandchild->name;}?>
      <article class="sp-mega-card" data-mega-card data-card-slug="<?php echo esc_attr($slug); ?>" data-search="<?php echo esc_attr($term->name.' '.$direction['label'].' '.implode(' ',$search_names)); ?>">
@@ -46,14 +54,7 @@ $menu_url=static function($term){$url=get_term_link($term);return is_wp_error($u
     <?php endforeach; ?>
     </div>
     <p class="sp-mega-empty" data-mega-empty hidden>Категорії не знайдено. Спробуйте інший запит.</p>
-    <div class="sp-mega-details" data-mega-details>
-    <?php foreach($menu_items as $slug=>$term):$url=$menu_url($term);if(!$url)continue;$children=$by_parent[(int)$term->term_id]??[];if(!$children)continue;?>
-     <section class="sp-mega-detail-panel" id="sp-detail-<?php echo (int)$term->term_id; ?>" data-mega-panel="<?php echo esc_attr($slug); ?>">
-      <div class="sp-mega-detail-head"><div><small>ПІДКАТЕГОРІЇ</small><h3><?php echo esc_html($term->name); ?></h3></div><a href="<?php echo esc_url($url); ?>">Уся категорія ↗</a><button type="button" data-mega-back>×</button></div>
-      <div class="sp-mega-child-grid"><?php foreach($children as $child):$child_url=$menu_url($child);if(!$child_url)continue;?><div><a href="<?php echo esc_url($child_url); ?>"><?php echo esc_html($child->name); ?> ↗</a><?php foreach($by_parent[(int)$child->term_id]??[] as $grandchild):$grand_url=$menu_url($grandchild);if(!$grand_url)continue;?><a class="sp-mega-grandchild" href="<?php echo esc_url($grand_url); ?>"><?php echo esc_html($grandchild->name); ?></a><?php endforeach;?></div><?php endforeach;?></div>
-     </section>
-    <?php endforeach;?>
-    </div>
+
    </div>
   </div>
  </div></nav>
