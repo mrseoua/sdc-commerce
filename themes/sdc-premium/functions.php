@@ -11,3 +11,5 @@ add_action('after_setup_theme', static function () {
 add_action('wp_enqueue_scripts', static function () {
     wp_enqueue_style('sdc-premium', get_stylesheet_uri(), array(), wp_get_theme()->get('Version'));
 });
+
+require_once get_template_directory() . '/inc/catalog-seo.php';
