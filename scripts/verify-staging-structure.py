@@ -14,7 +14,7 @@ if data.get('structure_version') != 'sdc-unified-v1':
     raise SystemExit(0)
 expected = {c['slug']: (c['name'], c.get('parent', '')) for c in data['categories']}
 roots = {k for k, v in expected.items() if not v[1]}
-assert len(expected) == len(data['categories']) and len(roots) == 16 and len(expected) <= 100
+assert len(expected) == len(data['categories']) and len(roots) == 16 and len(expected) <= 160
 assert all(not parent or parent in expected for _, parent in expected.values())
 assert expected['gazobeton'][1] == 'budivelni-bloky'
 assert expected['cement'][1] == 'cement-ta-sypuchi'
@@ -72,8 +72,8 @@ while True:
             b,_=fetch(base+'/'+path+'?qa='+digest)
             assert b==(root/'themes/sdc-premium'/path).read_bytes(), path+' bytes mismatch'
         for slug in ['gazobeton','cement','klinkerna-plytka','armatura']:
-            _, hdr = fetch(urls[slug])
-            assert 'noindex' in hdr.get('X-Robots-Tag','').lower() or b'noindex' in body.lower(), 'staging noindex not observed'
+            category_body, hdr = fetch(urls[slug])
+            assert 'noindex' in hdr.get('X-Robots-Tag','').lower() or b'noindex' in category_body.lower(), 'staging noindex not observed'
             print('Verified category URL: '+slug+' '+urls[slug])
         print(f'PASS: {len(roots)} roots, {len(expected)-len(roots)} nested categories, {len(ids)} distinct IDs, all navigation links and deployed menu assets.')
         break

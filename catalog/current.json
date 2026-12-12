@@ -403,6 +403,216 @@
       "slug": "akrylova-emal",
       "name": "Акрилова емаль",
       "parent": "lakofarbovi-materialy"
+    },
+    {
+      "slug": "hazobetonovi-u-bloky",
+      "name": "Газобетонні U-блоки",
+      "parent": "gazobeton"
+    },
+    {
+      "slug": "hazobetonovi-peremychky",
+      "name": "Газобетонні перемички",
+      "parent": "gazobeton"
+    },
+    {
+      "slug": "bordyury",
+      "name": "Бордюри та поребрики",
+      "parent": "trotuarna-plytka"
+    },
+    {
+      "slug": "vodovidvidni-lotky",
+      "name": "Водовідвідні лотки",
+      "parent": "trotuarna-plytka"
+    },
+    {
+      "slug": "pokrivelni-planky",
+      "name": "Добірні елементи покрівлі",
+      "parent": "aksesuary-dlia-pokrivli"
+    },
+    {
+      "slug": "snihzatrymuvachi",
+      "name": "Снігозатримувачі",
+      "parent": "aksesuary-dlia-pokrivli"
+    },
+    {
+      "slug": "pokrivelni-kriplennia",
+      "name": "Покрівельні кріплення",
+      "parent": "aksesuary-dlia-pokrivli"
+    },
+    {
+      "slug": "shpaklivky",
+      "name": "Шпаклівки",
+      "parent": "budivelni-sumishi"
+    },
+    {
+      "slug": "zatyrky-dlia-shviv",
+      "name": "Затирки для швів",
+      "parent": "budivelni-sumishi"
+    },
+    {
+      "slug": "samovyrivniuvalni-sumishi",
+      "name": "Самовирівнювальні суміші",
+      "parent": "budivelni-sumishi"
+    },
+    {
+      "slug": "ekstrudovanyi-pinopolistyrol",
+      "name": "Екструдований пінополістирол (XPS)",
+      "parent": "uteplennia"
+    },
+    {
+      "slug": "teploizoliatsiini-dyubeli",
+      "name": "Дюбелі для утеплення",
+      "parent": "uteplennia"
+    },
+    {
+      "slug": "fasadna-armuvalna-sitka",
+      "name": "Фасадна армувальна сітка",
+      "parent": "uteplennia"
+    },
+    {
+      "slug": "paroizoliatsiini-plivky",
+      "name": "Пароізоляційні плівки",
+      "parent": "uteplennia"
+    },
+    {
+      "slug": "profnastyl-t07",
+      "name": "Профнастил Т07",
+      "parent": "profnastyl"
+    },
+    {
+      "slug": "profnastyl-t14",
+      "name": "Профнастил Т14",
+      "parent": "profnastyl"
+    },
+    {
+      "slug": "profnastyl-t18",
+      "name": "Профнастил Т18",
+      "parent": "profnastyl"
+    },
+    {
+      "slug": "profnastyl-t18c",
+      "name": "Профнастил Т18С",
+      "parent": "profnastyl"
+    },
+    {
+      "slug": "profnastyl-t40",
+      "name": "Профнастил Т40",
+      "parent": "profnastyl"
+    },
+    {
+      "slug": "profnastyl-t57",
+      "name": "Профнастил Т57",
+      "parent": "profnastyl"
+    },
+    {
+      "slug": "komplektuiuchi-dlia-ohorozhi",
+      "name": "Комплектуючі для огорож",
+      "parent": "profnastyl-ta-shtakhetnyk"
+    },
+    {
+      "slug": "stovpy-dlia-ohorozhi",
+      "name": "Стовпи для огорож",
+      "parent": "komplektuiuchi-dlia-ohorozhi"
+    },
+    {
+      "slug": "kriplennia-dlia-ohorozhi",
+      "name": "Кріплення для огорож",
+      "parent": "komplektuiuchi-dlia-ohorozhi"
+    },
+    {
+      "slug": "planky-dlia-ohorozhi",
+      "name": "Планки для огорож",
+      "parent": "komplektuiuchi-dlia-ohorozhi"
+    },
+    {
+      "slug": "vodostichni-zholoby",
+      "name": "Водостічні жолоби",
+      "parent": "vodostichni-systemy"
+    },
+    {
+      "slug": "vodostichni-truby",
+      "name": "Водостічні труби",
+      "parent": "vodostichni-systemy"
+    },
+    {
+      "slug": "vodostichni-liiky",
+      "name": "Водостічні лійки",
+      "parent": "vodostichni-systemy"
+    },
+    {
+      "slug": "vodostichni-kolina",
+      "name": "Коліна та відводи",
+      "parent": "vodostichni-systemy"
+    },
+    {
+      "slug": "kronshteiny-vodostoku",
+      "name": "Кронштейни та хомути",
+      "parent": "vodostichni-systemy"
+    },
+    {
+      "slug": "zahylushky-vodostoku",
+      "name": "Заглушки та з’єднувачі",
+      "parent": "vodostichni-systemy"
+    },
+    {
+      "slug": "oklady-dlia-mansardnykh-vikon",
+      "name": "Оклади для мансардних вікон",
+      "parent": "mansardni-vikna-ta-skhody"
+    },
+    {
+      "slug": "aksesuary-dlia-mansardnykh-vikon",
+      "name": "Аксесуари для мансардних вікон",
+      "parent": "mansardni-vikna-ta-skhody"
+    },
+    {
+      "slug": "fibrotsementni-paneli",
+      "name": "Фіброцементні панелі",
+      "parent": "fasadni-paneli"
+    },
+    {
+      "slug": "fibrotsementnyi-saiding",
+      "name": "Фіброцементний сайдинг",
+      "parent": "fasadni-paneli"
+    },
+    {
+      "slug": "kriplennia-fasadnykh-panelei",
+      "name": "Кріплення для фасадних панелей",
+      "parent": "fasadni-paneli"
+    },
+    {
+      "slug": "volohostiikyi-hipsokarton",
+      "name": "Вологостійкий гіпсокартон",
+      "parent": "hipsokarton"
+    },
+    {
+      "slug": "kriplennia-dlia-hipsokartonu",
+      "name": "Кріплення для гіпсокартону",
+      "parent": "hipsokarton-ta-lystovi-materialy"
+    },
+    {
+      "slug": "strichky-dlia-shviv",
+      "name": "Стрічки для швів",
+      "parent": "hipsokarton-ta-lystovi-materialy"
+    },
+    {
+      "slug": "farby-dlia-vnutrishnikh-robit",
+      "name": "Фарби для внутрішніх робіт",
+      "parent": "lakofarbovi-materialy"
+    },
+    {
+      "slug": "fasadni-farby",
+      "name": "Фасадні фарби",
+      "parent": "lakofarbovi-materialy"
+    },
+    {
+      "slug": "laky",
+      "name": "Лаки",
+      "parent": "lakofarbovi-materialy"
+    },
+    {
+      "slug": "farbuvalni-instrumenty",
+      "name": "Малярні інструменти",
+      "parent": "lakofarbovi-materialy"
     }
   ],
   "products": [],

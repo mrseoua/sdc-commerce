@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 [$menu_items,$by_parent]=sdc_catalog_tree_data($sdc_directions);
 $menu_url=static function($term){$url=get_term_link($term);return is_wp_error($url)?'':$url;};
 $menu_items=array_filter($menu_items,static fn($term)=>$menu_url($term)!=='');
-$first_slug=array_key_first($menu_items);
+$menu_groups=require __DIR__.'/menu-groups.php';
 $symbols=[
  'cegla'=>'M3 5h18v14H3zM3 12h18M9 5v7m6 0v7',
  'budivelni-bloky'=>'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
@@ -36,8 +36,8 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
 };
 ?>
 <div class="sdc-mm-flow" id="sp-catalog" inert aria-hidden="true"><div class="sdc-mm-flow-inner">
- <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="12">
-  <div class="sdc-mm-top"><div class="sdc-mm-brand"><span>SDC / MATERIALS</span><strong>Каталог матеріалів</strong></div><label class="sdc-mm-search"><?php $icon('search'); ?><input type="search" data-mega-search placeholder="Знайти категорію" aria-label="Знайти категорію"></label><a class="sdc-mm-all" href="<?php echo esc_url($shop); ?>">Усі товари <?php $icon('arrow'); ?></a><button type="button" data-mega-close class="sdc-mm-close" aria-label="Закрити каталог">×</button></div>
+ <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="13">
+  <div class="sdc-mm-top"><div class="sdc-mm-brand"><strong>Каталог матеріалів</strong></div><label class="sdc-mm-search"><?php $icon('search'); ?><input type="search" data-mega-search placeholder="Знайти категорію" aria-label="Знайти категорію"></label><a class="sdc-mm-all" href="<?php echo esc_url($shop); ?>">Усі товари <?php $icon('arrow'); ?></a><button type="button" data-mega-close class="sdc-mm-close" aria-label="Закрити каталог">×</button></div>
   <div class="sdc-mm-layout">
    <div class="sdc-mm-rail">
     <div class="sdc-mm-rail-title">НАПРЯМИ <span data-mega-status><?php echo count($menu_items); ?></span></div>
@@ -59,12 +59,24 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
      <div class="sdc-mm-panel-kicker"><?php echo esc_html($sdc_directions[$slug]['label']??'Каталог матеріалів'); ?></div>
      <h2><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($term->name); ?></a></h2>
      </div><a class="sdc-mm-category-all" href="<?php echo esc_url($url); ?>">Уся категорія <?php $icon('arrow'); ?></a></div>
-     <?php if($kids): ?><div class="sdc-mm-children">
-     <?php foreach($kids as $child):$child_url=$menu_url($child);if(!$child_url)continue;?>
-      <div class="sdc-mm-group"><a class="sdc-mm-child" data-mm-child="<?php echo esc_attr($child->slug); ?>" href="<?php echo esc_url($child_url); ?>"><?php echo esc_html($child->name); ?><span aria-hidden="true">↗</span></a><?php $render_nested($by_parent[(int)$child->term_id]??[]); ?></div>
-     <?php endforeach;?>
+     <?php if($kids):
+      $kid_map=[];foreach($kids as $kid)$kid_map[$kid->slug]=$kid;
+      $display_groups=[];$used=[];
+      foreach($menu_groups[$slug]??[] as [$heading,$slugs]){
+       $items=[];foreach($slugs as $child_slug)if(isset($kid_map[$child_slug])){$items[]=$kid_map[$child_slug];$used[$child_slug]=true;}
+       if($items)$display_groups[]=[$heading,$items];
+      }
+      $rest=array_diff_key($kid_map,$used);if($rest)$display_groups[]=['Інші матеріали',array_values($rest)];
+     ?>
+     <div class="sdc-mm-children" data-mm-groups>
+     <?php foreach($display_groups as [$heading,$items]): ?>
+      <div class="sdc-mm-topic"><h3><?php echo esc_html($heading); ?></h3>
+      <?php foreach($items as $child):$child_url=$menu_url($child);if(!$child_url)continue;?>
+       <div class="sdc-mm-group"><a class="sdc-mm-child" data-mm-child="<?php echo esc_attr($child->slug); ?>" href="<?php echo esc_url($child_url); ?>"><?php echo esc_html($child->name); ?><span aria-hidden="true">↗</span></a><?php $render_nested($by_parent[(int)$child->term_id]??[]); ?></div>
+      <?php endforeach; ?>
+      </div>
+     <?php endforeach; ?>
      </div><?php endif; ?>
-
 
     </section>
    <?php endforeach;?>

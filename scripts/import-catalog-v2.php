@@ -93,7 +93,7 @@ try{
         'armatura'=>['Арматура','','Композитна арматура та сітка',''],
     ];
     $seed_changes=[];
-    if(!isset($data['categories'],$data['products'])||!is_array($data['categories'])||!array_is_list($data['categories'])||!is_array($data['products'])||!array_is_list($data['products'])||count($data['categories'])>100||count($data['products'])>100)$fail('Expected lists, maximum 100 categories/products per batch.');
+    if(!isset($data['categories'],$data['products'])||!is_array($data['categories'])||!array_is_list($data['categories'])||!is_array($data['products'])||!array_is_list($data['products'])||count($data['categories'])>($structure?160:100)||count($data['products'])>100)$fail('Expected lists; maximum 100 products and 100 categories (160 for approved structure manifest).');
     $seen=[];$ids=[];$skus=[];$existing=[];$image_count=0;
     foreach($data['categories'] as $c){
         $keys($c,['slug','name','parent','description','seo']);

@@ -1,0 +1,112 @@
+{
+  "status": "planned_not_active",
+  "note": "Facet names are navigation candidates only. Do not publish filter URLs, indexable pages or values until mapped to verified product data. Profile series are category families for planned variants; do not duplicate as indexable profile facets. Review existing product vs category URL intent before production redirect mapping.",
+  "facets": {
+    "cegla": [
+      "Марка міцності",
+      "Повнотілість",
+      "Формат",
+      "Колір",
+      "Бренд"
+    ],
+    "budivelni-bloky": [
+      "Товщина блока",
+      "Щільність",
+      "Формат",
+      "Бренд"
+    ],
+    "trotuarna-plytka": [
+      "Товщина",
+      "Форма",
+      "Колекція",
+      "Колір",
+      "Бренд"
+    ],
+    "pokrivlia": [
+      "Матеріал",
+      "Покриття",
+      "Колір",
+      "Бренд"
+    ],
+    "klinkerna-plytka": [
+      "Формат",
+      "Фактура",
+      "Колір",
+      "Бренд"
+    ],
+    "budivelni-sumishi": [
+      "Призначення",
+      "Основа",
+      "Вага упаковки",
+      "Бренд"
+    ],
+    "cement-ta-sypuchi": [
+      "Вага упаковки",
+      "Фракція",
+      "Бренд"
+    ],
+    "uteplennia": [
+      "Товщина",
+      "Щільність",
+      "Призначення",
+      "Бренд"
+    ],
+    "profnastyl-ta-shtakhetnyk": [
+      "Призначення",
+      "Товщина металу",
+      "Покриття",
+      "Колір",
+      "Бренд"
+    ],
+    "vodostichni-systemy": [
+      "Матеріал",
+      "Діаметр",
+      "Колір",
+      "Бренд"
+    ],
+    "mansardni-vikna-ta-skhody": [
+      "Розмір",
+      "Матеріал",
+      "Тип відкривання",
+      "Бренд"
+    ],
+    "fasadni-paneli": [
+      "Формат",
+      "Фактура",
+      "Колір",
+      "Бренд"
+    ],
+    "hipsokarton-ta-lystovi-materialy": [
+      "Товщина",
+      "Розмір листа",
+      "Бренд"
+    ],
+    "materialy-dlia-pechei-ta-kaminiv": [
+      "Робоча температура",
+      "Формат",
+      "Вага",
+      "Бренд"
+    ],
+    "armatura": [
+      "Діаметр",
+      "Матеріал",
+      "Розмір комірки",
+      "Бренд"
+    ],
+    "lakofarbovi-materialy": [
+      "Основа",
+      "Колір",
+      "Ступінь блиску",
+      "Об’єм",
+      "Бренд"
+    ]
+  },
+  "sources": [
+    "https://sdc.kr.ua/profnastil/",
+    "https://sdc-stroy.com.ua/gazobeton/",
+    "https://sdc.ua/vodostochnye-sistemy/",
+    "https://sdc.ua/ua/brands/",
+    "https://sdc.ua/fibrotsement-paneli-fasadnye/"
+  ],
+  "additions_note": "New categories are planned future assortment, not claims of stock or verified current inventory. Six profile names and U-blocks have source support; other categories require assortment confirmation before production. Existing category names, slugs, parent IDs unchanged."
+}
