@@ -12,6 +12,9 @@ on:
       - 'themes/sdc-premium/functions.php'
       - '.github/workflows/verify-staging-menu.yml'
       - 'scripts/verify-staging-menu.cjs'
+      - 'scripts/render-menu-fixture.php'
+      - 'themes/sdc-premium/inc/catalog-tree.php'
+      - 'themes/sdc-premium/woocommerce/archive-product.php'
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,6 +36,10 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install --with-deps chromium
+      - name: Verify actual theme menu against local catalog fixture
+        run: |
+          php scripts/render-menu-fixture.php > sdc-menu-fixture.html
+          node scripts/verify-staging-menu.cjs --fixture
       - name: Confirm deployed menu on desktop and mobile
         run: node scripts/verify-staging-menu.cjs
       - uses: actions/upload-artifact@v4
