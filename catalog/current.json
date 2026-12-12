@@ -31,7 +31,74 @@
     {
       "slug": "armatura",
       "name": "Арматура"
+    },
+    {
+      "slug": "sdc-test-catalog",
+      "name": "Тестова категорія SDC",
+      "description": "Технічна тестова категорія. Не є пропозицією товарів.",
+      "seo": {
+        "title": "SDC — тестова категорія",
+        "description": "Технічна перевірка SEO-полів категорії."
+      }
     }
   ],
-  "products": []
+  "products": [
+    {
+      "sku": "SDC-TEST-001",
+      "mode": "update",
+      "fixture": true,
+      "name": "Тестовий товар SDC — перевірка оновлення",
+      "categories": [
+        "sdc-test-catalog"
+      ],
+      "description": "<p>Синтетичний тест оновлення каталогу. Не є реальним товаром.</p>",
+      "short_description": "Технічний тест.",
+      "attributes": [
+        {
+          "name": "Тестова характеристика",
+          "values": [
+            "Перевірено"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "fixture": "media-transfer-check.webp",
+          "alt": "Тестова ілюстрація SDC — оновлення"
+        }
+      ],
+      "seo": {
+        "title": "SDC — перевірка оновлення товару",
+        "description": "Технічний тест метаданих, зображення та характеристик."
+      }
+    },
+    {
+      "sku": "SDC-TEST-MEDIA-002",
+      "mode": "upsert",
+      "fixture": true,
+      "name": "Тестовий товар SDC — медіа",
+      "categories": [
+        "sdc-test-catalog"
+      ],
+      "description": "<p>Синтетичний тест створення товару з фотографією. Не продається.</p>",
+      "attributes": [
+        {
+          "name": "Тестова характеристика",
+          "values": [
+            "Медіа"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "fixture": "media-transfer-check.webp",
+          "alt": "Тестова ілюстрація SDC — медіа"
+        }
+      ],
+      "seo": {
+        "title": "SDC — перевірка медіа",
+        "description": "Технічний тест створення товару з ілюстрацією."
+      }
+    }
+  ]
 }
