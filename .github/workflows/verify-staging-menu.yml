@@ -1,0 +1,43 @@
+name: Verify SDC premium menu
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'themes/sdc-premium/inc/mega-menu.php'
+      - 'themes/sdc-premium/inc/store-header.php'
+      - 'themes/sdc-premium/inc/store-context.php'
+      - 'themes/sdc-premium/assets/store-header.*'
+      - 'themes/sdc-premium/premium-home.php'
+      - 'themes/sdc-premium/index.php'
+      - 'themes/sdc-premium/functions.php'
+      - '.github/workflows/verify-staging-menu.yml'
+      - 'scripts/verify-staging-menu.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sdc-staging-menu
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax checks
+        run: |
+          find themes/sdc-premium -name '*.php' -print0 | xargs -0 -n1 php -l
+          node --check themes/sdc-premium/assets/store-header.js
+          node --check scripts/verify-staging-menu.cjs
+      - name: Prepare Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Confirm deployed menu on desktop and mobile
+        run: node scripts/verify-staging-menu.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sdc-menu-screenshots
+          path: sdc-menu-*.png
+          if-no-files-found: ignore
