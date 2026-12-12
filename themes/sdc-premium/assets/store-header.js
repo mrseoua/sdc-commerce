@@ -12,6 +12,8 @@
  const mobile=window.matchMedia('(max-width:760px)');
  let active=null,timer=null,lastControl=null;
  mega.classList.add('is-enhanced');
+ trigger.setAttribute('role','button');trigger.setAttribute('aria-expanded','false');
+ const isOpen=()=>details.hasAttribute('data-open');
  function cancel(){clearTimeout(timer);timer=null;}
  function choose(slug,drill=false,focus=false){
   cancel();active=slug;
@@ -24,8 +26,11 @@
   cancel();if(search)search.value='';rows.forEach(r=>r.hidden=false);if(empty)empty.hidden=true;if(status)status.textContent=String(rows.length);
   mega.classList.remove('is-drilled');choose(rows[0]?.dataset.mmRow||null);mega.scrollTop=0;if(rail)rail.scrollTop=0;
  }
- function fit(){if(!details.open)return;const top=mega.getBoundingClientRect().top;mega.style.setProperty('--sdc-menu-max',Math.max(100,window.innerHeight-Math.max(0,top)-12)+'px');}
- function close(focus=false){cancel();details.open=false;reset();if(focus)trigger.focus();}
+ function fit(){if(!isOpen())return;const top=details.getBoundingClientRect().top;mega.style.setProperty('--sdc-menu-max',Math.max(260,window.innerHeight-Math.max(0,top)-16)+'px');}
+ function open(){if(isOpen())return;reset();details.setAttribute('data-open','');details.inert=false;details.setAttribute('aria-hidden','false');trigger.setAttribute('aria-expanded','true');fit();}
+ function close(focus=false){if(!isOpen())return;cancel();if(focus||details.contains(document.activeElement))trigger.focus({preventScroll:true});details.inert=true;details.setAttribute('aria-hidden','true');details.removeAttribute('data-open');trigger.setAttribute('aria-expanded','false');}
+ trigger.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return;e.preventDefault();if(isOpen())close();else open();});
+ trigger.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();if(isOpen())close();else open();}});
  function filter(){
   cancel();const q=(search?.value||'').trim().toLocaleLowerCase('uk');const found=rows.filter(row=>{const match=(row.dataset.mmSearch||'').toLocaleLowerCase('uk').includes(q);row.hidden=!match;return match;});
   if(empty)empty.hidden=found.length>0;if(status)status.textContent=String(found.length);
@@ -43,11 +48,10 @@
  back?.addEventListener('click',()=>{mega.classList.remove('is-drilled');choose(active);lastControl?.focus({preventScroll:true});});
  search?.addEventListener('input',filter);
  mega.querySelector('[data-mega-close]')?.addEventListener('click',()=>close(true));
- details.addEventListener('toggle',()=>{if(details.open){fit();}else reset();});
- document.querySelectorAll('[data-sp-open-catalog]').forEach(link=>link.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return;e.preventDefault();details.open=true;trigger.focus();fit();}));
- document.addEventListener('pointerdown',e=>{if(details.open&&!details.contains(e.target)&&!e.target.closest('[data-sp-open-catalog]'))close();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&details.open){e.preventDefault();if(mobile.matches&&mega.classList.contains('is-drilled')){mega.classList.remove('is-drilled');choose(active);lastControl?.focus({preventScroll:true});}else close(true);}});
- document.addEventListener('focusin',e=>{if(details.open&&!details.contains(e.target)&&!e.target.closest('[data-sp-open-catalog]'))close();});
+ document.querySelectorAll('[data-sp-open-catalog]').forEach(link=>link.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return;e.preventDefault();if(isOpen())close(true);else{open();trigger.focus({preventScroll:true});}}));
+ document.addEventListener('pointerdown',e=>{if(isOpen()&&!details.contains(e.target)&&!trigger.contains(e.target)&&!e.target.closest('[data-sp-open-catalog]'))close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){e.preventDefault();if(mobile.matches&&mega.classList.contains('is-drilled')){mega.classList.remove('is-drilled');choose(active);lastControl?.focus({preventScroll:true});}else close(true);}});
+ document.addEventListener('focusin',e=>{if(isOpen()&&!details.contains(e.target)&&!trigger.contains(e.target)&&!e.target.closest('[data-sp-open-catalog]'))close();});
  mobile.addEventListener('change',()=>{reset();fit();});window.addEventListener('resize',fit,{passive:true});
  mega.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>close()));
  reset();

@@ -21,15 +21,25 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   while(true){
    const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000});
    if(response?.status()===429)throw Error('Staging host returned HTTP 429; live verification blocked, not a UI test failure.');
-   if(response?.ok()&&await page.locator('#sp-mega[data-menu-version="10"].is-enhanced').count())break;
-   if(Date.now()>=deadline)throw Error('V10 not yet observed on live staging');
+   if(response?.ok()&&await page.locator('#sp-mega[data-menu-version="11"].is-enhanced').count())break;
+   if(Date.now()>=deadline)throw Error('V11 not yet observed on live staging');
    await delay(60000);
   }
   assert.equal(await page.locator('[data-home-grid] [data-home-category]').count(),16,'homepage photo grid preserved');
  }
+ const content=page.locator(fixture?'[data-fixture-content]':'.sp-hero').first();
+ const originalTop=await content.evaluate(e=>e.getBoundingClientRect().top+scrollY);
  await page.locator('#sp-catalog-trigger').click();
- const menu=page.locator('#sp-mega[data-menu-version="10"].is-enhanced');
+ const menu=page.locator('#sp-mega[data-menu-version="11"].is-enhanced');
  await menu.waitFor({state:'visible'});
+ await page.waitForTimeout(300);
+ const geometry=await menu.evaluate(e=>{const r=e.getBoundingClientRect(),c=document.querySelector('[data-fixture-content], .sp-hero').getBoundingClientRect();return {x:r.x,right:r.right,width:r.width,bottom:r.bottom,contentTop:c.top+scrollY,position:getComputedStyle(e).position,viewport:document.documentElement.clientWidth};});
+ assert.equal(geometry.position,'static','catalog is in normal document flow');
+ assert.ok(Math.abs(geometry.x)<=1&&Math.abs(geometry.right-geometry.viewport)<=1,'full viewport width');
+ assert.ok(geometry.contentTop-originalTop>=200,'opening menu moves content down');
+ assert.ok(geometry.contentTop>=geometry.bottom-1,'catalog does not overlay content');
+ console.log('PASS: full-width in-flow menu, content displaced',geometry);
+
  assert.equal(await menu.locator('[data-mm-row]').count(),roots.length);
  assert.equal(await menu.locator('img, [data-mm-art]').count(),0,'no images in catalog dropdown');
  const typography=await menu.evaluate(e=>{
@@ -71,8 +81,9 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  await menu.locator('[data-mega-empty]').waitFor({state:'visible'});
  assert.equal(await menu.locator('[data-mm-panel]:visible').count(),0);
  await menu.locator('[data-mega-search]').fill('');
- await page.keyboard.press('Escape');assert.equal(await page.locator('#sp-catalog').getAttribute('open'),null);
+ await page.keyboard.press('Escape');assert.equal(await page.locator('#sp-catalog').getAttribute('data-open'),null);
  assert.ok(await page.locator('#sp-catalog-trigger').evaluate(e=>e===document.activeElement));
+ await page.waitForTimeout(300);assert.ok(Math.abs(await content.evaluate(e=>e.getBoundingClientRect().top+scrollY)-originalTop)<=2,'content returns after closing');
  await page.locator('[data-sp-open-catalog]').click();await menu.waitFor({state:'visible'});
  await menu.locator('[data-mega-side="pokrivlia"]').focus();
  await menu.locator('[data-mm-panel="pokrivlia"]').waitFor({state:'visible'});
@@ -83,8 +94,9 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  assert.deepEqual(errors,[]);
  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  await mobile.goto(url,{waitUntil:'domcontentloaded'});
- const m=mobile.locator('#sp-mega[data-menu-version="10"].is-enhanced');
- await mobile.locator('#sp-catalog-trigger').tap();await m.waitFor({state:'visible'});
+ const m=mobile.locator('#sp-mega[data-menu-version="11"].is-enhanced');
+ await mobile.locator('#sp-catalog-trigger').tap();await m.waitFor({state:'visible'});await mobile.waitForTimeout(300);
+ assert.ok(await m.evaluate(e=>Math.abs(e.getBoundingClientRect().width-document.documentElement.clientWidth)<=1),'mobile full width');
  await m.locator('.sdc-mm-rail').waitFor({state:'visible'});
  assert.equal(await m.locator('.sdc-mm-stage').isVisible(),false);
  await m.locator('[data-mm-open="budivelni-bloky"]').tap();
@@ -94,7 +106,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  await m.locator('[data-mm-back]').tap();await m.locator('.sdc-mm-rail').waitFor({state:'visible'});
  assert.equal(await m.locator('.sdc-mm-stage').isVisible(),false);
  assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
- await m.locator('[data-mega-close]').tap();assert.equal(await mobile.locator('#sp-catalog').getAttribute('open'),null);
+ await m.locator('[data-mega-close]').tap();assert.equal(await mobile.locator('#sp-catalog').getAttribute('data-open'),null);
  await mobile.close();
  console.log('PASS: '+(fixture?'offline fixture':'live UI')+' — 16 roots, all nested links, 300ms hover, right panel, keyboard, search and mobile drill-down.');
  if(!fixture){
