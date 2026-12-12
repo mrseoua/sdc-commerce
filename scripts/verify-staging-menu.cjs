@@ -5,8 +5,14 @@ const origin='https://www.sdc-dev.mrseo.com.ua';
  const deadline=Date.now()+360000;
  while(true){try{const r=await page.request.get(origin+'/wp-content/themes/sdc-premium/assets/store-header.js?qa='+Date.now(),{timeout:15000});if(r.ok()&&(await r.body()).equals(fs.readFileSync('themes/sdc-premium/assets/store-header.js')))break;}catch(e){}if(Date.now()>deadline)throw Error('Updated menu JS not delivered');await new Promise(r=>setTimeout(r,10000));}
  await page.goto(origin+'/?menuqa='+Date.now(),{waitUntil:'domcontentloaded'});await page.locator('#sp-catalog-trigger').click();
- await page.locator('#sp-mega[data-menu-version="2"].is-enhanced').waitFor({state:'visible'});
- assert.ok(await page.locator('[data-mega-card]:visible').count()>=8);
+ await page.locator('#sp-mega[data-menu-version="3"].is-enhanced').waitFor({state:'visible'});
+ assert.equal(await page.locator('[data-mega-card]:visible').count(),16);
+ assert.equal(await page.locator('[data-mega-side]').count(),16);
+ const sizes=await page.locator('[data-mega-card]').evaluateAll(nodes=>nodes.map(n=>[Math.round(n.getBoundingClientRect().width),Math.round(n.getBoundingClientRect().height)]));
+ assert.equal(new Set(sizes.map(s=>s.join('x'))).size,1,'equal card sizes');
+ await page.locator('[data-mega-detail="cegla"]').click();await page.locator('[data-mega-panel="cegla"]').waitFor({state:'visible'});await page.locator('[data-mega-panel="cegla"] [data-mega-back]').click();
+ await page.locator('[data-mega-side="armatura"]').click();assert.equal(await page.locator('[data-mega-side="armatura"]').evaluate(el=>el.classList.contains('is-active')),true);
+ await page.locator('[data-mega-reset]').click();
  assert.equal(await page.locator('[data-mega-target="sdc-test-catalog"]').count(),0);
  await page.locator('[data-mega-target="cegla"] img').evaluate(img=>img.decode());
  await page.screenshot({path:'sdc-menu-desktop.png'});
