@@ -107,7 +107,7 @@ try{
         $id=wc_get_product_id_by_sku($sku);
         if($id){
             $obj=wc_get_product($id);
-            if(!$obj||!$obj->is_type('simple')||get_post_status($id)==='trash'||strcasecmp($obj->get_sku(),$sku)!==0)$fail('SKU conflicts with unsupported product: '.$sku);
+            if(!$obj||!$obj->is_type('simple')||get_post_status($id)==='trash'||$obj->get_sku()!==$sku)$fail('SKU conflicts with unsupported product: '.$sku);
             $existing[$sku]=(int)$id;
         }elseif($mode==='update')$fail('Update target not found: '.$sku);
         if((!$id||isset($p['name']))&&!$plain($p['name']??null))$fail('Missing or invalid product name.');
@@ -129,7 +129,7 @@ try{
             }
         }
         $fixture=($p['fixture']??false)===true;
-        if(isset($p['fixture'])&&(!$fixture||!in_array($sku,['SDC-TEST-001','SDC-TEST-MEDIA-002'],true)))$fail('Fixture not allowed.');
+        if(isset($p['fixture'])&&(!$fixture||!in_array($sku,['SDC-TEST-001','SDC-TEST-MEDIA-002'],true)||($id&&$obj->get_status()!=='draft')))$fail('Fixture not allowed.');
         if(isset($p['images'])){
             if(!is_array($p['images'])||!array_is_list($p['images'])||count($p['images'])<1||count($p['images'])>6)$fail('Invalid image list.');
             $image_count+=count($p['images']);
@@ -191,6 +191,7 @@ try{
         $check=wc_get_product($saved);
         if(!$check||$check->get_status()!==$status||$check->get_sku()!==$sku||$check->get_regular_price('edit')!==$old_price||$check->get_sale_price('edit')!==$old_sale||$check->get_stock_quantity('edit')!==$old_stock)$fail('Product identity/status/price/stock readback mismatch.');
         if(isset($p['name'])&&$check->get_name('edit')!==$p['name'])$fail('Product name readback mismatch.');
+        foreach(['description','short_description'] as $k)if(isset($p[$k])&&$check->{'get_'.$k}('edit')!==wp_kses_post($p[$k]))$fail('Description readback mismatch.');
         if(isset($p['categories'])){$want=array_values(array_unique(array_map(static fn($s)=>$ids[$s],$p['categories'])));$got=array_map('intval',$check->get_category_ids('edit'));sort($want);sort($got);if($want!==$got)$fail('Product category readback mismatch.');}
         if(isset($p['attributes']))foreach($p['attributes'] as $a){$at=$check->get_attributes('edit')[sanitize_title($a['name'])]??null;if(!$at||$at->get_options()!==$a['values'])$fail('Attribute readback mismatch.');}
         if($media&&((int)$check->get_image_id()!==$media[0]||array_map('intval',$check->get_gallery_image_ids())!==array_slice($media,1)))$fail('Product media readback mismatch.');
