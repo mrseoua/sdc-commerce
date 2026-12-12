@@ -4,7 +4,17 @@ const origin='https://www.sdc-dev.mrseo.com.ua';
 (async()=>{const browser=await chromium.launch({headless:true});const page=await browser.newPage({viewport:{width:1440,height:900}});try{
  const deadline=Date.now()+360000;
  while(true){try{const r=await page.request.get(origin+'/wp-content/themes/sdc-premium/assets/store-header.js?qa='+Date.now(),{timeout:15000});if(r.ok()&&(await r.body()).equals(fs.readFileSync('themes/sdc-premium/assets/store-header.js')))break;}catch(e){}if(Date.now()>deadline)throw Error('Updated menu JS not delivered');await new Promise(r=>setTimeout(r,10000));}
- await page.goto(origin+'/?menuqa='+Date.now(),{waitUntil:'domcontentloaded'});await page.locator('#sp-catalog-trigger').click();
+ await page.goto(origin+'/?menuqa='+Date.now(),{waitUntil:'domcontentloaded'});await page.locator('[data-home-grid="16-v2"]').waitFor({state:'visible'});
+ const homeCards=page.locator('[data-home-grid] [data-home-category]');
+ assert.equal(await homeCards.count(),16,'all 16 homepage categories');
+ assert.equal(await page.locator('.sp-secondary-catalog').count(),0);
+ const homeSizes=await homeCards.evaluateAll(nodes=>nodes.map(n=>[n.getBoundingClientRect().width,n.getBoundingClientRect().height]));
+ assert.ok(Math.max(...homeSizes.map(s=>s[0]))-Math.min(...homeSizes.map(s=>s[0]))<=1 && Math.max(...homeSizes.map(s=>s[1]))-Math.min(...homeSizes.map(s=>s[1]))<=1,'uniform homepage tiles');
+ const photos=await homeCards.locator('img').evaluateAll(async images=>Promise.all(images.map(async img=>{img.loading='eager';await img.decode();return img.naturalWidth>=350&&img.naturalHeight>=260;})));
+ assert.equal(photos.length,16);assert.ok(photos.every(Boolean),'all homepage photos decode at minimum native size');
+ await page.locator('[data-home-grid]').screenshot({path:'sdc-menu-home-catalog.png'});
+ await page.evaluate(()=>window.scrollTo(0,0));
+ await page.locator('#sp-catalog-trigger').click();
  await page.locator('#sp-mega[data-menu-version="3"].is-enhanced').waitFor({state:'visible'});
  assert.equal(await page.locator('[data-mega-card]:visible').count(),16);
  assert.equal(await page.locator('[data-mega-side]').count(),16);

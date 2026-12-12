@@ -20,9 +20,22 @@ require get_template_directory().'/inc/store-context.php';
 @media(max-width:370px){.sp-mainbar{gap:7px}.sp-actions{gap:6px}.sp-city select{max-width:94px}.sp-hero-buttons{gap:8px}.sp-benefits{gap:8px}.sp-tile-title{font-size:16px}.sp-tile-title .sp-icon{width:14px}.sp-section-head h2{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.sdc-premium-home *, .sdc-premium-home *:before,.sdc-premium-home *:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
-.sp-tile-editorial{background:linear-gradient(135deg,#2f2620,#6b3926 63%,#35261d)}.sp-tile-material-mark{position:absolute;right:15%;bottom:12%;color:#d7a78b55;z-index:-1}.sp-tile-material-mark .sp-icon{width:86px;height:86px;stroke-width:.7}
-.sp-secondary-catalog{margin-top:24px;padding:20px 0 4px;border-top:1px solid #d4c9bb}.sp-secondary-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}.sp-secondary-heading>span{font-size:10px;font-weight:750;letter-spacing:.12em;color:#966145}.sp-secondary-heading h3{font-size:clamp(19px,2.1vw,29px);letter-spacing:-.045em;line-height:1.15;margin:0}.sp-secondary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.sp-secondary-grid>a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:1px solid #d8cfc3;background:#fbf8f3;min-height:83px;transition:border-color .2s,background .2s}.sp-secondary-grid>a:hover{border-color:#c45921;background:#fff}.sp-secondary-grid>a>span{display:grid;gap:4px;min-width:0}.sp-secondary-grid small{font-size:10px;line-height:1.2;color:#906447}.sp-secondary-grid strong{font-size:14px;line-height:1.2;overflow-wrap:anywhere}.sp-secondary-grid .sp-icon{width:18px;height:18px;color:#b64a0c;flex:none}
-@media(max-width:760px){.sp-secondary-heading{display:grid;gap:5px}.sp-secondary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sp-secondary-grid>a{padding:11px 9px;min-height:90px}.sp-secondary-grid strong{font-size:13px}.sp-secondary-grid small{font-size:9px}.sp-secondary-grid .sp-icon{width:15px;height:15px}}
+
+/* Unified category gallery — identical geometry for all 16 directions. */
+.sp-grid-unified{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sp-grid-unified .sp-tile{min-height:0;aspect-ratio:4/3;border:1px solid #fff9;border-radius:4px;transition:box-shadow .2s,border-color .2s}
+.sp-grid-unified .sp-tile img{object-position:center 48%;filter:saturate(.94)}
+.sp-grid-unified .sp-tile:after{background:linear-gradient(0deg,#080706f2 0%,#0b0908ae 26%,#0c0a0830 57%,transparent 85%)}
+.sp-grid-unified .sp-tile-caption{position:absolute;bottom:17px;left:17px;right:51px;display:grid;gap:5px}
+.sp-grid-unified .sp-tile-label{color:#ffd0b2;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.075em;line-height:1.2;text-shadow:0 1px 3px #000}
+.sp-grid-unified .sp-tile-title{display:block;padding:0;max-width:none;font-size:clamp(18px,1.65vw,26px);line-height:1.08;letter-spacing:-.035em;font-weight:800;overflow-wrap:break-word}
+.sp-grid-unified .sp-tile-arrow{position:absolute;right:14px;bottom:15px;display:grid;place-items:center;width:32px;height:32px;border:1px solid #ffffff88;border-radius:50%;transition:background .2s,border-color .2s}
+.sp-grid-unified .sp-tile-arrow .sp-icon{width:18px;height:18px;transform:rotate(-35deg)}
+.sp-grid-unified .sp-tile:hover,.sp-grid-unified .sp-tile:focus-visible{border-color:#ef782e;box-shadow:0 0 0 1px #ef782e}
+.sp-grid-unified .sp-tile:hover .sp-tile-arrow{background:#c44c0a;border-color:#f77b2e}
+@media(max-width:1000px){.sp-grid-unified{grid-template-columns:repeat(3,minmax(0,1fr))}.sp-grid-unified .sp-tile-caption{left:13px;bottom:13px;right:43px}.sp-grid-unified .sp-tile-arrow{right:9px;bottom:12px;width:28px;height:28px}}
+@media(max-width:760px){.sp-grid-unified{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.sp-grid-unified .sp-tile-title{font-size:19px}.sp-grid-unified .sp-tile-label{font-size:9px}}
+@media(max-width:480px){.sp-grid-unified{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-grid-unified .sp-tile{aspect-ratio:1/1}.sp-grid-unified .sp-tile-caption{left:9px;right:9px;bottom:12px}.sp-grid-unified .sp-tile-title{font-size:clamp(14px,3.9vw,18px)}.sp-grid-unified .sp-tile-label{font-size:8px;letter-spacing:.025em}.sp-grid-unified .sp-tile-arrow{top:9px;right:9px;bottom:auto;width:25px;height:25px}.sp-grid-unified .sp-tile-arrow .sp-icon{width:14px;height:14px}}
 </style>
 </head>
 <body <?php body_class('sdc-premium-home'); ?>>
@@ -35,8 +48,14 @@ require get_template_directory().'/inc/store-context.php';
 <div class="sp-benefits"><div><?php $icon('cube'); ?><span>Широкий<br>асортимент</span></div><div><?php $icon('award'); ?><span>Вибір<br>матеріалів</span></div><div><?php $icon('truck'); ?><span>Доставка<br>по регіону</span></div></div>
 </div></section>
 <section class="sp-content" id="sp-categories" aria-labelledby="sp-catalog-title"><div class="sp-wrap"><div class="sp-section-head"><h2 id="sp-catalog-title">Категорії товарів</h2><a class="sp-more" href="<?php echo esc_url($shop); ?>">Весь каталог <?php $icon('arrow'); ?></a></div>
-<div class="sp-grid"><?php foreach($cats as $slug=>$name): $direction=$sdc_directions[$slug]; ?><a class="sp-tile<?php echo $direction['image']===''?' sp-tile-editorial':''; ?>" href="<?php echo esc_url($category_url($slug,$name)); ?>" data-home-category="<?php echo esc_attr($slug); ?>"><?php if($direction['image']!==''): ?><img src="<?php echo esc_url($assets.$direction['image']); ?>" alt="" loading="lazy" decoding="async"><?php else: ?><span class="sp-tile-material-mark" aria-hidden="true"><?php $icon('cube'); ?></span><?php endif; ?><span class="sp-tile-title"><?php echo esc_html($name); ?> <?php $icon('arrow'); ?></span></a><?php endforeach; ?></div>
-<div class="sp-secondary-catalog"><div class="sp-secondary-heading"><span>SDC / ПОВНИЙ АСОРТИМЕНТ</span><h3>Ще більше для вашого проєкту</h3></div><div class="sp-secondary-grid"><?php foreach($sdc_directions as $slug=>$direction): if(in_array($slug,$sdc_featured,true))continue; ?><a href="<?php echo esc_url($category_url($slug,$direction['name'])); ?>" data-home-category="<?php echo esc_attr($slug); ?>"><span><small><?php echo esc_html($direction['label']); ?></small><strong><?php echo esc_html($direction['name']); ?></strong></span><?php $icon('arrow'); ?></a><?php endforeach; ?></div></div>
+<div class="sp-grid sp-grid-unified" data-home-grid="16-v2">
+<?php foreach($sdc_directions as $slug=>$direction): $name=$direction['name']; ?>
+<a class="sp-tile" href="<?php echo esc_url($category_url($slug,$name)); ?>" data-home-category="<?php echo esc_attr($slug); ?>">
+<img src="<?php echo esc_url($assets.$direction['image']); ?>" alt="" loading="lazy" decoding="async">
+<span class="sp-tile-caption"><span class="sp-tile-label"><?php echo esc_html($direction['label']); ?></span><strong class="sp-tile-title"><?php echo esc_html($name); ?></strong></span><span class="sp-tile-arrow"><?php $icon('arrow'); ?></span>
+</a>
+<?php endforeach; ?>
+</div>
 <div class="sp-features"><a class="sp-feature" href="#sp-calculator"><img src="<?php echo esc_url($assets.'calculator.webp'); ?>" alt="" loading="lazy" decoding="async"><h3>Будівельні<br>калькулятори</h3><p>Розрахуйте потрібну кількість матеріалів для вашого проєкту.</p><span class="sp-more">Розрахувати <?php $icon('arrow'); ?></span></a><a class="sp-feature" href="#sp-delivery"><img src="<?php echo esc_url($assets.'delivery.webp'); ?>" alt="" loading="lazy" decoding="async"><h3>Доставка</h3><p>Дізнайтеся про доставку будматеріалів у Кривому Розі та Дніпрі.</p><span class="sp-more">Детальніше <?php $icon('arrow'); ?></span></a></div>
 </div></section>
 <section class="sp-showroom" id="sp-about" aria-labelledby="sp-about-title"><img src="<?php echo esc_url($assets.'showroom.webp'); ?>" alt="" loading="lazy" decoding="async"><div class="sp-wrap"><div class="sp-showroom-copy"><span class="sp-eyebrow">SDC / Простір матеріалів</span><h2 id="sp-about-title">Матеріали<br>в реальному<br><em>вигляді</em></h2><p>Обирайте матеріали для свого проєкту. Зв'яжіться з регіональним магазином, щоб уточнити асортимент та можливість огляду зразків.</p><a class="sp-btn" href="#sp-delivery">Контакти магазинів <?php $icon('arrow'); ?></a><small>Концептуальна візуалізація простору SDC</small></div></div></section>

@@ -3,13 +3,13 @@ defined('ABSPATH') || exit;
 // Ordered approved navigation; real taxonomy links resolve at runtime.
 $sdc_directions = [
  'cegla' => ['name'=>'Цегла','image'=>'cegla.webp','label'=>'Кладка та фасад'],
- 'budivelni-bloky' => ['name'=>'Будівельні блоки','image'=>'gazobeton.webp','label'=>'Стінові матеріали'],
- 'trotuarna-plytka' => ['name'=>'Тротуарна плитка','image'=>'trotuarna-plytka.webp','label'=>'Благоустрій'],
+ 'budivelni-bloky' => ['name'=>'Будівельні блоки','image'=>'gazobeton-v2.webp','label'=>'Стінові матеріали'],
+ 'trotuarna-plytka' => ['name'=>'Тротуарна плитка','image'=>'trotuarna-plytka-v2.webp','label'=>'Благоустрій'],
  'pokrivlia' => ['name'=>'Покрівля','image'=>'pokrivlia.webp','label'=>'Покрівельні матеріали'],
  'klinkerna-plytka' => ['name'=>'Клінкерна плитка','image'=>'klinkerna-plytka.webp','label'=>'Облицювання'],
  'budivelni-sumishi' => ['name'=>'Будівельні суміші','image'=>'budivelni-sumishi.webp','label'=>'Ремонт та оздоблення'],
  'cement-ta-sypuchi' => ['name'=>'Цемент та сипучі матеріали','image'=>'cement.webp','label'=>'Основи будівництва'],
- 'uteplennia' => ['name'=>'Утеплення та ізоляція','image'=>'uteplennia.webp','label'=>'Теплоізоляція'],
+ 'uteplennia' => ['name'=>'Утеплення та ізоляція','image'=>'uteplennia-v2.webp','label'=>'Теплоізоляція'],
  'profnastyl-ta-shtakhetnyk' => ['name'=>'Профнастил та штахетник','image'=>'profnastyl-ta-shtakhetnyk.webp','label'=>'Огородження'],
  'vodostichni-systemy' => ['name'=>'Водостічні системи','image'=>'vodostichni-systemy.webp','label'=>'Відведення води'],
  'mansardni-vikna-ta-skhody' => ['name'=>'Мансардні вікна та сходи','image'=>'mansardni-vikna-ta-skhody.webp','label'=>'Облаштування горища'],
