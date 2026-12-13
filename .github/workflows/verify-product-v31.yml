@@ -1,0 +1,59 @@
+name: Verify SDC V31 product page
+on:
+  push:
+    branches: [product-page/v31]
+    paths: ['.github/workflows/verify-product-v31.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: localtest
+          MARIADB_DATABASE: wordpress
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax
+        run: |
+          find themes/sdc-premium -name '*.php' -print0 | xargs -0 -n1 php -l
+          php -l scripts/fixture-product-v31.php
+          node --check themes/sdc-premium/assets/product-page.js
+          node --check scripts/verify-product-v31.cjs
+      - name: Local WordPress and WooCommerce
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y php-mysql php-mbstring php-curl php-xml php-gd
+          curl -fLsS https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o /tmp/wp-cli.phar
+          chmod +x /tmp/wp-cli.phar
+          mkdir -p /tmp/sdc-wp
+          /tmp/wp-cli.phar core download --path=/tmp/sdc-wp --locale=uk
+          /tmp/wp-cli.phar config create --path=/tmp/sdc-wp --dbname=wordpress --dbuser=root --dbpass=localtest --dbhost=127.0.0.1:3306
+          /tmp/wp-cli.phar core install --path=/tmp/sdc-wp --url=http://127.0.0.1:8080 --title='SDC local verification' --admin_user=fixture --admin_password=local-fixture-only --admin_email=fixture@example.invalid --skip-email
+          /tmp/wp-cli.phar option update blog_public 0 --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar plugin install woocommerce --activate --path=/tmp/sdc-wp
+          cp -r themes/sdc-premium /tmp/sdc-wp/wp-content/themes/
+          /tmp/wp-cli.phar theme activate sdc-premium --path=/tmp/sdc-wp
+          SDC_FIXTURE_OUTPUT=/tmp/sdc-fixture.json /tmp/wp-cli.phar eval-file scripts/fixture-product-v31.php --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar server --host=127.0.0.1 --port=8080 --path=/tmp/sdc-wp >/tmp/sdc-wp.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
+      - name: Browser checks
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+          SDC_FIXTURE_OUTPUT=/tmp/sdc-fixture.json node scripts/verify-product-v31.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sdc-v31-product-preview
+          path: |
+            sdc-v31-*.png
+            /tmp/sdc-fixture.json
+            /tmp/sdc-wp.log
+          if-no-files-found: ignore
