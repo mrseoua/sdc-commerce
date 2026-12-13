@@ -33,10 +33,11 @@ jobs:
           curl -fLsS https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o /tmp/wp-cli.phar
           chmod +x /tmp/wp-cli.phar
           mkdir -p /tmp/sdc-wp
-          /tmp/wp-cli.phar core download --path=/tmp/sdc-wp --locale=uk
+          /tmp/wp-cli.phar core download --path=/tmp/sdc-wp --locale=en_US
           /tmp/wp-cli.phar config create --path=/tmp/sdc-wp --dbname=wordpress --dbuser=root --dbpass=localtest --dbhost=127.0.0.1:3306
           /tmp/wp-cli.phar core install --path=/tmp/sdc-wp --url=http://127.0.0.1:8080 --title='SDC local verification' --admin_user=fixture --admin_password=local-fixture-only --admin_email=fixture@example.invalid --skip-email
           /tmp/wp-cli.phar option update blog_public 0 --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar option update woocommerce_currency UAH --path=/tmp/sdc-wp
           /tmp/wp-cli.phar plugin install woocommerce --activate --path=/tmp/sdc-wp
           cp -r themes/sdc-premium /tmp/sdc-wp/wp-content/themes/
           /tmp/wp-cli.phar theme activate sdc-premium --path=/tmp/sdc-wp
