@@ -74,3 +74,21 @@ body.sdc-checkout-v40 #content .woocommerce #payment .place-order{padding:14px}
  body.sdc-checkout-v40 #content .wc-block-components-checkout-step__title:before{width:36px;height:36px;flex-basis:36px}
  body.sdc-checkout-v40 #content .wc-block-components-totals-footer-item{font-size:18px}
 }
+
+/* V41 — relaxed spacing for manager-confirmed orders. */
+body.sdc-checkout-v40 #content .wc-block-components-checkout-step{margin-bottom:28px;padding-bottom:28px}
+body.sdc-checkout-v40 #content .wc-block-components-checkout-step__heading{margin-bottom:18px}
+body.sdc-checkout-v40 #content .wc-block-components-address-form{row-gap:14px}
+body.sdc-checkout-v41 #content .woocommerce #customer_details{padding:30px}
+body.sdc-checkout-v41 #content .woocommerce #customer_details h3{margin:0 0 24px}
+body.sdc-checkout-v41 #content .woocommerce form .form-row{padding:0;margin:0 0 20px}
+body.sdc-checkout-v41 #content .woocommerce form .form-row label{display:block;font-size:14px;font-weight:600;margin-bottom:8px;color:#172334}
+body.sdc-checkout-v41 #content .woocommerce form .form-row input.input-text,body.sdc-checkout-v41 #content .woocommerce form .form-row .select2-selection{min-height:48px;padding:12px;border-radius:8px}
+body.sdc-checkout-v41 #content .woocommerce form .form-row .select2-selection{padding:8px}
+body.sdc-checkout-v41 #content .woocommerce form .form-row textarea{min-height:100px;resize:vertical}
+body.sdc-checkout-v41 #content .sdc-request-hint{font-size:14px;line-height:1.6;color:#586476;margin:4px 0 24px}
+body.sdc-checkout-v41 #content .sdc-request-payment{padding:18px;margin:20px 0;background:#f9f4ef;border-radius:9px}
+body.sdc-checkout-v41 #content .sdc-request-payment h3{margin:0 0 9px;font-size:18px;font-weight:700;color:#172334}
+body.sdc-checkout-v41 #content .sdc-request-payment p{margin:0;color:#586476;font-size:14px;line-height:1.6}
+body.sdc-checkout-v41 #content #place_order{width:100%}
+@media(max-width:600px){body.sdc-checkout-v41 #content .woocommerce #customer_details{padding:20px}body.sdc-checkout-v41 #content .woocommerce form .form-row-first,body.sdc-checkout-v41 #content .woocommerce form .form-row-last{float:none;width:100%}}
