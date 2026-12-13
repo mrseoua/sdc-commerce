@@ -1,0 +1,75 @@
+name: Collect M100 product photo candidates
+on:
+  push:
+    branches: [product-page/v38]
+    paths: ['.github/workflows/collect-m100-photos.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install requests beautifulsoup4 pillow
+      - name: Collect and verify candidate files
+        run: |
+          python - <<'PY'
+          import requests, json, pathlib, hashlib, io, re
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin
+          from concurrent.futures import ThreadPoolExecutor
+          out=pathlib.Path('m100-candidates');out.mkdir(exist_ok=True)
+          sources={
+          'sdc':['https://sdc.ua/content/images/25/700x700l80mc0/kirpich-ryadovoy-m100-polnotelyy-keramicheskiy-84645870187743.webp'],
+          'factory_solid':['https://kzsm1.all.biz/uk/cegla-povna-dovzhyna-glyna-m-100-m-125-g12106085','https://kzsm1.all.biz/uk/cegla-povnyj-robochyj-den-gladkyj-m-100-m-125-g12106084','https://ua.all.biz/img/ua/catalog/12106085.jpg','https://ua.all.biz/img/ua/catalog/12106084.jpg'],
+          'dealer':['https://keramikfest.com.ua/products/riadovoi-m-100-250h120h65-mliev','https://termoformat.com.ua/img/products/2162/cegla-ryadova-m100-250x120x65-kzbm_1ab7_250x250.webp','https://termoformat.com.ua/img/products/2162/cegla-ryadova-m100-250x120x65-kzbm_4c79_250x250.webp','https://termoformat.com.ua/ua/cegla-ryadova-m100-250x120x65-kzbm/'],
+          'archive':['https://silicat.in.ua/img/brick-ceramic1.jpg','https://kzsm1.prom.ua/p19499312-kirpich-ryadovoj-100.html','https://ua.all.biz/img/ua/catalog/2292927.JPG']
+          }
+          def fetch(u):
+              with requests.get(u,headers={'User-Agent':'SDC Catalog Asset Review/1.0'},timeout=(6,12),stream=True) as r:
+                  r.raise_for_status()
+                  b=bytearray()
+                  for chunk in r.iter_content(65536):
+                      b.extend(chunk)
+                      if len(b)>12000000:raise ValueError('size limit')
+                  return bytes(b),r.url,r.headers.get('Content-Type','')
+          def collect(kv):
+              group,urls=kv;report=[];seen=set()
+              def save(b,u,origin):
+                  try:
+                      with Image.open(io.BytesIO(b)) as im:
+                          w,h=im.size;fmt=im.format
+                          if min(w,h)<150 or w*h>16000000 or fmt not in ('JPEG','PNG','WEBP'):return
+                          im.verify()
+                      sha=hashlib.sha256(b).hexdigest()
+                      if sha in seen:return
+                      seen.add(sha);name=group+'-'+sha[:12]+'.'+{'JPEG':'jpg','PNG':'png','WEBP':'webp'}[fmt]
+                      (out/name).write_bytes(b)
+                      report.append(dict(file=name,url=u,page=origin,width=w,height=h,sha256=sha,status='review_required'))
+                  except Exception as e:report.append(dict(url=u,error=str(e)))
+              for u in urls:
+                  try:
+                      b,final,c=fetch(u)
+                      if 'html' not in c.lower():save(b,final,u);continue
+                      soup=BeautifulSoup(b,'html.parser');targets=[]
+                      for tag in soup.select('meta[property="og:image"],img,a[href]'):
+                          raw=tag.get('content') or tag.get('data-src') or tag.get('src') or tag.get('href') or ''
+                          if not raw or not re.search(r'(m.?100|brick|kirpich|cegla|1210608[45]|product|images\\.prom)',raw,re.I):continue
+                          v=urljoin(final,raw)
+                          if v.startswith('https://') and re.search(r'\.(webp|jpe?g|png)(\?|$)',v,re.I):targets.append(v)
+                      for t in list(dict.fromkeys(targets))[:8]:
+                          try:d,f,_=fetch(t);save(d,f,u)
+                          except Exception as e:report.append(dict(url=t,error=str(e)))
+                  except Exception as e:report.append(dict(url=u,error=str(e)))
+              return group,report
+          with ThreadPoolExecutor(max_workers=4) as pool:report=dict(pool.map(collect,sources.items()))
+          (out/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(report,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m100-photo-candidates
+          path: m100-candidates/

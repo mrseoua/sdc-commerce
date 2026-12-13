@@ -1,7 +1,7 @@
-name: Verify SDC V35 purchase and phone actions
+name: Verify SDC V38 enriched M100
 on:
   push:
-    branches: [product-page/v31, product-page/v32, product-page/v33, product-page/v34, product-page/v35, main]
+    branches: [product-page/v31, product-page/v32, product-page/v33, product-page/v34, product-page/v35, product-page/v38, main]
     paths: ['.github/workflows/verify-product-v31.yml']
   workflow_dispatch:
 permissions:
