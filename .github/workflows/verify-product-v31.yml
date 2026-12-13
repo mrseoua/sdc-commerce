@@ -1,7 +1,7 @@
 name: Verify SDC product page layout
 on:
   push:
-    branches: [product-page/v31, product-page/v32, main]
+    branches: [product-page/v31, product-page/v32, product-page/v33, main]
     paths: ['.github/workflows/verify-product-v31.yml']
   workflow_dispatch:
 permissions:
@@ -61,6 +61,7 @@ jobs:
           name: sdc-v31-product-preview
           path: |
             sdc-v31-*.png
+            sdc-v33-*.png
             /tmp/sdc-fixture.json
             /tmp/sdc-wp.log
           if-no-files-found: ignore
