@@ -1,0 +1,3 @@
+# Right panel V18
+
+V17 left rail unchanged. Presentation-only thematic groups restored as light compact sections when two or more groups exist; single groups retain balanced columns. Brand links are equal-sized white tiles, using an assigned real WooCommerce term thumbnail only, otherwise actual brand text; no fabricated logos. Consultation link uses existing delivery section and is moved to the desktop right panel; existing mobile footer remains. No changes to category taxonomy, product data, logo metadata, filters, URL targets or homepage. Remaining whitespace is intentional on sparse categories; populated categories will have actual manufacturer tiles. Live verification required.

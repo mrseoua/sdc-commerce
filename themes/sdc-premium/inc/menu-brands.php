@@ -55,7 +55,7 @@ function sdc_render_menu_brands(array $brands,string $category_url): void {
           $logo=(int)get_term_meta($brand['id'],'thumbnail_id',true);
           $image=$logo?wp_get_attachment_image($logo,'medium',false,['class'=>'sdc-mm-brand-logo','loading'=>'lazy','decoding'=>'async','alt'=>$brand['name']]):'';
       ?>
-        <a class="sdc-mm-brand-link" data-mm-brand="<?php echo esc_attr($brand['slug']); ?>" href="<?php echo esc_url($url); ?>" aria-label="<?php echo esc_attr($brand['name']); ?>"><?php if($image):echo $image;else: ?><span><?php echo esc_html($brand['name']); ?></span><?php endif; ?></a>
+        <a class="sdc-mm-brand-link<?php echo $image?' has-logo':' is-text-brand'; ?>" data-mm-brand="<?php echo esc_attr($brand['slug']); ?>" href="<?php echo esc_url($url); ?>" aria-label="<?php echo esc_attr($brand['name']); ?>"><?php if($image):echo $image;else: ?><span class="sdc-mm-brand-name"><?php echo esc_html($brand['name']); ?></span><?php endif; ?></a>
       <?php endforeach; ?>
       </div>
     </section>
