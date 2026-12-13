@@ -211,3 +211,14 @@ body.sdc-pdp-v33 #content .woocommerce-tabs ul.tabs li:not(.active){background:#
 body.sdc-pdp-v33 #content .woocommerce-tabs ul.tabs li:not(.active):hover{background:#f5f5f5}
 body.sdc-pdp-v33 #content .woocommerce-tabs ul.tabs li::before,body.sdc-pdp-v33 #content .woocommerce-tabs ul.tabs li::after{display:none}
 @media(max-width:760px){body.sdc-pdp-v33 #content.sdc-single-store .woocommerce-product-gallery__image img{aspect-ratio:4/3;max-height:340px}}
+
+/* V34 — replace document inquiry with a compact customer-benefit card. */
+body.sdc-pdp-v33 #content .sdc-pdp-why{padding:18px 20px;background:#fff;border:1px solid #dfe3e9;border-radius:10px;min-width:0}
+body.sdc-pdp-v33 #content .sdc-pdp-why h2{font-size:19px;line-height:1.25;font-weight:750;color:#172436;margin:0 0 14px}
+body.sdc-pdp-v33 #content .sdc-pdp-why ul{display:grid;gap:12px;list-style:none;margin:0;padding:0}
+body.sdc-pdp-v33 #content .sdc-pdp-why li{display:flex;align-items:flex-start;gap:12px;margin:0;padding:0;min-width:0}
+body.sdc-pdp-v33 #content .sdc-pdp-why li svg{color:#e85b08;width:25px;height:25px;flex:0 0 25px;margin-top:2px}
+body.sdc-pdp-v33 #content .sdc-pdp-why li div{min-width:0}
+body.sdc-pdp-v33 #content .sdc-pdp-why strong{display:block;color:#172436;font-size:14px;line-height:1.35;font-weight:700}
+body.sdc-pdp-v33 #content .sdc-pdp-why p{margin:3px 0 0;color:#526174;font-size:12.5px;line-height:1.4}
+@media(max-width:760px){body.sdc-pdp-v33 #content .sdc-pdp-why{padding:16px}}

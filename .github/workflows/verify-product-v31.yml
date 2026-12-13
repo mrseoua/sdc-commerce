@@ -1,7 +1,7 @@
-name: Verify SDC V33 refined product page
+name: Verify SDC V34 customer benefits
 on:
   push:
-    branches: [product-page/v31, product-page/v32, product-page/v33, main]
+    branches: [product-page/v31, product-page/v32, product-page/v33, product-page/v34, main]
     paths: ['.github/workflows/verify-product-v31.yml']
   workflow_dispatch:
 permissions:
