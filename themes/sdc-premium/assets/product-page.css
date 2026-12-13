@@ -229,28 +229,8 @@ body.sdc-pdp-v32 #content .sdc-pdp-phone-cta svg{width:23px;height:23px;flex:0 0
 body.sdc-pdp-v32 #content .sdc-pdp-phone-label{display:grid;gap:3px;line-height:1.2}
 body.sdc-pdp-v32 #content .sdc-pdp-phone-label strong{font-size:18px;font-weight:750;color:inherit}
 body.sdc-pdp-v32 #content .sdc-pdp-phone-label [data-pdp-phone-number]{font-size:14px;font-weight:600;color:inherit}
-body.sdc-pdp-v33 #content .sdc-pdp-buy .sdc-pdp-primary{min-height:65px;padding:10px 12px;background:#e85b08!important;color:#fff!important}
-body.sdc-pdp-v33 #content .sdc-pdp-buy .sdc-pdp-primary:hover{background:#c74e04!important}
-body.sdc-pdp-v33 #content .sdc-pdp-calc-jump{display:flex;justify-content:center;gap:10px;border-color:#e85b08;min-height:44px;color:#a8440c}
-body.sdc-pdp-v32:not(.sdc-pdp-quote-mode) #content .summary .single_add_to_cart_button{background:#e85b08!important;color:#fff!important;min-width:144px}
-body.sdc-pdp-v32:not(.sdc-pdp-quote-mode) #content .summary .sdc-pdp-phone-cta{border:1px solid #e85b08;color:#a8440c;margin:12px 0}
-
-/* V36: calm terracotta for commercial actions; leave the global SDC header untouched. */
-body.sdc-pdp-v33 #content .sdc-pdp-buy .sdc-pdp-primary,
-body.sdc-pdp-v32:not(.sdc-pdp-quote-mode) #content .summary .single_add_to_cart_button{
- background:#a55332!important;color:#fff!important;box-shadow:none;border:1px solid #a55332!important
-}
-body.sdc-pdp-v33 #content .sdc-pdp-buy .sdc-pdp-primary:hover,
-body.sdc-pdp-v32:not(.sdc-pdp-quote-mode) #content .summary .single_add_to_cart_button:hover{
- background:#8c4429!important;border-color:#8c4429!important
-}
-body.sdc-pdp-v33 #content .sdc-pdp-buy .sdc-pdp-primary{min-height:56px}
-body.sdc-pdp-v32 #content .sdc-pdp-phone-label strong{font-size:16px;font-weight:650}
-body.sdc-pdp-v33 #content .sdc-pdp-calc-jump,
-body.sdc-pdp-v32:not(.sdc-pdp-quote-mode) #content .summary .sdc-pdp-phone-cta{
- background:#fff;border-color:#d9c7bb;color:#82472f
-}
-body.sdc-pdp-v33 #content .sdc-pdp-calc-jump:hover,
-body.sdc-pdp-v32:not(.sdc-pdp-quote-mode) #content .summary .sdc-pdp-phone-cta:hover{background:#f8f4f0}
-body.sdc-pdp-v33 #content .sdc-pdp-buy .sdc-quote-price,
-body.sdc-pdp-v33 #content .sdc-pdp-order>.price{color:#25303a}
+body.sdc-pdp-v33 #content .sdc-pdp-buy .sdc-pdp-primary{min-height:65px;padding:10px 12px;background:#d65a18!important;color:#fff!important}
+body.sdc-pdp-v33 #content .sdc-pdp-buy .sdc-pdp-primary:hover{background:#bf4d12!important}
+body.sdc-pdp-v33 #content .sdc-pdp-calc-jump{display:flex;justify-content:center;gap:10px;border-color:#d65a18;min-height:44px;color:#a8440c}
+body.sdc-pdp-v32:not(.sdc-pdp-quote-mode) #content .summary .single_add_to_cart_button{background:#d65a18!important;color:#fff!important;min-width:144px}
+body.sdc-pdp-v32:not(.sdc-pdp-quote-mode) #content .summary .sdc-pdp-phone-cta{border:1px solid #d65a18;color:#a8440c;margin:12px 0}
