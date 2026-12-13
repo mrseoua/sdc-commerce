@@ -1,7 +1,7 @@
-name: Verify SDC V31 product page
+name: Verify SDC product page layout
 on:
   push:
-    branches: [product-page/v31, main]
+    branches: [product-page/v31, product-page/v32, main]
     paths: ['.github/workflows/verify-product-v31.yml']
   workflow_dispatch:
 permissions:
