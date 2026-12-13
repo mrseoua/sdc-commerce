@@ -15,7 +15,7 @@ function sdc_catalog_seo_value(string $key): string {
         $saved=(string)get_post_meta($id,'_sdc_seo_'.$key,true);
         if($saved!=='')return $saved;
         $p=function_exists('wc_get_product')?wc_get_product($id):null;
-        if(!$p)return '';
+        if(!$p||!function_exists('sdc_pdp_enabled')||!sdc_pdp_enabled($p))return '';
         $name=trim(wp_strip_all_tags($p->get_name()));
         if($key==='title')return $name.' | SDC';
         $short=trim(preg_replace('/\s+/u',' ',wp_strip_all_tags($p->get_short_description())));
