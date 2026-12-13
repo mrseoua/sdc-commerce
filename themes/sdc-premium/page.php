@@ -6,6 +6,9 @@ get_header();
 <?php while(have_posts()):the_post(); ?>
 <article <?php post_class(); ?>>
 <?php if(!function_exists('is_checkout')||!is_checkout()||!is_wc_endpoint_url('order-received')): ?><h1><?php the_title(); ?></h1><?php endif; ?>
+<?php if(sdc_checkout_v40()&&sdc_m100_shared_test_cart()): ?>
+<div class="sdc-checkout-test-notice" role="status"><?php esc_html_e('Тестовий режим: ціна умовна, реальну оплату та надсилання замовлення вимкнено.','sdc-premium'); ?></div>
+<?php endif; ?>
 <div class="sdc-page-content"><?php the_content(); ?></div>
 </article>
 <?php endwhile; ?>
