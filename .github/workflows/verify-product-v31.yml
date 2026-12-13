@@ -1,7 +1,7 @@
-name: Verify SDC V40 premium checkout
+name: Verify SDC V41 manager confirmation
 on:
   push:
-    branches: [product-page/v31, product-page/v32, product-page/v33, product-page/v34, product-page/v35, product-page/v38, product-page/v39, checkout/v40, main]
+    branches: [product-page/v31, product-page/v32, product-page/v33, product-page/v34, product-page/v35, product-page/v38, product-page/v39, checkout/v40, checkout/v41, main]
     paths: ['.github/workflows/verify-product-v31.yml']
   workflow_dispatch:
 permissions:
@@ -63,6 +63,7 @@ jobs:
             sdc-v31-*.png
             sdc-v33-*.png
             sdc-v40-*.png
+            sdc-v41-*.png
             /tmp/sdc-fixture.json
             /tmp/sdc-wp.log
           if-no-files-found: ignore
