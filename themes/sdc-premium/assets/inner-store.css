@@ -114,3 +114,20 @@
 .sdc-inner-store .sdc-quote-notice{padding:16px 0;color:#666;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .sdc-inner-store .sdc-quote-notice .button{display:inline-block}
 @media(max-width:760px){.sdc-inner-store .sdc-catalog-heading h1{font-size:26px}}
+
+/* Shared category refinements: same approved white storefront, all taxonomy levels. */
+.sdc-inner-store .sdc-archive-rail{gap:14px}
+.sdc-inner-store .sdc-local-nav{border:1px solid #e1e1e1;border-radius:3px;background:#fff;color:#333;min-width:0}
+.sdc-inner-store .sdc-local-nav>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;font-size:15px;font-weight:600;cursor:pointer}
+.sdc-inner-store .sdc-local-nav>summary::-webkit-details-marker{display:none}
+.sdc-inner-store .sdc-local-nav nav{padding:0 10px 10px}
+.sdc-inner-store .sdc-local-nav nav a{display:block;padding:7px 8px;text-decoration:none;line-height:1.35;font-size:14px;overflow-wrap:anywhere}
+.sdc-inner-store .sdc-local-nav nav a:hover{color:#a8440c;text-decoration:underline}
+.sdc-inner-store .sdc-local-nav .sdc-local-parent{color:#777;border-bottom:1px solid #eee;margin-bottom:5px}
+.sdc-inner-store .sdc-local-nav nav a[aria-current=page]{background:#f4f4f4;color:#a8440c;font-weight:600;border-radius:2px}
+.sdc-inner-store .sdc-child-tile span{overflow-wrap:anywhere}
+.sdc-inner-store .sdc-child-tile:focus-visible,.sdc-inner-store .sdc-local-nav a:focus-visible{outline:2px solid #b84c0c;outline-offset:2px}
+.sdc-inner-store .sdc-product-section ul.products li.product{min-width:0}
+.sdc-inner-store .sdc-product-section ul.products li.product .woocommerce-loop-product__title{overflow-wrap:anywhere}
+.sdc-inner-store .sdc-product-section ul.products li.product .woocommerce-loop-product__link{flex:1}
+@media(max-width:760px){.sdc-inner-store .sdc-archive-rail{gap:8px}.sdc-inner-store .sdc-local-nav>summary{min-height:44px}.sdc-inner-store .sdc-local-nav nav{max-height:190px;overflow:auto}.sdc-inner-store .sdc-product-section ul.products li.product .woocommerce-loop-product__title{font-size:14px}}

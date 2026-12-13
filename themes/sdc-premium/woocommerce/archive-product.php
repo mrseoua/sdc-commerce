@@ -4,24 +4,24 @@ get_header('shop');
 require get_template_directory().'/inc/store-context.php';
 [$roots,$children]=sdc_catalog_tree_data($sdc_directions);
 $term=is_product_category()?get_queried_object():null;
-$subcategory_art=['gazobeton'=>'gazobeton-v2.webp','klinkerna-brukivka'=>'','kompozytna-armatura'=>'kompozytna-armatura.webp','cement'=>'cement.webp','profnastyl'=>'profnastyl-ta-shtakhetnyk.webp','shtakhetnyk'=>'profnastyl-ta-shtakhetnyk.webp','mansardni-vikna'=>'mansardni-vikna-ta-skhody.webp','skhody-na-horyshche'=>'mansardni-vikna-ta-skhody.webp','hipsokarton'=>'hipsokarton-ta-lystovi-materialy.webp'];
+require_once get_template_directory().'/inc/archive-navigation.php';
 $items=$term instanceof WP_Term?($children[(int)$term->term_id]??[]):(is_shop()?array_values($roots):[]);
 ?>
-<main id="content" class="sdc-catalog-page" data-store-layout="classic-v2" data-sdc-category="<?php echo esc_attr($term instanceof WP_Term?$term->slug:'shop'); ?>">
+<main id="content" class="sdc-catalog-page" data-store-layout="classic-v3" data-sdc-category="<?php echo esc_attr($term instanceof WP_Term?$term->slug:'shop'); ?>">
  <div class="sp-wrap">
  <?php woocommerce_breadcrumb(); ?>
  <div class="sdc-catalog-heading"><h1><?php woocommerce_page_title(); ?></h1></div>
  <div class="sdc-catalog-layout">
   <aside class="sdc-archive-rail">
    <?php sdc_render_archive_filters(); ?>
-
+   <?php sdc_render_sibling_categories($term,$children); ?>
   </aside>
   <div class="sdc-catalog-main">
 
    <?php if($items&&!is_filtered()): ?>
    <section class="sdc-child-section" aria-label="<?php esc_attr_e('Підкатегорії','sdc-premium'); ?>">
     <div class="sdc-child-tiles">
-    <?php foreach($items as $child): $url=get_term_link($child);if(is_wp_error($url))continue;$image=$sdc_directions[$child->slug]['image']??$subcategory_art[$child->slug]??'';$thumb=(int)get_term_meta($child->term_id,'thumbnail_id',true);?>
+    <?php foreach($items as $child): $url=get_term_link($child);if(is_wp_error($url))continue;$thumb=(int)get_term_meta($child->term_id,'thumbnail_id',true);?>
      <a class="sdc-child-tile" data-category-child="<?php echo esc_attr($child->slug); ?>" href="<?php echo esc_url($url); ?>">
        <?php if($thumb):echo wp_get_attachment_image($thumb,'medium',false,['loading'=>'lazy','alt'=>'']);endif;?>
        <span><?php echo esc_html($child->name); ?></span>
@@ -41,7 +41,7 @@ $items=$term instanceof WP_Term?($children[(int)$term->term_id]??[]):(is_shop()?
    woocommerce_product_loop_end();
    do_action('woocommerce_after_shop_loop'); ?>
    <?php else: ?>
-   <div class="sdc-catalog-empty"><strong><?php echo esc_html(is_filtered()?__('За обраними параметрами товарів не знайдено.','sdc-premium'):__('Товари цієї категорії ще додаються до каталогу.','sdc-premium')); ?></strong><?php if(is_filtered()): ?><a href="<?php echo esc_url(sdc_filter_archive_url()); ?>"><?php esc_html_e('Скинути фільтри','sdc-premium'); ?> →</a><?php endif; ?></div>
+   <div class="sdc-catalog-empty" role="status"><strong><?php echo esc_html(is_filtered()?__('За обраними параметрами товарів не знайдено.','sdc-premium'):__('Товари цієї категорії ще додаються до каталогу.','sdc-premium')); ?></strong><?php if(is_filtered()): ?><a href="<?php echo esc_url(sdc_filter_archive_url()); ?>"><?php esc_html_e('Скинути фільтри','sdc-premium'); ?> →</a><?php endif; ?></div>
    <?php endif; ?>
    </section>
   </div>

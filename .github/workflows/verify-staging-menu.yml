@@ -13,6 +13,10 @@ on:
       - '.github/workflows/verify-staging-menu.yml'
       - 'scripts/verify-staging-menu.cjs'
       - 'scripts/render-menu-fixture.php'
+      - 'scripts/verify-archive-fixture.php'
+      - 'themes/sdc-premium/inc/archive-navigation.php'
+      - 'themes/sdc-premium/assets/inner-store.css'
+      - 'themes/sdc-premium/assets/catalog-archive.*'
       - 'themes/sdc-premium/inc/catalog-tree.php'
       - 'themes/sdc-premium/woocommerce/archive-product.php'
   workflow_dispatch:
@@ -32,6 +36,8 @@ jobs:
           find themes/sdc-premium -name '*.php' -print0 | xargs -0 -n1 php -l
           node --check themes/sdc-premium/assets/store-header.js
           node --check scripts/verify-staging-menu.cjs
+          node --check themes/sdc-premium/assets/catalog-archive.js
+          php scripts/verify-archive-fixture.php
       - name: Prepare Chromium
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1

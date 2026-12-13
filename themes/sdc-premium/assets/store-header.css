@@ -335,3 +335,14 @@
 .sp-mega-v7 .sdc-mm-bottom .sp-icon{width:16px;height:16px}
 @media(min-width:761px) and (max-width:1100px){.sp-site-header .sdc-mm-flow .sdc-mm-layout{grid-template-columns:260px minmax(0,1fr)}.sp-mega-v7 .sdc-mm-children{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-site-header .sdc-mm-flow .sdc-mm-stage{padding:18px 20px}}
 @media(max-width:760px){.sp-site-header .sdc-mm-flow-inner{width:100%}.sp-site-header .sdc-mm-flow .sp-mega-v7{border-inline:0;max-height:var(--sdc-menu-max,72vh)}.sp-site-header .sdc-mm-flow .sdc-mm-rail{padding:9px 0;border:0}.sp-mega-v7 .sdc-mm-rail-tools{padding-right:51px}.sp-mega-v7 .sdc-mm-row{min-height:44px}.sp-site-header .sdc-mm-flow .sdc-mm-row>a{font-size:16px;padding:9px 0 9px 15px}.sp-mega-v7 .sdc-mm-next{width:46px}.sp-site-header .sdc-mm-flow .sdc-mm-stage{padding:12px 16px 20px}.sp-mega-v7 .sdc-mm-back{padding-right:36px!important}.sp-mega-v7 .sdc-mm-panel-heading{align-items:flex-start;flex-direction:column;gap:7px;padding:0 0 13px}.sp-mega-v7 .sdc-mm-children{grid-template-columns:1fr;gap:18px}.sp-site-header .sdc-mm-flow .sdc-mm-child{font-size:17px}.sp-mega-v7 .sdc-mm-sub-list a{padding:7px 0}.sp-mega-v7 .sdc-mm-bottom{gap:8px 13px;flex-wrap:wrap}.sp-mega-v7 .sdc-mm-bottom a:last-child{margin-left:0}}
+
+/* V16: classic menu, compact rail and independent balanced text columns. */
+.sp-site-header .sdc-mm-flow .sp-mega-v7{max-height:min(690px,var(--sdc-menu-max,72vh))}
+.sp-mega-v7 .sdc-mm-row{min-height:32px}
+.sp-site-header .sdc-mm-flow .sdc-mm-row>a{padding-block:6px}
+.sp-mega-v7 .sdc-mm-children{display:block;column-count:3;column-gap:28px}
+.sp-mega-v7 .sdc-mm-group{display:inline-block;vertical-align:top;break-inside:avoid;margin:0 0 19px;width:100%}
+.sp-mega-v7 .sdc-mm-panel a[aria-current=page]{color:#a8440c;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.sp-mega-v7 .sdc-mm-row>a[aria-current=page]{color:#a8440c;font-weight:650}
+@media(min-width:761px) and (max-width:1100px){.sp-mega-v7 .sdc-mm-children{column-count:2}}
+@media(max-width:760px){.sp-site-header .sdc-mm-flow .sp-mega-v7{max-height:var(--sdc-menu-max,72vh)}.sp-mega-v7 .sdc-mm-row{min-height:44px}.sp-site-header .sdc-mm-flow .sdc-mm-row>a{padding-block:9px}.sp-mega-v7 .sdc-mm-children{column-count:1}.sp-mega-v7 .sdc-mm-group{margin-bottom:16px}}

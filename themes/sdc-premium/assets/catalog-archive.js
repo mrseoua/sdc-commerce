@@ -3,7 +3,8 @@
  const drawer=document.getElementById('sdc-filter-drawer');if(!drawer)return;
  const summary=drawer.querySelector('summary'),body=drawer.querySelector('.sdc-filter-body'),close=drawer.querySelector('[data-sdc-filter-close]'),mobile=matchMedia('(max-width:760px)');
  drawer.classList.add('is-drawer-ready');
- function sync(){drawer.open=!mobile.matches;}
+ const local=document.querySelector('[data-local-category-nav]');
+ function sync(){drawer.open=!mobile.matches;if(local)local.open=!mobile.matches;}
  function shut(){if(!mobile.matches)return;drawer.open=false;summary.focus({preventScroll:true});}
  sync();mobile.addEventListener('change',sync);
  close?.addEventListener('click',shut);
