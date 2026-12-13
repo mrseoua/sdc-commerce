@@ -30,7 +30,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
 };
 ?>
 <div class="sdc-mm-flow" id="sp-catalog" inert aria-hidden="true"><div class="sdc-mm-flow-inner">
- <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="21" data-current-root="<?php echo esc_attr($current_root); ?>">
+ <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="22" data-current-root="<?php echo esc_attr($current_root); ?>">
   <button type="button" data-mega-close class="sdc-mm-close" aria-label="Закрити каталог">×</button>
   <div class="sdc-mm-layout">
    <div class="sdc-mm-rail">
@@ -51,7 +51,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
    <div class="sdc-mm-stage">
    <button type="button" class="sdc-mm-back" data-mm-back>← Усі категорії</button>
    <?php foreach($menu_items as $slug=>$term):$url=$menu_url($term);$kids=$by_parent[(int)$term->term_id]??[];?>
-    <section class="sdc-mm-panel" id="sdc-mm-panel-<?php echo (int)$term->term_id; ?>" data-mm-panel="<?php echo esc_attr($slug); ?>">
+    <section class="sdc-mm-panel" id="sdc-mm-panel-<?php echo (int)$term->term_id; ?>" data-mm-panel="<?php echo esc_attr($slug); ?>"<?php if($slug==='cegla')echo ' data-mm-photo-panel'; ?>>
      <div class="sdc-mm-panel-heading"><h2><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($term->name); ?></a></h2><a class="sdc-mm-category-all" href="<?php echo esc_url($url); ?>">Усі товари категорії <?php $icon('arrow'); ?></a></div>
      <?php if($kids):
       $kid_map=[];foreach($kids as $kid)$kid_map[$kid->slug]=$kid;
@@ -65,14 +65,22 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
      <?php $grouped=count($display_groups)>1; ?>
      <div class="sdc-mm-children<?php echo $grouped?' sdc-mm-grouped':''; ?>" data-mm-groups<?php if($grouped)echo ' data-mm-group-count="'.min(3,count($display_groups)).'"'; ?>>
      <?php foreach($display_groups as [$heading,$items]): ?>
-      <?php if($grouped): ?><section class="sdc-mm-link-section"><h3><?php echo esc_html($heading); ?></h3><?php endif; ?>
+      <?php if($grouped): ?><section class="sdc-mm-link-section">
+      <?php
+      $brick_art=['Для кладки'=>['brick-masonry.webp','cegla'],'Для облицювання'=>['brick-facing.webp','klinkerna-plytka'],'Для печей'=>['brick-fireplace.webp','materialy-dlia-pechei-ta-kaminiv']];
+      $photo=$slug==='cegla'?($brick_art[$heading]??null):null;
+      if($photo): ?>
+       <img class="sdc-mm-group-photo" src="<?php echo esc_url($assets.'assets/menu/'.$photo[0]); ?>" alt="" width="353" height="126" loading="lazy" decoding="async" data-mm-art>
+      <?php endif; ?>
+      <h3><?php if($photo)sdc_menu_material_icon($photo[1]); ?><?php echo esc_html($heading); ?></h3>
+      <?php endif; ?>
       <?php foreach($items as $child):$child_url=$menu_url($child);if(!$child_url)continue;?>
        <div class="sdc-mm-group"><a class="sdc-mm-child" data-mm-child="<?php echo esc_attr($child->slug); ?>" href="<?php echo esc_url($child_url); ?>"<?php if((int)$child->term_id===$current_id)echo ' aria-current="page"'; ?>><?php echo esc_html($child->name); ?></a><?php $render_nested($by_parent[(int)$child->term_id]??[]); ?></div>
       <?php endforeach; ?>
       <?php if($grouped): ?></section><?php endif; ?>
      <?php endforeach; ?>
      </div><?php endif; ?>
-     <?php sdc_render_menu_brands($menu_brands[$slug]??[],$url); ?>
+     <?php sdc_render_menu_brands($menu_brands[$slug]??[],$url,$slug); ?>
     </section>
    <?php endforeach;?>
    <div class="sdc-mm-assistance"><div class="sdc-mm-assistance-icon"><?php $icon('phone'); ?></div><div><strong>Потрібна допомога з вибором?</strong><span>Підбір матеріалів та консультація</span></div><a href="<?php echo esc_url($home_section('sp-delivery')); ?>">Зв’язатися з нами <?php $icon('arrow'); ?></a></div>

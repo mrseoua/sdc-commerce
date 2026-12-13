@@ -558,3 +558,37 @@
  .sp-mega-v7:is(:not([data-menu-preview]),[data-menu-preview="editorial"]) .sdc-mm-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .sp-mega-v7:is(:not([data-menu-preview]),[data-menu-preview="editorial"]) .sdc-mm-brand-link{font-size:18px;min-height:84px}
 }
+
+/* V22 — exact approved brick photo-card composition, isolated from other categories. */
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-panel-heading{padding:0 27px 14px 0;margin-bottom:18px;border:0}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-panel-heading:after{display:none}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-panel h2,.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-panel-heading h2{font-size:36px;letter-spacing:-.04em;font-weight:750}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-category-all{background:transparent;color:#b94b0b!important;padding:7px 0;border:0;font-weight:650;font-size:16px}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-category-all .sp-icon{color:#e95b0b}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-category-all:hover{text-decoration:underline;background:transparent}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-grouped{gap:16px;align-items:stretch}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section,.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section+.sdc-mm-link-section{background:#f8f7f5;border:1px solid #e5e3df;border-radius:7px;overflow:hidden;padding:0 17px 14px;box-shadow:0 1px 3px #00000005}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section:before{display:none}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-group-photo{display:block;width:calc(100% + 34px);max-width:none;height:116px;object-fit:cover;margin:0 -17px 12px;border-radius:0}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section h3{display:flex;align-items:center;gap:10px;color:#222;font-size:21px;font-weight:750;line-height:1.25;letter-spacing:-.025em;padding:0 0 11px;margin:0;border-bottom:1px solid #e2dfda}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section h3 .sdc-mm-symbol{width:27px;height:27px;flex:0 0 27px;color:#e95b0b}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section .sdc-mm-group{margin:0;padding:0;border:0;border-bottom:1px solid #e5e2dd}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section .sdc-mm-group:last-child{border-bottom:0}
+.sp-site-header .sdc-mm-flow .sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section .sdc-mm-child{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:18px;line-height:1.35;font-weight:500;letter-spacing:0;padding:11px 0;color:#262626}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-child:after{content:"›";font-size:21px;font-weight:400;color:#777;flex:none}
+.sp-site-header .sdc-mm-flow .sp-mega-v7 [data-mm-photo-panel] .sdc-mm-child:hover{color:#a8440c;text-decoration:none}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-child:hover:after{color:#a8440c}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brands{border:0;padding-top:0;margin-top:25px}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brands h3{font-size:26px;font-weight:750;margin-bottom:14px}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;border:0}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-link{min-height:85px;padding:9px 7px;border:1px solid #e8e8e8;border-radius:6px;display:flex;flex-direction:column;justify-content:center;gap:4px;background:#fff;font-size:17px;line-height:1.2;box-shadow:0 1px 3px #00000008}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-link:hover{border-color:#d88958;background:#fff8f2}
+.sp-mega-v7 .sdc-mm-brand-legacy{font-size:10px;line-height:1.2;font-weight:400;color:#777}
+.sp-mega-v7 .sdc-mm-stage:has([data-mm-photo-panel]:not([hidden])) .sdc-mm-assistance{background:#f8f5f1;border:0;border-radius:7px;color:#252525;padding:15px 16px}
+.sp-mega-v7 .sdc-mm-stage:has([data-mm-photo-panel]:not([hidden])) .sdc-mm-assistance-icon{background:#ffead8;color:#e95b0b;border-radius:9px;width:48px;height:48px}
+.sp-mega-v7 .sdc-mm-stage:has([data-mm-photo-panel]:not([hidden])) .sdc-mm-assistance strong{color:#222;font-size:18px}
+.sp-mega-v7 .sdc-mm-stage:has([data-mm-photo-panel]:not([hidden])) .sdc-mm-assistance span{color:#666}
+.sp-mega-v7 .sdc-mm-stage:has([data-mm-photo-panel]:not([hidden])) .sdc-mm-assistance>a{background:#e95b0b;color:#fff;border-radius:5px;padding:12px 15px;font-size:15px;font-weight:650}
+.sp-mega-v7 .sdc-mm-stage:has([data-mm-photo-panel]:not([hidden])) .sdc-mm-assistance>a:hover{background:#ba4604;text-decoration:none}
+@media(min-width:761px) and (max-width:1100px){.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-group-photo{height:104px}}
+@media(max-width:760px){.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-panel-heading h2{font-size:29px}.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-group-photo{height:130px}.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section h3{font-size:20px}}

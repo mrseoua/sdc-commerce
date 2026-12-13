@@ -1,0 +1,3 @@
+# Approved brick menu V22
+
+Three material illustration crops from owner-approved generated mockup, not product photography or official logos. Applied only to brick panel. Reference mockup's logo marks are not copied. Four verified legacy SDC category-brand navigation links are explicitly labeled until new products are imported; actual new catalog brands retain native filter links. Existing assigned authentic logo thumbnails still supported. No logo files claimed, no fabricated logos, no inventory changes. All 16 directions, existing header, contact details and homepage retained. Verify live and compare on desktop/mobile before expanding to other categories.

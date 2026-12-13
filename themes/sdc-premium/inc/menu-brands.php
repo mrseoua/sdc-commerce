@@ -44,18 +44,37 @@ function sdc_menu_brand_map(array $roots,array $by_parent): array {
     set_transient($key,$result,300);
     return $result;
 }
-function sdc_render_menu_brands(array $brands,string $category_url): void {
+function sdc_render_menu_brands(array $brands,string $category_url,string $root_slug=''): void {
+    // Owner-approved brick pilot: verified old SDC catalog links, explicitly labeled until migration.
+    if($root_slug==='cegla'){
+        $legacy=[
+            ['name'=>'Євротон','slug'=>'evroton','url'=>'https://sdc.ua/ua/klinkernyy-kirpich-evroton/','aliases'=>['євротон','тм євротон']],
+            ['name'=>'Керамейя','slug'=>'kerameya','url'=>'https://sdc.ua/ua/klinkernyy-kirpich-kerameyya/','aliases'=>['керамейя','тм керамейя']],
+            ['name'=>'Feldhaus','slug'=>'feldhaus','url'=>'https://sdc.ua/ua/klinkernyy-kirpich-feldhaus/','aliases'=>['feldhaus','feldhaus klinker']],
+            ['name'=>'Röben','slug'=>'roben','url'=>'https://sdc.ua/ua/klinkernyy-kirpich-roben/','aliases'=>['roben','röben']],
+        ];
+        $ordered=[];$used=[];
+        foreach($legacy as $item){
+            foreach($brands as $brand)if(in_array(mb_strtolower($brand['name'],'UTF-8'),$item['aliases'],true)){
+                $ordered[]=$brand;$used[$brand['id']]=true;continue 2;
+            }
+            $ordered[]=$item+['legacy'=>true,'id'=>0];
+        }
+        foreach($brands as $brand)if(!isset($used[$brand['id']]))$ordered[]=$brand;
+        $brands=array_slice($ordered,0,6);
+    }
     if(!$brands)return;
     ?>
     <section class="sdc-mm-brands" aria-label="<?php esc_attr_e('Виробники','sdc-premium'); ?>">
       <h3><?php esc_html_e('Виробники','sdc-premium'); ?></h3>
       <div class="sdc-mm-brand-grid">
       <?php foreach($brands as $brand):
-          $url=add_query_arg(['filter_brand'=>$brand['slug'],'query_type_brand'=>'or'],$category_url);
-          $logo=(int)get_term_meta($brand['id'],'thumbnail_id',true);
+          $is_legacy=!empty($brand['legacy']);
+          $url=$is_legacy?$brand['url']:add_query_arg(['filter_brand'=>$brand['slug'],'query_type_brand'=>'or'],$category_url);
+          $logo=$is_legacy?0:(int)get_term_meta($brand['id'],'thumbnail_id',true);
           $image=$logo?wp_get_attachment_image($logo,'medium',false,['class'=>'sdc-mm-brand-logo','loading'=>'lazy','decoding'=>'async','alt'=>$brand['name']]):'';
       ?>
-        <a class="sdc-mm-brand-link<?php echo $image?' has-logo':' is-text-brand'; ?>" data-mm-brand="<?php echo esc_attr($brand['slug']); ?>" href="<?php echo esc_url($url); ?>" aria-label="<?php echo esc_attr($brand['name']); ?>"><?php if($image):echo $image;else: ?><span class="sdc-mm-brand-name"><?php echo esc_html($brand['name']); ?></span><?php endif; ?></a>
+        <a class="sdc-mm-brand-link<?php echo $image?' has-logo':' is-text-brand'; ?>" data-mm-brand="<?php echo esc_attr($brand['slug']); ?>"<?php if($is_legacy)echo ' data-mm-legacy-brand'; ?> href="<?php echo esc_url($url); ?>" aria-label="<?php echo esc_attr($brand['name'].($is_legacy?' — на діючому сайті SDC':'')); ?>"><?php if($image):echo $image;else: ?><span class="sdc-mm-brand-name"><?php echo esc_html($brand['name']); ?></span><?php endif; ?><?php if($is_legacy): ?><small class="sdc-mm-brand-legacy">Діючий каталог ↗</small><?php endif; ?></a>
       <?php endforeach; ?>
       </div>
     </section>
