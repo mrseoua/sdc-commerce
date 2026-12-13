@@ -67,9 +67,13 @@ function sdc_pdp_quick_specs(): void {
     echo '</dl>';
     echo '<a class="sdc-pdp-detail-link" href="#tab-additional_information">'.esc_html__('Усі характеристики','sdc-premium').' <span aria-hidden="true">↓</span></a></section>';
 }
+function sdc_pdp_phone_button(bool $primary=false): void {
+    echo '<a class="'.($primary?'button alt sdc-pdp-primary':'sdc-pdp-call'). ' sdc-pdp-phone-cta" data-pdp-phone href="tel:+380675644002"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-7.9A2 2 0 0 1 5.6 3h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 2l-1.3 1.3a14 14 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 2-.6l3 .5a2 2 0 0 1 1 1.8z"/></svg><span class="sdc-pdp-phone-label"><strong>'.esc_html__('Зателефонувати','sdc-premium').'</strong><span data-pdp-phone-number>067 564 40 02</span></span></a>';
+}
 function sdc_pdp_quote_action(): void {
     $p=sdc_pdp_current();if(!$p||!sdc_pdp_quote($p))return;
-    echo '<div class="sdc-pdp-quote"><p class="sdc-pdp-stock-note">'.esc_html__('Наявність і вартість уточнюйте','sdc-premium').'</p><a class="button alt sdc-pdp-primary" data-pdp-phone href="tel:+380675644002">'.esc_html__('Дізнатися ціну','sdc-premium').'</a><a class="sdc-pdp-call" data-pdp-phone href="tel:+380675644002"><span aria-hidden="true">☎</span> <span data-pdp-phone-number>067 564 40 02</span></a>';
+    echo '<div class="sdc-pdp-quote"><p class="sdc-pdp-stock-note">'.esc_html__('Зателефонуйте, щоб уточнити ціну, наявність та оформити замовлення.','sdc-premium').'</p>';
+    sdc_pdp_phone_button(true);
     if(sdc_pdp_brick($p))echo '<a class="sdc-pdp-calc-jump" href="#sdc-pdp-calculator">'.esc_html__('Розрахувати кількість','sdc-premium').' <span aria-hidden="true">↓</span></a>';
     echo '</div>';
 }
@@ -136,6 +140,7 @@ add_action('wp',static function(){
         add_action('woocommerce_single_product_summary',static function(){echo '</div>';},25);
     }else{
         add_action('woocommerce_single_product_summary','sdc_pdp_quick_specs',16);
+        add_action('woocommerce_single_product_summary',static function(){sdc_pdp_phone_button();},31);
         add_action('woocommerce_single_product_summary','sdc_pdp_service_summary',35);
     }
     add_action('woocommerce_single_product_summary','sdc_pdp_calculator',32);
@@ -195,3 +200,8 @@ add_filter('woocommerce_product_tabs',static function($tabs){
 add_filter('woocommerce_product_description_heading',static fn($heading)=>function_exists('is_product')&&is_product()&&sdc_pdp_enabled(wc_get_product(get_queried_object_id()))?__('Опис товару','sdc-premium'):$heading);
 add_filter('woocommerce_product_additional_information_heading',static fn($heading)=>function_exists('is_product')&&is_product()&&sdc_pdp_enabled(wc_get_product(get_queried_object_id()))?__('Характеристики товару','sdc-premium'):$heading);
 add_filter('woocommerce_product_related_products_heading',static fn($heading)=>function_exists('is_product')&&is_product()&&sdc_pdp_enabled(wc_get_product(get_queried_object_id()))?__('Схожі товари','sdc-premium'):$heading);
+
+/* Keep native WooCommerce cart logic: only change the visible label for the enabled, purchasable simple product. */
+add_filter('woocommerce_product_single_add_to_cart_text',static function($text,$p){
+    return sdc_pdp_enabled($p)&&!sdc_pdp_quote($p)&&$p->is_type('simple')&&$p->is_purchasable()&&$p->is_in_stock()?__('Купити','sdc-premium'):$text;
+},20,2);
