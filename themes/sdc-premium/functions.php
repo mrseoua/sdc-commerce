@@ -49,8 +49,24 @@ add_action('woocommerce_after_shop_loop_item_title',static function(){
  if(is_front_page())return;
  global $product;
  if(!$product instanceof WC_Product)return;
- $sku=$product->get_sku();
+ $sku=sdc_is_quote_pilot($product)?$product->get_meta('_sdc_pilot_source_sku',true):$product->get_sku();
  if($sku!=='')echo '<div class="sdc-card-sku">'.esc_html(sprintf(__('Артикул: %s','sdc-premium'),$sku)).'</div>';
  $stock=wc_get_stock_html($product);
  if($stock!=='')echo '<div class="sdc-card-stock">'.wp_kses_post($stock).'</div>';
 },6);
+
+/* Pilot catalog: reference products on noindex staging only; never sell or claim stock. */
+function sdc_is_quote_pilot($product): bool {
+ return $product instanceof WC_Product && str_starts_with($product->get_sku(),'SDC-PILOT-BRICK-') && $product->get_meta('_sdc_pilot_source_url',true)!=='';
+}
+add_filter('woocommerce_is_purchasable',static fn($purchasable,$product)=>sdc_is_quote_pilot($product)?false:$purchasable,100,2);
+add_filter('woocommerce_get_stock_html',static fn($html,$product)=>sdc_is_quote_pilot($product)?'':$html,100,2);
+add_filter('woocommerce_get_price_html',static function($html,$product){
+ if(sdc_is_quote_pilot($product)&&$product->get_price()==='')return '<span class="sdc-quote-price">'.esc_html__('Ціну уточнюйте','sdc-premium').'</span>';
+ return $html;
+},100,2);
+add_filter('woocommerce_product_add_to_cart_text',static fn($text,$product)=>sdc_is_quote_pilot($product)?__('Дізнатися ціну','sdc-premium'):$text,100,2);
+add_action('woocommerce_single_product_summary',static function(){
+ global $product;if(!sdc_is_quote_pilot($product))return;
+ echo '<div class="sdc-quote-notice">'.esc_html__('Ціну та наявність уточнюйте у менеджера.','sdc-premium').' <a class="button alt" href="'.esc_url(home_url('/').'#sp-delivery').'">'.esc_html__('Контакти','sdc-premium').'</a></div>';
+},31);

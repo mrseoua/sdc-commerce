@@ -105,3 +105,12 @@
 @media(max-width:900px){.sdc-inner-store .sdc-product-section ul.products,.sdc-inner-store .sdc-child-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.sdc-inner-store .sdc-catalog-page .sdc-catalog-layout{display:flex;flex-direction:column;gap:12px}.sdc-inner-store .sdc-catalog-heading{padding-bottom:12px}.sdc-inner-store .sdc-filter-drawer>summary{font-size:16px;min-height:45px}.sdc-inner-store .sdc-filter-drawer.is-drawer-ready[open]>.sdc-filter-body{background:#fff}.sdc-inner-store .sdc-child-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sdc-inner-store .sdc-child-tile,.sdc-inner-store .sdc-child-tile:has(img){font-size:14px;padding:9px;min-height:54px}.sdc-inner-store .sdc-product-section ul.products li.product{padding:10px}.sdc-inner-store .sdc-product-section ul.products li.product .woocommerce-loop-product__title{font-size:14px}.sdc-inner-store .sdc-product-section ul.products li.product .price{font-size:18px}.sdc-inner-store.single-product .woocommerce div.product div.images,.sdc-inner-store.single-product .woocommerce div.product div.summary{float:none;width:100%}.sdc-inner-store .woocommerce div.product .woocommerce-tabs ul.tabs{display:flex;overflow:auto;white-space:nowrap}.sdc-inner-store .sdc-inner-page{padding-top:18px}.sdc-inner-store .woocommerce-MyAccount-navigation,.sdc-inner-store .woocommerce-MyAccount-content{width:100%;float:none}}
 @media(max-width:350px){.sdc-inner-store .sdc-product-section ul.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Source-aligned catalog mini-card: white surface, restrained links, quote-first products. */
+.sdc-inner-store .sdc-catalog-heading h1{font-size:32px;font-weight:500}
+.sdc-inner-store .sdc-product-section ul.products li.product .woocommerce-loop-product__title{color:#333;font-size:16px;line-height:1.45;min-height:3em}
+.sdc-inner-store .sdc-product-section ul.products li.product .sdc-quote-price{font-size:15px;color:#777;font-weight:400}
+.sdc-inner-store .sdc-product-section ul.products li.product a img{aspect-ratio:4/3;object-fit:contain}
+.sdc-inner-store .sdc-quote-notice{padding:16px 0;color:#666;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.sdc-inner-store .sdc-quote-notice .button{display:inline-block}
+@media(max-width:760px){.sdc-inner-store .sdc-catalog-heading h1{font-size:26px}}

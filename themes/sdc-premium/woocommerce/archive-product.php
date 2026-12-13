@@ -7,7 +7,7 @@ $term=is_product_category()?get_queried_object():null;
 $subcategory_art=['gazobeton'=>'gazobeton-v2.webp','klinkerna-brukivka'=>'','kompozytna-armatura'=>'kompozytna-armatura.webp','cement'=>'cement.webp','profnastyl'=>'profnastyl-ta-shtakhetnyk.webp','shtakhetnyk'=>'profnastyl-ta-shtakhetnyk.webp','mansardni-vikna'=>'mansardni-vikna-ta-skhody.webp','skhody-na-horyshche'=>'mansardni-vikna-ta-skhody.webp','hipsokarton'=>'hipsokarton-ta-lystovi-materialy.webp'];
 $items=$term instanceof WP_Term?($children[(int)$term->term_id]??[]):(is_shop()?array_values($roots):[]);
 ?>
-<main id="content" class="sdc-catalog-page" data-store-layout="classic-v1" data-sdc-category="<?php echo esc_attr($term instanceof WP_Term?$term->slug:'shop'); ?>">
+<main id="content" class="sdc-catalog-page" data-store-layout="classic-v2" data-sdc-category="<?php echo esc_attr($term instanceof WP_Term?$term->slug:'shop'); ?>">
  <div class="sp-wrap">
  <?php woocommerce_breadcrumb(); ?>
  <div class="sdc-catalog-heading"><h1><?php woocommerce_page_title(); ?></h1></div>

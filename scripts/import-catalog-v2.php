@@ -94,7 +94,14 @@ try{
     ];
     $seed_changes=[];
     if(!isset($data['categories'],$data['products'])||!is_array($data['categories'])||!array_is_list($data['categories'])||!is_array($data['products'])||!array_is_list($data['products'])||count($data['categories'])>($structure?160:100)||count($data['products'])>100)$fail('Expected lists; maximum 100 products and 100 categories (160 for approved structure manifest).');
-    $seen=[];$ids=[];$skus=[];$existing=[];$image_count=0;
+    $seen=[];$ids=[];$skus=[];$existing=[];$image_count=0;$pilot_terms=[];
+    $pilot_allow=[
+        'SDC-PILOT-BRICK-M100'=>['https://sdc.ua/ua/kirpich-ryadovoy-m100-polnotelyy-keramicheskiy/','рядовой М100'],
+        'SDC-PILOT-BRICK-M200'=>['https://sdc.ua/ua/ryadovoy-kirpich/4576/','рядовой М200'],
+        'SDC-PILOT-BRICK-KAGAMLIK'=>['https://sdc.ua/ua/kyrpych-riadovoi-m100-polnotelyi-keramycheskyi-250kh120kh65-kahamlyk/','kagamlik'],
+    ];
+    $pilot_labels=['pa_brand'=>'Бренд','pa_strength'=>'Марка міцності','pa_brick-body'=>'Повнотілість','pa_format'=>'Формат'];
+
     foreach($data['categories'] as $c){
         $keys($c,['slug','name','parent','description','seo']);
         if(!$slug_ok($c['slug']??null)||!$plain($c['name']??null)||isset($seen[$c['slug']]))$fail('Invalid or duplicate category.');
@@ -117,14 +124,21 @@ try{
         $seen[$c['slug']]=true;
     }
     foreach($data['products'] as $p){
-        $keys($p,['sku','mode','name','categories','description','short_description','attributes','images','seo','fixture']);
+        $keys($p,['sku','mode','name','categories','description','short_description','attributes','images','seo','fixture','pilot_source']);
         $sku=$p['sku']??null;$mode=$p['mode']??'create';
         if(!is_string($sku)||!preg_match('/^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/D',$sku)||isset($skus[strtolower($sku)])||!in_array($mode,['create','update','upsert'],true))$fail('Invalid or duplicate SKU/mode.');
         $skus[strtolower($sku)]=true;
+        $pilot=isset($p['pilot_source']);
+        if($pilot){
+            $keys($p['pilot_source'],['url','sku']);
+            if(!$structure||!isset($pilot_allow[$sku])||[$p['pilot_source']['url']??'', $p['pilot_source']['sku']??'']!==$pilot_allow[$sku]||($p['categories']??[])!==['riadova-tsehla']||$mode!=='upsert'||isset($p['fixture']))$fail('Unapproved staging pilot.');
+        }
+
         $id=wc_get_product_id_by_sku($sku);
         if($id){
             $obj=wc_get_product($id);
             if(!$obj||!$obj->is_type('simple')||get_post_status($id)==='trash'||$obj->get_sku()!==$sku)$fail('SKU conflicts with unsupported product: '.$sku);
+            if($pilot&&($obj->get_meta('_sdc_pilot_source_url',true)!==$p['pilot_source']['url']||$obj->get_price('edit')!==''))$fail('Refusing to overwrite non-pilot or priced product.');
             $existing[$sku]=(int)$id;
         }elseif($mode==='update')$fail('Update target not found: '.$sku);
         if((!$id||isset($p['name']))&&!$plain($p['name']??null))$fail('Missing or invalid product name.');
@@ -142,14 +156,20 @@ try{
                 if(!$plain($a['name']??null,120)||!isset($a['values'])||!is_array($a['values'])||!array_is_list($a['values'])||count($a['values'])<1||count($a['values'])>20)$fail('Invalid attribute.');
                 $ak=sanitize_title($a['name']);
                 if(isset($a['taxonomy'])){
-                    if(!is_string($a['taxonomy'])||!preg_match('/^pa_[a-z0-9-]{1,28}$/D',$a['taxonomy'])||!taxonomy_exists($a['taxonomy'])||!wc_attribute_taxonomy_id_by_name($a['taxonomy']))$fail('Global attribute must be provisioned first.');
+                    if(!is_string($a['taxonomy'])||!preg_match('/^pa_[a-z0-9-]{1,28}$/D',$a['taxonomy']))$fail('Invalid global attribute taxonomy.');
+                    if($pilot&&isset($pilot_labels[$a['taxonomy']])&&$a['name']===$pilot_labels[$a['taxonomy']]){
+                        $pilot_terms[$a['taxonomy']]??=[];
+                    }elseif(!taxonomy_exists($a['taxonomy'])||!wc_attribute_taxonomy_id_by_name($a['taxonomy']))$fail('Global attribute must be provisioned first.');
                     $ak=$a['taxonomy'];
                 }
                 if(!$ak||isset($attribute_keys[$ak]))$fail('Duplicate attribute.');
                 $attribute_keys[$ak]=true;
                 foreach($a['values'] as $v){
                     if(!$plain($v,240))$fail('Invalid attribute value.');
-                    if(isset($a['taxonomy'])&&!get_term_by('name',$v,$a['taxonomy']))$fail('Global attribute value must be provisioned first.');
+                    if(isset($a['taxonomy'])){
+                        if($pilot&&isset($pilot_terms[$a['taxonomy']]))$pilot_terms[$a['taxonomy']][$v]=true;
+                        elseif(!get_term_by('name',$v,$a['taxonomy']))$fail('Global attribute value must be provisioned first.');
+                    }
                 }
             }
         }
@@ -165,6 +185,24 @@ try{
                 if(isset($im['fixture'])){if(!$fixture||$im['fixture']!=='media-transfer-check.webp')$fail('Invalid fixture image.');}
                 elseif(!$remote_ok($im['url']))$fail('Image URL not in HTTPS SDC allowlist.');
             }
+        }
+    }
+    // Provision only the four explicitly allowed pilot attribute taxonomies, after preflight.
+    foreach($pilot_terms as $tax=>$values){
+        $slug=substr($tax,3);
+        $attribute_id=wc_attribute_taxonomy_id_by_name($tax);
+        if(!$attribute_id){
+            $attribute_id=wc_create_attribute(['name'=>$pilot_labels[$tax],'slug'=>$slug,'type'=>'select','order_by'=>'name','has_archives'=>false]);
+            if(is_wp_error($attribute_id)||!$attribute_id)$fail('Pilot attribute creation failed.');
+        }
+        // New WC attributes are normally registered on the next request. Register locally for this CLI run.
+        if(!taxonomy_exists($tax)){
+            $registered=register_taxonomy($tax,['product'],['hierarchical'=>true,'public'=>false,'show_ui'=>false,'query_var'=>true,'rewrite'=>false]);
+            if(is_wp_error($registered))$fail('Pilot taxonomy registration failed.');
+        }
+        foreach(array_keys($values) as $v)if(!get_term_by('name',$v,$tax)){
+            $term=wp_insert_term($v,$tax);
+            if(is_wp_error($term))$fail('Pilot attribute term creation failed.');
         }
     }
     $counts=['created'=>0,'updated'=>0,'skipped'=>0,'images_linked'=>0,'categories'=>0];
@@ -197,9 +235,14 @@ try{
         $sku=$p['sku'];$mode=$p['mode']??'create';$id=$existing[$sku]??0;
         if($id&&$mode==='create'){$counts['skipped']++;continue;}
         $obj=$id?wc_get_product($id):new WC_Product_Simple();
-        $status=$id?$obj->get_status():'draft';
+        $pilot=isset($p['pilot_source']);
+        $status=$id?$obj->get_status():($pilot?'publish':'draft');
         $old_price=$obj->get_regular_price('edit');$old_stock=$obj->get_stock_quantity('edit');$old_sale=$obj->get_sale_price('edit');
         if(!$id){$obj->set_sku($sku);$obj->set_status('draft');}
+        if($pilot){
+            $obj->update_meta_data('_sdc_pilot_source_url',$p['pilot_source']['url']);
+            $obj->update_meta_data('_sdc_pilot_source_sku',$p['pilot_source']['sku']);
+        }
         if(isset($p['name']))$obj->set_name($p['name']);
         if(isset($p['categories']))$obj->set_category_ids(array_values(array_unique(array_map(static fn($s)=>$ids[$s],$p['categories']))));
         if(isset($p['description']))$obj->set_description(wp_kses_post($p['description']));
@@ -224,6 +267,7 @@ try{
             foreach($p['images'] as $im)$media[]=$import_image($im,$sku,($p['fixture']??false)===true);
             $media=array_values(array_unique($media));$obj->set_image_id($media[0]);$obj->set_gallery_image_ids(array_slice($media,1));
         }
+        if($pilot&&!$id)$obj->set_status('publish');
         $saved=$obj->save();if(!$saved)$fail('Product save failed.');
         if(isset($p['seo']))$set_seo('post',$saved,$p['seo']);
         $check=wc_get_product($saved);

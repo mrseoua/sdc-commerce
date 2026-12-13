@@ -615,6 +615,151 @@
       "parent": "lakofarbovi-materialy"
     }
   ],
-  "products": [],
+  "products": [
+    {
+      "sku": "SDC-PILOT-BRICK-M100",
+      "mode": "upsert",
+      "name": "Цегла рядова М100 повнотіла керамічна",
+      "categories": [
+        "riadova-tsehla"
+      ],
+      "attributes": [
+        {
+          "name": "Бренд",
+          "taxonomy": "pa_brand",
+          "values": [
+            "Кировоград №1"
+          ]
+        },
+        {
+          "name": "Марка міцності",
+          "taxonomy": "pa_strength",
+          "values": [
+            "М100"
+          ]
+        },
+        {
+          "name": "Повнотілість",
+          "taxonomy": "pa_brick-body",
+          "values": [
+            "Повнотіла"
+          ]
+        },
+        {
+          "name": "Формат",
+          "taxonomy": "pa_format",
+          "values": [
+            "250х120х65"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "url": "https://sdc.ua/content/images/25/700x700l80mc0/kirpich-ryadovoy-m100-polnotelyy-keramicheskiy-84645870187743.webp",
+          "alt": "Цегла рядова М100 повнотіла керамічна"
+        }
+      ],
+      "pilot_source": {
+        "url": "https://sdc.ua/ua/kirpich-ryadovoy-m100-polnotelyy-keramicheskiy/",
+        "sku": "рядовой М100"
+      }
+    },
+    {
+      "sku": "SDC-PILOT-BRICK-M200",
+      "mode": "upsert",
+      "name": "Цегла рядова М200 повнотіла керамічна",
+      "categories": [
+        "riadova-tsehla"
+      ],
+      "attributes": [
+        {
+          "name": "Бренд",
+          "taxonomy": "pa_brand",
+          "values": [
+            "Кировоград №1"
+          ]
+        },
+        {
+          "name": "Марка міцності",
+          "taxonomy": "pa_strength",
+          "values": [
+            "М200"
+          ]
+        },
+        {
+          "name": "Повнотілість",
+          "taxonomy": "pa_brick-body",
+          "values": [
+            "Повнотіла"
+          ]
+        },
+        {
+          "name": "Формат",
+          "taxonomy": "pa_format",
+          "values": [
+            "250х120х65"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "url": "https://sdc.ua/content/images/27/700x700l80mc0/16317417618656.webp",
+          "alt": "Цегла рядова М200 повнотіла керамічна"
+        }
+      ],
+      "pilot_source": {
+        "url": "https://sdc.ua/ua/ryadovoy-kirpich/4576/",
+        "sku": "рядовой М200"
+      }
+    },
+    {
+      "sku": "SDC-PILOT-BRICK-KAGAMLIK",
+      "mode": "upsert",
+      "name": "Цегла рядова М100 повнотіла керамічна 250х120х65 Кагамлик",
+      "categories": [
+        "riadova-tsehla"
+      ],
+      "attributes": [
+        {
+          "name": "Бренд",
+          "taxonomy": "pa_brand",
+          "values": [
+            "Кагамлик"
+          ]
+        },
+        {
+          "name": "Марка міцності",
+          "taxonomy": "pa_strength",
+          "values": [
+            "М100"
+          ]
+        },
+        {
+          "name": "Повнотілість",
+          "taxonomy": "pa_brick-body",
+          "values": [
+            "Повнотіла"
+          ]
+        },
+        {
+          "name": "Формат",
+          "taxonomy": "pa_format",
+          "values": [
+            "250х120х65"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "url": "https://sdc.ua/content/images/39/500x500l80mc0/kyrpych-riadovoi-m100-polnotelyi-keramycheskyi-250kh120kh65-kahamlyk-36165127443493.webp",
+          "alt": "Цегла рядова М100 повнотіла керамічна 250х120х65 Кагамлик"
+        }
+      ],
+      "pilot_source": {
+        "url": "https://sdc.ua/ua/kyrpych-riadovoi-m100-polnotelyi-keramycheskyi-250kh120kh65-kahamlyk/",
+        "sku": "kagamlik"
+      }
+    }
+  ],
   "structure_version": "sdc-unified-v1"
 }
