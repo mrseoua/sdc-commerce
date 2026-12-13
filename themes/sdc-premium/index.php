@@ -9,7 +9,7 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <?php require get_template_directory().'/inc/store-header.php'; ?>
-<main id="content" class="sdc-shell sdc-main">
+<main id="content" class="sdc-shell sdc-main sdc-inner-page" data-store-layout="classic-v1">
 <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
 <article <?php post_class(); ?>>
 <h1><?php the_title(); ?></h1>
