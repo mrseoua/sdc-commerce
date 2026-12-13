@@ -95,3 +95,93 @@ body.sdc-pdp-v32 #content .woocommerce-tabs{margin-top:0}
  body.sdc-pdp-v32 #content .sdc-pdp-facts{padding:0}
  body.sdc-pdp-v32 #content .woocommerce-tabs{margin-top:24px}
 }
+
+
+/* V33: approved desktop composition, isolated to the M100 quote pilot. */
+body.sdc-pdp-v33{background:#f7f8fa;color:#152131}
+body.sdc-pdp-v33 #content.sdc-single-store{width:min(100%,1600px);padding-inline:clamp(18px,2.7vw,42px);padding-top:20px}
+body.sdc-pdp-v33 #content.sdc-single-store div.product{
+ display:grid;grid-template-columns:minmax(0,36fr) minmax(0,32fr) minmax(0,30fr);
+ grid-template-rows:auto auto auto;gap:22px;align-items:start;color:#152131
+}
+body.sdc-pdp-v33 #content.sdc-single-store div.product>div.summary{display:contents!important}
+body.sdc-pdp-v33 #content.sdc-single-store div.product>div.images{
+ grid-column:1;grid-row:1;padding:0;position:relative;overflow:hidden;border:1px solid #e0e3e9;border-radius:10px;background:#fff
+}
+body.sdc-pdp-v33 #content.sdc-single-store .woocommerce-product-gallery__image img{
+ aspect-ratio:3/2;max-height:none;width:100%;object-fit:contain;background:#fff
+}
+body.sdc-pdp-v33 #content .woocommerce-product-gallery .flex-control-thumbs{margin:12px;padding:0}
+body.sdc-pdp-v33 #content .sdc-pdp-facts{grid-column:2;grid-row:1;padding:0;min-width:0}
+body.sdc-pdp-v33 #content .sdc-pdp-heading .product_title{font-size:clamp(24px,2.3vw,34px);line-height:1.12;font-weight:750;color:#142131;letter-spacing:-.035em}
+body.sdc-pdp-v33 #content .sdc-pdp-code{margin:9px 0 16px;color:#647084;font-size:13px}
+body.sdc-pdp-v33 #content .sdc-pdp-facts .woocommerce-product-details__short-description{font-size:15px;line-height:1.55;color:#34445a;margin-bottom:16px}
+body.sdc-pdp-v33 #content .sdc-pdp-facts .sdc-pdp-specs{position:relative;background:#fff;border:1px solid #dfe3ea;border-radius:9px;padding:15px;margin:0}
+body.sdc-pdp-v33 #content .sdc-pdp-specs h2{font-size:15px;color:#172436}
+body.sdc-pdp-v33 #content .sdc-pdp-facts .sdc-pdp-specs dl>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:7px 0;border-color:#e9ebef}
+body.sdc-pdp-v33 #content .sdc-pdp-specs dt{color:#526174}
+body.sdc-pdp-v33 #content .sdc-pdp-specs dd{color:#152131}
+body.sdc-pdp-v33 #content .sdc-pdp-brand{display:flex;align-items:center;justify-content:flex-end;padding-top:8px}
+body.sdc-pdp-v33 #content .sdc-pdp-brand img{width:auto;height:48px;max-width:112px;object-fit:contain}
+body.sdc-pdp-v33 #content .sdc-pdp-detail-link{color:#c34b03;text-decoration:none;font-weight:600;margin-top:8px}
+body.sdc-pdp-v33 #content .sdc-pdp-buy{grid-column:3;grid-row:1 / span 2;background:#fff;border:1px solid #dfe3e9;border-radius:11px;padding:20px}
+body.sdc-pdp-v33 #content .sdc-pdp-buy>.price{font-size:clamp(24px,2.1vw,32px);color:#c74d04;font-weight:750;margin:0 0 12px}
+body.sdc-pdp-v33 #content .sdc-pdp-buy .sdc-quote-price{color:#c74d04}
+body.sdc-pdp-v33 #content .sdc-pdp-buy .sdc-pdp-stock-note{color:#526174;font-size:14px;line-height:1.5;margin:0 0 6px}
+body.sdc-pdp-v33 #content .sdc-pdp-buy .sdc-pdp-primary{background:#e85b08!important;min-height:54px;border-radius:7px;font-size:17px}
+body.sdc-pdp-v33 #content .sdc-pdp-call{border:1px solid #e85b08;border-radius:7px;color:#b84400;min-height:46px}
+body.sdc-pdp-v33 #content .sdc-pdp-calc-jump{display:none}
+body.sdc-pdp-v33 #content .sdc-pdp-buy .sdc-pdp-service{background:#fcf6f0;border:0;border-radius:9px;padding:15px;margin-top:18px}
+body.sdc-pdp-v33 #content .sdc-pdp-service-row{display:flex;align-items:flex-start;gap:12px;margin:0 0 15px}
+body.sdc-pdp-v33 #content .sdc-pdp-service-row svg{width:30px;height:30px;flex:0 0 30px;color:#e85b08}
+body.sdc-pdp-v33 #content .sdc-pdp-service-row h2{font-size:15px;font-weight:700;color:#172436;margin:0 0 3px}
+body.sdc-pdp-v33 #content .sdc-pdp-service-row p{color:#526174;font-size:13px;line-height:1.4}
+body.sdc-pdp-v33 #content .sdc-pdp-calc{grid-column:1/3;grid-row:2;display:grid;grid-template-columns:minmax(150px,.65fr) minmax(0,2fr);align-items:center;background:#fff;border:1px solid #dfe3e9;border-radius:10px;padding:18px;gap:18px;margin:0}
+body.sdc-pdp-v33 #content .sdc-pdp-calc summary{padding:0;color:#172436;font-size:19px;line-height:1.25;font-weight:700;align-self:start}
+body.sdc-pdp-v33 #content .sdc-pdp-calc summary span{display:none}
+body.sdc-pdp-v33 #content .sdc-pdp-calc-body{padding:0;min-width:0}
+body.sdc-pdp-v33 #content .sdc-pdp-calc-body>p:first-child{font-size:12px;color:#647084;margin:0 0 8px}
+body.sdc-pdp-v33 #content .sdc-pdp-calc-fields{margin:0 0 10px;gap:9px}
+body.sdc-pdp-v33 #content .sdc-pdp-calc-fields input{border-color:#cbd3de;border-radius:6px;font-size:15px}
+body.sdc-pdp-v33 #content .sdc-pdp-calc-body .sdc-pdp-calc-result{background:#fcf6f0;color:#c34b03;font-size:16px;padding:10px 12px;min-height:40px}
+body.sdc-pdp-v33 #content .summary>.product_meta{display:none}
+body.sdc-pdp-v33 #content .woocommerce-tabs{grid-column:1/3;grid-row:3;background:#fff;border:1px solid #dfe3e9;border-radius:10px;padding:0;overflow:hidden}
+body.sdc-pdp-v33 #content .woocommerce-tabs ul.tabs{display:flex;gap:0;flex-wrap:wrap;border-bottom:1px solid #dfe3e9;margin:0;padding:0}
+body.sdc-pdp-v33 #content .woocommerce-tabs ul.tabs li{margin:0;padding:0;flex:1;text-align:center}
+body.sdc-pdp-v33 #content .woocommerce-tabs ul.tabs li a{display:block;padding:14px 9px;color:#172436;font-weight:600}
+body.sdc-pdp-v33 #content .woocommerce-tabs ul.tabs li.active{background:#e85b08;border:0;border-radius:8px 8px 0 0}
+body.sdc-pdp-v33 #content .woocommerce-tabs ul.tabs li.active a{color:#fff}
+body.sdc-pdp-v33 #content .woocommerce-tabs .panel{padding:20px;margin:0!important;color:#34445a;font-size:15px}
+body.sdc-pdp-v33 #content .woocommerce-tabs .panel h2{color:#172436;font-size:20px;font-weight:700}
+body.sdc-pdp-v33 #content .related{grid-column:3;grid-row:3;background:#fff;border:1px solid #dfe3e9;border-radius:10px;padding:18px;min-width:0}
+body.sdc-pdp-v33 #content .related>h2{font-size:20px;font-weight:700;color:#172436;margin:0 0 16px}
+body.sdc-pdp-v33 #content .related ul.products{display:grid!important;grid-template-columns:1fr!important;gap:12px;margin:0}
+body.sdc-pdp-v33 #content .related ul.products:before,body.sdc-pdp-v33 #content .related ul.products:after{display:none}
+body.sdc-pdp-v33 #content .related ul.products li.product{display:block!important;width:100%!important;float:none!important;margin:0!important;padding:12px 0;border-bottom:1px solid #e9ebef}
+body.sdc-pdp-v33 #content .related ul.products li.product a img{width:95px;float:left;margin:0 12px 8px 0;object-fit:contain;aspect-ratio:4/3}
+body.sdc-pdp-v33 #content .related ul.products li.product .woocommerce-loop-product__title{font-size:15px;line-height:1.4;font-weight:600;color:#172436}
+body.sdc-pdp-v33 #content .related ul.products li.product .button{font-size:12px}
+@media(min-width:1151px){body.sdc-pdp-v33 #content .sdc-pdp-calc-body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;align-items:end}body.sdc-pdp-v33 #content .sdc-pdp-calc-body>p:first-child{grid-column:1/-1;margin:0}body.sdc-pdp-v33 #content .sdc-pdp-calc-fields{margin:0}body.sdc-pdp-v33 #content .sdc-pdp-calc-body .sdc-pdp-calc-result{align-self:stretch;display:flex;align-items:center}}
+@media(max-width:1150px) and (min-width:761px){
+ body.sdc-pdp-v33 #content.sdc-single-store div.product{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+ body.sdc-pdp-v33 #content .sdc-pdp-facts{grid-column:2;grid-row:1}
+ body.sdc-pdp-v33 #content .sdc-pdp-buy{grid-column:2;grid-row:2}
+ body.sdc-pdp-v33 #content .sdc-pdp-calc{grid-column:1;grid-row:2;display:block}
+ body.sdc-pdp-v33 #content .sdc-pdp-calc summary{margin-bottom:12px}
+ body.sdc-pdp-v33 #content .woocommerce-tabs{grid-column:1/-1;grid-row:3}
+ body.sdc-pdp-v33 #content .related{grid-column:1/-1;grid-row:4}
+}
+@media(max-width:760px){
+ body.sdc-pdp-v33 #content.sdc-single-store div.product{display:flex;flex-direction:column;gap:16px}
+ body.sdc-pdp-v33 #content.sdc-single-store div.product>div.images{order:1;width:100%;margin:0!important;padding:0}
+ body.sdc-pdp-v33 #content .sdc-pdp-facts{display:contents}
+ body.sdc-pdp-v33 #content .sdc-pdp-heading{order:0;width:100%}
+ body.sdc-pdp-v33 #content .sdc-pdp-buy{order:2;width:100%}
+ body.sdc-pdp-v33 #content .sdc-pdp-facts>.woocommerce-product-details__short-description{order:3;margin:0}
+ body.sdc-pdp-v33 #content .sdc-pdp-specs{order:4;width:100%}
+ body.sdc-pdp-v33 #content .sdc-pdp-calc{order:5;width:100%;display:block}
+ body.sdc-pdp-v33 #content .sdc-pdp-calc summary{margin-bottom:12px}
+ body.sdc-pdp-v33 #content .woocommerce-tabs{order:6;width:100%}
+ body.sdc-pdp-v33 #content .related{order:7;width:100%}
+ body.sdc-pdp-v33 #content .woocommerce-tabs ul.tabs{white-space:normal}
+}
