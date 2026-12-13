@@ -624,3 +624,17 @@
 .sp-mega-v7 [data-mm-photo-panel]:not([data-mm-brick-panel]) .sdc-mm-link-section h3{font-size:20px}
 .sp-mega-v7 [data-mm-photo-panel]:not([data-mm-brick-panel]) .sdc-mm-link-section .sdc-mm-group:has(.sdc-mm-sub-list){padding-bottom:5px}
 .sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-grid:has(>a:only-child){grid-template-columns:minmax(150px,200px)}
+
+/* V25 — full group artwork and crisp manufacturer gallery. All panels share the approved brick language. */
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section,.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section+.sdc-mm-link-section{padding-top:0}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-group-photo{height:116px;aspect-ratio:auto;object-fit:cover;object-position:center;background:#f1efec}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section h3{font-size:21px;line-height:1.25;min-height:39px}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section h3 .sdc-mm-symbol{flex-shrink:0}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-link{min-height:105px;background:#fff;padding:8px 5px 7px;border:1px solid #dedbd7;box-shadow:0 1px 4px #0000000b}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-logo{height:72px;max-height:72px;max-width:160px;width:100%;object-fit:contain}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-nameplate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:68px;width:100%;font-size:17px;font-weight:750;line-height:1.13;color:#242424;overflow-wrap:anywhere;letter-spacing:-.025em}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-nameplate svg{color:var(--sdc-brand-accent);flex:none}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-legacy{font-size:11px;font-weight:500;color:#555;line-height:1.3}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-link:focus-visible,.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-child:focus-visible{outline:2px solid #b84c0c;outline-offset:2px}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-link:hover{background:#fffaf6;border-color:#d88148}
+@media(max-width:760px){.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-group-photo{height:132px}.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section h3{font-size:20px}.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-logo{height:66px;max-height:66px}.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-link{min-height:95px}}

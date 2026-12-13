@@ -11,7 +11,9 @@ return json_decode(<<<'SDC_BRANDS'
       "aliases": [
         "євротон",
         "тм євротон"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     },
     {
       "name": "Керамейя",
@@ -20,7 +22,9 @@ return json_decode(<<<'SDC_BRANDS'
       "aliases": [
         "керамейя",
         "тм керамейя"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     },
     {
       "name": "Feldhaus",
@@ -29,7 +33,9 @@ return json_decode(<<<'SDC_BRANDS'
       "aliases": [
         "feldhaus",
         "feldhaus klinker"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     },
     {
       "name": "Röben",
@@ -38,7 +44,9 @@ return json_decode(<<<'SDC_BRANDS'
       "aliases": [
         "röben",
         "roben"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     }
   ],
   "budivelni-bloky": [
@@ -49,7 +57,9 @@ return json_decode(<<<'SDC_BRANDS'
       "aliases": [
         "udk",
         "юдк"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "observed"
     },
     {
       "name": "Porotherm",
@@ -57,7 +67,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/keramicheskie-bloki-porotherm/",
       "aliases": [
         "porotherm"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     },
     {
       "name": "КЕРАТЕРМ",
@@ -66,7 +78,9 @@ return json_decode(<<<'SDC_BRANDS'
       "aliases": [
         "кератерм",
         "кератерм®"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     }
   ],
   "trotuarna-plytka": [
@@ -76,7 +90,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/betonnaya-plitka-zolotoy-mandarin/",
       "aliases": [
         "золотий мандарин"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "observed"
     },
     {
       "name": "Brukland",
@@ -84,7 +100,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/betonnaya-bruschatka-bruklend/",
       "aliases": [
         "brukland"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "observed"
     },
     {
       "name": "Авеню",
@@ -93,7 +111,9 @@ return json_decode(<<<'SDC_BRANDS'
       "aliases": [
         "авеню",
         "avenue"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     },
     {
       "name": "Feldhaus",
@@ -102,7 +122,9 @@ return json_decode(<<<'SDC_BRANDS'
       "aliases": [
         "feldhaus",
         "feldhaus klinker"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     },
     {
       "name": "Wienerberger",
@@ -110,7 +132,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/klinkernaya-bruschatka-wienerberger/",
       "aliases": [
         "wienerberger"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     },
     {
       "name": "Vandersanden",
@@ -118,17 +142,21 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/klinkernaya-bruschatka-vandersanden/",
       "aliases": [
         "vandersanden"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     }
   ],
   "pokrivlia": [
     {
       "name": "Ruukki",
       "slug": "ruukki",
-      "url": "https://sdc.ua/metallocherepitsa-ruukki/",
+      "url": "https://sdc.ua/ua/metallocherepitsa-ruukki/",
       "aliases": [
         "ruukki"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     },
     {
       "name": "Jacobi",
@@ -136,7 +164,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/keramicheskaya-cherepitsa-jacobi/",
       "aliases": [
         "jacobi"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     },
     {
       "name": "Nelskamp",
@@ -144,7 +174,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/keramicheskaya-cherepitsa-nelskamp/",
       "aliases": [
         "nelskamp"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "observed"
     },
     {
       "name": "Röben",
@@ -153,7 +185,9 @@ return json_decode(<<<'SDC_BRANDS'
       "aliases": [
         "röben",
         "roben"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     },
     {
       "name": "IKO",
@@ -161,7 +195,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/bitumnaya-cherepitsa-iko/",
       "aliases": [
         "iko"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     },
     {
       "name": "Tegola",
@@ -169,7 +205,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/bitumnaya-cherepitsa-tegola/",
       "aliases": [
         "tegola"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     }
   ],
   "klinkerna-plytka": [
@@ -179,7 +217,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/klinkernaya-plitka-avs-klinkergruppe/",
       "aliases": [
         "abc-klinkergruppe"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     },
     {
       "name": "Feldhaus",
@@ -188,7 +228,9 @@ return json_decode(<<<'SDC_BRANDS'
       "aliases": [
         "feldhaus",
         "feldhaus klinker"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     },
     {
       "name": "Gresmanc",
@@ -196,7 +238,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/klinkernaya-plitka-gresmanc/",
       "aliases": [
         "gresmanc"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     },
     {
       "name": "King Klinker",
@@ -204,7 +248,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/klinkernaya-plitka-king-klinker/",
       "aliases": [
         "king klinker"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "observed"
     },
     {
       "name": "Röben",
@@ -213,7 +259,9 @@ return json_decode(<<<'SDC_BRANDS'
       "aliases": [
         "röben",
         "roben"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "observed"
     }
   ],
   "budivelni-sumishi": [
@@ -223,7 +271,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/baumit/",
       "aliases": [
         "baumit"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     },
     {
       "name": "Vanmix",
@@ -231,7 +281,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.kr.ua/vanmix/",
       "aliases": [
         "vanmix"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "observed"
     },
     {
       "name": "Anserglob",
@@ -239,7 +291,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/dekorativnaya-mozaichnaya-shtukaturka-anserglob/",
       "aliases": [
         "anserglob"
-      ]
+      ],
+      "link_type": "product",
+      "source_status": "observed"
     }
   ],
   "cement-ta-sypuchi": [
@@ -250,7 +304,9 @@ return json_decode(<<<'SDC_BRANDS'
       "aliases": [
         "heidelbergcement",
         "heidelberg"
-      ]
+      ],
+      "link_type": "category",
+      "source_status": "observed"
     }
   ],
   "uteplennia": [
@@ -260,7 +316,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.kr.ua/pinoplast-dlia-uteplennia/",
       "aliases": [
         "hirsch"
-      ]
+      ],
+      "link_type": "category",
+      "source_status": "observed"
     }
   ],
   "vodostichni-systemy": [
@@ -270,7 +328,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/vodostochnye-sistemy-galeco/",
       "aliases": [
         "galeco"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "observed"
     },
     {
       "name": "Ruukki",
@@ -278,7 +338,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/vodostochnye-sistemy-ruukki/",
       "aliases": [
         "ruukki"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "observed"
     }
   ],
   "mansardni-vikna-ta-skhody": [
@@ -288,7 +350,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/mansardnye-okna-fakro/",
       "aliases": [
         "fakro"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     },
     {
       "name": "Roto",
@@ -296,7 +360,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/mansardnye-okna-roto/",
       "aliases": [
         "roto"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     },
     {
       "name": "VELUX",
@@ -304,7 +370,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/mansardnye-okna-velux/",
       "aliases": [
         "velux"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     },
     {
       "name": "Oman",
@@ -312,7 +380,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/cherdachnye-lestnitsy-oman/",
       "aliases": [
         "oman"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     }
   ],
   "fasadni-paneli": [
@@ -322,7 +392,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.ua/ua/fasadnye-paneli-kmew/",
       "aliases": [
         "kmew"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "observed"
     }
   ],
   "hipsokarton-ta-lystovi-materialy": [
@@ -332,7 +404,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.kr.ua/stinovyi-hipsokarton-knauf/",
       "aliases": [
         "knauf"
-      ]
+      ],
+      "link_type": "brand",
+      "source_status": "observed"
     }
   ],
   "materialy-dlia-pechei-ta-kaminiv": [
@@ -342,7 +416,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.kr.ua/pich/",
       "aliases": [
         "skamol"
-      ]
+      ],
+      "link_type": "category",
+      "source_status": "observed"
     },
     {
       "name": "Жарок",
@@ -350,7 +426,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.kr.ua/pich/",
       "aliases": [
         "жарок"
-      ]
+      ],
+      "link_type": "category",
+      "source_status": "observed"
     }
   ],
   "lakofarbovi-materialy": [
@@ -360,7 +438,9 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.kr.ua/lakofarbova-produktsiia/",
       "aliases": [
         "belife"
-      ]
+      ],
+      "link_type": "category",
+      "source_status": "observed"
     },
     {
       "name": "Hobby Lack",
@@ -368,7 +448,31 @@ return json_decode(<<<'SDC_BRANDS'
       "url": "https://sdc.kr.ua/lakofarbova-produktsiia/",
       "aliases": [
         "hobby lack"
-      ]
+      ],
+      "link_type": "category",
+      "source_status": "observed"
+    }
+  ],
+  "armatura": [
+    {
+      "name": "Arvit",
+      "slug": "arvit",
+      "url": "https://sdc.kr.ua/kompozytna-armatura-arvit/",
+      "aliases": [
+        "arvit"
+      ],
+      "link_type": "brand",
+      "source_status": "observed"
+    },
+    {
+      "name": "Hard",
+      "slug": "hard",
+      "url": "https://sdc.kr.ua/kompozytna-armatura-hard/",
+      "aliases": [
+        "hard"
+      ],
+      "link_type": "brand",
+      "source_status": "listed"
     }
   ]
 }

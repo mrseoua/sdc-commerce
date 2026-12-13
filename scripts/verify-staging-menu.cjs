@@ -21,8 +21,8 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   while(true){
    const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000});
    if(response?.status()===429)throw Error('Staging host returned HTTP 429; live verification blocked, not a UI test failure.');
-   if(response?.ok()&&await page.locator('#sp-mega[data-menu-version="24"].is-enhanced').count())break;
-   if(Date.now()>=deadline)throw Error('V24 not yet observed on live staging');
+   if(response?.ok()&&await page.locator('#sp-mega[data-menu-version="25"].is-enhanced').count())break;
+   if(Date.now()>=deadline)throw Error('V25 not yet observed on live staging');
    await delay(60000);
   }
   assert.equal(await page.locator('[data-home-grid] [data-home-category]').count(),16,'homepage photo grid preserved');
@@ -30,7 +30,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  const content=page.locator(fixture?'[data-fixture-content]':'.sp-hero').first();
  const originalTop=await content.evaluate(e=>e.getBoundingClientRect().top+scrollY);
  await page.locator('#sp-catalog-trigger').click();
- const menu=page.locator('#sp-mega[data-menu-version="24"].is-enhanced');
+ const menu=page.locator('#sp-mega[data-menu-version="25"].is-enhanced');
  await menu.waitFor({state:'visible'});
  await page.waitForTimeout(300);
  const geometry=await menu.evaluate(e=>{const r=e.getBoundingClientRect(),c=document.querySelector('[data-fixture-content], .sp-hero').getBoundingClientRect(),wrapper=document.getElementById('sp-catalog');return {x:r.x,right:r.right,width:r.width,bottom:r.bottom,contentTop:c.top+scrollY,contentViewportTop:c.top,position:getComputedStyle(wrapper).position,viewport:document.documentElement.clientWidth,backdrop:getComputedStyle(wrapper.closest('.sp-site-header'),'::after').backgroundColor};});
@@ -49,7 +49,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  assert.equal(await symbols.first().getAttribute('aria-hidden'),'true');
  assert.equal(await symbols.first().evaluate(e=>getComputedStyle(e).width),'21px');
  assert.equal(await menu.locator('.sdc-mm-row.is-active').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 241, 231)');
- assert.equal(await menu.locator('[data-mm-art]').count(),18,'three brick photos and 15 category illustrations');
+ assert.equal(await menu.locator('[data-mm-art]').count(),35,'35 group illustrations');
  assert.equal(await menu.locator('.sdc-mm-rail [data-mm-art]').count(),0,'approved left rail unchanged');
  assert.equal(await menu.locator('[data-mm-photo-panel]').count(),16);
  const typography=await menu.evaluate(e=>{
@@ -108,6 +108,9 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   const panel=menu.locator('[data-mm-panel="'+root.slug+'"]');
   await panel.waitFor({state:'visible'});
   assert.ok(await panel.locator('.sdc-mm-link-section').count()>0);
+  assert.equal(await panel.locator('[data-mm-art]').count(),await panel.locator('.sdc-mm-link-section').count(),'each group has an illustration '+root.slug);
+  for(const im of await panel.locator('[data-mm-brand-concept]').all()){await im.evaluate(e=>e.decode());assert.ok(await im.evaluate(e=>e.naturalWidth>0));}
+  for(const badge of await panel.locator('[data-mm-nameplate]').all())assert.ok((await badge.textContent()).trim());
   for(const image of await panel.locator('[data-mm-art]').all()){
    await image.scrollIntoViewIfNeeded();await image.evaluate(e=>e.decode());assert.ok(await image.evaluate(e=>e.naturalWidth>0),'category art '+root.slug);
   }
@@ -136,7 +139,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  assert.deepEqual(errors,[]);
  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  await mobile.goto(url,{waitUntil:'domcontentloaded'});
- const m=mobile.locator('#sp-mega[data-menu-version="24"].is-enhanced');
+ const m=mobile.locator('#sp-mega[data-menu-version="25"].is-enhanced');
  await mobile.locator('#sp-catalog-trigger').tap();await m.waitFor({state:'visible'});await mobile.waitForTimeout(300);
  assert.ok(await m.evaluate(e=>Math.abs(e.getBoundingClientRect().width-document.documentElement.clientWidth)<=1),'mobile full width');
  await m.locator('.sdc-mm-rail').waitFor({state:'visible'});
