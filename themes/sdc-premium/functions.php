@@ -112,3 +112,14 @@ add_action('woocommerce_single_product_summary',static function(){
  global $product;if(!sdc_is_quote_pilot($product)||sdc_pdp_enabled($product))return;
  echo '<div class="sdc-quote-notice">'.esc_html__('Ціну та наявність уточнюйте у менеджера.','sdc-premium').' <a class="button alt" href="'.esc_url(home_url('/').'#sp-delivery').'">'.esc_html__('Контакти','sdc-premium').'</a></div>';
 },31);
+
+/* V40 checkout styling, independent of the checkout block/shortcode implementation. */
+function sdc_checkout_v40(): bool {
+ return function_exists('is_checkout')&&is_checkout()&&!is_wc_endpoint_url('order-received')&&!is_wc_endpoint_url('order-pay');
+}
+add_filter('body_class',static function($classes){if(sdc_checkout_v40())$classes[]='sdc-checkout-v40';return $classes;});
+add_action('wp_enqueue_scripts',static function(){
+ if(!sdc_checkout_v40())return;
+ $dir=get_template_directory();$uri=get_template_directory_uri();
+ wp_enqueue_style('sdc-checkout',$uri.'/assets/checkout.css',['sdc-inner-store'],substr(hash_file('sha256',$dir.'/assets/checkout.css'),0,16));
+},50);
