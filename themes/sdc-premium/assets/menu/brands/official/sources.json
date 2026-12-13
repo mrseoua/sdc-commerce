@@ -160,5 +160,59 @@
     "original_sha256": "f49ce8fd3216619eb670b957f5bddb4d106c101a11fbdbd3171dd3febcfffbfd",
     "original_file": "kmew/f49ce8fd3216.gif",
     "asset": "kmew.webp"
+  },
+  "ruukki": {
+    "source": "https://puumarket.ee/wp-content/uploads/ruukki-logo.jpg",
+    "original_sha256": "b6a907ccaa8897ae9446648fadefd03e5dc3fb7ce0bc425dc5d7997e511d5576",
+    "original_file": "ruukki/b6a907ccaa88.jpg",
+    "asset": "ruukki.webp"
+  },
+  "nelskamp": {
+    "source": "https://files.baukobox.de/download/6311d914e5a7a066223caf26?width=800",
+    "original_sha256": "d598b9f129ffaeca6b13cbbb31bc9f8aaedbe51dd4ebe1b3cff59970dd5cee32",
+    "original_file": "nelskamp/d598b9f129ff.jpg",
+    "asset": "nelskamp.webp"
+  },
+  "anserglob": {
+    "source": "https://ukrstroyka.com.ua/image/catalog/brands/anserglob.jpg",
+    "original_sha256": "8cec0fc18ebbf6be38c269fa1e7887149e04861fedbfe989f0557e5da8b97b1a",
+    "original_file": "anserglob/8cec0fc18ebb.jpg",
+    "asset": "anserglob.webp"
+  },
+  "skamol": {
+    "source": "https://www.fsncapital.com/wp-content/uploads/2023/03/Skamolpressrelease.jpg",
+    "original_sha256": "e056777293099ec9173c49d753e5752f08fb8d018e8fced1bc4103eb5eed0cb4",
+    "original_file": "skamol/e05677729309.jpg",
+    "asset": "skamol.webp"
+  },
+  "oman": {
+    "source": "https://www.expotreid.pl/img/OMAN_logo.jpg",
+    "original_sha256": "6fef3c024cb76a72dcc3d677a140f1034f9108881b99f3a0e5214abfcb070c48",
+    "original_file": "oman/6fef3c024cb7.jpg",
+    "asset": "oman.webp"
+  },
+  "avenue": {
+    "source": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/dbf6bc123047417.60e633fb05214.jpg",
+    "original_sha256": "1eb7f65b3c493b25f1dac1b310f87300fbc341d08b1f55c193c03837de37dd08",
+    "original_file": "avenue/1eb7f65b3c49.jpg",
+    "asset": "avenue.webp"
+  },
+  "heidelbergcement": {
+    "source": "https://astana.invest.gov.kz/upload/iblock/896/8968660db23fdbd309f2aa5a18b17d8c.png",
+    "original_sha256": "758bbe105708b6cd170aad1f66c784fc25866e4b6d9fb14753c5062d4e9332a8",
+    "original_file": "heidelbergcement/758bbe105708.png",
+    "asset": "heidelbergcement.webp"
+  },
+  "hard": {
+    "source": "https://images.prom.ua/2586151376_w700_h500_kompozitnaya-armatura-hardplus.jpg",
+    "original_sha256": "5c5a53a0506481a1105d1a2722faed186c366db5fc2d56b1115666dce70be542",
+    "original_file": "hard/5c5a53a05064.jpg",
+    "asset": "hard.webp"
+  },
+  "hobby-lack": {
+    "source": "https://dc.mixon.ua/wp-content/uploads/2021/09/katalog_hobby-lack-new.jpg",
+    "original_sha256": "3073d1b5db00441ab303527520bfe117c996c9078cb62c9cd0436ee1641fcd97",
+    "original_file": "hobby-lack/3073d1b5db00.jpg",
+    "asset": "hobby-lack.webp"
   }
 }
