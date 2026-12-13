@@ -30,7 +30,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
 };
 ?>
 <div class="sdc-mm-flow" id="sp-catalog" inert aria-hidden="true"><div class="sdc-mm-flow-inner">
- <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="18" data-current-root="<?php echo esc_attr($current_root); ?>">
+ <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="19" data-current-root="<?php echo esc_attr($current_root); ?>">
   <button type="button" data-mega-close class="sdc-mm-close" aria-label="Закрити каталог">×</button>
   <div class="sdc-mm-layout">
    <div class="sdc-mm-rail">
