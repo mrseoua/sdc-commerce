@@ -30,9 +30,14 @@ return json_decode(<<<'SDC_GROUPS'
   ],
   "budivelni-bloky": [
     [
-      "Стінові матеріали",
+      "Газобетонні матеріали",
       [
-        "gazobeton",
+        "gazobeton"
+      ]
+    ],
+    [
+      "Керамічні матеріали",
+      [
         "keramichni-bloky"
       ]
     ]
@@ -127,9 +132,14 @@ return json_decode(<<<'SDC_GROUPS'
   ],
   "cement-ta-sypuchi": [
     [
-      "В’яжучі та заповнювачі",
+      "В’яжучі матеріали",
       [
-        "cement",
+        "cement"
+      ]
+    ],
+    [
+      "Заповнювачі",
+      [
         "sypuchi-materialy"
       ]
     ]
@@ -256,9 +266,14 @@ return json_decode(<<<'SDC_GROUPS'
   ],
   "armatura": [
     [
-      "Армування",
+      "Стрижневе армування",
       [
-        "kompozytna-armatura",
+        "kompozytna-armatura"
+      ]
+    ],
+    [
+      "Армувальні сітки",
+      [
         "kompozytna-sitka"
       ]
     ]

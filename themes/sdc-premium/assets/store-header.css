@@ -619,3 +619,8 @@
 .sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-link:hover{border-color:#e95b0b;box-shadow:0 3px 10px #0000000d}
 @media(min-width:761px) and (max-width:1100px){.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-grouped{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-grouped,.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-grouped[data-mm-group-count="2"]{grid-template-columns:1fr}.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-mega-v7 .sdc-mm-category-art{height:110px}}
+
+/* V24 refinement: compact image strip stays in the right panel, not the navigation rail. */
+.sp-mega-v7 [data-mm-photo-panel]:not([data-mm-brick-panel]) .sdc-mm-link-section h3{font-size:20px}
+.sp-mega-v7 [data-mm-photo-panel]:not([data-mm-brick-panel]) .sdc-mm-link-section .sdc-mm-group:has(.sdc-mm-sub-list){padding-bottom:5px}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-grid:has(>a:only-child){grid-template-columns:minmax(150px,200px)}

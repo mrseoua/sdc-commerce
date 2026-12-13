@@ -50,6 +50,8 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  assert.equal(await symbols.first().evaluate(e=>getComputedStyle(e).width),'21px');
  assert.equal(await menu.locator('.sdc-mm-row.is-active').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 241, 231)');
  assert.equal(await menu.locator('[data-mm-art]').count(),18,'three brick photos and 15 category illustrations');
+ assert.equal(await menu.locator('.sdc-mm-rail [data-mm-art]').count(),0,'approved left rail unchanged');
+ assert.equal(await menu.locator('[data-mm-photo-panel]').count(),16);
  const typography=await menu.evaluate(e=>{
   const style=s=>getComputedStyle(e.querySelector(s));
   return {root:parseFloat(style('.sdc-mm-row>a').fontSize),child:parseFloat(style('.sdc-mm-child').fontSize),nested:parseFloat(style('.sdc-mm-sub-list a').fontSize),rail:style('.sdc-mm-rail').backgroundColor,stage:style('.sdc-mm-stage').backgroundColor};
