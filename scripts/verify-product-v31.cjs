@@ -14,7 +14,7 @@ assert.equal(await page.locator('.sdc-pdp-specs dd').count(),6);
 assert.match(await page.title(),/Кіровоград №1/);
 assert.match(await page.locator('head meta[name="description"]').getAttribute('content'),/250×120×65/);
 assert.equal(await page.locator('.single_add_to_cart_button').count(),0);
-assert.equal(await page.locator('[data-pdp-phone]').count(),1);
+assert.equal(await page.locator('.sdc-pdp-primary[data-pdp-phone]').count(),1);
 assert.match(await page.locator('.sdc-pdp-code').innerText(),/рядовой М100/);
 assert.equal(await page.locator('head meta[name="description"]').count(),1);
 assert.equal(await page.locator('head link[rel="canonical"]').count(),1);
@@ -22,8 +22,18 @@ const schemas=await page.locator('script[type="application/ld+json"]').allTextCo
 const walk=x=>Array.isArray(x)?x.flatMap(walk):x&&typeof x==='object'?[x,...Object.values(x).flatMap(walk)]:[];
 const product=schemas.flatMap(s=>{try{return walk(JSON.parse(s))}catch{return []}}).find(x=>x['@type']==='Product');
 if(product){assert.ok(!product.offers,'no fictional offer');assert.equal(product.sku,'рядовой М100');}
+const geometry=await page.evaluate(()=>{
+ const grid=document.querySelector('#content div.product'), gallery=grid.querySelector(':scope > div.images'), summary=grid.querySelector(':scope > div.summary'), buy=summary.querySelector('.sdc-pdp-buy'),facts=summary.querySelector('.sdc-pdp-facts'),button=buy.querySelector('.sdc-pdp-primary');
+ const box=e=>{const b=e.getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height,bottom:b.bottom}};
+ return {grid:box(grid),gallery:box(gallery),summary:box(summary),buy:box(buy),facts:box(facts),button:box(button),columns:getComputedStyle(grid).gridTemplateColumns,viewport:innerHeight};
+});
+console.log('V32 geometry',JSON.stringify(geometry));
+assert.ok(geometry.gallery.w>geometry.grid.w*.37,'gallery fills left track');
+assert.ok(geometry.summary.w>geometry.grid.w*.53,'summary fills right track');
+assert.ok(geometry.facts.w>220&&geometry.buy.w>220,'three usable columns');
+assert.ok(geometry.button.bottom<geometry.viewport,'CTA visible without scrolling');
 await page.screenshot({path:'sdc-v31-desktop.png',fullPage:true});
-await page.locator('[data-pdp-calc] summary').click();
+await page.locator('.sdc-pdp-calc-jump').click();assert.ok(await page.locator('[data-pdp-calc]').getAttribute('open')!==null);
 await page.locator('[data-pdp-area]').fill('10');await page.locator('[data-pdp-rate]').fill('52');
 assert.match(await page.locator('[data-pdp-result]').innerText(),/546/);
 assert.equal(await page.locator('[data-pdp-apply]').count(),0);
@@ -31,6 +41,7 @@ await page.screenshot({path:'sdc-v31-calculator.png',fullPage:true});
 await page.setViewportSize({width:390,height:844});
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile overflow');
 await page.screenshot({path:'sdc-v31-mobile.png',fullPage:true});
+assert.ok(await page.evaluate(()=>{const a=document.querySelector('.sdc-pdp-buy').getBoundingClientRect(),b=document.querySelector('.sdc-pdp-facts').getBoundingClientRect();return a.bottom<=b.top+1&&a.width>innerWidth*.8}),'mobile buy above specifications');
 await page.setViewportSize({width:1440,height:1000});
 await open(ids.paid);
 assert.equal(await page.locator('.single_add_to_cart_button').count(),1);
