@@ -1,0 +1,89 @@
+name: Install reviewed SDC brand logos
+on:
+  push:
+    branches: [asset-import/brand-logos-v28]
+    paths: ['.github/workflows/install-reviewed-logos-v28.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: sdc-brand-logo-v28-candidates
+          run-id: 49108073037
+          github-token: ${{ github.token }}
+          path: candidates
+      - run: python -m pip install pillow cairosvg
+      - name: Install visually reviewed originals
+        run: |
+          python - <<'PY'
+          import pathlib,json,hashlib,io
+          import cairosvg
+          from PIL import Image, ImageChops, ImageOps
+          root=pathlib.Path('candidates')
+          dest=pathlib.Path('themes/sdc-premium/assets/menu/brands/official')
+          dest.mkdir(parents=True,exist_ok=True)
+          approved={
+              "velux":"ee1c5e1fac77.svg",
+              "iko":"86a0fe5f4dfb.png",
+              "keraterm":"8c2d2cb41ae0.svg",
+              "hirsch":"fba179fb9eb6.svg",
+              "kmew":"f49ce8fd3216.gif",
+          }
+          manifest=json.loads((root/'manifest.json').read_text())
+          provenance=json.loads((dest/'sources.json').read_text())
+          assert len(provenance)==22
+          for slug,name in approved.items():
+              rel=slug+'/'+name
+              data=(root/rel).read_bytes()
+              record=next(x for x in manifest[slug] if x.get('file')==rel)
+              assert hashlib.sha256(data).hexdigest()==record['sha256'],rel
+              if name.endswith('.svg'):
+                  data=cairosvg.svg2png(bytestring=data,output_width=720)
+              with Image.open(io.BytesIO(data)) as im:
+                  im=im.convert('RGBA')
+                  bbox=im.getchannel('A').getbbox()
+                  if bbox and slug!='velux': im=im.crop(bbox)
+                  if slug=='iko':
+                      white=Image.new('RGBA',im.size,'white')
+                      white.alpha_composite(im)
+                      rgb=white.convert('RGB')
+                      diff=ImageChops.difference(rgb,Image.new('RGB',rgb.size,'white')).convert('L')
+                      bounds=diff.point(lambda v:255 if v>65 else 0).getbbox()
+                      if bounds:
+                          x1,y1,x2,y2=bounds
+                          pad=max(4,round((y2-y1)*0.10))
+                          im=im.crop((max(0,x1-pad),max(0,y1-pad),min(im.width,x2+pad),min(im.height,y2+pad)))
+                  im.thumbnail((600,300),Image.Resampling.LANCZOS)
+                  assert im.width>=80 and im.height>=20,rel
+                  im.save(dest/(slug+'.webp'),format='WEBP',lossless=True,method=6)
+              provenance[slug]={'source':record['source'],'original_sha256':record['sha256'],'original_file':rel,'asset':slug+'.webp'}
+          (dest/'sources.json').write_text(json.dumps(provenance,ensure_ascii=False,indent=2)+'\n')
+          p=pathlib.Path('themes/sdc-premium/inc/menu-brands.php')
+          s=p.read_text()
+          anchor="    // All staging-only placeholders use graphic nameplates, never claim official marks."
+          assert anchor in s
+          s=s.replace(anchor,"    $official_map += ['velux'=>'velux','iko'=>'iko','кератерм'=>'keraterm','кератерм®'=>'keraterm','keraterm'=>'keraterm','hirsch'=>'hirsch','hirsch porozell'=>'hirsch','kmew'=>'kmew'];\n"+anchor,1)
+          p.write_text(s)
+          assert len(provenance)==27
+          print('Installed 5 additional marks; total:',len(provenance))
+          PY
+      - name: Local fixture test
+        run: |
+          php -l themes/sdc-premium/inc/menu-brands.php
+          php scripts/render-menu-fixture.php > sdc-menu-fixture.html
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node scripts/verify-staging-menu.cjs --fixture
+      - name: Commit reviewed logos to isolated branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add themes/sdc-premium/assets/menu/brands/official themes/sdc-premium/inc/menu-brands.php scripts/verify-staging-menu.cjs
+          git commit -m 'Install five additional verified manufacturer logos'
+          git push origin HEAD:asset-import/brand-logos-v28
