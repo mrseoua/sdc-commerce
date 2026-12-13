@@ -55,8 +55,16 @@ function sdc_pdp_quick_specs(): void {
     $p=sdc_pdp_current();if(!$p)return;
     $rows=sdc_pdp_specs($p);if(!$rows)return;
     echo '<section class="sdc-pdp-specs" aria-label="'.esc_attr__('Основні характеристики','sdc-premium').'"><h2>'.esc_html__('Основні характеристики','sdc-premium').'</h2><dl>';
-    foreach($rows as [$label,$value])echo '<div><dt>'.esc_html($label).'</dt><dd>'.esc_html($value).'</dd></div>';
-    echo '</dl><a class="sdc-pdp-detail-link" href="#tab-additional_information">'.esc_html__('Усі характеристики','sdc-premium').' <span aria-hidden="true">↓</span></a></section>';
+    foreach($rows as [$label,$value]){
+        if($label==='Формат')$value=preg_replace('/\s*[хx×]\s*/u',' × ',$value).' мм';
+        echo '<div><dt>'.esc_html($label).'</dt><dd>'.esc_html($value).'</dd></div>';
+    }
+    echo '</dl>';
+    if(sdc_is_quote_pilot($p)&&$p->get_attribute('pa_brand')==='Кировоград №1'){
+        $file='/assets/menu/brands/official/kirovohrad.webp';
+        if(is_file(get_template_directory().$file))echo '<div class="sdc-pdp-brand"><img src="'.esc_url(get_template_directory_uri().$file).'" alt="'.esc_attr__('Кіровоград №1 — знак виробника','sdc-premium').'" width="97" height="69"></div>';
+    }
+    echo '<a class="sdc-pdp-detail-link" href="#tab-additional_information">'.esc_html__('Усі характеристики','sdc-premium').' <span aria-hidden="true">↓</span></a></section>';
 }
 function sdc_pdp_quote_action(): void {
     $p=sdc_pdp_current();if(!$p||!sdc_pdp_quote($p))return;
@@ -72,7 +80,7 @@ function sdc_pdp_calculator(): void {
     $per=is_numeric($per)&&$per>0&&floor((float)$per)==(float)$per?(int)$per:0;
     $canCart=!sdc_pdp_quote($p)&&$p->is_purchasable()&&$p->is_in_stock()&&!$p->is_sold_individually()&&$p->get_meta('_sdc_sale_unit',true)==='piece';
     ?>
-    <details id="sdc-pdp-calculator" class="sdc-pdp-calc" data-pdp-calc data-pallet="<?php echo esc_attr((string)$per); ?>">
+    <details id="sdc-pdp-calculator" class="sdc-pdp-calc" <?php if(sdc_pdp_quote($p))echo 'open'; ?> data-pdp-calc data-pallet="<?php echo esc_attr((string)$per); ?>">
       <summary><?php esc_html_e('Розрахувати кількість цегли','sdc-premium'); ?><span aria-hidden="true">+</span></summary>
       <div class="sdc-pdp-calc-body">
         <p><?php esc_html_e('Вкажіть чисту площу кладки та витрату за вашим проєктом. Результат орієнтовний.','sdc-premium'); ?></p>
@@ -89,19 +97,20 @@ function sdc_pdp_calculator(): void {
     <?php
 }
 function sdc_pdp_service_summary(): void {
-    echo '<section class="sdc-pdp-service"><h2>'.esc_html__('Доставка та консультація','sdc-premium').'</h2><p>'.esc_html__('Для будматеріалів вартість перевезення залежить від обсягу замовлення, ваги та адреси. Уточніть можливість самовивозу, доставки й розвантаження.','sdc-premium').'</p><a href="'.esc_url(home_url('/').'#sp-delivery').'">'.esc_html__('Умови та контакти SDC','sdc-premium').' →</a></section>';
+    echo '<section class="sdc-pdp-service"><div class="sdc-pdp-service-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4h13v13H2zM15 8h4l3 5v4h-7"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg><div><h2>'.esc_html__('Доставка на об’єкт','sdc-premium').'</h2><p>'.esc_html__('Розрахунок за обсягом, вагою та адресою.','sdc-premium').'</p></div></div><div class="sdc-pdp-service-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4m-9 4v10"/></svg><div><h2>'.esc_html__('Самовивіз та розвантаження','sdc-premium').'</h2><p>'.esc_html__('Умови уточнюйте у менеджера.','sdc-premium').'</p></div></div><a href="'.esc_url(home_url('/').'#sp-delivery').'">'.esc_html__('Умови та контакти SDC','sdc-premium').' →</a></section>';
 }
 add_action('wp',static function(){
     if(!function_exists('is_product')||!is_product()||!sdc_pdp_enabled(wc_get_product(get_queried_object_id())))return;
     remove_action('woocommerce_single_product_summary','woocommerce_template_single_title',5);
-    add_action('woocommerce_before_single_product_summary','sdc_pdp_heading',3);
+    if(!sdc_pdp_quote(wc_get_product(get_queried_object_id())))add_action('woocommerce_before_single_product_summary','sdc_pdp_heading',3);
     $p=wc_get_product(get_queried_object_id());
     if(sdc_pdp_quote($p)){
         add_action('woocommerce_single_product_summary',static function(){echo '<div class="sdc-pdp-buy">';},6);
         add_action('woocommerce_single_product_summary','sdc_pdp_quote_action',12);
         add_action('woocommerce_single_product_summary','sdc_pdp_service_summary',13);
         add_action('woocommerce_single_product_summary',static function(){echo '</div><div class="sdc-pdp-facts">';},15);
-        add_action('woocommerce_single_product_summary','sdc_pdp_quick_specs',16);
+        add_action('woocommerce_single_product_summary','sdc_pdp_heading',15);
+        add_action('woocommerce_single_product_summary','sdc_pdp_quick_specs',24);
         add_action('woocommerce_single_product_summary',static function(){echo '</div>';},25);
     }else{
         add_action('woocommerce_single_product_summary','sdc_pdp_quick_specs',16);
@@ -148,7 +157,7 @@ add_filter('body_class',static function($classes){
     $p=wc_get_product(get_queried_object_id());
     if(sdc_pdp_enabled($p)){
         $classes[]='sdc-pdp-v32';
-        if(sdc_pdp_quote($p))$classes[]='sdc-pdp-quote-mode';
+        if(sdc_pdp_quote($p)){$classes[]='sdc-pdp-quote-mode';$classes[]='sdc-pdp-v33';}
     }
     return $classes;
 });
