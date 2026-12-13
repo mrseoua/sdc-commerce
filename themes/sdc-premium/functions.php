@@ -123,3 +123,5 @@ add_action('wp_enqueue_scripts',static function(){
  $dir=get_template_directory();$uri=get_template_directory_uri();
  wp_enqueue_style('sdc-checkout',$uri.'/assets/checkout.css',['sdc-inner-store'],substr(hash_file('sha256',$dir.'/assets/checkout.css'),0,16));
 },50);
+
+require_once get_template_directory() . '/inc/checkout-request.php';
