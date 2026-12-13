@@ -44,7 +44,10 @@ function sdc_menu_brand_map(array $roots,array $by_parent): array {
     set_transient($key,$result,300);
     return $result;
 }
-function sdc_render_menu_brands(array $brands,string $category_url,string $root_slug=''): void {
+function sdc_render_menu_brands(array $brands,string $category_url,string $root_slug='',string $assets=''): void {
+    $staging_concepts=$root_slug==='cegla'&&(defined('SDC_MENU_FIXTURE')||(function_exists('home_url')&&rtrim(home_url('/'),'/')==='https://www.sdc-dev.mrseo.com.ua'&&(string)get_option('blog_public')==='0'));
+    $concept_map=['євротон'=>'evroton','тм євротон'=>'evroton','керамейя'=>'kerameya','тм керамейя'=>'kerameya','feldhaus'=>'feldhaus','feldhaus klinker'=>'feldhaus','roben'=>'roben','röben'=>'roben','кагамлик'=>'kagamlik','кахамлик'=>'kagamlik','кировоград №1'=>'kirovohrad','кіровоград №1'=>'kirovohrad'];
+
     // Owner-approved brick pilot: verified old SDC catalog links, explicitly labeled until migration.
     if($root_slug==='cegla'){
         $legacy=[
@@ -60,21 +63,24 @@ function sdc_render_menu_brands(array $brands,string $category_url,string $root_
             }
             $ordered[]=$item+['legacy'=>true,'id'=>0];
         }
-        foreach($brands as $brand)if(!isset($used[$brand['id']]))$ordered[]=$brand;
+        $remaining=array_values(array_filter($brands,static fn($b)=>!isset($used[$b['id']])));
+        usort($remaining,static function($a,$b){$rank=static fn($x)=>str_contains(mb_strtolower($x['name'],'UTF-8'),'кагамлик')?0:1;return $rank($a)<=>$rank($b);});
+        foreach($remaining as $brand)$ordered[]=$brand;
         $brands=array_slice($ordered,0,6);
     }
     if(!$brands)return;
     ?>
     <section class="sdc-mm-brands" aria-label="<?php esc_attr_e('Виробники','sdc-premium'); ?>">
-      <h3><?php esc_html_e('Виробники','sdc-premium'); ?></h3>
+      <h3><?php esc_html_e('Виробники','sdc-premium'); ?><?php if($staging_concepts): ?><small class="sdc-mm-concept-note">Ескізи логотипів · тестовий каталог</small><?php endif; ?></h3>
       <div class="sdc-mm-brand-grid">
       <?php foreach($brands as $brand):
           $is_legacy=!empty($brand['legacy']);
           $url=$is_legacy?$brand['url']:add_query_arg(['filter_brand'=>$brand['slug'],'query_type_brand'=>'or'],$category_url);
           $logo=$is_legacy?0:(int)get_term_meta($brand['id'],'thumbnail_id',true);
           $image=$logo?wp_get_attachment_image($logo,'medium',false,['class'=>'sdc-mm-brand-logo','loading'=>'lazy','decoding'=>'async','alt'=>$brand['name']]):'';
+          $concept=$staging_concepts&&!$image?($concept_map[mb_strtolower($brand['name'],'UTF-8')]??''):'';
       ?>
-        <a class="sdc-mm-brand-link<?php echo $image?' has-logo':' is-text-brand'; ?>" data-mm-brand="<?php echo esc_attr($brand['slug']); ?>"<?php if($is_legacy)echo ' data-mm-legacy-brand'; ?> href="<?php echo esc_url($url); ?>" aria-label="<?php echo esc_attr($brand['name'].($is_legacy?' — на діючому сайті SDC':'')); ?>"><?php if($image):echo $image;else: ?><span class="sdc-mm-brand-name"><?php echo esc_html($brand['name']); ?></span><?php endif; ?><?php if($is_legacy): ?><small class="sdc-mm-brand-legacy">Діючий каталог ↗</small><?php endif; ?></a>
+        <a class="sdc-mm-brand-link<?php echo ($image||$concept)?' has-logo':' is-text-brand'; ?>" data-mm-brand="<?php echo esc_attr($brand['slug']); ?>"<?php if($is_legacy)echo ' data-mm-legacy-brand'; ?> href="<?php echo esc_url($url); ?>" aria-label="<?php echo esc_attr($brand['name'].($is_legacy?' — на діючому сайті SDC':'')); ?>"><?php if($image):echo $image;elseif($concept): ?><img class="sdc-mm-brand-logo sdc-mm-brand-concept" data-mm-brand-concept src="<?php echo esc_url($assets.'assets/menu/brands/'.$concept.'.webp'); ?>" alt="<?php echo esc_attr($brand['name'].' — ескіз'); ?>" loading="lazy" decoding="async"><?php else: ?><span class="sdc-mm-brand-name"><?php echo esc_html($brand['name']); ?></span><?php endif; ?><?php if($is_legacy): ?><small class="sdc-mm-brand-legacy">Діючий каталог ↗</small><?php endif; ?></a>
       <?php endforeach; ?>
       </div>
     </section>

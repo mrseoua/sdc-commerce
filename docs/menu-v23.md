@@ -1,0 +1,3 @@
+# V23 brick logo concepts
+
+Owner explicitly approved using the six generated brand illustrations from the reference design when official artwork is not available. Stored as six local WebP crops. Render only on exact noindex staging host (or local test fixture), with visible concept label. Never overwrite real manufacturer term images: a real assigned thumbnail wins. No implication of official manufacturer marks. Legacy links remain labeled and existing WooCommerce brand filters remain unchanged. Before production replace with source-verified assets or use text names. Fixed fixture missing translation-escaping functions. Current category/header/homepage unchanged.

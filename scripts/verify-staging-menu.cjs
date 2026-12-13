@@ -21,8 +21,8 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   while(true){
    const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000});
    if(response?.status()===429)throw Error('Staging host returned HTTP 429; live verification blocked, not a UI test failure.');
-   if(response?.ok()&&await page.locator('#sp-mega[data-menu-version="22"].is-enhanced').count())break;
-   if(Date.now()>=deadline)throw Error('V22 not yet observed on live staging');
+   if(response?.ok()&&await page.locator('#sp-mega[data-menu-version="23"].is-enhanced').count())break;
+   if(Date.now()>=deadline)throw Error('V23 not yet observed on live staging');
    await delay(60000);
   }
   assert.equal(await page.locator('[data-home-grid] [data-home-category]').count(),16,'homepage photo grid preserved');
@@ -30,7 +30,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  const content=page.locator(fixture?'[data-fixture-content]':'.sp-hero').first();
  const originalTop=await content.evaluate(e=>e.getBoundingClientRect().top+scrollY);
  await page.locator('#sp-catalog-trigger').click();
- const menu=page.locator('#sp-mega[data-menu-version="22"].is-enhanced');
+ const menu=page.locator('#sp-mega[data-menu-version="23"].is-enhanced');
  await menu.waitFor({state:'visible'});
  await page.waitForTimeout(300);
  const geometry=await menu.evaluate(e=>{const r=e.getBoundingClientRect(),c=document.querySelector('[data-fixture-content], .sp-hero').getBoundingClientRect(),wrapper=document.getElementById('sp-catalog');return {x:r.x,right:r.right,width:r.width,bottom:r.bottom,contentTop:c.top+scrollY,contentViewportTop:c.top,position:getComputedStyle(wrapper).position,viewport:document.documentElement.clientWidth,backdrop:getComputedStyle(wrapper.closest('.sp-site-header'),'::after').backgroundColor};});
@@ -60,7 +60,8 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  console.log('PASS: larger typography and contrasting panels',typography);
 
  assert.equal(await menu.locator('[data-mm-panel]:visible').count(),1);
- if(fixture)assert.equal(await menu.locator('[data-mm-legacy-brand]').count(),4,'four explicitly labeled old SDC brand links');
+ if(fixture){assert.equal(await menu.locator('[data-mm-legacy-brand]').count(),4,'four explicitly labeled old SDC brand links');assert.equal(await menu.locator('[data-mm-brand-concept]').count(),4,'four concept assets in empty fixture');}
+ for(const im of await menu.locator('[data-mm-brand-concept]').all()){await im.evaluate(e=>e.decode());assert.ok(await im.evaluate(e=>e.naturalWidth>0));}
  for(const href of await menu.locator('[data-mm-brand]:not([data-mm-legacy-brand])').evaluateAll(a=>a.map(x=>x.href)))assert.ok(new URL(href).searchParams.has('filter_brand'),'brand link uses native attribute filter');
  const slugs=await menu.locator('[data-mm-child]').evaluateAll(els=>els.map(e=>e.dataset.mmChild));
  assert.deepEqual([...new Set(slugs)].sort(),nested.map(c=>c.slug).sort(),'all nested category links');
@@ -121,7 +122,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  assert.deepEqual(errors,[]);
  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  await mobile.goto(url,{waitUntil:'domcontentloaded'});
- const m=mobile.locator('#sp-mega[data-menu-version="22"].is-enhanced');
+ const m=mobile.locator('#sp-mega[data-menu-version="23"].is-enhanced');
  await mobile.locator('#sp-catalog-trigger').tap();await m.waitFor({state:'visible'});await mobile.waitForTimeout(300);
  assert.ok(await m.evaluate(e=>Math.abs(e.getBoundingClientRect().width-document.documentElement.clientWidth)<=1),'mobile full width');
  await m.locator('.sdc-mm-rail').waitFor({state:'visible'});

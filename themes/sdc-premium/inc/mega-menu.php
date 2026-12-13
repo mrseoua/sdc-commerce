@@ -30,7 +30,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
 };
 ?>
 <div class="sdc-mm-flow" id="sp-catalog" inert aria-hidden="true"><div class="sdc-mm-flow-inner">
- <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="22" data-current-root="<?php echo esc_attr($current_root); ?>">
+ <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="23" data-current-root="<?php echo esc_attr($current_root); ?>">
   <button type="button" data-mega-close class="sdc-mm-close" aria-label="Закрити каталог">×</button>
   <div class="sdc-mm-layout">
    <div class="sdc-mm-rail">
@@ -80,7 +80,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
       <?php if($grouped): ?></section><?php endif; ?>
      <?php endforeach; ?>
      </div><?php endif; ?>
-     <?php sdc_render_menu_brands($menu_brands[$slug]??[],$url,$slug); ?>
+     <?php sdc_render_menu_brands($menu_brands[$slug]??[],$url,$slug,$assets); ?>
     </section>
    <?php endforeach;?>
    <div class="sdc-mm-assistance"><div class="sdc-mm-assistance-icon"><?php $icon('phone'); ?></div><div><strong>Потрібна допомога з вибором?</strong><span>Підбір матеріалів та консультація</span></div><a href="<?php echo esc_url($home_section('sp-delivery')); ?>">Зв’язатися з нами <?php $icon('arrow'); ?></a></div>

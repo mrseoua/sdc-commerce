@@ -592,3 +592,11 @@
 .sp-mega-v7 .sdc-mm-stage:has([data-mm-photo-panel]:not([hidden])) .sdc-mm-assistance>a:hover{background:#ba4604;text-decoration:none}
 @media(min-width:761px) and (max-width:1100px){.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-group-photo{height:104px}}
 @media(max-width:760px){.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-panel-heading h2{font-size:29px}.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-group-photo{height:130px}.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section h3{font-size:20px}}
+
+/* V23 — approved reference brand artwork, staging concepts only. */
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brands h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-concept-note{font-size:11px;line-height:1.3;font-weight:400;letter-spacing:0;color:#666}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-logo{display:block;width:100%;max-width:135px;height:58px;max-height:58px;object-fit:contain}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-link{min-height:90px;padding:7px 7px;gap:3px}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-legacy{font-size:10px}
+@media(max-width:760px){.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-logo{max-width:145px}}

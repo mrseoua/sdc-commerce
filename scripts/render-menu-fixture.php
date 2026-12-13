@@ -2,6 +2,7 @@
 // Offline UI fixture: actual theme PHP, CSS, JS and current taxonomy manifest.
 // Never deployed or served by WordPress.
 define('ABSPATH',__DIR__.'/');
+define('SDC_MENU_FIXTURE',true);
 function taxonomy_exists($t){return $t==='product_cat';}
 function get_terms($args){global $fixture_terms;return $fixture_terms;}
 function is_wp_error($v){return false;}
@@ -10,6 +11,8 @@ function get_term_link($t){return 'https://www.sdc-dev.mrseo.com.ua/product-cate
 function esc_attr($v){return htmlspecialchars((string)$v,ENT_QUOTES,'UTF-8');}
 function esc_html($v){return esc_attr($v);}
 function esc_url($v){return esc_attr($v);}
+function esc_attr_e($v,$domain=''){echo esc_attr($v);}
+function esc_html_e($v,$domain=''){echo esc_html($v);}
 $root=dirname(__DIR__);
 $data=json_decode(file_get_contents($root.'/catalog/current.json'),true,32,JSON_THROW_ON_ERROR);
 $fixture_terms=[];$ids=[];
