@@ -1,4 +1,4 @@
-name: Verify SDC V39 test purchase
+name: Verify SDC V39 native cart purchase
 on:
   push:
     branches: [product-page/v31, product-page/v32, product-page/v33, product-page/v34, product-page/v35, product-page/v38, product-page/v39, main]
