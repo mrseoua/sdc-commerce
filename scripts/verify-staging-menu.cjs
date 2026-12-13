@@ -21,8 +21,8 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   while(true){
    const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000});
    if(response?.status()===429)throw Error('Staging host returned HTTP 429; live verification blocked, not a UI test failure.');
-   if(response?.ok()&&await page.locator('#sp-mega[data-menu-version="19"].is-enhanced').count())break;
-   if(Date.now()>=deadline)throw Error('V19 not yet observed on live staging');
+   if(response?.ok()&&await page.locator('#sp-mega[data-menu-version="20"].is-enhanced').count())break;
+   if(Date.now()>=deadline)throw Error('V20 not yet observed on live staging');
    await delay(60000);
   }
   assert.equal(await page.locator('[data-home-grid] [data-home-category]').count(),16,'homepage photo grid preserved');
@@ -30,7 +30,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  const content=page.locator(fixture?'[data-fixture-content]':'.sp-hero').first();
  const originalTop=await content.evaluate(e=>e.getBoundingClientRect().top+scrollY);
  await page.locator('#sp-catalog-trigger').click();
- const menu=page.locator('#sp-mega[data-menu-version="19"].is-enhanced');
+ const menu=page.locator('#sp-mega[data-menu-version="20"].is-enhanced');
  await menu.waitFor({state:'visible'});
  await page.waitForTimeout(300);
  const geometry=await menu.evaluate(e=>{const r=e.getBoundingClientRect(),c=document.querySelector('[data-fixture-content], .sp-hero').getBoundingClientRect(),wrapper=document.getElementById('sp-catalog');return {x:r.x,right:r.right,width:r.width,bottom:r.bottom,contentTop:c.top+scrollY,contentViewportTop:c.top,position:getComputedStyle(wrapper).position,viewport:document.documentElement.clientWidth,backdrop:getComputedStyle(wrapper.closest('.sp-site-header'),'::after').backgroundColor};});
@@ -118,7 +118,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  assert.deepEqual(errors,[]);
  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  await mobile.goto(url,{waitUntil:'domcontentloaded'});
- const m=mobile.locator('#sp-mega[data-menu-version="19"].is-enhanced');
+ const m=mobile.locator('#sp-mega[data-menu-version="20"].is-enhanced');
  await mobile.locator('#sp-catalog-trigger').tap();await m.waitFor({state:'visible'});await mobile.waitForTimeout(300);
  assert.ok(await m.evaluate(e=>Math.abs(e.getBoundingClientRect().width-document.documentElement.clientWidth)<=1),'mobile full width');
  await m.locator('.sdc-mm-rail').waitFor({state:'visible'});
@@ -132,6 +132,21 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  await m.locator('[data-mega-close]').tap();assert.equal(await mobile.locator('#sp-catalog').getAttribute('data-open'),null);
  await mobile.close();
+ if(fixture){
+  const preview=await browser.newPage({viewport:{width:1440,height:900}});
+  for(const [variant,bg] of [['editorial','rgb(255, 255, 255)'],['atelier','rgb(244, 241, 235)'],['graphite','rgb(37, 37, 37)']]){
+   await preview.goto(url+'?sdc_menu_preview='+variant,{waitUntil:'load'});
+   const pm=preview.locator('#sp-mega[data-menu-preview="'+variant+'"]');
+   await pm.waitFor({state:'visible'});
+   assert.equal(await pm.locator('.sdc-mm-stage').evaluate(e=>getComputedStyle(e).backgroundColor),bg);
+   assert.equal(await pm.locator('[data-mm-row]').count(),roots.length);
+   assert.equal(await pm.locator('[data-mm-child]').count(),nested.length);
+   assert.equal(await pm.locator('.sdc-mm-rail').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(246, 246, 246)');
+   await preview.screenshot({path:'sdc-menu-preview-'+variant+'.png'});
+  }
+  await preview.close();
+  console.log('PASS: all three preview layouts preserve original navigation and rail.');
+ }
  console.log('PASS: '+(fixture?'offline fixture':'live UI')+' — 16 roots, all nested links, 300ms hover, right panel, keyboard, search and mobile drill-down.');
  if(!fixture){
   await page.locator('[data-home-category="budivelni-bloky"]').click();

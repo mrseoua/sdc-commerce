@@ -56,4 +56,12 @@
  mobile.addEventListener('change',()=>{reset();fit();});window.addEventListener('resize',fit,{passive:true});
  mega.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>close()));
  reset();
+ // Read-only design previews, only on the SDC staging host or local test fixture.
+ if(location.hostname==='www.sdc-dev.mrseo.com.ua'||location.hostname==='sdc-dev.mrseo.com.ua'||location.protocol==='file:'){
+  const variant=new URLSearchParams(location.search).get('sdc_menu_preview');
+  if(['editorial','atelier','graphite'].includes(variant)){
+   mega.dataset.menuPreview=variant;
+   open();
+  }
+ }
 })();

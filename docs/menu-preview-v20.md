@@ -1,0 +1,3 @@
+# V20 design previews
+
+Default remains V19. On staging only, query sdc_menu_preview=editorial, atelier or graphite opens menu automatically with the selected right-panel style. No persistence, no taxonomy or URL changes, no homepage content edits. Local fixture also supports preview query for tests. Existing brand term thumbnail support remains: authentic approved artwork only, otherwise actual brand name. No verified current logo assets available for Kirovohrad No. 1 and Kahamlyk; do not invent or use unrelated logos. Brand asset sourcing and assignment require confirmed identity and source. Preview choices do not alter normal catalog pages.
