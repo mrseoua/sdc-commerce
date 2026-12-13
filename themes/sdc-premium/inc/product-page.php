@@ -60,7 +60,9 @@ function sdc_pdp_quick_specs(): void {
 }
 function sdc_pdp_quote_action(): void {
     $p=sdc_pdp_current();if(!$p||!sdc_pdp_quote($p))return;
-    echo '<div class="sdc-pdp-quote"><p>'.esc_html__('Уточніть актуальну вартість, наявність та умови доставки у менеджера.','sdc-premium').'</p><a class="button alt sdc-pdp-primary" data-pdp-phone href="tel:+380675644002">'.esc_html__('Дізнатися ціну','sdc-premium').'</a><a class="sdc-pdp-contact-link" href="'.esc_url(home_url('/').'#sp-delivery').'">'.esc_html__('Контакти та доставка','sdc-premium').'</a></div>';
+    echo '<div class="sdc-pdp-quote"><p class="sdc-pdp-stock-note">'.esc_html__('Наявність і вартість уточнюйте','sdc-premium').'</p><a class="button alt sdc-pdp-primary" data-pdp-phone href="tel:+380675644002">'.esc_html__('Дізнатися ціну','sdc-premium').'</a><a class="sdc-pdp-call" data-pdp-phone href="tel:+380675644002"><span aria-hidden="true">☎</span> <span data-pdp-phone-number>067 564 40 02</span></a>';
+    if(sdc_pdp_brick($p))echo '<a class="sdc-pdp-calc-jump" href="#sdc-pdp-calculator">'.esc_html__('Розрахувати кількість','sdc-premium').' <span aria-hidden="true">↓</span></a>';
+    echo '</div>';
 }
 function sdc_pdp_calculator(): void {
     $p=sdc_pdp_current();if(!$p||!sdc_pdp_brick($p)||!$p->is_type('simple'))return;
@@ -70,7 +72,7 @@ function sdc_pdp_calculator(): void {
     $per=is_numeric($per)&&$per>0&&floor((float)$per)==(float)$per?(int)$per:0;
     $canCart=!sdc_pdp_quote($p)&&$p->is_purchasable()&&$p->is_in_stock()&&!$p->is_sold_individually()&&$p->get_meta('_sdc_sale_unit',true)==='piece';
     ?>
-    <details class="sdc-pdp-calc" data-pdp-calc data-pallet="<?php echo esc_attr((string)$per); ?>">
+    <details id="sdc-pdp-calculator" class="sdc-pdp-calc" data-pdp-calc data-pallet="<?php echo esc_attr((string)$per); ?>">
       <summary><?php esc_html_e('Розрахувати кількість цегли','sdc-premium'); ?><span aria-hidden="true">+</span></summary>
       <div class="sdc-pdp-calc-body">
         <p><?php esc_html_e('Вкажіть чисту площу кладки та витрату за вашим проєктом. Результат орієнтовний.','sdc-premium'); ?></p>
@@ -93,11 +95,19 @@ add_action('wp',static function(){
     if(!function_exists('is_product')||!is_product()||!sdc_pdp_enabled(wc_get_product(get_queried_object_id())))return;
     remove_action('woocommerce_single_product_summary','woocommerce_template_single_title',5);
     add_action('woocommerce_before_single_product_summary','sdc_pdp_heading',3);
-    add_action('woocommerce_single_product_summary','sdc_pdp_quick_specs',16);
-    add_action('woocommerce_single_product_summary','sdc_pdp_quote_action',31);
-    add_action('woocommerce_single_product_summary','sdc_pdp_calculator',32);
-    add_action('woocommerce_single_product_summary','sdc_pdp_service_summary',35);
     $p=wc_get_product(get_queried_object_id());
+    if(sdc_pdp_quote($p)){
+        add_action('woocommerce_single_product_summary',static function(){echo '<div class="sdc-pdp-buy">';},6);
+        add_action('woocommerce_single_product_summary','sdc_pdp_quote_action',12);
+        add_action('woocommerce_single_product_summary','sdc_pdp_service_summary',13);
+        add_action('woocommerce_single_product_summary',static function(){echo '</div><div class="sdc-pdp-facts">';},15);
+        add_action('woocommerce_single_product_summary','sdc_pdp_quick_specs',16);
+        add_action('woocommerce_single_product_summary',static function(){echo '</div>';},25);
+    }else{
+        add_action('woocommerce_single_product_summary','sdc_pdp_quick_specs',16);
+        add_action('woocommerce_single_product_summary','sdc_pdp_service_summary',35);
+    }
+    add_action('woocommerce_single_product_summary','sdc_pdp_calculator',32);
     if($p&&sdc_is_quote_pilot($p)){
         remove_action('woocommerce_single_product_summary','woocommerce_template_single_meta',40);
         add_action('woocommerce_single_product_summary',static function(){
@@ -132,3 +142,13 @@ add_action('template_redirect',static function(){
     if(!$p||!sdc_pdp_enabled($p)||$p->get_status()!=='publish'){wp_die(esc_html__('Тестовий товар ще не опубліковано.','sdc-premium'),'', ['response'=>404]);}
     nocache_headers();wp_safe_redirect(get_permalink($id),302);exit;
 },1);
+
+add_filter('body_class',static function($classes){
+    if(!function_exists('is_product')||!is_product())return $classes;
+    $p=wc_get_product(get_queried_object_id());
+    if(sdc_pdp_enabled($p)){
+        $classes[]='sdc-pdp-v32';
+        if(sdc_pdp_quote($p))$classes[]='sdc-pdp-quote-mode';
+    }
+    return $classes;
+});
