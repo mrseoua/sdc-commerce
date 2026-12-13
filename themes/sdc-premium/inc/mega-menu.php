@@ -4,6 +4,8 @@ defined('ABSPATH') || exit;
 $menu_url=static function($term){$url=get_term_link($term);return is_wp_error($url)?'':$url;};
 $menu_items=array_filter($menu_items,static fn($term)=>$menu_url($term)!=='');
 $menu_groups=require __DIR__.'/menu-groups.php';
+require_once __DIR__.'/menu-brands.php';
+$menu_brands=sdc_menu_brand_map($menu_items,$by_parent);
 $symbols=[
  'cegla'=>'M3 5h18v14H3zM3 12h18M9 5v7m6 0v7',
  'budivelni-bloky'=>'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
@@ -36,14 +38,14 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
 };
 ?>
 <div class="sdc-mm-flow" id="sp-catalog" inert aria-hidden="true"><div class="sdc-mm-flow-inner">
- <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="13">
+ <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="14">
   <div class="sdc-mm-top"><div class="sdc-mm-brand"><strong>Каталог матеріалів</strong></div><label class="sdc-mm-search"><?php $icon('search'); ?><input type="search" data-mega-search placeholder="Знайти категорію" aria-label="Знайти категорію"></label><a class="sdc-mm-all" href="<?php echo esc_url($shop); ?>">Усі товари <?php $icon('arrow'); ?></a><button type="button" data-mega-close class="sdc-mm-close" aria-label="Закрити каталог">×</button></div>
   <div class="sdc-mm-layout">
    <div class="sdc-mm-rail">
     <div class="sdc-mm-rail-title">НАПРЯМИ <span data-mega-status><?php echo count($menu_items); ?></span></div>
     <ul class="sdc-mm-root-list">
     <?php foreach($menu_items as $slug=>$term): $url=$menu_url($term);$kids=$by_parent[(int)$term->term_id]??[]; ?>
-     <li class="sdc-mm-row" data-mm-row="<?php echo esc_attr($slug); ?>" data-mm-search="<?php echo esc_attr(implode(' ',$branch_names($term))); ?>">
+     <li class="sdc-mm-row" data-mm-row="<?php echo esc_attr($slug); ?>" data-mm-search="<?php echo esc_attr(implode(' ',array_merge($branch_names($term),array_column($menu_brands[$slug]??[],'name')))); ?>">
       <a data-mega-side="<?php echo esc_attr($slug); ?>" data-mega-target="<?php echo esc_attr($slug); ?>" href="<?php echo esc_url($url); ?>"><?php $menu_icon($slug); ?><span><?php echo esc_html($term->name); ?></span></a>
       <?php if($kids): ?><button type="button" class="sdc-mm-next" data-mm-open="<?php echo esc_attr($slug); ?>" aria-label="<?php echo esc_attr('Підкатегорії: '.$term->name); ?>" aria-expanded="false" aria-controls="sdc-mm-panel-<?php echo (int)$term->term_id; ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><?php endif; ?>
      </li>
@@ -77,7 +79,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
       </div>
      <?php endforeach; ?>
      </div><?php endif; ?>
-
+     <?php sdc_render_menu_brands($menu_brands[$slug]??[],$url); ?>
     </section>
    <?php endforeach;?>
    </div>

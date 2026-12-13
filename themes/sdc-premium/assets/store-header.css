@@ -237,3 +237,56 @@
 .sp-mega-v7 .sdc-mm-sub-list{margin-bottom:11px}
 @media(min-width:761px) and (max-width:1000px){.sp-site-header .sdc-mm-flow .sdc-mm-layout{grid-template-columns:minmax(255px,285px) minmax(0,1fr)}.sp-mega-v7 .sdc-mm-children{grid-template-columns:1fr}}
 @media(max-width:760px){.sp-site-header .sdc-mm-flow .sp-mega-v7{max-height:var(--sdc-menu-max,72vh)}.sp-site-header .sdc-mm-flow .sdc-mm-top{padding:12px 14px}.sp-site-header .sdc-mm-flow .sdc-mm-stage{padding:18px 16px}.sp-mega-v7 .sdc-mm-children{grid-template-columns:1fr;gap:18px}.sp-mega-v7 .sdc-mm-topic h3{font-size:15px}}
+
+/* V14 — SDC light architectural catalog. Dark storefront header remains unchanged. */
+.sp-site-header .sdc-mm-flow .sp-mega-v7{background:#fff;color:#242321;border-top:2px solid #ed782e;border-bottom:1px solid #e4e0da;border-radius:0 0 4px 4px;box-shadow:0 18px 45px #0002}
+.sp-site-header .sdc-mm-flow .sdc-mm-top{background:#fff;color:#242321;border-bottom:1px solid #e8e4df;gap:18px}
+.sp-mega-v7 .sdc-mm-brand>strong{color:#242321;font-size:22px;font-weight:750;letter-spacing:-.025em}
+.sp-mega-v7 .sdc-mm-search{background:#f7f6f4;border:1px solid #e1ddd8;color:#81776d}
+.sp-mega-v7 .sdc-mm-search:focus-within{border-color:#bc5c29;box-shadow:0 0 0 2px #ed782e18}
+.sp-mega-v7 .sdc-mm-search input{color:#242321}
+.sp-mega-v7 .sdc-mm-search input::placeholder{color:#756e66}
+.sp-mega-v7 .sdc-mm-all{color:#38332e;font-size:14px}
+.sp-mega-v7 .sdc-mm-all .sp-icon{color:#ad4b17}
+.sp-mega-v7 .sdc-mm-all:hover{color:#ad4b17}
+.sp-mega-v7 .sdc-mm-close{border-color:#e4e0da;color:#625b54;background:#fff}
+.sp-mega-v7 .sdc-mm-close:hover{background:#f2f0ec;border-color:#c4b7ab;color:#98400e}
+.sp-site-header .sdc-mm-flow .sdc-mm-rail{background:#f2f0ec;color:#292623;border-right:1px solid #e8e4df;scrollbar-color:#c5bdb4 transparent;padding:10px 10px 14px}
+.sp-mega-v7 .sdc-mm-rail-title{color:#756c63;font-size:11px;letter-spacing:.12em;padding:9px 12px 11px}
+.sp-mega-v7 .sdc-mm-rail-title span{color:#a54b18}
+.sp-mega-v7 .sdc-mm-row{border:1px solid transparent;min-height:43px;border-radius:3px}
+.sp-mega-v7 .sdc-mm-row>a{color:#292623;font-weight:550;line-height:1.3}
+.sp-mega-v7 .sdc-mm-symbol{color:#82776d}
+.sp-mega-v7 .sdc-mm-next{color:#91867a}
+.sp-mega-v7 .sdc-mm-row.is-active,.sp-mega-v7 .sdc-mm-row:hover{background:#fff;border-color:#e9e4df;box-shadow:inset 3px 0 #d96b2c}
+.sp-mega-v7 .sdc-mm-row.is-active>a,.sp-mega-v7 .sdc-mm-row:hover>a{color:#9b4517;font-weight:650}
+.sp-mega-v7 .sdc-mm-row.is-active .sdc-mm-symbol,.sp-mega-v7 .sdc-mm-row:hover .sdc-mm-symbol,.sp-mega-v7 .sdc-mm-row.is-active .sdc-mm-next,.sp-mega-v7 .sdc-mm-row:hover .sdc-mm-next{color:#ac4d1a}
+.sp-mega-v7 .sdc-mm-next:hover,.sp-mega-v7 .sdc-mm-next[aria-expanded=true]{background:transparent;color:#ac4d1a}
+.sp-mega-v7 .sdc-mm-empty{color:#6d655c}
+.sp-site-header .sdc-mm-flow .sdc-mm-stage{background:#fff;color:#292521;padding:25px 32px;scrollbar-color:#c5bdb4 transparent}
+.sp-mega-v7 .sdc-mm-panel-heading{border-color:#e3ded8;margin-bottom:18px}
+.sp-mega-v7 .sdc-mm-panel-kicker{font-size:10px;letter-spacing:.14em;color:#a34c22}
+.sp-mega-v7 .sdc-mm-panel h2{font-weight:750;letter-spacing:-.035em;color:#242321}
+.sp-mega-v7 .sdc-mm-topic h3{color:#a14a1b;border-color:#e3ded8;font-size:15px;font-weight:700;letter-spacing:.015em}
+.sp-mega-v7 .sdc-mm-group{border-bottom-color:#eeeae5}
+.sp-mega-v7 .sdc-mm-group:hover{border-color:#d8c6b8}
+.sp-site-header .sdc-mm-flow .sdc-mm-child{font-weight:550;color:#2c2926;min-height:43px}
+.sp-site-header .sdc-mm-flow .sdc-mm-child:hover{color:#a14a1b;text-decoration:none}
+.sp-mega-v7 .sdc-mm-child span{color:#af592a;font-size:14px}
+.sp-mega-v7 .sdc-mm-sub-list{border-left:1px solid #e0d8d0;padding-left:13px}
+.sp-mega-v7 .sdc-mm-sub-list a{color:#5b554f;font-weight:400}
+.sp-mega-v7 .sdc-mm-sub-list a:hover{color:#a14a1b}
+.sp-mega-v7 .sdc-mm-category-all{border-bottom-color:#d7b79f;color:#a14a1b!important}
+.sp-mega-v7 .sdc-mm-brands{margin-top:25px;padding-top:16px;border-top:1px solid #e3ded8}
+.sp-mega-v7 .sdc-mm-brands h3{margin:0 0 12px;color:#a14a1b;font-size:13px;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
+.sp-mega-v7 .sdc-mm-brand-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sp-mega-v7 .sdc-mm-brand-link{display:flex;align-items:center;justify-content:center;min-height:58px;padding:9px 12px;background:#f7f6f4;border:1px solid #efede9;border-radius:3px;color:#37322e;font-size:16px;font-weight:700;text-align:center;overflow-wrap:anywhere;transition:background .15s,border-color .15s}
+.sp-mega-v7 .sdc-mm-brand-link:hover{background:#fff;border-color:#bc8a6a;color:#a14a1b}
+.sp-mega-v7 .sdc-mm-brand-logo{display:block;max-width:100%;width:auto;height:auto;max-height:37px;object-fit:contain}
+.sp-mega-v7 .sdc-mm-bottom{background:#f7f6f4;border-color:#e3ded8;color:#403b35}
+.sp-mega-v7 .sdc-mm-bottom .sp-icon{color:#a14a1b}
+.sp-mega-v7 .sdc-mm-back{color:#a14a1b}
+.sp-mega-v7 :focus-visible{outline:2px solid #b65b26;outline-offset:2px}
+@media(min-width:761px) and (max-width:1000px){.sp-site-header .sdc-mm-flow .sdc-mm-stage{padding:22px}.sp-mega-v7 .sdc-mm-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.sp-site-header .sdc-mm-flow .sdc-mm-rail{padding:8px 10px;border-right:0}.sp-site-header .sdc-mm-flow .sdc-mm-stage{padding:18px 16px}.sp-site-header .sdc-mm-flow .sdc-mm-top{gap:9px}.sp-mega-v7 .sdc-mm-brand>strong{font-size:19px}.sp-mega-v7 .sdc-mm-all{font-size:13px}.sp-mega-v7 .sdc-mm-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.sp-mega-v7 .sdc-mm-brand-link{transition:none}}
