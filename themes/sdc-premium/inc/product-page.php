@@ -103,6 +103,21 @@ function sdc_pdp_calculator(): void {
     <?php if($quote): ?></section><?php else: ?></details><?php endif; ?>
     <?php
 }
+function sdc_pdp_why_sdc(): void {
+    $items=[
+        ['M5 2h14v20H5zM8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h2m4 0h2','Допомагаємо розрахувати кількість','Щоб ви замовили оптимальний обсяг матеріалу.'],
+        ['M2 4h13v13H2zM15 8h4l3 5v4h-7M2 17h2m4 0h8m4 0h2','Доставка по Кривому Рогу та області','Підберемо зручний варіант відвантаження.'],
+        ['M3 6h17m-4-4 4 4-4 4M21 18H4m4-4-4 4 4 4','Підбір аналогів під бюджет','Запропонуємо відповідні заміни за потреби.'],
+        ['M3 4h18v12H9l-6 5zM7 8h10M7 12h7','Консультація перед замовленням','Допоможемо з вибором та комплектацією.'],
+    ];
+    echo '<section class="sdc-pdp-why"><h2>'.esc_html__('Чому купують в SDC','sdc-premium').'</h2><ul>';
+    foreach($items as $i=>[$path,$title,$desc]){
+        echo '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'.esc_attr($path).'"/>';
+        if($i===1)echo '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>';
+        echo '</svg><div><strong>'.esc_html($title).'</strong><p>'.esc_html($desc).'</p></div></li>';
+    }
+    echo '</ul></section>';
+}
 function sdc_pdp_service_summary(): void {
     echo '<section class="sdc-pdp-service"><div class="sdc-pdp-service-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4h13v13H2zM15 8h4l3 5v4h-7"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg><div><h2>'.esc_html__('Доставка на об’єкт','sdc-premium').'</h2><p>'.esc_html__('Розрахунок за обсягом, вагою та адресою.','sdc-premium').'</p></div></div><div class="sdc-pdp-service-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4m-9 4v10"/></svg><div><h2>'.esc_html__('Самовивіз та розвантаження','sdc-premium').'</h2><p>'.esc_html__('Умови уточнюйте у менеджера.','sdc-premium').'</p></div></div><a href="'.esc_url(home_url('/').'#sp-delivery').'">'.esc_html__('Умови та контакти SDC','sdc-premium').' →</a></section>';
 }
@@ -115,7 +130,7 @@ add_action('wp',static function(){
         add_action('woocommerce_single_product_summary',static function(){echo '<div class="sdc-pdp-buy"><div class="sdc-pdp-order">';},6);
         add_action('woocommerce_single_product_summary','sdc_pdp_quote_action',12);
         add_action('woocommerce_single_product_summary','sdc_pdp_service_summary',13);
-        add_action('woocommerce_single_product_summary',static function(){echo '</div><section class="sdc-pdp-documents"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h8"/></svg>'.esc_html__('Документи на товар','sdc-premium').'</h2><p>'.esc_html__('Паспорт якості та документи конкретної партії уточнюйте перед замовленням.','sdc-premium').'</p><a href="tel:+380675644002" data-pdp-phone>'.esc_html__('Уточнити документи','sdc-premium').' →</a></section></div><div class="sdc-pdp-facts">';},15);
+        add_action('woocommerce_single_product_summary',static function(){echo '</div>';sdc_pdp_why_sdc();echo '</div><div class="sdc-pdp-facts">';},15);
         add_action('woocommerce_single_product_summary','sdc_pdp_heading',15);
         add_action('woocommerce_single_product_summary','sdc_pdp_quick_specs',24);
         add_action('woocommerce_single_product_summary',static function(){echo '</div>';},25);
