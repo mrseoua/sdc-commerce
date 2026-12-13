@@ -66,7 +66,4 @@ add_filter('woocommerce_get_price_html',static function($html,$product){
  return $html;
 },100,2);
 add_filter('woocommerce_product_add_to_cart_text',static fn($text,$product)=>sdc_is_quote_pilot($product)?__('Дізнатися ціну','sdc-premium'):$text,100,2);
-add_action('woocommerce_single_product_summary',static function(){
- global $product;if(!sdc_is_quote_pilot($product))return;
- echo '<div class="sdc-quote-notice">'.esc_html__('Ціну та наявність уточнюйте у менеджера.','sdc-premium').' <a class="button alt" href="'.esc_url(home_url('/').'#sp-delivery').'">'.esc_html__('Контакти','sdc-premium').'</a></div>';
-},31);
+require_once get_template_directory() . '/inc/product-page.php';
