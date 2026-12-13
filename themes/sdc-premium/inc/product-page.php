@@ -5,6 +5,11 @@ function sdc_pdp_current(): ?WC_Product {
     global $product;
     return $product instanceof WC_Product ? $product : null;
 }
+function sdc_pdp_enabled($p): bool {
+    if(!$p instanceof WC_Product)return false;
+    if($p->get_sku()==='SDC-PILOT-BRICK-M100' && sdc_is_quote_pilot($p))return true;
+    return rtrim(home_url('/'),'/')==='http://127.0.0.1:8080' && (string)get_option('blog_public')==='0' && $p->get_sku()==='LOCAL-V31-ONLY';
+}
 function sdc_pdp_quote(WC_Product $p): bool {
     return sdc_is_quote_pilot($p) || ($p->is_type('simple') && $p->get_price()==='');
 }
@@ -20,7 +25,7 @@ function sdc_pdp_specs(WC_Product $p): array {
         if(!$attr instanceof WC_Product_Attribute||!$attr->get_visible())continue;
         $value=trim(wp_strip_all_tags($p->get_attribute($attr->get_name())));
         if($value!=='')$out[]=[wc_attribute_label($attr->get_name(),$p),$value];
-        if(count($out)>=5)break;
+        if(count($out)>=6)break;
     }
     return $out;
 }
@@ -83,7 +88,7 @@ function sdc_pdp_service_summary(): void {
     echo '<section class="sdc-pdp-service"><h2>'.esc_html__('Доставка та консультація','sdc-premium').'</h2><p>'.esc_html__('Для будматеріалів вартість перевезення залежить від обсягу замовлення, ваги та адреси. Уточніть можливість самовивозу, доставки й розвантаження.','sdc-premium').'</p><a href="'.esc_url(home_url('/').'#sp-delivery').'">'.esc_html__('Умови та контакти SDC','sdc-premium').' →</a></section>';
 }
 add_action('wp',static function(){
-    if(!function_exists('is_product')||!is_product())return;
+    if(!function_exists('is_product')||!is_product()||!sdc_pdp_enabled(wc_get_product(get_queried_object_id())))return;
     remove_action('woocommerce_single_product_summary','woocommerce_template_single_title',5);
     add_action('woocommerce_before_single_product_summary','sdc_pdp_heading',3);
     add_action('woocommerce_single_product_summary','sdc_pdp_quick_specs',16);
@@ -99,13 +104,13 @@ add_action('wp',static function(){
     }
 });
 add_action('wp_enqueue_scripts',static function(){
-    if(!function_exists('is_product')||!is_product())return;
+    if(!function_exists('is_product')||!is_product()||!sdc_pdp_enabled(wc_get_product(get_queried_object_id())))return;
     $d=get_template_directory();$u=get_template_directory_uri();
     wp_enqueue_style('sdc-product-page',$u.'/assets/product-page.css',['sdc-inner-store'],substr(hash_file('sha256',$d.'/assets/product-page.css'),0,16));
     wp_enqueue_script('sdc-product-page',$u.'/assets/product-page.js',[],substr(hash_file('sha256',$d.'/assets/product-page.js'),0,16),true);
 },40);
 add_filter('woocommerce_structured_data_product',static function($markup,$p){
-    if(!$p instanceof WC_Product)return $markup;
+    if(!sdc_pdp_enabled($p))return $markup;
     if(sdc_pdp_quote($p))unset($markup['offers']);
     if(sdc_is_quote_pilot($p)){
         $sku=$p->get_meta('_sdc_pilot_source_sku',true);
