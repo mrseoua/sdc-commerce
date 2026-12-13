@@ -1,0 +1,118 @@
+name: Collect remaining SDC brand logos
+on:
+  push:
+    branches: [asset-import/brand-logos-v30]
+    paths: ['.github/workflows/collect-brand-logos-v30.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install image tools
+        run: python -m pip install requests beautifulsoup4 pillow
+      - name: Collect originals without changing theme
+        shell: bash
+        run: |
+          python - <<'PY'
+          import requests, io, re, json, hashlib, pathlib, zipfile
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          from urllib.parse import urljoin, urlparse
+          from concurrent.futures import ThreadPoolExecutor
+          out=pathlib.Path('brand-logo-candidates')
+          out.mkdir(exist_ok=True)
+          Image.MAX_IMAGE_PIXELS=25000000
+          sources={
+          "vanmix":["https://ireland.apollo.olxcdn.com/v1/files/6c7g3y34ajck1-UA/image%3Bs%3D1000x827","https://www.1d.ua/dnipro/ru/vanmix/","https://sdc-stroy.com.ua/vanmix/"],
+          "kirovohrad":["https://www.bau.ua/f/kzsm1/map","https://kzsm1.prom.ua/contacts","https://kzsm1.all.biz/uk/goods","https://ua.all.biz/img/ua/catalog/12106091.jpg","https://businesskrop-online.gov.ua/brands/tov-kirovogradskyj-zavod-budivelnyh-materialiv-%E2%84%961/"],
+          "kagamlik":["https://1nl.com.ua/ua/cegla-rjadova-povnotila-m-125-kagamlik","https://dnepr.kub.in.ua/ua/kladochnye-materialy/kirpich/kirpich-ryadovoy/kirpich-m-125-kagamlyk-rjadovoj-polnotelyj-250h120h65-mm","https://sdc.ua/ua/brands/"],
+          "zharok":["https://sdc.kr.ua/ru/brands/","https://sdc.kr.ua/ru/hlyna-vohnetryvka-dlia-pechei-ta-kaminiv-do-1200s-zharok-10-kh/","https://sdc.kr.ua/shpaklivka-pichna-zharostiika-vohnetryvka-do-1200-s-zharok-3-kh/","https://content1.rozetka.com.ua/goods/images/big/424565070.jpg"],
+          }
+          def fetch(url):
+              with requests.get(url,headers={'User-Agent':'SDC Catalog Asset Import/1.0'},timeout=(8,18),stream=True) as r:
+                  r.raise_for_status()
+                  data=bytearray()
+                  for chunk in r.iter_content(65536):
+                      data.extend(chunk)
+                      if len(data)>15_000_000: raise ValueError('file exceeds 15 MB')
+                  return bytes(data),r.url,r.headers.get('Content-Type','')
+          def collect(item):
+              slug,urls=item
+              folder=out/slug
+              folder.mkdir(exist_ok=True)
+              report=[]
+              seen=set()
+              def save(data,url,kind,label=''):
+                  sha=hashlib.sha256(data).hexdigest()
+                  if sha in seen:return
+                  try:
+                      with Image.open(io.BytesIO(data)) as im:
+                          w,h=im.size
+                          if w<100 or h<25 or w*h>25_000_000: return
+                          fmt=im.format
+                          if fmt not in ('PNG','JPEG','WEBP','GIF'):return
+                          im.verify()
+                      ext={'PNG':'png','JPEG':'jpg','WEBP':'webp','GIF':'gif'}[fmt]
+                  except Exception:
+                      if not re.search(br'<svg[\s>]',data[:4096],re.I): return
+                      ext='svg';w=h=None
+                  seen.add(sha)
+                  name=sha[:12]+'.'+ext
+                  (folder/name).write_bytes(data)
+                  report.append(dict(file=slug+'/'+name,source=url,kind=kind,label=label,width=w,height=h,sha256=sha,status='candidate_needs_visual_review'))
+              def process(data,url,ctype,kind):
+                  if data[:4]==b'PK\x03\x04':
+                      with zipfile.ZipFile(io.BytesIO(data)) as z:
+                          for f in z.infolist()[:100]:
+                              if f.file_size<=10_000_000 and re.search(r'\.(png|jpe?g|svg|webp)$',f.filename,re.I):
+                                  save(z.read(f),url,kind,f.filename)
+                  else: save(data,url,kind)
+              for url in urls:
+                  try:
+                      data,final,ctype=fetch(url)
+                      if 'html' not in ctype.lower() and not data.lstrip().lower().startswith((b'<!doctype html',b'<html')):
+                          process(data,final,ctype,'direct_source')
+                          continue
+                      soup=BeautifulSoup(data,'html.parser')
+                      candidates=[]
+                      for tag in soup.select('img, a[href], source, svg'):
+                          if tag.name=='svg':
+                              hint=str(tag.get('class',''))+' '+str(tag.get('id',''))+' '+str(tag.parent.get('class',''))
+                              if re.search(r'logo|логотип',hint,re.I) and tag.get('viewbox'):
+                                  tag['viewBox']=tag.get('viewbox'); del tag['viewbox']
+                                  tag['xmlns']='http://www.w3.org/2000/svg'
+                                  save(str(tag).encode(),final,'inline_svg_candidate')
+                              continue
+                          raw=tag.get('data-src') or tag.get('src') or tag.get('href') or ''
+                          if not raw or raw.startswith(('data:','#','javascript:')):continue
+                          hint=' '.join([raw,str(tag.get('alt','')),str(tag.get('class','')),str(tag.parent.get('class','')),tag.get_text(' ',strip=True)[:100]])
+                          if not re.search(r'logo|логотип|лого|logotyp|nelskamp|keraterm|anserglob|oman|skamol|kmew|hirsch|avenue|avenu|vanmix|hobby.lack|kzsm|kzbm|kagam|кагам|жарок|zharok|кировоград|кіровоград',hint,re.I):continue
+                          target=urljoin(final,raw)
+                          if urlparse(target).scheme!='https':continue
+                          if tag.name=='a' and not re.search(r'\.(png|jpe?g|svg|webp|zip)(\?|$)',target,re.I):continue
+                          candidates.append(target)
+                      for target in list(dict.fromkeys(candidates))[:8]:
+                          try:
+                              d,u,c=fetch(target)
+                              process(d,u,c,'website_logo_candidate')
+                          except Exception as e:report.append(dict(source=target,status='error',error=str(e)))
+                  except Exception as e:report.append(dict(source=url,status='error',error=str(e)))
+              return slug,report
+          with ThreadPoolExecutor(max_workers=5) as pool:
+              report=dict(pool.map(collect,sources.items()))
+          (out/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          found=sum(any(x.get('file') for x in rows) for rows in report.values())
+          print(f'Candidate files for {found}/{len(sources)} brands; visual review required.')
+          for slug,rows in report.items():
+              print(slug, sum(bool(x.get('file')) for x in rows))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sdc-brand-logo-v30-candidates
+          path: brand-logo-candidates/
+          if-no-files-found: error

@@ -214,5 +214,31 @@
     "original_sha256": "3073d1b5db00441ab303527520bfe117c996c9078cb62c9cd0436ee1641fcd97",
     "original_file": "hobby-lack/3073d1b5db00.jpg",
     "asset": "hobby-lack.webp"
+  },
+  "vanmix": {
+    "source": "https://ireland.apollo.olxcdn.com/v1/files/6c7g3y34ajck1-UA/image%3Bs%3D1000x827",
+    "original_sha256": "b290ac3db25c0d234fc9707e8d2b6979a4dfc533cba460c6b528b3f486fc8e6d",
+    "original_file": "vanmix/b290ac3db25c.jpg",
+    "asset": "vanmix.webp",
+    "crop": [
+      605,
+      143,
+      805,
+      292
+    ],
+    "source_type": "dealer promotional image"
+  },
+  "kirovohrad": {
+    "source": "https://businesskrop-online.gov.ua/wp-content/uploads/2022/02/kzbm-%E2%84%96-1-foto.jpg",
+    "original_sha256": "94f8567845ff2e47985bd5f42f7ab209c9be3df786d4d3995e2363f96eb569a2",
+    "original_file": "kirovohrad/94f8567845ff.jpg",
+    "asset": "kirovohrad.webp",
+    "crop": [
+      2,
+      46,
+      99,
+      115
+    ],
+    "source_type": "historical advertising artwork"
   }
 }

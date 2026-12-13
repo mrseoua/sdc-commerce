@@ -70,6 +70,7 @@ function sdc_render_menu_brands(array $brands,string $category_url,string $root_
     $official_map += ['knauf'=>'knauf','porotherm'=>'porotherm','wienerberger'=>'wienerberger','roto'=>'roto','jacobi'=>'jacobi','galeco'=>'galeco','tegola'=>'tegola','vandersanden'=>'vandersanden','gresmanc'=>'gresmanc','abc-klinkergruppe'=>'abc-klinkergruppe','abc klinkergruppe'=>'abc-klinkergruppe','jacobi walther'=>'jacobi','tegola canadese'=>'tegola'];
     $official_map += ['velux'=>'velux','iko'=>'iko','кератерм'=>'keraterm','кератерм®'=>'keraterm','keraterm'=>'keraterm','hirsch'=>'hirsch','hirsch porozell'=>'hirsch','kmew'=>'kmew'];
     $official_map += ['ruukki'=>'ruukki','nelskamp'=>'nelskamp','anserglob'=>'anserglob','ансерглоб'=>'anserglob','skamol'=>'skamol','oman'=>'oman','avenue'=>'avenue','авеню'=>'avenue','heidelbergcement'=>'heidelbergcement','heidelberg'=>'heidelbergcement','hard'=>'hard','hardplus'=>'hard','hard+'=>'hard','hobby lack'=>'hobby-lack','hobby-lack'=>'hobby-lack'];
+    $official_map += ['vanmix'=>'vanmix','ванмікс'=>'vanmix','ванмикс'=>'vanmix','kirovohrad'=>'kirovohrad','кировоград №1'=>'kirovohrad','кіровоград №1'=>'kirovohrad','кзбм №1'=>'kirovohrad','кзсм №1'=>'kirovohrad'];
     // All staging-only placeholders use graphic nameplates, never claim official marks.
     $has_concept=$staging_concepts;
     ?>
