@@ -7,7 +7,9 @@ function sdc_pdp_current(): ?WC_Product {
 }
 function sdc_pdp_enabled($p): bool {
     if(!$p instanceof WC_Product)return false;
-    if($p->get_sku()==='SDC-PILOT-BRICK-M100' && sdc_is_quote_pilot($p))return true;
+    $host=rtrim(home_url('/'),'/');
+    if((string)get_option('blog_public')!=='0')return false;
+    if(in_array($host,['https://www.sdc-dev.mrseo.com.ua','http://127.0.0.1:8080'],true)&&$p->get_sku()==='SDC-PILOT-BRICK-M100'&&sdc_is_quote_pilot($p))return true;
     return rtrim(home_url('/'),'/')==='http://127.0.0.1:8080' && (string)get_option('blog_public')==='0' && $p->get_sku()==='LOCAL-V31-ONLY';
 }
 function sdc_pdp_quote(WC_Product $p): bool {
@@ -120,3 +122,13 @@ add_filter('woocommerce_structured_data_product',static function($markup,$p){
     if($brand!==''&&!str_contains($brand,',' )&&empty($markup['brand']))$markup['brand']=['@type'=>'Brand','name'=>$brand];
     return $markup;
 },20,2);
+
+/* Staging-only convenience URL. Redirect to the product's native permalink. */
+add_action('template_redirect',static function(){
+    if(rtrim(home_url('/'),'/')!=='https://www.sdc-dev.mrseo.com.ua'||(string)get_option('blog_public')!=='0')return;
+    if(!isset($_GET['sdc_preview'])||!is_string($_GET['sdc_preview'])||$_GET['sdc_preview']!=='m100')return;
+    $id=wc_get_product_id_by_sku('SDC-PILOT-BRICK-M100');
+    $p=$id?wc_get_product($id):null;
+    if(!$p||!sdc_pdp_enabled($p)||$p->get_status()!=='publish'){wp_die(esc_html__('Тестовий товар ще не опубліковано.','sdc-premium'),'', ['response'=>404]);}
+    nocache_headers();wp_safe_redirect(get_permalink($id),302);exit;
+},1);
