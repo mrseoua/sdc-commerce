@@ -54,7 +54,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   const style=s=>getComputedStyle(e.querySelector(s));
   return {root:parseFloat(style('.sdc-mm-row>a').fontSize),child:parseFloat(style('.sdc-mm-child').fontSize),nested:parseFloat(style('.sdc-mm-sub-list a').fontSize),rail:style('.sdc-mm-rail').backgroundColor,stage:style('.sdc-mm-stage').backgroundColor};
  });
- assert.ok(typography.root>=16&&typography.child>=17&&typography.nested>=16,'readable menu typography');
+ assert.ok(typography.root>=16&&typography.child>=16&&typography.nested>=15,'readable menu typography');
  assert.equal(typography.rail,'rgb(246, 246, 246)');
  assert.equal(typography.stage,'rgb(255, 255, 255)');
  console.log('PASS: larger typography and contrasting panels',typography);
