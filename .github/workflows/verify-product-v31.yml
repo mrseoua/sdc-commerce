@@ -41,6 +41,10 @@ jobs:
           /tmp/wp-cli.phar plugin install woocommerce --activate --path=/tmp/sdc-wp
           cp -r themes/sdc-premium /tmp/sdc-wp/wp-content/themes/
           /tmp/wp-cli.phar theme activate sdc-premium --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar option update woocommerce_coming_soon no --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar option update woocommerce_store_pages_only no --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar option update template sdc-premium --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar option update stylesheet sdc-premium --path=/tmp/sdc-wp
           /tmp/wp-cli.phar option update home http://127.0.0.1:8080 --path=/tmp/sdc-wp
           /tmp/wp-cli.phar option update siteurl http://127.0.0.1:8080 --path=/tmp/sdc-wp
           /tmp/wp-cli.phar option update blog_public 0 --path=/tmp/sdc-wp
