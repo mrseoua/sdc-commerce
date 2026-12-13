@@ -45,17 +45,13 @@ function sdc_menu_brand_map(array $roots,array $by_parent): array {
     return $result;
 }
 function sdc_render_menu_brands(array $brands,string $category_url,string $root_slug='',string $assets=''): void {
-    $staging_concepts=$root_slug==='cegla'&&(defined('SDC_MENU_FIXTURE')||(function_exists('home_url')&&rtrim(home_url('/'),'/')==='https://www.sdc-dev.mrseo.com.ua'&&(string)get_option('blog_public')==='0'));
+    $staging_concepts=(defined('SDC_MENU_FIXTURE')||(function_exists('home_url')&&rtrim(home_url('/'),'/')==='https://www.sdc-dev.mrseo.com.ua'&&(string)get_option('blog_public')==='0'));
     $concept_map=['євротон'=>'evroton','тм євротон'=>'evroton','керамейя'=>'kerameya','тм керамейя'=>'kerameya','feldhaus'=>'feldhaus','feldhaus klinker'=>'feldhaus','roben'=>'roben','röben'=>'roben','кагамлик'=>'kagamlik','кахамлик'=>'kagamlik','кировоград №1'=>'kirovohrad','кіровоград №1'=>'kirovohrad'];
 
-    // Owner-approved brick pilot: verified old SDC catalog links, explicitly labeled until migration.
-    if($root_slug==='cegla'){
-        $legacy=[
-            ['name'=>'Євротон','slug'=>'evroton','url'=>'https://sdc.ua/ua/klinkernyy-kirpich-evroton/','aliases'=>['євротон','тм євротон']],
-            ['name'=>'Керамейя','slug'=>'kerameya','url'=>'https://sdc.ua/ua/klinkernyy-kirpich-kerameyya/','aliases'=>['керамейя','тм керамейя']],
-            ['name'=>'Feldhaus','slug'=>'feldhaus','url'=>'https://sdc.ua/ua/klinkernyy-kirpich-feldhaus/','aliases'=>['feldhaus','feldhaus klinker']],
-            ['name'=>'Röben','slug'=>'roben','url'=>'https://sdc.ua/ua/klinkernyy-kirpich-roben/','aliases'=>['roben','röben']],
-        ];
+    // Only the staging site may expose transitional links to the old catalog.
+    $legacy_map=$staging_concepts?(require __DIR__.'/menu-legacy-brands.php'):[];
+    $legacy=$legacy_map[$root_slug]??[];
+    if($legacy){
         $ordered=[];$used=[];
         foreach($legacy as $item){
             foreach($brands as $brand)if(in_array(mb_strtolower($brand['name'],'UTF-8'),$item['aliases'],true)){
@@ -64,14 +60,16 @@ function sdc_render_menu_brands(array $brands,string $category_url,string $root_
             $ordered[]=$item+['legacy'=>true,'id'=>0];
         }
         $remaining=array_values(array_filter($brands,static fn($b)=>!isset($used[$b['id']])));
-        usort($remaining,static function($a,$b){$rank=static fn($x)=>str_contains(mb_strtolower($x['name'],'UTF-8'),'кагамлик')?0:1;return $rank($a)<=>$rank($b);});
+        if($root_slug==='cegla')usort($remaining,static function($a,$b){$rank=static fn($x)=>str_contains(mb_strtolower($x['name'],'UTF-8'),'кагамлик')?0:1;return $rank($a)<=>$rank($b);});
         foreach($remaining as $brand)$ordered[]=$brand;
         $brands=array_slice($ordered,0,6);
     }
     if(!$brands)return;
+    $has_concept=false;
+    foreach($brands as $brand)if($staging_concepts&&isset($concept_map[mb_strtolower($brand['name'],'UTF-8')])){$has_concept=true;break;}
     ?>
     <section class="sdc-mm-brands" aria-label="<?php esc_attr_e('Виробники','sdc-premium'); ?>">
-      <h3><?php esc_html_e('Виробники','sdc-premium'); ?><?php if($staging_concepts): ?><small class="sdc-mm-concept-note">Ескізи логотипів · тестовий каталог</small><?php endif; ?></h3>
+      <h3><?php esc_html_e('Виробники','sdc-premium'); ?><?php if($has_concept): ?><small class="sdc-mm-concept-note">Ескізи логотипів · тестовий каталог</small><?php endif; ?></h3>
       <div class="sdc-mm-brand-grid">
       <?php foreach($brands as $brand):
           $is_legacy=!empty($brand['legacy']);

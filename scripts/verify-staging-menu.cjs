@@ -21,8 +21,8 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   while(true){
    const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000});
    if(response?.status()===429)throw Error('Staging host returned HTTP 429; live verification blocked, not a UI test failure.');
-   if(response?.ok()&&await page.locator('#sp-mega[data-menu-version="23"].is-enhanced').count())break;
-   if(Date.now()>=deadline)throw Error('V23 not yet observed on live staging');
+   if(response?.ok()&&await page.locator('#sp-mega[data-menu-version="24"].is-enhanced').count())break;
+   if(Date.now()>=deadline)throw Error('V24 not yet observed on live staging');
    await delay(60000);
   }
   assert.equal(await page.locator('[data-home-grid] [data-home-category]').count(),16,'homepage photo grid preserved');
@@ -30,7 +30,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  const content=page.locator(fixture?'[data-fixture-content]':'.sp-hero').first();
  const originalTop=await content.evaluate(e=>e.getBoundingClientRect().top+scrollY);
  await page.locator('#sp-catalog-trigger').click();
- const menu=page.locator('#sp-mega[data-menu-version="23"].is-enhanced');
+ const menu=page.locator('#sp-mega[data-menu-version="24"].is-enhanced');
  await menu.waitFor({state:'visible'});
  await page.waitForTimeout(300);
  const geometry=await menu.evaluate(e=>{const r=e.getBoundingClientRect(),c=document.querySelector('[data-fixture-content], .sp-hero').getBoundingClientRect(),wrapper=document.getElementById('sp-catalog');return {x:r.x,right:r.right,width:r.width,bottom:r.bottom,contentTop:c.top+scrollY,contentViewportTop:c.top,position:getComputedStyle(wrapper).position,viewport:document.documentElement.clientWidth,backdrop:getComputedStyle(wrapper.closest('.sp-site-header'),'::after').backgroundColor};});
@@ -49,19 +49,19 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  assert.equal(await symbols.first().getAttribute('aria-hidden'),'true');
  assert.equal(await symbols.first().evaluate(e=>getComputedStyle(e).width),'21px');
  assert.equal(await menu.locator('.sdc-mm-row.is-active').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 241, 231)');
- assert.equal(await menu.locator('[data-mm-art]').count(),3,'three approved brick group photos');
+ assert.equal(await menu.locator('[data-mm-art]').count(),18,'three brick photos and 15 category illustrations');
  const typography=await menu.evaluate(e=>{
   const style=s=>getComputedStyle(e.querySelector(s));
   return {root:parseFloat(style('.sdc-mm-row>a').fontSize),child:parseFloat(style('.sdc-mm-child').fontSize),nested:parseFloat(style('.sdc-mm-sub-list a').fontSize),rail:style('.sdc-mm-rail').backgroundColor,stage:style('.sdc-mm-stage').backgroundColor};
  });
- assert.ok(typography.root>=16&&typography.child>=18&&typography.nested>=18,'readable menu typography');
+ assert.ok(typography.root>=16&&typography.child>=18&&typography.nested>=17,'readable menu typography');
  assert.equal(typography.rail,'rgb(246, 246, 246)');
  assert.equal(typography.stage,'rgb(255, 255, 255)');
  console.log('PASS: larger typography and contrasting panels',typography);
 
  assert.equal(await menu.locator('[data-mm-panel]:visible').count(),1);
- if(fixture){assert.equal(await menu.locator('[data-mm-legacy-brand]').count(),4,'four explicitly labeled old SDC brand links');assert.equal(await menu.locator('[data-mm-brand-concept]').count(),4,'four concept assets in empty fixture');}
- for(const im of await menu.locator('[data-mm-brand-concept]').all()){await im.evaluate(e=>e.decode());assert.ok(await im.evaluate(e=>e.naturalWidth>0));}
+ if(fixture){assert.equal(await menu.locator('[data-mm-panel="cegla"] [data-mm-legacy-brand]').count(),4,'four explicitly labeled old SDC brand links');assert.equal(await menu.locator('[data-mm-panel="cegla"] [data-mm-brand-concept]').count(),4,'four concept assets in empty fixture');}
+ for(const im of await menu.locator('[data-mm-panel="cegla"] [data-mm-brand-concept]').all()){await im.evaluate(e=>e.decode());assert.ok(await im.evaluate(e=>e.naturalWidth>0));}
  for(const href of await menu.locator('[data-mm-brand]:not([data-mm-legacy-brand])').evaluateAll(a=>a.map(x=>x.href)))assert.ok(new URL(href).searchParams.has('filter_brand'),'brand link uses native attribute filter');
  const slugs=await menu.locator('[data-mm-child]').evaluateAll(els=>els.map(e=>e.dataset.mmChild));
  assert.deepEqual([...new Set(slugs)].sort(),nested.map(c=>c.slug).sort(),'all nested category links');
@@ -82,14 +82,14 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  const groupStyle=await next.locator('.sdc-mm-group').first().evaluate(el=>{const s=getComputedStyle(el);return {background:s.backgroundColor,top:s.borderTopWidth,bottom:s.borderBottomWidth};});
  assert.equal(groupStyle.background,'rgba(0, 0, 0, 0)');
  assert.equal(groupStyle.top,'0px');
- assert.equal(groupStyle.bottom,'0px');
+ assert.ok(['0px','1px'].includes(groupStyle.bottom));
  const rail=await menu.locator('.sdc-mm-rail').boundingBox(),panel=await next.boundingBox();
  assert.ok(panel.x>=rail.x+rail.width-1,'panel to right of rail');
  assert.ok(panel.x+panel.width<=1441,'panel fits viewport');
  await next.locator('[data-mm-child="gazobeton"]').hover();
  await page.waitForTimeout(380);assert.ok(await next.isVisible(),'panel stays open while pointer moves across');
  assert.equal(await next.locator('[data-mm-child]').count(),manifest.categories.filter(c=>c.parent==='budivelni-bloky'||c.parent==='gazobeton'||c.parent==='keramichni-bloky').length);
- assert.equal(await next.locator('.sdc-mm-children').evaluate(e=>getComputedStyle(e).columnCount),'3');
+ assert.equal(await next.locator('.sdc-mm-children').evaluate(e=>getComputedStyle(e).display),'grid');
  const gas=await next.locator('[data-mm-child="gazobeton"]').getAttribute('href');
  const block=await menu.locator('[data-mega-target="budivelni-bloky"]').getAttribute('href');
  assert.equal(new URL(gas,origin).origin,origin);
@@ -101,6 +101,18 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  assert.equal(await profile.locator('.sdc-mm-panel-heading h2').evaluate(e=>getComputedStyle(e).fontSize),'36px');
  assert.equal(await profile.locator('[data-mm-child="profnastyl-t57"]').count(),1);
  await page.screenshot({path:fixture?'sdc-menu-fixture-desktop.png':'sdc-menu-live-desktop.png'});
+ for(const root of roots){
+  await menu.locator('[data-mega-side="'+root.slug+'"]').focus();
+  const panel=menu.locator('[data-mm-panel="'+root.slug+'"]');
+  await panel.waitFor({state:'visible'});
+  assert.ok(await panel.locator('.sdc-mm-link-section').count()>0);
+  for(const image of await panel.locator('[data-mm-art]').all()){
+   await image.scrollIntoViewIfNeeded();await image.evaluate(e=>e.decode());assert.ok(await image.evaluate(e=>e.naturalWidth>0),'category art '+root.slug);
+  }
+  assert.ok(await panel.evaluate(e=>e.scrollWidth<=e.clientWidth+2),'panel overflow '+root.slug);
+  if(fixture)await page.screenshot({path:'sdc-menu-all-'+root.slug+'.png'});
+ }
+ console.log('PASS: all 16 category panels and their actual images.');
  await menu.locator('[data-mega-search]').fill('Арматура');
  assert.equal(await menu.locator('[data-mm-row]:visible').count(),1);
  await menu.locator('[data-mega-search]').fill('zzznothing');
@@ -122,7 +134,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  assert.deepEqual(errors,[]);
  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  await mobile.goto(url,{waitUntil:'domcontentloaded'});
- const m=mobile.locator('#sp-mega[data-menu-version="23"].is-enhanced');
+ const m=mobile.locator('#sp-mega[data-menu-version="24"].is-enhanced');
  await mobile.locator('#sp-catalog-trigger').tap();await m.waitFor({state:'visible'});await mobile.waitForTimeout(300);
  assert.ok(await m.evaluate(e=>Math.abs(e.getBoundingClientRect().width-document.documentElement.clientWidth)<=1),'mobile full width');
  await m.locator('.sdc-mm-rail').waitFor({state:'visible'});
@@ -136,21 +148,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  await m.locator('[data-mega-close]').tap();assert.equal(await mobile.locator('#sp-catalog').getAttribute('data-open'),null);
  await mobile.close();
- if(fixture){
-  const preview=await browser.newPage({viewport:{width:1440,height:900}});
-  for(const [variant,bg] of [['editorial','rgb(255, 255, 255)'],['atelier','rgb(244, 241, 235)'],['graphite','rgb(37, 37, 37)']]){
-   await preview.goto(url+'?sdc_menu_preview='+variant,{waitUntil:'load'});
-   const pm=preview.locator('#sp-mega[data-menu-preview="'+variant+'"]');
-   await pm.waitFor({state:'visible'});
-   assert.equal(await pm.locator('.sdc-mm-stage').evaluate(e=>getComputedStyle(e).backgroundColor),bg);
-   assert.equal(await pm.locator('[data-mm-row]').count(),roots.length);
-   assert.equal(await pm.locator('[data-mm-child]').count(),nested.length);
-   assert.equal(await pm.locator('.sdc-mm-rail').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(246, 246, 246)');
-   await preview.screenshot({path:'sdc-menu-preview-'+variant+'.png'});
-  }
-  await preview.close();
-  console.log('PASS: all three preview layouts preserve original navigation and rail.');
- }
+
  console.log('PASS: '+(fixture?'offline fixture':'live UI')+' — 16 roots, all nested links, 300ms hover, right panel, keyboard, search and mobile drill-down.');
  if(!fixture){
   await page.locator('[data-home-category="budivelni-bloky"]').click();

@@ -600,3 +600,22 @@
 .sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-link{min-height:90px;padding:7px 7px;gap:3px}
 .sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-legacy{font-size:10px}
 @media(max-width:760px){.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-logo{max-width:145px}}
+
+/* V24 — the approved brick card language across every direction, without new taxonomy. */
+.sp-mega-v7 .sdc-mm-category-art{height:106px;overflow:hidden;border-radius:6px;margin:0 0 16px;background:#f4f3f1}
+.sp-mega-v7 .sdc-mm-category-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section{padding-top:14px}
+.sp-mega-v7 [data-mm-brick-panel] .sdc-mm-link-section{padding-top:0}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section h3 a{color:inherit}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section h3 a:hover{color:#a8440c}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section .sdc-mm-sub-list a{font-size:17px;line-height:1.4;padding:6px 0}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-grouped{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-grouped[data-mm-group-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-link{min-height:98px;padding:8px 6px;border-color:#dedbd7;box-shadow:0 2px 5px #00000009}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-logo{max-width:150px;height:66px;max-height:66px;object-fit:contain}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-name{font-size:17px;font-weight:750;color:#292929;overflow-wrap:anywhere}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-legacy{font-size:11px;color:#555}
+.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-link:hover{border-color:#e95b0b;box-shadow:0 3px 10px #0000000d}
+@media(min-width:761px) and (max-width:1100px){.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-grouped{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-grouped,.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-grouped[data-mm-group-count="2"]{grid-template-columns:1fr}.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-mega-v7 .sdc-mm-category-art{height:110px}}

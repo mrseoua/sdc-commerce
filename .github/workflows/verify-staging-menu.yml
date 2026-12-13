@@ -5,6 +5,8 @@ on:
     paths:
       - 'themes/sdc-premium/inc/mega-menu.php'
       - 'themes/sdc-premium/inc/menu-icons.php'
+      - 'themes/sdc-premium/inc/menu-legacy-brands.php'
+      - 'themes/sdc-premium/inc/menu-brands.php'
       - 'themes/sdc-premium/inc/store-header.php'
       - 'themes/sdc-premium/inc/store-context.php'
       - 'themes/sdc-premium/assets/store-header.*'
