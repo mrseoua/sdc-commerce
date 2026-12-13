@@ -13,7 +13,7 @@ function sdc_pdp_enabled($p): bool {
     return rtrim(home_url('/'),'/')==='http://127.0.0.1:8080' && (string)get_option('blog_public')==='0' && $p->get_sku()==='LOCAL-V31-ONLY';
 }
 function sdc_pdp_quote(WC_Product $p): bool {
-    return sdc_is_quote_pilot($p) || ($p->is_type('simple') && $p->get_price()==='');
+    return (sdc_is_quote_pilot($p) && !sdc_m100_test_purchase($p)) || ($p->is_type('simple') && $p->get_price()==='');
 }
 function sdc_pdp_specs(WC_Product $p): array {
     $out=[];
@@ -83,9 +83,9 @@ function sdc_pdp_calculator(): void {
     $rate=is_numeric($rate)&&$rate>0&&$rate<=10000?(string)$rate:'';
     $per=$p->get_meta('_sdc_units_per_pallet',true);
     $per=is_numeric($per)&&$per>0&&floor((float)$per)==(float)$per?(int)$per:0;
-    $canCart=!sdc_pdp_quote($p)&&$p->is_purchasable()&&$p->is_in_stock()&&!$p->is_sold_individually()&&$p->get_meta('_sdc_sale_unit',true)==='piece';
+    $canCart=!sdc_pdp_quote($p)&&$p->is_purchasable()&&$p->is_in_stock()&&!$p->is_sold_individually()&&($p->get_meta('_sdc_sale_unit',true)==='piece'||sdc_m100_test_purchase($p));
     ?>
-    <?php $quote=sdc_pdp_quote($p); ?>
+    <?php $quote=sdc_pdp_quote($p)||sdc_m100_test_purchase($p); ?>
     <?php if($quote): ?>
     <section id="sdc-pdp-calculator" class="sdc-pdp-calc" data-pdp-calc data-pallet="<?php echo esc_attr((string)$per); ?>" aria-labelledby="sdc-calc-heading">
       <div class="sdc-pdp-calc-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h2m4 0h2"/></svg><div><h2 id="sdc-calc-heading"><?php esc_html_e('Розрахунок кількості цегли','sdc-premium'); ?></h2><p><?php esc_html_e('Оцініть потребу в матеріалі для проєкту.','sdc-premium'); ?></p></div></div>
@@ -128,11 +128,18 @@ function sdc_pdp_service_summary(): void {
 add_action('wp',static function(){
     if(!function_exists('is_product')||!is_product()||!sdc_pdp_enabled(wc_get_product(get_queried_object_id())))return;
     remove_action('woocommerce_single_product_summary','woocommerce_template_single_title',5);
-    if(!sdc_pdp_quote(wc_get_product(get_queried_object_id())))add_action('woocommerce_before_single_product_summary','sdc_pdp_heading',3);
+    if(!sdc_pdp_quote(wc_get_product(get_queried_object_id()))&&!sdc_m100_test_purchase(wc_get_product(get_queried_object_id())))add_action('woocommerce_before_single_product_summary','sdc_pdp_heading',3);
     $p=wc_get_product(get_queried_object_id());
-    if(sdc_pdp_quote($p)){
+    if(sdc_pdp_quote($p)||sdc_m100_test_purchase($p)){
         add_action('woocommerce_single_product_summary',static function(){echo '<div class="sdc-pdp-buy"><div class="sdc-pdp-order">';},6);
-        add_action('woocommerce_single_product_summary','sdc_pdp_quote_action',12);
+        if(sdc_m100_test_purchase($p)){
+            remove_action('woocommerce_single_product_summary','woocommerce_template_single_add_to_cart',30);
+            add_action('woocommerce_single_product_summary',static function(){
+                echo '<p class="sdc-pdp-test-label">Тестова ціна за 1 шт. · Не є реальною пропозицією</p>';
+            },11);
+            add_action('woocommerce_single_product_summary','woocommerce_template_single_add_to_cart',12);
+            add_action('woocommerce_single_product_summary',static function(){sdc_pdp_phone_button();},12);
+        }else add_action('woocommerce_single_product_summary','sdc_pdp_quote_action',12);
         add_action('woocommerce_single_product_summary','sdc_pdp_service_summary',13);
         add_action('woocommerce_single_product_summary',static function(){echo '</div>';sdc_pdp_why_sdc();echo '</div><div class="sdc-pdp-facts">';},15);
         add_action('woocommerce_single_product_summary','sdc_pdp_heading',15);
@@ -159,7 +166,7 @@ add_action('wp_enqueue_scripts',static function(){
 },40);
 add_filter('woocommerce_structured_data_product',static function($markup,$p){
     if(!sdc_pdp_enabled($p))return $markup;
-    if(sdc_pdp_quote($p))unset($markup['offers']);
+    if(sdc_pdp_quote($p)||sdc_m100_test_purchase($p))unset($markup['offers']);
     if(sdc_is_quote_pilot($p)){
         $sku=$p->get_meta('_sdc_pilot_source_sku',true);
         if($sku!=='')$markup['sku']=$sku;else unset($markup['sku']);
@@ -184,7 +191,8 @@ add_filter('body_class',static function($classes){
     $p=wc_get_product(get_queried_object_id());
     if(sdc_pdp_enabled($p)){
         $classes[]='sdc-pdp-v32';
-        if(sdc_pdp_quote($p)){$classes[]='sdc-pdp-quote-mode';$classes[]='sdc-pdp-v33';}
+        if(sdc_pdp_quote($p)||sdc_m100_test_purchase($p)){$classes[]='sdc-pdp-quote-mode';$classes[]='sdc-pdp-v33';}
+        if(sdc_m100_test_purchase($p))$classes[]='sdc-pdp-test-purchase';
     }
     return $classes;
 });

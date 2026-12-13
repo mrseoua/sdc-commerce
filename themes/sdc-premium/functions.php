@@ -59,13 +59,52 @@ add_action('woocommerce_after_shop_loop_item_title',static function(){
 function sdc_is_quote_pilot($product): bool {
  return $product instanceof WC_Product && str_starts_with($product->get_sku(),'SDC-PILOT-BRICK-') && $product->get_meta('_sdc_pilot_source_url',true)!=='';
 }
-add_filter('woocommerce_is_purchasable',static fn($purchasable,$product)=>sdc_is_quote_pilot($product)?false:$purchasable,100,2);
+/* V39: virtual test price, restricted to M100 and noindex staging/local fixture.
+ * Never writes price or stock into the catalog database. */
+function sdc_m100_test_purchase($p): bool {
+ return $p instanceof WC_Product && $p->is_type('simple') && sdc_is_quote_pilot($p)
+   && $p->get_sku()==='SDC-PILOT-BRICK-M100'
+   && (string)get_option('blog_public')==='0'
+   && get_option('woocommerce_currency')==='UAH'
+   && in_array(rtrim(home_url('/'),'/'),['https://www.sdc-dev.mrseo.com.ua','http://127.0.0.1:8080'],true)
+   && $p->get_price('edit')==='' && $p->get_status()==='publish';
+}
+foreach(['woocommerce_product_get_price','woocommerce_product_get_regular_price'] as $hook)
+ add_filter($hook,static fn($value,$p)=>sdc_m100_test_purchase($p)?'10.00':$value,100,2);
+add_filter('woocommerce_product_get_stock_status',static fn($value,$p)=>sdc_m100_test_purchase($p)?'instock':$value,100,2);
+add_filter('woocommerce_product_get_manage_stock',static fn($value,$p)=>sdc_m100_test_purchase($p)?false:$value,100,2);
+add_filter('woocommerce_is_purchasable',static fn($purchasable,$product)=>sdc_is_quote_pilot($product)&&!sdc_m100_test_purchase($product)?false:$purchasable,100,2);
+function sdc_m100_test_cart(): bool {
+ if(!function_exists('WC')||!WC()->cart)return false;
+ foreach(WC()->cart->get_cart() as $line)if(sdc_m100_test_purchase($line['data']??null))return true;
+ return false;
+}
+/* On the shared staging host, permit cart and checkout review, never transmit an actual test order.
+ * Isolated localhost may exercise order submission with an offline payment fixture. */
+function sdc_m100_shared_test_cart(): bool {
+ return rtrim(home_url('/'),'/')==='https://www.sdc-dev.mrseo.com.ua' && sdc_m100_test_cart();
+}
+add_filter('woocommerce_available_payment_gateways',static function($gateways){
+ return sdc_m100_shared_test_cart()?[]:$gateways;
+},100);
+add_action('woocommerce_after_checkout_validation',static function($data,$errors){
+ if(sdc_m100_shared_test_cart())$errors->add('sdc_test_only',__('Тестове замовлення: оплату та надсилання вимкнено.','sdc-premium'));
+},100,2);
+add_action('woocommerce_store_api_checkout_update_order_from_request',static function(){
+ if(sdc_m100_shared_test_cart())throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException('sdc_test_only','Тестове замовлення: оплату та надсилання вимкнено.',400);
+},100);
+add_action('woocommerce_checkout_create_order',static function(){
+ if(sdc_m100_shared_test_cart())throw new Exception('Тестове замовлення: надсилання вимкнено.');
+},100);
+add_action('woocommerce_before_cart',static function(){if(sdc_m100_shared_test_cart())wc_print_notice('Тестовий кошик: ціна 10 грн/шт. не є реальною пропозицією.','notice');});
+add_action('woocommerce_before_checkout_form',static function(){if(sdc_m100_shared_test_cart())wc_print_notice('Тестовий режим. Реальна оплата та надсилання замовлення вимкнені.','notice');});
+
 add_filter('woocommerce_get_stock_html',static fn($html,$product)=>sdc_is_quote_pilot($product)?'':$html,100,2);
 add_filter('woocommerce_get_price_html',static function($html,$product){
  if(sdc_is_quote_pilot($product)&&$product->get_price()==='')return '<span class="sdc-quote-price">'.esc_html__('Ціну уточнюйте','sdc-premium').'</span>';
  return $html;
 },100,2);
-add_filter('woocommerce_product_add_to_cart_text',static fn($text,$product)=>sdc_is_quote_pilot($product)?__('Дізнатися ціну','sdc-premium'):$text,100,2);
+add_filter('woocommerce_product_add_to_cart_text',static fn($text,$product)=>sdc_is_quote_pilot($product)&&!sdc_m100_test_purchase($product)?__('Дізнатися ціну','sdc-premium'):$text,100,2);
 require_once get_template_directory() . '/inc/product-page.php';
 
 /* Preserve original quote UI for the other pilot products. */
