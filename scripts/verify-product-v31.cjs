@@ -18,6 +18,9 @@ assert.match(await page.title(),/Кіровоград №1/);
 assert.match(await page.locator('head meta[name="description"]').getAttribute('content'),/250×120×65/);
 assert.equal(await page.locator('.single_add_to_cart_button').count(),0);
 assert.equal(await page.locator('.sdc-pdp-primary[data-pdp-phone]').count(),1);
+assert.match(await page.locator('.sdc-pdp-primary').innerText(),/Зателефонувати/);
+assert.match(await page.locator('.sdc-pdp-primary').getAttribute('href'),/^tel:\+\d+$/);
+assert.ok(await page.locator('.sdc-pdp-calc-jump').isVisible());
 assert.match(await page.locator('.sdc-pdp-code').innerText(),/рядовой М100/);
 assert.equal(await page.locator('head meta[name="description"]').count(),1);
 assert.equal(await page.locator('head link[rel="canonical"]').count(),1);
@@ -50,6 +53,8 @@ assert.ok(await page.evaluate(()=>{const a=document.querySelector('.sdc-pdp-buy'
 await page.setViewportSize({width:1440,height:1000});
 await open(ids.paid);
 assert.equal(await page.locator('.single_add_to_cart_button').count(),1);
+assert.equal(await page.locator('.single_add_to_cart_button').innerText(),'Купити');
+assert.match(await page.locator('.sdc-pdp-phone-cta').getAttribute('href'),/^tel:\+\d+$/);
 await page.locator('[data-pdp-calc] summary').click();
 await page.locator('[data-pdp-area]').fill('10');
 assert.match(await page.locator('[data-pdp-result]').innerText(),/546/);

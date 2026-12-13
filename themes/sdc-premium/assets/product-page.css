@@ -222,3 +222,15 @@ body.sdc-pdp-v33 #content .sdc-pdp-why li div{min-width:0}
 body.sdc-pdp-v33 #content .sdc-pdp-why strong{display:block;color:#172436;font-size:14px;line-height:1.35;font-weight:700}
 body.sdc-pdp-v33 #content .sdc-pdp-why p{margin:3px 0 0;color:#526174;font-size:12.5px;line-height:1.4}
 @media(max-width:760px){body.sdc-pdp-v33 #content .sdc-pdp-why{padding:16px}}
+
+/* V35: direct phone order CTA, without a fictional checkout for the quote pilot. */
+body.sdc-pdp-v32 #content .sdc-pdp-phone-cta{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;text-decoration:none;min-height:56px;border-radius:7px}
+body.sdc-pdp-v32 #content .sdc-pdp-phone-cta svg{width:23px;height:23px;flex:0 0 23px}
+body.sdc-pdp-v32 #content .sdc-pdp-phone-label{display:grid;gap:3px;line-height:1.2}
+body.sdc-pdp-v32 #content .sdc-pdp-phone-label strong{font-size:18px;font-weight:750;color:inherit}
+body.sdc-pdp-v32 #content .sdc-pdp-phone-label [data-pdp-phone-number]{font-size:14px;font-weight:600;color:inherit}
+body.sdc-pdp-v33 #content .sdc-pdp-buy .sdc-pdp-primary{min-height:65px;padding:10px 12px;background:#e85b08!important;color:#fff!important}
+body.sdc-pdp-v33 #content .sdc-pdp-buy .sdc-pdp-primary:hover{background:#c74e04!important}
+body.sdc-pdp-v33 #content .sdc-pdp-calc-jump{display:flex;justify-content:center;gap:10px;border-color:#e85b08;min-height:44px;color:#a8440c}
+body.sdc-pdp-v32:not(.sdc-pdp-quote-mode) #content .summary .single_add_to_cart_button{background:#e85b08!important;color:#fff!important;min-width:144px}
+body.sdc-pdp-v32:not(.sdc-pdp-quote-mode) #content .summary .sdc-pdp-phone-cta{border:1px solid #e85b08;color:#a8440c;margin:12px 0}
