@@ -1,0 +1,104 @@
+name: Install reviewed SDC brand logos
+on:
+  push:
+    branches: [asset-import/brand-logos-v26]
+    paths: ['.github/workflows/install-reviewed-logos.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: sdc-brand-logo-candidates
+          run-id: 49104381102
+          github-token: ${{ github.token }}
+          path: candidates
+      - run: python -m pip install pillow cairosvg
+      - name: Install visually reviewed originals
+        run: |
+          python - <<'PY'
+          import pathlib,json,hashlib,io
+          import cairosvg
+          from PIL import Image
+          root=pathlib.Path('candidates')
+          dest=pathlib.Path('themes/sdc-premium/assets/menu/brands/official')
+          dest.mkdir(parents=True,exist_ok=True)
+          approved={
+              'arvit':'7b2a437a4958.png',
+              'baumit':'7df59060d9f8.png',
+              'belife':'f40f3b4848cf.svg',
+              'brukland':'857528ab5699.svg',
+              'evroton':'9ccf60c291ca.svg',
+              'fakro':'dbb55ba30c16.png',
+              'feldhaus':'998eb45564d0.svg',
+              'kerameya':'9c9b99f0f1d3.png',
+              'king-klinker':'2e76664549d8.png',
+              'roben':'e61453496a83.svg',
+              'udk':'534612d11598.svg',
+              'zolotyi-mandaryn':'1b52622bb487.png',
+          }
+          manifest=json.loads((root/'manifest.json').read_text())
+          provenance={}
+          for slug,name in approved.items():
+              rel=slug+'/'+name
+              data=(root/rel).read_bytes()
+              record=next(x for x in manifest[slug] if x.get('file')==rel)
+              assert hashlib.sha256(data).hexdigest()==record['sha256'],rel
+              if name.endswith('.svg'):
+                  data=cairosvg.svg2png(bytestring=data,output_width=720)
+              with Image.open(io.BytesIO(data)) as im:
+                  im=im.convert('RGBA')
+                  bbox=im.getchannel('A').getbbox()
+                  if bbox: im=im.crop(bbox)
+                  im.thumbnail((600,300),Image.Resampling.LANCZOS)
+                  assert im.width>=80 and im.height>=20,rel
+                  im.save(dest/(slug+'.webp'),format='WEBP',lossless=True,method=6)
+              provenance[slug]={'source':record['source'],'original_sha256':record['sha256'],'original_file':rel,'asset':slug+'.webp'}
+          (dest/'sources.json').write_text(json.dumps(provenance,ensure_ascii=False,indent=2)+'\n')
+          p=pathlib.Path('themes/sdc-premium/inc/menu-brands.php')
+          s=p.read_text()
+          anchor="    // All staging-only placeholders use graphic nameplates, never claim official marks."
+          assert anchor in s
+          s=s.replace(anchor,"""    // Reviewed original marks are local assets, available for real and transitional brands.
+              $official_map=['arvit'=>'arvit','baumit'=>'baumit','belife'=>'belife','brukland'=>'brukland','євротон'=>'evroton','тм євротон'=>'evroton','evroton'=>'evroton','fakro'=>'fakro','feldhaus'=>'feldhaus','feldhaus klinker'=>'feldhaus','керамейя'=>'kerameya','тм керамейя'=>'kerameya','kerameya'=>'kerameya','king klinker'=>'king-klinker','king-klinker'=>'king-klinker','röben'=>'roben','roben'=>'roben','udk'=>'udk','юдк'=>'udk','золотий мандарин'=>'zolotyi-mandaryn','zolotyi-mandaryn'=>'zolotyi-mandaryn'];
+          """+anchor)
+          s=s.replace('Ескізи логотипів · тестовий каталог','Оригінальні логотипи та тимчасові позначення')
+          anchor="          $concept=$staging_concepts&&!$image?"
+          assert anchor in s
+          s=s.replace(anchor,"""          $official=$official_map[mb_strtolower($brand['name'],'UTF-8')]??($official_map[$brand['slug']]??'');
+                    if($official&&!is_file(__DIR__.'/../assets/menu/brands/official/'.$official.'.webp'))$official='';
+          """+anchor.replace('&&!$image?', '&&!$image&&!$official?'))
+          s=s.replace('$nameplate=$staging_concepts&&!$image&&!$concept;', '$nameplate=$staging_concepts&&!$image&&!$official&&!$concept;')
+          s=s.replace('($image||$concept||$nameplate)', '($image||$official||$concept||$nameplate)')
+          a='if($image):echo $image;elseif($concept):'
+          assert a in s
+          s=s.replace(a,'''if($official): ?><img class="sdc-mm-brand-logo" data-mm-brand-official src="<?php echo esc_url($assets.'assets/menu/brands/official/'.$official.'.webp'); ?>" alt="<?php echo esc_attr($brand['name']); ?>" loading="lazy" decoding="async"><?php elseif($image):echo $image;elseif($concept):''')
+          p.write_text(s)
+          p=pathlib.Path('scripts/verify-staging-menu.cjs')
+          s=p.read_text()
+          a='[data-mm-panel="cegla"] [data-mm-brand-concept]'
+          s=s.replace(a,'[data-mm-panel="cegla"] [data-mm-brand-official]')
+          s=s.replace('four concept assets in empty fixture','four reviewed original logos in empty fixture')
+          s=s.replace("panel.locator('[data-mm-brand-concept]')","panel.locator('[data-mm-brand-concept], [data-mm-brand-official]')")
+          p.write_text(s)
+          print('Installed',len(provenance),'reviewed marks')
+          PY
+      - name: Local fixture test
+        run: |
+          php -l themes/sdc-premium/inc/menu-brands.php
+          php scripts/render-menu-fixture.php > sdc-menu-fixture.html
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node scripts/verify-staging-menu.cjs --fixture
+      - name: Commit reviewed logos to isolated branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add themes/sdc-premium/assets/menu/brands/official themes/sdc-premium/inc/menu-brands.php scripts/verify-staging-menu.cjs
+          git commit -m 'Install 12 visually verified manufacturer logos and update menu fixture'
+          git push origin HEAD:asset-import/brand-logos-v26

@@ -1,0 +1,74 @@
+{
+  "arvit": {
+    "source": "https://arvit.com.ua/wp-content/uploads/2021/06/arvit-logo-header-ukrainian.png",
+    "original_sha256": "7b2a437a4958a9e7b29c6e551fc51a319c012aceea6c1040d4d7ff168703f3d5",
+    "original_file": "arvit/7b2a437a4958.png",
+    "asset": "arvit.webp"
+  },
+  "baumit": {
+    "source": "https://www.baumit-mediabanka.cz/media/logo_bez_pozadi.png",
+    "original_sha256": "7df59060d9f8e57194afd36c0e9ec8f793ed98dae55607c2b924931d9cfc7796",
+    "original_file": "baumit/7df59060d9f8.png",
+    "asset": "baumit.webp"
+  },
+  "belife": {
+    "source": "https://belife.ua/image/catalog/belife/logo.svg",
+    "original_sha256": "f40f3b4848cf9fd471850c61001f0df451dd383c44b5565337046eb6b30417bd",
+    "original_file": "belife/f40f3b4848cf.svg",
+    "asset": "belife.webp"
+  },
+  "brukland": {
+    "source": "https://brukland.com.ua/wp-content/uploads/2026/03/logo_brukland_header.svg",
+    "original_sha256": "857528ab56996e80ac1a788c881e72e9fef737439cc5470512f2bc7eeff9b7b4",
+    "original_file": "brukland/857528ab5699.svg",
+    "asset": "brukland.webp"
+  },
+  "evroton": {
+    "source": "https://euroton.ua/content/uploads/2021/02/Euroton_Logo.svg",
+    "original_sha256": "9ccf60c291caa23ef781a5a0d72e7e8f7f0f2fc58a0d955fb64ff322026662c1",
+    "original_file": "evroton/9ccf60c291ca.svg",
+    "asset": "evroton.webp"
+  },
+  "fakro": {
+    "source": "https://www.fakro.com/att/COMMON/fakro/logo/FAKRO_png.png",
+    "original_sha256": "dbb55ba30c166554e667dcc8f054d566d2f00c10aeae98925d5e5a36f938f67b",
+    "original_file": "fakro/dbb55ba30c16.png",
+    "asset": "fakro.webp"
+  },
+  "feldhaus": {
+    "source": "https://www.feldhaus-klinker.de/wp-content/themes/nex-child/assets/img/feldhaus-logo.svg",
+    "original_sha256": "998eb45564d07df88acfbb469c379828ab4ac3d18b55794aa4bb96cd69e91a6f",
+    "original_file": "feldhaus/998eb45564d0.svg",
+    "asset": "feldhaus.webp"
+  },
+  "kerameya": {
+    "source": "https://kerameya.com.ua/sites/default/files/images/logo-uk.png",
+    "original_sha256": "9c9b99f0f1d3998deb4b9b4d518a005f51caa79c8a6bff59008c8014eee46b09",
+    "original_file": "kerameya/9c9b99f0f1d3.png",
+    "asset": "kerameya.webp"
+  },
+  "king-klinker": {
+    "source": "https://kingklinker.com/zjed-content/uploads/2022/10/logo-king-klinker.zip",
+    "original_sha256": "2e76664549d877eb33f396ddaa5e1e40f7a1b09b0760c4fef0b32730de9ada84",
+    "original_file": "king-klinker/2e76664549d8.png",
+    "asset": "king-klinker.webp"
+  },
+  "roben": {
+    "source": "https://www.roeben.com/themes/roeben/logo.svg",
+    "original_sha256": "e61453496a833ee99732085d4515d03eab1b6931b220725452893a867fc3debe",
+    "original_file": "roben/e61453496a83.svg",
+    "asset": "roben.webp"
+  },
+  "udk": {
+    "source": "https://udk.ua/src/assets/img/logo.svg",
+    "original_sha256": "534612d11598630b27bc948e7fdf8e670e0d4d9d09954e0f4035e08ab20d93c4",
+    "original_file": "udk/534612d11598.svg",
+    "asset": "udk.webp"
+  },
+  "zolotyi-mandaryn": {
+    "source": "https://goldmandarin.com.ua/image/catalog/zolotyi-mandaryn-350-transparent.png",
+    "original_sha256": "1b52622bb487fe8526e74bbf7aeb4fbe7dda7729eb1bc1b5a0841bafecf945f8",
+    "original_file": "zolotyi-mandaryn/1b52622bb487.png",
+    "asset": "zolotyi-mandaryn.webp"
+  }
+}
