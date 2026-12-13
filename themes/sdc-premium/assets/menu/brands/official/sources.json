@@ -70,5 +70,65 @@
     "original_sha256": "1b52622bb487fe8526e74bbf7aeb4fbe7dda7729eb1bc1b5a0841bafecf945f8",
     "original_file": "zolotyi-mandaryn/1b52622bb487.png",
     "asset": "zolotyi-mandaryn.webp"
+  },
+  "knauf": {
+    "source": "https://media.knauf.com/a/UZXGXDH9RX93RNwfyM9pfU",
+    "original_sha256": "63cea5669115b3e1b897cc4735d5e7b90a8a3d9f82e3623c0bf185d2b7232973",
+    "original_file": "knauf/63cea5669115.jpg",
+    "asset": "knauf.webp"
+  },
+  "porotherm": {
+    "source": "https://www.wienerberger.cz/content/dam/wienerberger/czech-republic/marketing/graphic-design/logo-country-specific/CZ_MKT_WBG_Logo_porotherm_001.png",
+    "original_sha256": "e3b7e52d9f3c9567e8b90efb92b0b46ad78075aef2d6a3c77fcefcff4dd9dbf7",
+    "original_file": "porotherm/e3b7e52d9f3c.png",
+    "asset": "porotherm.webp"
+  },
+  "wienerberger": {
+    "source": "https://www.wienerberger.cz/content/dam/wienerberger/czech-republic/marketing/graphic-design/logo-country-specific/CZ_WBG_LOG_wienerberger_horizontalni_logo_png.png",
+    "original_sha256": "c1fb04a8efb949749e46e44e9b55a0a9385a5925f5952cd7fbc82dfabb4ac6b5",
+    "original_file": "wienerberger/c1fb04a8efb9.png",
+    "asset": "wienerberger.webp"
+  },
+  "roto": {
+    "source": "https://www.roto-frank.com/hubfs/01_Website/03_Download-Technik/Mediendatenbank/logo-dachfenster/DE-Roto-Logo.zip",
+    "original_sha256": "f60a32073f0affb6193f60dddbc130a595256f44e2f4287e516f2bc51fac8978",
+    "original_file": "roto/f60a32073f0a.png",
+    "asset": "roto.webp"
+  },
+  "jacobi": {
+    "source": "https://www.dachziegel.de/wp-content/uploads/2025/01/logo-jacobi-fullcolor.svg",
+    "original_sha256": "df5541f2148862ca3989e7a9867b3e973ff1c598d647ba01a5e260039d5bd4f5",
+    "original_file": "jacobi/df5541f21488.svg",
+    "asset": "jacobi.webp"
+  },
+  "galeco": {
+    "source": "https://galeco.com.ua/wp-content/themes/galeco-new/img/logo-alt.svg",
+    "original_sha256": "0e03ec2a946fe9ad4dbd79ad95eb452113d0720749f765573e509eda6f6ca4a0",
+    "original_file": "galeco/0e03ec2a946f.svg",
+    "asset": "galeco.webp"
+  },
+  "tegola": {
+    "source": "https://tegola.ua/wp-content/uploads/2022/09/logo-Blu.png",
+    "original_sha256": "e4b08915c96e2cd8179b9b8f4820a404c69e9fb5bc937406d551735ba4954a39",
+    "original_file": "tegola/e4b08915c96e.png",
+    "asset": "tegola.webp"
+  },
+  "vandersanden": {
+    "source": "https://www.vandersanden.com/themes/custom/robin/assets/img/logo--horizontal.svg",
+    "original_sha256": "c12e7a041cd6751d6aaeb43d966cc39186db319999ab88525cff315a34bb704a",
+    "original_file": "vandersanden/c12e7a041cd6.svg",
+    "asset": "vandersanden.webp"
+  },
+  "gresmanc": {
+    "source": "https://www.gresmanc.com/wp-content/uploads/logo-gresmac-group.svg",
+    "original_sha256": "6a4b9938dfba32773126e197e60445ab3aee28811cc56d0987553d6f518b5b2a",
+    "original_file": "gresmanc/6a4b9938dfba.svg",
+    "asset": "gresmanc.webp"
+  },
+  "abc-klinkergruppe": {
+    "source": "https://abc-klinker.de/wp-content/uploads/2018/10/ABC-Logo_schwarzer-Hintergrund_dach-grau.png",
+    "original_sha256": "9b98c64d1d111c3908aa6e7fcb375131407adbdc76d21680c13c33488045a8ae",
+    "original_file": "abc-klinkergruppe/9b98c64d1d11.png",
+    "asset": "abc-klinkergruppe.webp"
   }
 }

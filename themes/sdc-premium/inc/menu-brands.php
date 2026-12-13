@@ -67,6 +67,7 @@ function sdc_render_menu_brands(array $brands,string $category_url,string $root_
     if(!$brands)return;
     // Reviewed original marks are local assets, available for real and transitional brands.
     $official_map=['arvit'=>'arvit','baumit'=>'baumit','belife'=>'belife','brukland'=>'brukland','євротон'=>'evroton','тм євротон'=>'evroton','evroton'=>'evroton','fakro'=>'fakro','feldhaus'=>'feldhaus','feldhaus klinker'=>'feldhaus','керамейя'=>'kerameya','тм керамейя'=>'kerameya','kerameya'=>'kerameya','king klinker'=>'king-klinker','king-klinker'=>'king-klinker','röben'=>'roben','roben'=>'roben','udk'=>'udk','юдк'=>'udk','золотий мандарин'=>'zolotyi-mandaryn','zolotyi-mandaryn'=>'zolotyi-mandaryn'];
+    $official_map += ['knauf'=>'knauf','porotherm'=>'porotherm','wienerberger'=>'wienerberger','roto'=>'roto','jacobi'=>'jacobi','galeco'=>'galeco','tegola'=>'tegola','vandersanden'=>'vandersanden','gresmanc'=>'gresmanc','abc-klinkergruppe'=>'abc-klinkergruppe','abc klinkergruppe'=>'abc-klinkergruppe','jacobi walther'=>'jacobi','tegola canadese'=>'tegola'];
     // All staging-only placeholders use graphic nameplates, never claim official marks.
     $has_concept=$staging_concepts;
     ?>
