@@ -1,4 +1,4 @@
-name: Verify SDC product page layout
+name: Verify SDC V33 refined product page
 on:
   push:
     branches: [product-page/v31, product-page/v32, product-page/v33, main]
