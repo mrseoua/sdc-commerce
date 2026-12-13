@@ -21,3 +21,11 @@ add_action('wp_enqueue_scripts',static function(){
 });
 
 require_once get_template_directory() . '/inc/catalog-tree.php';
+
+require_once get_template_directory() . '/inc/catalog-filters.php';
+add_action('wp_enqueue_scripts',static function(){
+ if(!function_exists('is_shop')||(!is_shop()&&!is_product_category()))return;
+ $dir=get_template_directory();$uri=get_template_directory_uri();
+ wp_enqueue_style('sdc-catalog-archive',$uri.'/assets/catalog-archive.css',['sdc-store-header'],substr(hash_file('sha256',$dir.'/assets/catalog-archive.css'),0,16));
+ wp_enqueue_script('sdc-catalog-archive',$uri.'/assets/catalog-archive.js',[],substr(hash_file('sha256',$dir.'/assets/catalog-archive.js'),0,16),true);
+});

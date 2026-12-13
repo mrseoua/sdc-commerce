@@ -11,10 +11,13 @@ $items=$term instanceof WP_Term?($children[(int)$term->term_id]??[]):(is_shop()?
  <div class="sp-wrap">
  <?php woocommerce_breadcrumb(); ?>
  <div class="sdc-catalog-layout">
-  <aside class="sdc-catalog-sidebar"><div class="sdc-catalog-sidebar-title"><?php esc_html_e('Каталог товарів','sdc-premium'); ?></div><?php sdc_render_catalog_tree($roots,$children,'archive'); ?></aside>
+  <aside class="sdc-archive-rail">
+   <?php sdc_render_archive_filters(); ?>
+   <div class="sdc-catalog-sidebar"><div class="sdc-catalog-sidebar-title"><?php esc_html_e('Каталог товарів','sdc-premium'); ?></div><?php sdc_render_catalog_tree($roots,$children,'archive'); ?></div>
+  </aside>
   <div class="sdc-catalog-main">
    <div class="sdc-catalog-heading"><span>SDC / MATERIALS</span><h1><?php woocommerce_page_title(); ?></h1><?php do_action('woocommerce_archive_description'); ?></div>
-   <?php if($items): ?>
+   <?php if($items&&!is_filtered()): ?>
    <section class="sdc-child-section" aria-label="<?php esc_attr_e('Підкатегорії','sdc-premium'); ?>"><h2><?php echo esc_html($term?'Підкатегорії':'Категорії товарів'); ?></h2>
     <div class="sdc-child-tiles">
     <?php foreach($items as $child): $url=get_term_link($child);if(is_wp_error($url))continue;$image=$sdc_directions[$child->slug]['image']??$subcategory_art[$child->slug]??'';$thumb=(int)get_term_meta($child->term_id,'thumbnail_id',true);?>
@@ -28,7 +31,8 @@ $items=$term instanceof WP_Term?($children[(int)$term->term_id]??[]):(is_shop()?
    <?php endif; ?>
    <section class="sdc-product-section"><h2><?php esc_html_e('Товари','sdc-premium'); ?></h2>
    <?php if(have_posts()): ?>
-   <?php do_action('woocommerce_before_shop_loop'); ?>
+   <div class="sdc-product-toolbar"><?php do_action('woocommerce_before_shop_loop'); ?></div>
+   <?php wc_set_loop_prop('columns',3); ?>
    <?php // The archive already renders its own category tiles; avoid duplicate WooCommerce subcategory blocks.
    remove_filter('woocommerce_product_loop_start','woocommerce_maybe_show_product_subcategories');
    woocommerce_product_loop_start();
@@ -36,7 +40,7 @@ $items=$term instanceof WP_Term?($children[(int)$term->term_id]??[]):(is_shop()?
    woocommerce_product_loop_end();
    do_action('woocommerce_after_shop_loop'); ?>
    <?php else: ?>
-   <div class="sdc-catalog-empty"><?php esc_html_e('Товари цієї категорії ще додаються до каталогу.','sdc-premium'); ?></div>
+   <div class="sdc-catalog-empty"><strong><?php echo esc_html(is_filtered()?__('За обраними параметрами товарів не знайдено.','sdc-premium'):__('Товари цієї категорії ще додаються до каталогу.','sdc-premium')); ?></strong><?php if(is_filtered()): ?><a href="<?php echo esc_url(sdc_filter_archive_url()); ?>"><?php esc_html_e('Скинути фільтри','sdc-premium'); ?> →</a><?php endif; ?></div>
    <?php endif; ?>
    </section>
   </div>

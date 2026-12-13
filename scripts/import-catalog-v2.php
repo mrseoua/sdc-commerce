@@ -138,11 +138,19 @@ try{
             if(!is_array($p['attributes'])||!array_is_list($p['attributes'])||count($p['attributes'])>30)$fail('Invalid attributes.');
             $attribute_keys=[];
             foreach($p['attributes'] as $a){
-                $keys($a,['name','values']);
+                $keys($a,['name','values','taxonomy']);
                 if(!$plain($a['name']??null,120)||!isset($a['values'])||!is_array($a['values'])||!array_is_list($a['values'])||count($a['values'])<1||count($a['values'])>20)$fail('Invalid attribute.');
-                $ak=sanitize_title($a['name']);if(!$ak||isset($attribute_keys[$ak]))$fail('Duplicate attribute.');
+                $ak=sanitize_title($a['name']);
+                if(isset($a['taxonomy'])){
+                    if(!is_string($a['taxonomy'])||!preg_match('/^pa_[a-z0-9-]{1,28}$/D',$a['taxonomy'])||!taxonomy_exists($a['taxonomy'])||!wc_attribute_taxonomy_id_by_name($a['taxonomy']))$fail('Global attribute must be provisioned first.');
+                    $ak=$a['taxonomy'];
+                }
+                if(!$ak||isset($attribute_keys[$ak]))$fail('Duplicate attribute.');
                 $attribute_keys[$ak]=true;
-                foreach($a['values'] as $v)if(!$plain($v,240))$fail('Invalid attribute value.');
+                foreach($a['values'] as $v){
+                    if(!$plain($v,240))$fail('Invalid attribute value.');
+                    if(isset($a['taxonomy'])&&!get_term_by('name',$v,$a['taxonomy']))$fail('Global attribute value must be provisioned first.');
+                }
             }
         }
         $fixture=($p['fixture']??false)===true;
@@ -199,9 +207,15 @@ try{
         if(isset($p['attributes'])){
             $attrs=$obj->get_attributes('edit');
             foreach($p['attributes'] as $a){
-                $key=sanitize_title($a['name']);
-                if(isset($attrs[$key])&&$attrs[$key]->is_taxonomy())$fail('Refusing to replace global attribute with local attribute.');
-                $att=new WC_Product_Attribute();$att->set_id(0);$att->set_name($a['name']);$att->set_options($a['values']);$att->set_visible(true);$att->set_variation(false);$att->set_position(isset($attrs[$key])?$attrs[$key]->get_position():count($attrs));$attrs[$key]=$att;
+                $key=$a['taxonomy']??sanitize_title($a['name']);
+                if(isset($attrs[$key])&&$attrs[$key]->is_taxonomy()&&!isset($a['taxonomy']))$fail('Refusing to replace global attribute with local attribute.');
+                $options=$a['values'];$attribute_id=0;
+                if(isset($a['taxonomy'])){
+                    $attribute_id=wc_attribute_taxonomy_id_by_name($key);$options=[];
+                    foreach($a['values'] as $v){$t=get_term_by('name',$v,$key);if(!$t)$fail('Global term disappeared.');$options[]=(int)$t->term_id;}
+                    $options=array_values(array_unique($options));
+                }
+                $att=new WC_Product_Attribute();$att->set_id($attribute_id);$att->set_name($a['taxonomy']??$a['name']);$att->set_options($options);$att->set_visible(true);$att->set_variation(false);$att->set_position(isset($attrs[$key])?$attrs[$key]->get_position():count($attrs));$attrs[$key]=$att;
             }
             $obj->set_attributes(array_values($attrs));
         }
@@ -217,7 +231,15 @@ try{
         if(isset($p['name'])&&$check->get_name('edit')!==$p['name'])$fail('Product name readback mismatch.');
         foreach(['description','short_description'] as $k)if(isset($p[$k])&&$check->{'get_'.$k}('edit')!==wp_kses_post($p[$k]))$fail('Description readback mismatch.');
         if(isset($p['categories'])){$want=array_values(array_unique(array_map(static fn($s)=>$ids[$s],$p['categories'])));$got=array_map('intval',$check->get_category_ids('edit'));sort($want);sort($got);if($want!==$got)$fail('Product category readback mismatch.');}
-        if(isset($p['attributes']))foreach($p['attributes'] as $a){$at=$check->get_attributes('edit')[sanitize_title($a['name'])]??null;if(!$at||$at->get_options()!==$a['values'])$fail('Attribute readback mismatch.');}
+        if(isset($p['attributes']))foreach($p['attributes'] as $a){
+            $key=$a['taxonomy']??sanitize_title($a['name']);$at=$check->get_attributes('edit')[$key]??null;
+            if(!$at)$fail('Attribute readback missing.');
+            if(isset($a['taxonomy'])){
+                $want=[];foreach($a['values'] as $v){$t=get_term_by('name',$v,$key);if(!$t)$fail('Global term missing.');$want[]=(int)$t->term_id;}
+                $actual=array_map('intval',$at->get_options());$want=array_values(array_unique($want));sort($actual);sort($want);
+                if(!$at->is_taxonomy()||$actual!==$want)$fail('Global attribute readback mismatch.');
+            }elseif($at->get_options()!==$a['values'])$fail('Attribute readback mismatch.');
+        }
         if($media&&((int)$check->get_image_id()!==$media[0]||array_map('intval',$check->get_gallery_image_ids())!==array_slice($media,1)))$fail('Product media readback mismatch.');
         $counts[$id?'updated':'created']++;$counts['images_linked']+=count($media);
         if(($p['fixture']??false)===true){
