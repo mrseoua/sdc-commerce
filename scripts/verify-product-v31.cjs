@@ -10,7 +10,9 @@ const open=async id=>{const r=await page.goto('http://127.0.0.1:8080/?post_type=
 await open(ids.pilot);
 assert.equal(await page.locator('main h1').count(),1);
 assert.match(await page.locator('main h1').innerText(),/М100/);
-assert.equal(await page.locator('.sdc-pdp-specs dd').count(),4);
+assert.equal(await page.locator('.sdc-pdp-specs dd').count(),6);
+assert.match(await page.title(),/Кіровоград №1/);
+assert.match(await page.locator('head meta[name="description"]').getAttribute('content'),/250×120×65/);
 assert.equal(await page.locator('.single_add_to_cart_button').count(),0);
 assert.equal(await page.locator('[data-pdp-phone]').count(),1);
 assert.match(await page.locator('.sdc-pdp-code').innerText(),/рядовой М100/);
