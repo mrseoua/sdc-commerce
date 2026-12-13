@@ -1,6 +1,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
+const {execFileSync}=require('node:child_process');
 (async()=>{
 const ids=JSON.parse(fs.readFileSync(process.env.SDC_FIXTURE_OUTPUT,'utf8'));
 const browser=await chromium.launch({headless:true});
@@ -66,6 +67,8 @@ assert.match(await line.locator('.product-subtotal').innerText(),/100[,.]00/);
 await page.screenshot({path:'sdc-v31-cart.png',fullPage:true});
 await page.goto('http://127.0.0.1:8080/?page_id='+ids.checkout,{waitUntil:'domcontentloaded'});
 await page.locator('form.checkout').waitFor();
+assert.ok(await page.locator('body.sdc-checkout-v40').count());
+assert.equal(await page.locator('form.checkout').evaluate(el=>getComputedStyle(el).display),'grid');
 await page.screenshot({path:'sdc-v31-checkout.png',fullPage:true});
 assert.ok(await page.locator('#billing_phone').isVisible());
 assert.match(await page.locator('.woocommerce-checkout-review-order-table').innerText(),/М100/);
@@ -78,6 +81,24 @@ await page.locator('[data-pdp-calc] summary').click();
 await page.locator('[data-pdp-area]').fill('10');
 assert.match(await page.locator('[data-pdp-result]').innerText(),/546/);
 await page.locator('[data-pdp-apply]').click();assert.equal(await page.locator('.summary form.cart input.qty').inputValue(),'546');
+// Use the same cart session and actual WooCommerce block checkout.
+execFileSync('/tmp/wp-cli.phar',['option','update','woocommerce_checkout_page_id',String(ids.block_checkout),'--path=/tmp/sdc-wp']);
+execFileSync('/tmp/wp-cli.phar',['option','update','woocommerce_cod_settings','{"enabled":"no"}','--format=json','--path=/tmp/sdc-wp']);
+await page.goto('http://127.0.0.1:8080/?page_id='+ids.block_checkout,{waitUntil:'domcontentloaded'});
+const main=page.locator('.wc-block-checkout__main'),side=page.locator('.wc-block-checkout__sidebar');
+await main.waitFor({timeout:45000});await side.waitFor({timeout:45000});
+await page.locator('.wc-block-components-order-summary-item').first().waitFor({timeout:45000});
+assert.match(await side.innerText(),/М100/);
+assert.ok(await page.locator('body.sdc-checkout-v40').count());
+assert.equal(await page.locator('.wc-block-components-sidebar-layout').evaluate(el=>getComputedStyle(el).display),'grid');
+const a=await main.boundingBox(),b=await side.boundingBox();
+assert.ok(a.width>b.width&&a.x<b.x&&Math.abs(a.y-b.y)<30,'desktop checkout panels side by side');
+await page.screenshot({path:'sdc-v40-checkout-desktop.png',fullPage:true});
+await page.setViewportSize({width:390,height:844});
+await page.waitForTimeout(400);
+assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile checkout overflow');
+await page.screenshot({path:'sdc-v40-checkout-mobile.png',fullPage:true});
+console.log('PASS: WooCommerce Blocks premium checkout desktop and mobile, cart retained.');
 console.log('PASS: local WordPress/WooCommerce pilot and priced fixture, title, attributes, canonical, quote safety, calculator and mobile. Photo imported:',ids.source_photo_imported);
 }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1)});
