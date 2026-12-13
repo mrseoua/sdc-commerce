@@ -1,0 +1,84 @@
+name: Install reviewed SDC brand logos
+on:
+  push:
+    branches: [asset-import/brand-logos-v30]
+    paths: ['.github/workflows/install-reviewed-logos-v30.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: sdc-brand-logo-v30-candidates
+          run-id: 49112786728
+          github-token: ${{ github.token }}
+          path: candidates
+      - run: python -m pip install pillow cairosvg
+      - name: Install visually reviewed originals
+        run: |
+          python - <<'PY'
+          import pathlib,json,hashlib,io
+          import cairosvg
+          from PIL import Image, ImageChops, ImageOps
+          root=pathlib.Path('candidates')
+          dest=pathlib.Path('themes/sdc-premium/assets/menu/brands/official')
+          dest.mkdir(parents=True,exist_ok=True)
+          approved={
+              "vanmix":"b290ac3db25c.jpg",
+              "kirovohrad":"94f8567845ff.jpg",
+          }
+          manifest=json.loads((root/'manifest.json').read_text())
+          provenance=json.loads((dest/'sources.json').read_text())
+          assert len(provenance)==36
+          for slug,name in approved.items():
+              rel=slug+'/'+name
+              data=(root/rel).read_bytes()
+              record=next(x for x in manifest[slug] if x.get('file')==rel)
+              assert hashlib.sha256(data).hexdigest()==record['sha256'],rel
+              if name.endswith('.svg'):
+                  data=cairosvg.svg2png(bytestring=data,output_width=720)
+              with Image.open(io.BytesIO(data)) as im:
+                  im=im.convert('RGB')
+                  crops={'vanmix':(605,143,805,292),'kirovohrad':(2,46,99,115)}
+                  if slug in crops:
+                      im=im.crop(crops[slug])
+                  else:
+                      diff=ImageChops.difference(im,Image.new('RGB',im.size,'white')).convert('L')
+                      bounds=diff.point(lambda v:255 if v>38 else 0).getbbox()
+                      if bounds:
+                          a,b,c,e=bounds
+                          pad=max(3,round((e-b)*.08))
+                          im=im.crop((max(0,a-pad),max(0,b-pad),min(im.width,c+pad),min(im.height,e+pad)))
+                  im.thumbnail((600,300),Image.Resampling.LANCZOS)
+                  assert im.width>=80 and im.height>=20,rel
+                  im.save(dest/(slug+'.webp'),format='WEBP',lossless=True,method=6)
+              provenance[slug]={'source':record['source'],'original_sha256':record['sha256'],'original_file':rel,'asset':slug+'.webp','crop':list(crops[slug]),'source_type':'historical advertising artwork' if slug=='kirovohrad' else 'dealer promotional image'}
+          (dest/'sources.json').write_text(json.dumps(provenance,ensure_ascii=False,indent=2)+'\n')
+          p=pathlib.Path('themes/sdc-premium/inc/menu-brands.php')
+          s=p.read_text()
+          anchor="    // All staging-only placeholders use graphic nameplates, never claim official marks."
+          assert anchor in s
+          s=s.replace(anchor,"    $official_map += ['vanmix'=>'vanmix','ванмікс'=>'vanmix','ванмикс'=>'vanmix','kirovohrad'=>'kirovohrad','кировоград №1'=>'kirovohrad','кіровоград №1'=>'kirovohrad','кзбм №1'=>'kirovohrad','кзсм №1'=>'kirovohrad'];\n"+anchor,1)
+          p.write_text(s)
+          assert len(provenance)==38
+          print('Installed 2 additional marks; total:',len(provenance))
+          PY
+      - name: Local fixture test
+        run: |
+          php -l themes/sdc-premium/inc/menu-brands.php
+          php scripts/render-menu-fixture.php > sdc-menu-fixture.html
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node scripts/verify-staging-menu.cjs --fixture
+      - name: Commit reviewed logos to isolated branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add themes/sdc-premium/assets/menu/brands/official themes/sdc-premium/inc/menu-brands.php scripts/verify-staging-menu.cjs
+          git commit -m 'Install Vanmix and archival Kirovohrad brand marks'
+          git push origin HEAD:asset-import/brand-logos-v30
