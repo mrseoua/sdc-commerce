@@ -57,13 +57,14 @@ function sdc_pdp_quick_specs(): void {
     echo '<section class="sdc-pdp-specs" aria-label="'.esc_attr__('Основні характеристики','sdc-premium').'"><h2>'.esc_html__('Основні характеристики','sdc-premium').'</h2><dl>';
     foreach($rows as [$label,$value]){
         if($label==='Формат')$value=preg_replace('/\s*[хx×]\s*/u',' × ',$value).' мм';
-        echo '<div><dt>'.esc_html($label).'</dt><dd>'.esc_html($value).'</dd></div>';
+        echo '<div><dt>'.esc_html($label).'</dt><dd>'.esc_html($value);
+        if($label==='Бренд'&&sdc_is_quote_pilot($p)&&$p->get_attribute('pa_brand')==='Кировоград №1'){
+            $file='/assets/menu/brands/official/kirovohrad.webp';
+            if(is_file(get_template_directory().$file))echo '<img class="sdc-pdp-brand-mark" src="'.esc_url(get_template_directory_uri().$file).'" alt="'.esc_attr__('Кіровоград №1 — архівний знак виробника','sdc-premium').'" width="42" height="30">';
+        }
+        echo '</dd></div>';
     }
     echo '</dl>';
-    if(sdc_is_quote_pilot($p)&&$p->get_attribute('pa_brand')==='Кировоград №1'){
-        $file='/assets/menu/brands/official/kirovohrad.webp';
-        if(is_file(get_template_directory().$file))echo '<div class="sdc-pdp-brand"><img src="'.esc_url(get_template_directory_uri().$file).'" alt="'.esc_attr__('Кіровоград №1 — знак виробника','sdc-premium').'" width="97" height="69"></div>';
-    }
     echo '<a class="sdc-pdp-detail-link" href="#tab-additional_information">'.esc_html__('Усі характеристики','sdc-premium').' <span aria-hidden="true">↓</span></a></section>';
 }
 function sdc_pdp_quote_action(): void {
@@ -167,3 +168,15 @@ add_filter('body_class',static function($classes){
     }
     return $classes;
 });
+
+/* Keep labels in the storefront language even in an English fixture. */
+add_filter('woocommerce_product_tabs',static function($tabs){
+    if(!function_exists('is_product')||!is_product()||!sdc_pdp_enabled(wc_get_product(get_queried_object_id())))return $tabs;
+    if(isset($tabs['description']))$tabs['description']['title']=__('Опис','sdc-premium');
+    if(isset($tabs['additional_information']))$tabs['additional_information']['title']=__('Характеристики','sdc-premium');
+    if(isset($tabs['reviews'])){$p=wc_get_product(get_queried_object_id());$tabs['reviews']['title']=sprintf(__('Відгуки (%d)','sdc-premium'),$p->get_review_count());}
+    return $tabs;
+},99);
+add_filter('woocommerce_product_description_heading',static fn($heading)=>function_exists('is_product')&&is_product()&&sdc_pdp_enabled(wc_get_product(get_queried_object_id()))?__('Опис товару','sdc-premium'):$heading);
+add_filter('woocommerce_product_additional_information_heading',static fn($heading)=>function_exists('is_product')&&is_product()&&sdc_pdp_enabled(wc_get_product(get_queried_object_id()))?__('Характеристики товару','sdc-premium'):$heading);
+add_filter('woocommerce_product_related_products_heading',static fn($heading)=>function_exists('is_product')&&is_product()&&sdc_pdp_enabled(wc_get_product(get_queried_object_id()))?__('Схожі товари','sdc-premium'):$heading);
