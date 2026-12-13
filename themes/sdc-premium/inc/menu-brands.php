@@ -65,23 +65,27 @@ function sdc_render_menu_brands(array $brands,string $category_url,string $root_
         $brands=array_slice($ordered,0,6);
     }
     if(!$brands)return;
+    // Reviewed original marks are local assets, available for real and transitional brands.
+    $official_map=['arvit'=>'arvit','baumit'=>'baumit','belife'=>'belife','brukland'=>'brukland','євротон'=>'evroton','тм євротон'=>'evroton','evroton'=>'evroton','fakro'=>'fakro','feldhaus'=>'feldhaus','feldhaus klinker'=>'feldhaus','керамейя'=>'kerameya','тм керамейя'=>'kerameya','kerameya'=>'kerameya','king klinker'=>'king-klinker','king-klinker'=>'king-klinker','röben'=>'roben','roben'=>'roben','udk'=>'udk','юдк'=>'udk','золотий мандарин'=>'zolotyi-mandaryn','zolotyi-mandaryn'=>'zolotyi-mandaryn'];
     // All staging-only placeholders use graphic nameplates, never claim official marks.
     $has_concept=$staging_concepts;
     ?>
     <section class="sdc-mm-brands" aria-label="<?php esc_attr_e('Виробники','sdc-premium'); ?>">
-      <h3><?php esc_html_e('Виробники','sdc-premium'); ?><?php if($has_concept): ?><small class="sdc-mm-concept-note">Ескізи логотипів · тестовий каталог</small><?php endif; ?></h3>
+      <h3><?php esc_html_e('Виробники','sdc-premium'); ?><?php if($has_concept): ?><small class="sdc-mm-concept-note">Оригінальні логотипи та тимчасові позначення</small><?php endif; ?></h3>
       <div class="sdc-mm-brand-grid">
       <?php foreach($brands as $brand):
           $is_legacy=!empty($brand['legacy']);
           $url=$is_legacy?$brand['url']:add_query_arg(['filter_brand'=>$brand['slug'],'query_type_brand'=>'or'],$category_url);
           $logo=$is_legacy?0:(int)get_term_meta($brand['id'],'thumbnail_id',true);
           $image=$logo?wp_get_attachment_image($logo,'medium',false,['class'=>'sdc-mm-brand-logo','loading'=>'lazy','decoding'=>'async','alt'=>$brand['name']]):'';
-          $concept=$staging_concepts&&!$image?($concept_map[mb_strtolower($brand['name'],'UTF-8')]??''):'';
-          $nameplate=$staging_concepts&&!$image&&!$concept;
+          $official=$official_map[mb_strtolower($brand['name'],'UTF-8')]??($official_map[$brand['slug']]??'');
+          if($official&&!is_file(__DIR__.'/../assets/menu/brands/official/'.$official.'.webp'))$official='';
+          $concept=$staging_concepts&&!$image&&!$official?($concept_map[mb_strtolower($brand['name'],'UTF-8')]??''):'';
+          $nameplate=$staging_concepts&&!$image&&!$official&&!$concept;
           $legacy_label=($brand['link_type']??'brand')==='category'?'Старий розділ ↗':(($brand['link_type']??'brand')==='product'?'Старий товар ↗':(($brand['source_status']??'listed')==='observed'?'Діючий каталог ↗':'Старий каталог ↗'));
           $color=['#b74721','#1f5479','#256349','#895321','#8b3940','#4e516f'][abs(crc32($brand['slug']))%6];
       ?>
-        <a class="sdc-mm-brand-link<?php echo ($image||$concept||$nameplate)?' has-logo':' is-text-brand'; ?>" data-mm-brand="<?php echo esc_attr($brand['slug']); ?>"<?php if($is_legacy)echo ' data-mm-legacy-brand'; ?> href="<?php echo esc_url($url); ?>" aria-label="<?php echo esc_attr($brand['name'].($is_legacy?' — на діючому сайті SDC':'')); ?>"><?php if($image):echo $image;elseif($concept): ?><img class="sdc-mm-brand-logo sdc-mm-brand-concept" data-mm-brand-concept src="<?php echo esc_url($assets.'assets/menu/brands/'.$concept.'.webp'); ?>" alt="<?php echo esc_attr($brand['name'].' — ескіз'); ?>" loading="lazy" decoding="async"><?php elseif($nameplate): ?><span class="sdc-mm-brand-nameplate" data-mm-nameplate style="--sdc-brand-accent:<?php echo esc_attr($color); ?>"><svg viewBox="0 0 36 23" width="36" height="23" aria-hidden="true" focusable="false"><path d="M3 19 13 5h8L11 19ZM17 19 27 5h6L23 19Z" fill="currentColor"/></svg><span><?php echo esc_html($brand['name']); ?></span></span><?php else: ?><span class="sdc-mm-brand-name"><?php echo esc_html($brand['name']); ?></span><?php endif; ?><?php if($is_legacy): ?><small class="sdc-mm-brand-legacy"><?php echo esc_html($legacy_label); ?></small><?php endif; ?></a>
+        <a class="sdc-mm-brand-link<?php echo ($image||$official||$concept||$nameplate)?' has-logo':' is-text-brand'; ?>" data-mm-brand="<?php echo esc_attr($brand['slug']); ?>"<?php if($is_legacy)echo ' data-mm-legacy-brand'; ?> href="<?php echo esc_url($url); ?>" aria-label="<?php echo esc_attr($brand['name'].($is_legacy?' — на діючому сайті SDC':'')); ?>"><?php if($official): ?><img class="sdc-mm-brand-logo" data-mm-brand-official src="<?php echo esc_url($assets.'assets/menu/brands/official/'.$official.'.webp'); ?>" alt="<?php echo esc_attr($brand['name']); ?>" loading="lazy" decoding="async"><?php elseif($image):echo $image;elseif($concept): ?><img class="sdc-mm-brand-logo sdc-mm-brand-concept" data-mm-brand-concept src="<?php echo esc_url($assets.'assets/menu/brands/'.$concept.'.webp'); ?>" alt="<?php echo esc_attr($brand['name'].' — ескіз'); ?>" loading="lazy" decoding="async"><?php elseif($nameplate): ?><span class="sdc-mm-brand-nameplate" data-mm-nameplate style="--sdc-brand-accent:<?php echo esc_attr($color); ?>"><svg viewBox="0 0 36 23" width="36" height="23" aria-hidden="true" focusable="false"><path d="M3 19 13 5h8L11 19ZM17 19 27 5h6L23 19Z" fill="currentColor"/></svg><span><?php echo esc_html($brand['name']); ?></span></span><?php else: ?><span class="sdc-mm-brand-name"><?php echo esc_html($brand['name']); ?></span><?php endif; ?><?php if($is_legacy): ?><small class="sdc-mm-brand-legacy"><?php echo esc_html($legacy_label); ?></small><?php endif; ?></a>
       <?php endforeach; ?>
       </div>
     </section>

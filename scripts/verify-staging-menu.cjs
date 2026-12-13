@@ -62,8 +62,8 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  console.log('PASS: larger typography and contrasting panels',typography);
 
  assert.equal(await menu.locator('[data-mm-panel]:visible').count(),1);
- if(fixture){assert.equal(await menu.locator('[data-mm-panel="cegla"] [data-mm-legacy-brand]').count(),4,'four explicitly labeled old SDC brand links');assert.equal(await menu.locator('[data-mm-panel="cegla"] [data-mm-brand-concept]').count(),4,'four concept assets in empty fixture');}
- for(const im of await menu.locator('[data-mm-panel="cegla"] [data-mm-brand-concept]').all()){await im.evaluate(e=>e.decode());assert.ok(await im.evaluate(e=>e.naturalWidth>0));}
+ if(fixture){assert.equal(await menu.locator('[data-mm-panel="cegla"] [data-mm-legacy-brand]').count(),4,'four explicitly labeled old SDC brand links');assert.equal(await menu.locator('[data-mm-panel="cegla"] [data-mm-brand-official]').count(),4,'four reviewed original logos in empty fixture');}
+ for(const im of await menu.locator('[data-mm-panel="cegla"] [data-mm-brand-official]').all()){await im.evaluate(e=>e.decode());assert.ok(await im.evaluate(e=>e.naturalWidth>0));}
  for(const href of await menu.locator('[data-mm-brand]:not([data-mm-legacy-brand])').evaluateAll(a=>a.map(x=>x.href)))assert.ok(new URL(href).searchParams.has('filter_brand'),'brand link uses native attribute filter');
  const slugs=await menu.locator('[data-mm-child]').evaluateAll(els=>els.map(e=>e.dataset.mmChild));
  assert.deepEqual([...new Set(slugs)].sort(),nested.map(c=>c.slug).sort(),'all nested category links');
@@ -109,7 +109,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   await panel.waitFor({state:'visible'});
   assert.ok(await panel.locator('.sdc-mm-link-section').count()>0);
   assert.equal(await panel.locator('[data-mm-art]').count(),await panel.locator('.sdc-mm-link-section').count(),'each group has an illustration '+root.slug);
-  for(const im of await panel.locator('[data-mm-brand-concept]').all()){await im.evaluate(e=>e.decode());assert.ok(await im.evaluate(e=>e.naturalWidth>0));}
+  for(const im of await panel.locator('[data-mm-brand-concept], [data-mm-brand-official]').all()){await im.evaluate(e=>e.decode());assert.ok(await im.evaluate(e=>e.naturalWidth>0));}
   for(const badge of await panel.locator('[data-mm-nameplate]').all())assert.ok((await badge.textContent()).trim());
   for(const image of await panel.locator('[data-mm-art]').all()){
    await image.scrollIntoViewIfNeeded();await image.evaluate(e=>e.decode());assert.ok(await image.evaluate(e=>e.naturalWidth>0),'category art '+root.slug);
