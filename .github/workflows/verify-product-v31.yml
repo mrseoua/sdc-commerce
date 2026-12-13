@@ -41,7 +41,11 @@ jobs:
           /tmp/wp-cli.phar plugin install woocommerce --activate --path=/tmp/sdc-wp
           cp -r themes/sdc-premium /tmp/sdc-wp/wp-content/themes/
           /tmp/wp-cli.phar theme activate sdc-premium --path=/tmp/sdc-wp
-          SDC_FIXTURE_OUTPUT=/tmp/sdc-fixture.json /tmp/wp-cli.phar eval-file scripts/fixture-product-v31.php --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar option update home http://127.0.0.1:8080 --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar option update siteurl http://127.0.0.1:8080 --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar option update blog_public 0 --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar eval 'echo "home=".home_url("/")." blog_public=".get_option("blog_public").PHP_EOL;' --path=/tmp/sdc-wp --url=http://127.0.0.1:8080
+          SDC_FIXTURE_OUTPUT=/tmp/sdc-fixture.json /tmp/wp-cli.phar eval-file scripts/fixture-product-v31.php --path=/tmp/sdc-wp --url=http://127.0.0.1:8080
           /tmp/wp-cli.phar server --host=127.0.0.1 --port=8080 --path=/tmp/sdc-wp >/tmp/sdc-wp.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
       - name: Browser checks
