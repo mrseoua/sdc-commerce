@@ -130,5 +130,35 @@
     "original_sha256": "9b98c64d1d111c3908aa6e7fcb375131407adbdc76d21680c13c33488045a8ae",
     "original_file": "abc-klinkergruppe/9b98c64d1d11.png",
     "asset": "abc-klinkergruppe.webp"
+  },
+  "velux": {
+    "source": "https://pro.veluxusa.com/tools/media-downloads",
+    "original_sha256": "ee1c5e1fac77dcf2690b161348c80e65970ebb66a17ac9759c12907a0014f4c7",
+    "original_file": "velux/ee1c5e1fac77.svg",
+    "asset": "velux.webp"
+  },
+  "iko": {
+    "source": "https://www.iko.com/na/wp-content/uploads/2024/12/Group-18147201.png",
+    "original_sha256": "86a0fe5f4dfb49e855b86cbb60a93d849e340a2f2cf9c5826038591b38d8da89",
+    "original_file": "iko/86a0fe5f4dfb.png",
+    "asset": "iko.webp"
+  },
+  "keraterm": {
+    "source": "https://keraterm.ua/",
+    "original_sha256": "8c2d2cb41ae0889bfb53621952a60f17f124bfdf60959bc5c862af7c1478fb30",
+    "original_file": "keraterm/8c2d2cb41ae0.svg",
+    "asset": "keraterm.webp"
+  },
+  "hirsch": {
+    "source": "https://porozell.hirsch-gruppe.com/wp-content/uploads/sites/3/2021/04/logo_porozell.svg",
+    "original_sha256": "fba179fb9eb6a2ee674b723fd5847f3f4a7be04136d5640fe1d172bdcd22c037",
+    "original_file": "hirsch/fba179fb9eb6.svg",
+    "asset": "hirsch.webp"
+  },
+  "kmew": {
+    "source": "https://www.kmew.co.jp/images/kmew_banner_b1.gif",
+    "original_sha256": "f49ce8fd3216619eb670b957f5bddb4d106c101a11fbdbd3171dd3febcfffbfd",
+    "original_file": "kmew/f49ce8fd3216.gif",
+    "asset": "kmew.webp"
   }
 }
