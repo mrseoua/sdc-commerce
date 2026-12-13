@@ -91,7 +91,7 @@ add_action('woocommerce_after_checkout_validation',static function($data,$errors
  if(sdc_m100_shared_test_cart())$errors->add('sdc_test_only',__('Тестове замовлення: оплату та надсилання вимкнено.','sdc-premium'));
 },100,2);
 add_action('woocommerce_store_api_checkout_update_order_from_request',static function(){
- if(sdc_m100_shared_test_cart())throw new \\Automattic\\WooCommerce\\StoreApi\\Exceptions\\RouteException('sdc_test_only','Тестове замовлення: оплату та надсилання вимкнено.',400);
+ if(sdc_m100_shared_test_cart())throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException('sdc_test_only','Тестове замовлення: оплату та надсилання вимкнено.',400);
 },100);
 add_action('woocommerce_checkout_create_order',static function(){
  if(sdc_m100_shared_test_cart())throw new Exception('Тестове замовлення: надсилання вимкнено.');
