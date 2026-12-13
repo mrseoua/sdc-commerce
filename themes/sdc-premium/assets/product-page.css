@@ -1,0 +1,45 @@
+/* SDC V31 — product-only layout; native WooCommerce gallery and cart. */
+.sdc-inner-store.single-product .sdc-single-store{padding-top:24px;padding-bottom:60px}
+.sdc-inner-store.single-product .sdc-single-store div.product{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px 40px;align-items:start;position:relative}
+.sdc-inner-store.single-product .sdc-single-store div.product>*{grid-column:1/-1;min-width:0}
+.sdc-inner-store.single-product .sdc-single-store div.product::before,.sdc-inner-store.single-product .sdc-single-store div.product::after{display:none}
+.sdc-inner-store.single-product .sdc-single-store div.product>div.images,.sdc-inner-store.single-product .sdc-single-store div.product>div.summary{float:none;width:100%;margin:0}
+.sdc-inner-store.single-product .sdc-single-store div.product>div.images{grid-column:1;grid-row:2;padding:18px;border:1px solid #e5e5e5;border-radius:12px;background:#fff;box-sizing:border-box}
+.sdc-inner-store.single-product .sdc-single-store div.product>div.summary{grid-column:2;grid-row:2;border:1px solid #e5e5e5;border-radius:12px;padding:24px;background:#fff;box-sizing:border-box}
+.sdc-inner-store.single-product .sdc-pdp-heading{grid-row:1;padding:0 0 8px}
+.sdc-inner-store.single-product .sdc-pdp-heading .product_title{margin:0;font-size:clamp(26px,3vw,38px);font-weight:650;line-height:1.18;letter-spacing:-.025em;color:#222;overflow-wrap:anywhere}
+.sdc-inner-store.single-product .sdc-pdp-code{font-size:13px;color:#666;margin:8px 0 0}
+.sdc-inner-store.single-product .sdc-single-store .woocommerce-product-gallery__wrapper{margin:0}
+.sdc-inner-store.single-product .sdc-single-store .woocommerce-product-gallery__image img{width:100%;height:auto;aspect-ratio:5/4;object-fit:contain;background:#fff}
+.sdc-inner-store.single-product .sdc-single-store div.product .summary>.price{font-size:clamp(27px,3vw,36px);line-height:1.2;margin:0 0 18px;color:#222;font-weight:700}
+.sdc-inner-store.single-product .sdc-pdp-specs{padding:16px 0;border-block:1px solid #eee;margin:0 0 16px}
+.sdc-inner-store.single-product .sdc-pdp-specs h2,.sdc-inner-store.single-product .sdc-pdp-service h2{font-size:16px;font-weight:650;margin:0 0 12px}
+.sdc-inner-store.single-product .sdc-pdp-specs dl{display:grid;gap:9px;margin:0}
+.sdc-inner-store.single-product .sdc-pdp-specs dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:baseline}
+.sdc-inner-store.single-product .sdc-pdp-specs dt{color:#666;font-size:14px;margin:0;overflow-wrap:anywhere}
+.sdc-inner-store.single-product .sdc-pdp-specs dd{font-size:14px;font-weight:600;margin:0;overflow-wrap:anywhere}
+.sdc-inner-store.single-product .sdc-pdp-detail-link,.sdc-inner-store.single-product .sdc-pdp-contact-link,.sdc-inner-store.single-product .sdc-pdp-service a{color:#a8440c;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.sdc-inner-store.single-product .sdc-pdp-detail-link{display:inline-block;margin-top:12px}
+.sdc-inner-store.single-product .sdc-pdp-quote{display:grid;gap:12px;margin:16px 0}
+.sdc-inner-store.single-product .sdc-pdp-quote p,.sdc-inner-store.single-product .sdc-pdp-service p,.sdc-inner-store.single-product .sdc-pdp-calc-body>p{font-size:14px;line-height:1.55;color:#555;margin:0}
+.sdc-inner-store.single-product .sdc-pdp-primary,.sdc-inner-store.single-product .sdc-single-store .single_add_to_cart_button{min-height:48px;border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;font-size:16px}
+.sdc-inner-store.single-product .sdc-pdp-calc{border:1px solid #e5e5e5;border-radius:8px;margin:20px 0;background:#fff}
+.sdc-inner-store.single-product .sdc-pdp-calc summary{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;cursor:pointer;list-style:none}
+.sdc-inner-store.single-product .sdc-pdp-calc summary::-webkit-details-marker{display:none}
+.sdc-inner-store.single-product .sdc-pdp-calc[open] summary span{transform:rotate(45deg)}
+.sdc-inner-store.single-product .sdc-pdp-calc-body{padding:0 16px 16px}
+.sdc-inner-store.single-product .sdc-pdp-calc-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.sdc-inner-store.single-product .sdc-pdp-calc-fields label{display:grid;align-content:start;gap:6px;min-width:0;font-size:12px;color:#555}
+.sdc-inner-store.single-product .sdc-pdp-calc-fields input{box-sizing:border-box;min-width:0;width:100%;min-height:42px;padding:8px;border:1px solid #cfcfcf;border-radius:5px;font:inherit;color:#222;background:#fff}
+.sdc-inner-store.single-product .sdc-pdp-calc-body .sdc-pdp-calc-result{padding:12px;background:#f6f6f6;border-radius:6px;color:#222;font-weight:600}
+.sdc-inner-store.single-product .sdc-pdp-calc-body button{margin-top:10px}
+.sdc-inner-store.single-product .sdc-pdp-service{padding:16px;background:#f7f7f7;border-radius:8px;margin-top:18px}
+.sdc-inner-store.single-product .sdc-pdp-service a{display:inline-block;margin-top:8px}
+.sdc-inner-store.single-product .sdc-single-store .woocommerce-tabs{padding-top:14px;min-width:0}
+.sdc-inner-store.single-product .sdc-single-store .woocommerce-tabs .panel{max-width:100%;line-height:1.65}
+.sdc-inner-store.single-product .sdc-single-store .woocommerce-tabs .shop_attributes{width:100%;max-width:950px}
+.sdc-inner-store.single-product .sdc-single-store .related,.sdc-inner-store.single-product .sdc-single-store .upsells{min-width:0}
+.sdc-inner-store.single-product .sdc-single-store a:focus-visible,.sdc-inner-store.single-product .sdc-single-store button:focus-visible,.sdc-inner-store.single-product .sdc-single-store summary:focus-visible,.sdc-inner-store.single-product .sdc-single-store input:focus-visible{outline:2px solid #b84c0c;outline-offset:3px}
+@media(max-width:900px){.sdc-inner-store.single-product .sdc-single-store div.product{gap:20px}.sdc-inner-store.single-product .sdc-single-store div.product>div.summary{padding:18px}}
+@media(max-width:760px){.sdc-inner-store.single-product .sdc-single-store{padding-top:16px}.sdc-inner-store.single-product .sdc-single-store div.product{display:block}.sdc-inner-store.single-product .sdc-pdp-heading{padding-bottom:16px}.sdc-inner-store.single-product .sdc-single-store div.product>div.images{padding:12px;margin-bottom:16px}.sdc-inner-store.single-product .sdc-single-store div.product>div.summary{padding:16px}.sdc-inner-store.single-product .sdc-single-store .woocommerce-product-gallery__image img{aspect-ratio:4/3}.sdc-inner-store.single-product .sdc-single-store .woocommerce-tabs{margin-top:24px}}
+@media(max-width:360px){.sdc-inner-store.single-product .sdc-pdp-calc-fields{grid-template-columns:1fr}}

@@ -1,0 +1,134 @@
+<?php
+defined('ABSPATH') || exit;
+/* SDC V31 — classic WooCommerce hooks, no replacement cart or variation logic. */
+function sdc_pdp_current(): ?WC_Product {
+    global $product;
+    return $product instanceof WC_Product ? $product : null;
+}
+function sdc_pdp_enabled($p): bool {
+    if(!$p instanceof WC_Product)return false;
+    $host=rtrim(home_url('/'),'/');
+    if((string)get_option('blog_public')!=='0')return false;
+    if(in_array($host,['https://www.sdc-dev.mrseo.com.ua','http://127.0.0.1:8080'],true)&&$p->get_sku()==='SDC-PILOT-BRICK-M100'&&sdc_is_quote_pilot($p))return true;
+    return rtrim(home_url('/'),'/')==='http://127.0.0.1:8080' && (string)get_option('blog_public')==='0' && $p->get_sku()==='LOCAL-V31-ONLY';
+}
+function sdc_pdp_quote(WC_Product $p): bool {
+    return sdc_is_quote_pilot($p) || ($p->is_type('simple') && $p->get_price()==='');
+}
+function sdc_pdp_specs(WC_Product $p): array {
+    $out=[];
+    $priority=['pa_brand','pa_strength','pa_brick-body','pa_format','pa_color','pa_thickness','pa_size','pa_material','pa_country'];
+    $attrs=$p->get_attributes();
+    uksort($attrs,static function($a,$b)use($priority){
+        $x=array_search($a,$priority,true);$y=array_search($b,$priority,true);
+        return ($x===false?100:$x)<=>($y===false?100:$y);
+    });
+    foreach($attrs as $attr){
+        if(!$attr instanceof WC_Product_Attribute||!$attr->get_visible())continue;
+        $value=trim(wp_strip_all_tags($p->get_attribute($attr->get_name())));
+        if($value!=='')$out[]=[wc_attribute_label($attr->get_name(),$p),$value];
+        if(count($out)>=6)break;
+    }
+    return $out;
+}
+function sdc_pdp_brick(WC_Product $p): bool {
+    foreach($p->get_category_ids() as $id){
+        $term=get_term($id,'product_cat');
+        if(!$term||is_wp_error($term))continue;
+        if($term->slug==='cegla')return true;
+        foreach(get_ancestors($id,'product_cat','taxonomy') as $ancestor){
+            $t=get_term($ancestor,'product_cat');
+            if($t&&!is_wp_error($t)&&$t->slug==='cegla')return true;
+        }
+    }
+    return false;
+}
+function sdc_pdp_heading(): void {
+    $p=sdc_pdp_current();if(!$p)return;
+    $sku=sdc_is_quote_pilot($p)?$p->get_meta('_sdc_pilot_source_sku',true):$p->get_sku();
+    echo '<header class="sdc-pdp-heading" data-pdp-heading>';
+    woocommerce_template_single_title();
+    if($sku!=='')echo '<p class="sdc-pdp-code">'.esc_html(sprintf(__('Артикул: %s','sdc-premium'),$sku)).'</p>';
+    echo '</header>';
+}
+function sdc_pdp_quick_specs(): void {
+    $p=sdc_pdp_current();if(!$p)return;
+    $rows=sdc_pdp_specs($p);if(!$rows)return;
+    echo '<section class="sdc-pdp-specs" aria-label="'.esc_attr__('Основні характеристики','sdc-premium').'"><h2>'.esc_html__('Основні характеристики','sdc-premium').'</h2><dl>';
+    foreach($rows as [$label,$value])echo '<div><dt>'.esc_html($label).'</dt><dd>'.esc_html($value).'</dd></div>';
+    echo '</dl><a class="sdc-pdp-detail-link" href="#tab-additional_information">'.esc_html__('Усі характеристики','sdc-premium').' <span aria-hidden="true">↓</span></a></section>';
+}
+function sdc_pdp_quote_action(): void {
+    $p=sdc_pdp_current();if(!$p||!sdc_pdp_quote($p))return;
+    echo '<div class="sdc-pdp-quote"><p>'.esc_html__('Уточніть актуальну вартість, наявність та умови доставки у менеджера.','sdc-premium').'</p><a class="button alt sdc-pdp-primary" data-pdp-phone href="tel:+380675644002">'.esc_html__('Дізнатися ціну','sdc-premium').'</a><a class="sdc-pdp-contact-link" href="'.esc_url(home_url('/').'#sp-delivery').'">'.esc_html__('Контакти та доставка','sdc-premium').'</a></div>';
+}
+function sdc_pdp_calculator(): void {
+    $p=sdc_pdp_current();if(!$p||!sdc_pdp_brick($p)||!$p->is_type('simple'))return;
+    $rate=$p->get_meta('_sdc_units_per_m2',true);
+    $rate=is_numeric($rate)&&$rate>0&&$rate<=10000?(string)$rate:'';
+    $per=$p->get_meta('_sdc_units_per_pallet',true);
+    $per=is_numeric($per)&&$per>0&&floor((float)$per)==(float)$per?(int)$per:0;
+    $canCart=!sdc_pdp_quote($p)&&$p->is_purchasable()&&$p->is_in_stock()&&!$p->is_sold_individually()&&$p->get_meta('_sdc_sale_unit',true)==='piece';
+    ?>
+    <details class="sdc-pdp-calc" data-pdp-calc data-pallet="<?php echo esc_attr((string)$per); ?>">
+      <summary><?php esc_html_e('Розрахувати кількість цегли','sdc-premium'); ?><span aria-hidden="true">+</span></summary>
+      <div class="sdc-pdp-calc-body">
+        <p><?php esc_html_e('Вкажіть чисту площу кладки та витрату за вашим проєктом. Результат орієнтовний.','sdc-premium'); ?></p>
+        <div class="sdc-pdp-calc-fields">
+          <label><?php esc_html_e('Площа, м²','sdc-premium'); ?><input data-pdp-area type="number" min="0.01" max="100000" step="any" inputmode="decimal" placeholder="10"></label>
+          <label><?php esc_html_e('Витрата, шт./м²','sdc-premium'); ?><input data-pdp-rate type="number" min="0.01" max="10000" step="any" inputmode="decimal" value="<?php echo esc_attr($rate); ?>" placeholder="<?php esc_attr_e('За проєктом','sdc-premium'); ?>"></label>
+          <label><?php esc_html_e('Запас, %','sdc-premium'); ?><input data-pdp-reserve type="number" min="0" max="50" step="any" value="5" inputmode="decimal"></label>
+        </div>
+        <p class="sdc-pdp-calc-result" data-pdp-result aria-live="polite"><?php esc_html_e('Введіть площу та витрату для розрахунку.','sdc-premium'); ?></p>
+        <?php if($canCart): ?><button type="button" class="button" data-pdp-apply disabled><?php esc_html_e('Перенести кількість у кошик','sdc-premium'); ?></button><?php endif; ?>
+        <noscript><?php esc_html_e('Для калькулятора потрібен JavaScript.','sdc-premium'); ?></noscript>
+      </div>
+    </details>
+    <?php
+}
+function sdc_pdp_service_summary(): void {
+    echo '<section class="sdc-pdp-service"><h2>'.esc_html__('Доставка та консультація','sdc-premium').'</h2><p>'.esc_html__('Для будматеріалів вартість перевезення залежить від обсягу замовлення, ваги та адреси. Уточніть можливість самовивозу, доставки й розвантаження.','sdc-premium').'</p><a href="'.esc_url(home_url('/').'#sp-delivery').'">'.esc_html__('Умови та контакти SDC','sdc-premium').' →</a></section>';
+}
+add_action('wp',static function(){
+    if(!function_exists('is_product')||!is_product()||!sdc_pdp_enabled(wc_get_product(get_queried_object_id())))return;
+    remove_action('woocommerce_single_product_summary','woocommerce_template_single_title',5);
+    add_action('woocommerce_before_single_product_summary','sdc_pdp_heading',3);
+    add_action('woocommerce_single_product_summary','sdc_pdp_quick_specs',16);
+    add_action('woocommerce_single_product_summary','sdc_pdp_quote_action',31);
+    add_action('woocommerce_single_product_summary','sdc_pdp_calculator',32);
+    add_action('woocommerce_single_product_summary','sdc_pdp_service_summary',35);
+    $p=wc_get_product(get_queried_object_id());
+    if($p&&sdc_is_quote_pilot($p)){
+        remove_action('woocommerce_single_product_summary','woocommerce_template_single_meta',40);
+        add_action('woocommerce_single_product_summary',static function(){
+            $p=sdc_pdp_current();if($p)echo '<div class="product_meta">'.wp_kses_post(wc_get_product_category_list($p->get_id(),', ','<span class="posted_in">'.esc_html__('Категорія: ','sdc-premium'),'</span>')).'</div>';
+        },40);
+    }
+});
+add_action('wp_enqueue_scripts',static function(){
+    if(!function_exists('is_product')||!is_product()||!sdc_pdp_enabled(wc_get_product(get_queried_object_id())))return;
+    $d=get_template_directory();$u=get_template_directory_uri();
+    wp_enqueue_style('sdc-product-page',$u.'/assets/product-page.css',['sdc-inner-store'],substr(hash_file('sha256',$d.'/assets/product-page.css'),0,16));
+    wp_enqueue_script('sdc-product-page',$u.'/assets/product-page.js',[],substr(hash_file('sha256',$d.'/assets/product-page.js'),0,16),true);
+},40);
+add_filter('woocommerce_structured_data_product',static function($markup,$p){
+    if(!sdc_pdp_enabled($p))return $markup;
+    if(sdc_pdp_quote($p))unset($markup['offers']);
+    if(sdc_is_quote_pilot($p)){
+        $sku=$p->get_meta('_sdc_pilot_source_sku',true);
+        if($sku!=='')$markup['sku']=$sku;else unset($markup['sku']);
+    }
+    $brand=trim(wp_strip_all_tags($p->get_attribute('pa_brand')));
+    if($brand!==''&&!str_contains($brand,',' )&&empty($markup['brand']))$markup['brand']=['@type'=>'Brand','name'=>$brand];
+    return $markup;
+},20,2);
+
+/* Staging-only convenience URL. Redirect to the product's native permalink. */
+add_action('template_redirect',static function(){
+    if(rtrim(home_url('/'),'/')!=='https://www.sdc-dev.mrseo.com.ua'||(string)get_option('blog_public')!=='0')return;
+    if(!isset($_GET['sdc_preview'])||!is_string($_GET['sdc_preview'])||$_GET['sdc_preview']!=='m100')return;
+    $id=wc_get_product_id_by_sku('SDC-PILOT-BRICK-M100');
+    $p=$id?wc_get_product($id):null;
+    if(!$p||!sdc_pdp_enabled($p)||$p->get_status()!=='publish'){wp_die(esc_html__('Тестовий товар ще не опубліковано.','sdc-premium'),'', ['response'=>404]);}
+    nocache_headers();wp_safe_redirect(get_permalink($id),302);exit;
+},1);
