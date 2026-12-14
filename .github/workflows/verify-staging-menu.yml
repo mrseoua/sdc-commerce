@@ -1,7 +1,7 @@
 name: Verify SDC premium menu
 on:
   push:
-    branches: [main]
+    branches: [main, menu/v45]
     paths:
       - 'themes/sdc-premium/inc/mega-menu.php'
       - 'themes/sdc-premium/inc/menu-icons.php'
@@ -28,7 +28,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: sdc-staging-menu
+  group: sdc-staging-menu-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   verify:
@@ -52,6 +52,7 @@ jobs:
           php scripts/render-menu-fixture.php > sdc-menu-fixture.html
           node scripts/verify-staging-menu.cjs --fixture
       - name: Confirm deployed menu on desktop and mobile
+        if: github.ref == 'refs/heads/main'
         run: node scripts/verify-staging-menu.cjs
       - uses: actions/upload-artifact@v4
         if: always()

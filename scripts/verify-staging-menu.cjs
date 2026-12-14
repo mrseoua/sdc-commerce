@@ -77,10 +77,29 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  assert.equal(await first.locator('.sdc-mm-link-section').first().evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(248, 247, 245)');
  assert.equal(await menu.locator('.sdc-mm-assistance').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(248, 245, 241)');
  if(await first.locator('[data-mm-brand]').count())assert.ok(await first.locator('[data-mm-brand]').first().evaluate(e=>e.getBoundingClientRect().height>=85));
- await menu.locator('[data-mega-side="budivelni-bloky"]').hover();
- await page.waitForTimeout(120);assert.ok(await first.isVisible(),'hover delay prevents flicker');
  const next=menu.locator('[data-mm-panel="budivelni-bloky"]');
- await next.waitFor({state:'visible'});
+ // A transient mouse crossing must not switch the active panel.
+ await menu.locator('[data-mm-row="budivelni-bloky"]').evaluate(row=>{
+   row.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}));
+   row.dispatchEvent(new PointerEvent('pointerleave',{pointerType:'mouse'}));
+ });
+ await page.waitForTimeout(100);assert.ok(await first.isVisible(),'transient hover cancelled');
+ // Measure event to visibility in browser, independent of Playwright polling.
+ await page.evaluate(()=>{
+   const row=document.querySelector('[data-mm-row="budivelni-bloky"]'),panel=document.querySelector('[data-mm-panel="budivelni-bloky"]');
+   window.sdcHoverTiming=new Promise(resolve=>{
+     let start;
+     const observer=new MutationObserver(()=>{if(start!==undefined&&!panel.hidden){observer.disconnect();resolve(performance.now()-start);}});
+     observer.observe(panel,{attributes:true,attributeFilter:['hidden']});
+     row.addEventListener('pointerenter',()=>{start=performance.now();},{once:true,capture:true});
+   });
+ });
+ await menu.locator('[data-mega-side="budivelni-bloky"]').hover();
+ await next.waitFor({state:'visible',timeout:1000});
+ const elapsed=await page.evaluate(()=>window.sdcHoverTiming);
+ assert.ok(elapsed>=45&&elapsed<200,'fast hover response: '+elapsed+'ms');
+ assert.equal(await next.evaluate(el=>getComputedStyle(el).animationName),'none','no desktop panel entrance animation');
+ console.log('PASS: hover switch in '+elapsed.toFixed(1)+'ms');
  const groupStyle=await next.locator('.sdc-mm-group').first().evaluate(el=>{const s=getComputedStyle(el);return {background:s.backgroundColor,top:s.borderTopWidth,bottom:s.borderBottomWidth};});
  assert.equal(groupStyle.background,'rgba(0, 0, 0, 0)');
  assert.equal(groupStyle.top,'0px');
@@ -154,7 +173,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  await m.locator('[data-mega-close]').tap();assert.equal(await mobile.locator('#sp-catalog').getAttribute('data-open'),null);
  await mobile.close();
 
- console.log('PASS: '+(fixture?'offline fixture':'live UI')+' — 16 roots, all nested links, 300ms hover, right panel, keyboard, search and mobile drill-down.');
+ console.log('PASS: '+(fixture?'offline fixture':'live UI')+' — 16 roots, all nested links, 70ms hover intent, right panel, keyboard, search and mobile drill-down.');
  if(!fixture){
   await page.locator('[data-home-category="budivelni-bloky"]').click();
   await page.locator('[data-sdc-category="budivelni-bloky"]').waitFor({state:'visible'});

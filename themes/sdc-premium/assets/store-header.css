@@ -638,3 +638,6 @@
 .sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-link:focus-visible,.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-child:focus-visible{outline:2px solid #b84c0c;outline-offset:2px}
 .sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-link:hover{background:#fffaf6;border-color:#d88148}
 @media(max-width:760px){.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-group-photo{height:132px}.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-link-section h3{font-size:20px}.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-logo{height:66px;max-height:66px}.sp-mega-v7 [data-mm-photo-panel] .sdc-mm-brand-link{min-height:95px}}
+
+/* V45: instant desktop panel rendering after the short hover intent. */
+@media(min-width:761px) and (any-hover:hover) and (any-pointer:fine){.sp-mega-v7.is-enhanced .sdc-mm-panel{animation:none}.sp-mega-v7 .sdc-mm-row{transition:background .07s,border-color .07s}}
