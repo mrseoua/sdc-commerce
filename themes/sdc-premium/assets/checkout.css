@@ -92,3 +92,34 @@ body.sdc-checkout-v41 #content .sdc-request-payment h3{margin:0 0 9px;font-size:
 body.sdc-checkout-v41 #content .sdc-request-payment p{margin:0;color:#586476;font-size:14px;line-height:1.6}
 body.sdc-checkout-v41 #content #place_order{width:100%}
 @media(max-width:600px){body.sdc-checkout-v41 #content .woocommerce #customer_details{padding:20px}body.sdc-checkout-v41 #content .woocommerce form .form-row-first,body.sdc-checkout-v41 #content .woocommerce form .form-row-last{float:none;width:100%}}
+
+/* V42 — premium polish, no checkout field or order-processing changes. */
+body.sdc-checkout-v41 #content .woocommerce #customer_details{border-color:#e6e5e1;border-radius:16px;box-shadow:0 8px 28px #17233408;padding:32px}
+body.sdc-checkout-v41 #content .woocommerce #customer_details h3{display:flex;align-items:center;gap:12px;font-size:22px;letter-spacing:-.025em;margin-bottom:26px}
+body.sdc-checkout-v41 #content .woocommerce #customer_details h3:before{content:"";width:40px;height:40px;flex:0 0 40px;border-radius:10px;background:#fcf0e6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c95112' stroke-width='1.6'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Cpath d='M4 22v-3a8 8 0 0 1 16 0v3'/%3E%3C/svg%3E") center/23px no-repeat}
+body.sdc-checkout-v41 #content .woocommerce #customer_details .woocommerce-additional-fields h3:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c95112' stroke-width='1.6'%3E%3Cpath d='M3 4h18v13H9l-6 5zM7 9h10M7 13h7'/%3E%3C/svg%3E")}
+body.sdc-checkout-v41 #content .woocommerce #billing_country_field{display:none}
+body.sdc-checkout-v41 #content .woocommerce form .form-row{margin-bottom:22px}
+body.sdc-checkout-v41 #content .woocommerce form .form-row input.input-text,body.sdc-checkout-v41 #content .woocommerce form .form-row textarea,body.sdc-checkout-v41 #content .woocommerce form .form-row .select2-selection{border-color:#d6dbe0;border-radius:9px}
+body.sdc-checkout-v41 #content .woocommerce form .form-row input.input-text:focus,body.sdc-checkout-v41 #content .woocommerce form .form-row textarea:focus{border-color:#c65d26;box-shadow:0 0 0 3px #d65a1810}
+body.sdc-checkout-v41 #content .woocommerce #order_review_heading{font-size:23px;letter-spacing:-.025em;padding:25px 24px 4px}
+body.sdc-checkout-v41 #content .woocommerce #order_review{box-shadow:0 8px 28px #17233408}
+body.sdc-checkout-v41 #content .woocommerce #order_review .sdc-review-product{display:flex;align-items:center;gap:12px;min-width:0}
+body.sdc-checkout-v41 #content .woocommerce #order_review .sdc-review-photo{width:66px;height:58px;flex:0 0 66px;background:#f8f6f4;border-radius:8px;overflow:hidden}
+body.sdc-checkout-v41 #content .woocommerce #order_review .sdc-review-photo img{display:block;width:100%;height:100%;object-fit:contain}
+body.sdc-checkout-v41 #content .woocommerce #order_review .sdc-review-name{font-size:14px;line-height:1.4;font-weight:600;color:#172334;overflow-wrap:anywhere}
+body.sdc-checkout-v41 #content .woocommerce #order_review .product-quantity{display:inline-block;margin:6px 0 0 78px;color:#586476}
+body.sdc-checkout-v41 #content .woocommerce #order_review table th,body.sdc-checkout-v41 #content .woocommerce #order_review table td{padding:14px 10px}
+body.sdc-checkout-v41 #content .woocommerce #order_review .product-total{text-align:right;white-space:nowrap}
+body.sdc-checkout-v41 #content .woocommerce #order_review .order-total th{border-radius:9px 0 0 9px;padding:18px 13px;font-size:16px}
+body.sdc-checkout-v41 #content .woocommerce #order_review .order-total td{border-radius:0 9px 9px 0;padding:18px 13px;font-size:20px;text-align:right;white-space:nowrap}
+body.sdc-checkout-v41 #content .sdc-request-payment{background:#faf5ef;border:1px solid #eee1d4;border-radius:11px;padding:20px}
+body.sdc-checkout-v41 #content .woocommerce #payment{background:#fff;border-radius:10px}
+body.sdc-checkout-v41 #content .woocommerce #payment .payment_methods{padding:12px 0;border-color:#e9e6e3}
+body.sdc-checkout-v41 #content .woocommerce #payment .place-order{padding:16px 0 0;margin:0}
+body.sdc-checkout-v41 #content .woocommerce #payment .woocommerce-info{border:1px solid #e2e6e9;border-radius:8px;background:#f5f7f9;color:#526174;padding:13px 14px 13px 42px;font-size:13px}
+body.sdc-checkout-v41 #content .woocommerce #payment .woocommerce-info:before{color:#526174}
+body.sdc-checkout-v41 #content .woocommerce #payment .woocommerce-privacy-policy-text{font-size:12px;line-height:1.6;color:#586476;margin-bottom:14px}
+body.sdc-checkout-v41 #content #place_order{min-height:54px;border-radius:8px;font-size:16px;background:#d65a18;box-shadow:0 3px 10px #d65a1820}
+body.sdc-checkout-v41 #content #place_order:hover{background:#bf4d12}
+@media(max-width:600px){body.sdc-checkout-v41 #content .woocommerce #customer_details{padding:20px}body.sdc-checkout-v41 #content .woocommerce #customer_details h3{font-size:19px}body.sdc-checkout-v41 #content .woocommerce #order_review .sdc-review-photo{width:48px;height:48px;flex-basis:48px}body.sdc-checkout-v41 #content .woocommerce #order_review .product-quantity{margin-left:60px}}
