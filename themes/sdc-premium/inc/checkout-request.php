@@ -60,3 +60,13 @@ add_filter('gettext',static function($translated,$original,$domain){
     if($original==='Your order')return 'Підсумок замовлення';
     return $translated;
 },20,3);
+
+/* V42: thumbnail in the native order review; do not change the item or totals. */
+add_filter('woocommerce_cart_item_name',static function($name,$item,$key){
+    if(!sdc_checkout_request_mode())return $name;
+    $ajax=isset($_GET['wc-ajax'])&&is_string($_GET['wc-ajax'])&&$_GET['wc-ajax']==='update_order_review';
+    if(!is_checkout()&&!$ajax)return $name;
+    $product=$item['data']??null;
+    if(!$product instanceof WC_Product)return $name;
+    return '<span class="sdc-review-product"><span class="sdc-review-photo">'.wp_kses_post($product->get_image('woocommerce_thumbnail',['alt'=>''])).'</span><span class="sdc-review-name">'.wp_kses_post($name).'</span></span>';
+},30,3);

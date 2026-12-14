@@ -1,0 +1,32 @@
+/* V42 — native success notice, only for the M100 test product. */
+body.sdc-inner-store #content .woocommerce-message:has(.sdc-cart-added){
+  padding:0!important;background:#fff!important;border:1px solid #e1e6e2!important;border-radius:12px;color:#172334;box-shadow:0 5px 20px #263b2c0b;margin:0 0 24px!important;
+}
+body.sdc-inner-store #content .woocommerce-message:has(.sdc-cart-added)::before,
+body.sdc-inner-store #content .woocommerce-message:has(.sdc-cart-added)::after{display:none}
+body.sdc-inner-store #content .sdc-cart-added{display:flex;align-items:center;gap:16px;padding:16px 20px}
+body.sdc-inner-store #content .sdc-added-check{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:50%;background:#eaf3eb;color:#42734c;font-size:21px;font-weight:700}
+body.sdc-inner-store #content .sdc-added-image{flex:0 0 76px;width:76px;height:60px;border-radius:8px;overflow:hidden;background:#f7f6f4}
+body.sdc-inner-store #content .sdc-added-image img{display:block;width:100%;height:100%;object-fit:contain;margin:0}
+body.sdc-inner-store #content .sdc-added-copy{display:grid;gap:4px;flex:1;min-width:0}
+body.sdc-inner-store #content .sdc-added-copy strong{font-size:17px;font-weight:700;line-height:1.3;color:#24382c}
+body.sdc-inner-store #content .sdc-added-copy span{font-size:13px;color:#5d6876;line-height:1.4;overflow-wrap:anywhere}
+body.sdc-inner-store #content .sdc-added-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+body.sdc-inner-store #content .sdc-added-actions a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:7px;font-size:14px;font-weight:650;line-height:1.25;text-decoration:none;float:none}
+body.sdc-inner-store #content .sdc-added-cart{color:#344252;border:1px solid #d9dde1;background:#fff}
+body.sdc-inner-store #content .sdc-added-cart:hover{background:#f3f5f6}
+body.sdc-inner-store #content .sdc-added-checkout{background:#d65a18;color:#fff!important;border:1px solid #d65a18}
+body.sdc-inner-store #content .sdc-added-checkout:hover{background:#bf4d12;border-color:#bf4d12}
+@media(max-width:950px){
+ body.sdc-inner-store #content .sdc-cart-added{flex-wrap:wrap}
+ body.sdc-inner-store #content .sdc-added-actions{flex-basis:100%;justify-content:flex-end}
+}
+@media(max-width:600px){
+ body.sdc-inner-store #content .sdc-cart-added{padding:14px;gap:10px}
+ body.sdc-inner-store #content .sdc-added-check{flex-basis:30px;height:30px;font-size:17px}
+ body.sdc-inner-store #content .sdc-added-image{flex-basis:52px;width:52px;height:48px}
+ body.sdc-inner-store #content .sdc-added-copy strong{font-size:15px}
+ body.sdc-inner-store #content .sdc-added-copy span{font-size:12px}
+ body.sdc-inner-store #content .sdc-added-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+ body.sdc-inner-store #content .sdc-added-actions a{font-size:12px;padding:9px 6px;text-align:center}
+}
