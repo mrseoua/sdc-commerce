@@ -146,7 +146,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  await page.keyboard.press('Escape');assert.equal(await page.locator('#sp-catalog').getAttribute('data-open'),null);
  assert.ok(await page.locator('#sp-catalog-trigger').evaluate(e=>e===document.activeElement));
  await page.waitForTimeout(300);assert.ok(Math.abs(await content.evaluate(e=>e.getBoundingClientRect().top+scrollY)-originalTop)<=2,'content geometry unchanged after closing');
- await page.locator('[data-sp-open-catalog]').click();await menu.waitFor({state:'visible'});
+ await page.locator(fixture?'[data-sp-open-catalog]':'#sp-catalog-trigger').click();await menu.waitFor({state:'visible'});
  await menu.locator('[data-mega-side="pokrivlia"]').focus();
  await menu.locator('[data-mm-panel="pokrivlia"]').waitFor({state:'visible'});
  await page.keyboard.press('ArrowRight');

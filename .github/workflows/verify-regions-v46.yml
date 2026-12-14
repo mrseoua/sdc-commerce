@@ -1,8 +1,8 @@
 name: Verify SDC V46 regional foundation
 on:
   push:
-    branches: [regions/v46, main]
-    paths: ['.github/workflows/verify-regions-v46.yml', 'themes/sdc-premium/inc/regions*.php', 'themes/sdc-premium/assets/regions.*', 'scripts/*regions-v46*']
+    branches: [regions/v46, header/v47, main]
+    paths: ['.github/workflows/verify-regions-v46.yml', 'themes/sdc-premium/inc/regions*.php', 'themes/sdc-premium/assets/regions.*', 'scripts/*regions-v46*', 'themes/sdc-premium/inc/store-header.php', 'themes/sdc-premium/assets/store-header.css', 'themes/sdc-premium/assets/sdc-logo-v47.svg', 'themes/sdc-premium/premium-home.php']
   workflow_dispatch:
 permissions:
   contents: read
@@ -64,6 +64,7 @@ jobs:
           name: sdc-v46-regions-preview
           path: |
             sdc-v46-*.png
+            sdc-v47-*.png
             /tmp/sdc-fixture.json
             /tmp/sdc-wp.log
           if-no-files-found: ignore

@@ -43,6 +43,23 @@ const fs=require('node:fs');
   assert.equal(await page.locator('[data-sdc-region-order]').inputValue(),'local-test');
   await city.selectOption('vn-preview');
   assert.equal(await page.locator('[data-sdc-region-order]').inputValue(),'ua');
+  // V47: verify actual shared header, not a static mockup.
+  await page.goto(origin+'/',{waitUntil:'load'});
+  const header=page.locator('.sdc-header-v47');
+  await header.waitFor();
+  assert.deepEqual(await header.locator('.sp-nav a').allTextContents(),['Калькулятори','Доставка','Оплата','Про нас']);
+  assert.equal(await header.locator('.sdc-brand-logo-v47').evaluate(el=>el.complete&&el.naturalWidth>0),true);
+  assert.ok(await header.locator('#sp-phone').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=17));
+  for(const hash of ['sp-calculator','sp-delivery','sp-payment','sp-about'])assert.equal(await page.locator('#'+hash).count(),1);
+  await page.screenshot({path:'sdc-v47-header-desktop.png'});
+  for(const width of [1024,768,390,320]){
+   await page.setViewportSize({width,height:844});
+   assert.ok(await header.evaluate(el=>el.scrollWidth<=innerWidth+1),'header overflow at '+width);
+   assert.ok(await header.locator('#sp-phone').isVisible(),'phone visible at '+width);
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.screenshot({path:'sdc-v47-header-mobile.png'});
+  await page.setViewportSize({width:1440,height:1000});
   // Admin registration and existing warehouse reference values.
   await page.goto(origin+'/wp-login.php');
   await page.locator('#user_login').fill('fixture');
