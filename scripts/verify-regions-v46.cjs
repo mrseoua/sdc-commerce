@@ -93,6 +93,18 @@ const fs=require('node:fs');
   await page.locator('.sdc-footer-v48').scrollIntoViewIfNeeded();
   await page.screenshot({path:'sdc-v48-footer-mobile.png'});
   await page.setViewportSize({width:1440,height:1000});
+  // V50: measure the real homepage hero across desktop viewport heights.
+  await page.goto(origin+'/',{waitUntil:'load'});
+  for(const [width,height] of [[1920,1080],[1755,864],[1440,900],[1366,768]]){
+   await page.setViewportSize({width,height});
+   await page.waitForTimeout(150);
+   const hero=await page.locator('.sp-hero').evaluate(el=>({top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom,art:getComputedStyle(el.querySelector('img')).objectFit,benefits:el.querySelector('.sp-benefits').getBoundingClientRect().bottom}));
+   assert.ok(hero.bottom<=height+2,'hero exceeds viewport '+width+'x'+height+': '+hero.bottom);
+   assert.ok(hero.benefits<=hero.bottom,'benefits clipped');
+   assert.equal(hero.art,'contain');
+   await page.screenshot({path:'sdc-v50-home-'+width+'x'+height+'.png'});
+  }
+  await page.setViewportSize({width:1440,height:1000});
   // Admin registration and existing warehouse reference values.
   await page.goto(origin+'/wp-login.php');
   await page.locator('#user_login').fill('fixture');
