@@ -125,3 +125,5 @@ add_action('wp_enqueue_scripts',static function(){
 },50);
 
 require_once get_template_directory() . '/inc/checkout-request.php';
+
+require_once get_template_directory() . '/inc/cart-notice.php';
