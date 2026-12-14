@@ -1,12 +1,6 @@
 (() => {
  'use strict';
  const details=document.getElementById('sp-catalog'), mega=document.getElementById('sp-mega'), trigger=document.getElementById('sp-catalog-trigger');
- const city=document.getElementById('sp-city'),phone=document.getElementById('sp-phone'),phoneText=document.getElementById('sp-phone-text');
- if(city&&phone&&phoneText){
- const contacts={kr:['+380675644002','067 564 40 02'],dn:['+380675422003','067 542 20 03']};
- const update=()=>{const c=contacts[city.value]||contacts.kr;phone.href='tel:'+c[0];phoneText.textContent=c[1];try{localStorage.setItem('sdc_contact_city',city.value)}catch(e){}};
- try{const saved=localStorage.getItem('sdc_contact_city');if(saved&&contacts[saved])city.value=saved}catch(e){}city.addEventListener('change',update);update();
- }
  if(!details||!mega||!trigger)return;
  const rows=Array.from(mega.querySelectorAll('[data-mm-row]')), panels=Array.from(mega.querySelectorAll('[data-mm-panel]')), search=mega.querySelector('[data-mega-search]'), empty=mega.querySelector('[data-mega-empty]'),status=mega.querySelector('[data-mega-status]'),rail=mega.querySelector('.sdc-mm-rail'),stage=mega.querySelector('.sdc-mm-stage'),back=mega.querySelector('[data-mm-back]');
  const mobile=window.matchMedia('(max-width:760px)');
