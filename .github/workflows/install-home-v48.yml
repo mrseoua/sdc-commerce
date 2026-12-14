@@ -1,0 +1,43 @@
+name: Install V48 home illustrations
+on:
+  push:
+    branches: [home/v48]
+    paths: ['.github/workflows/install-home-v48.yml']
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode and validate reviewed illustrations
+        run: |
+          python -m pip install pillow
+          python - <<'PY'
+          import pathlib, json, base64, hashlib, io
+          from PIL import Image
+          root=pathlib.Path('themes/sdc-premium/assets/home'); root.mkdir(parents=True,exist_ok=True)
+          seen=set(); report=[]
+          for f in sorted(pathlib.Path('assets-source/home-v48').glob('*.json')):
+              d=json.loads(f.read_text())
+              name=d['name']; assert name in {'calculator-v48','delivery-v48','showroom-v48'} and name not in seen
+              b=base64.b64decode(d['data'],validate=True)
+              assert hashlib.sha256(b).hexdigest()==d['sha256'] and len(b)<120000
+              with Image.open(io.BytesIO(b)) as im:
+                  assert im.format=='WEBP' and im.size==(d['width'],d['height']) and im.width>=1200 and im.height>=230
+                  im.verify()
+              (root/(name+'.webp')).write_bytes(b);seen.add(name)
+              report.append({k:d[k] for k in ['name','sha256','width','height']}|{'source':'Generated decorative category illustration, not actual SDC premises or vehicle'})
+          assert len(seen)==3
+          pathlib.Path('docs/home-v48-assets.json').write_text(json.dumps(report,indent=2)+'\n')
+          PY
+          git rm -r assets-source/home-v48
+          git add themes/sdc-premium/assets/home docs/home-v48-assets.json
+          find themes/sdc-premium -name '*.php' -print0 | xargs -0 -n1 php -l
+          node --check themes/sdc-premium/assets/header-polish-v48.js
+          node --check scripts/verify-regions-v46.cjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'V48 install three reviewed WebP home illustrations'
+          git push
