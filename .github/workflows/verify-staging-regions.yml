@@ -1,4 +1,4 @@
-name: Verify V46 regional deployment
+name: Verify V47 header and regional deployment
 on:
   push:
     branches: [main]
@@ -28,6 +28,10 @@ jobs:
           fi
           cmp themes/sdc-premium/assets/regions.js "$tmp/regions.js" || { echo "::error::Deployed regional script differs from repository."; exit 1; }
           echo "PASS: deployed regional JavaScript matches GitHub byte for byte."
+          logo_status=$(curl --proto '=https' -LsS --connect-timeout 10 --max-time 25 -o "$tmp/logo.svg" -w '%{http_code}' "$base/wp-content/themes/sdc-premium/assets/sdc-logo-v47.svg")
+          echo "V47 logo HTTP: $logo_status"
+          [[ "$logo_status" == 200 ]] && cmp themes/sdc-premium/assets/sdc-logo-v47.svg "$tmp/logo.svg" || { echo "::error::V47 logo not deployed."; exit 1; }
+          echo "PASS: deployed logo matches GitHub."
           status=$(curl --proto '=https' -LsS --connect-timeout 10 --max-time 25 -o "$tmp/home.html" -w '%{http_code}' "$base/")
           echo "Homepage HTTP: $status"
           if [[ "$status" != 200 ]]; then
@@ -46,7 +50,9 @@ jobs:
                   if self.inside and tag=='option': self.values.append(a.get('value'))
               def handle_endtag(self,tag):
                   if tag=='select': self.inside=False
-          p=Parser(); p.feed(open(sys.argv[1]).read())
+          html=open(sys.argv[1]).read()
+          p=Parser(); p.feed(html)
+          assert 'sdc-header-v47' in html and 'sdc-logo-v47.svg' in html, 'Old V47 header HTML'
           print('Rendered region IDs:',p.values)
           assert {'ua','kr','dn','vn-preview'}.issubset(set(p.values)), 'Old or incomplete regional selector on staging'
           print('PASS: live V46 regional selector.')
