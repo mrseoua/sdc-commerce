@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
@@ -18,7 +18,7 @@ jobs:
           php -l themes/sdc-premium/premium-home.php
           php -r 'define("ABSPATH",__DIR__);function get_template_directory(){return __DIR__."/themes/sdc-premium";}function esc_url($s){return htmlspecialchars($s,ENT_QUOTES);}function esc_attr($s){return htmlspecialchars($s,ENT_QUOTES);}$assets="/themes/sdc-premium/";echo "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif}</style></head><body>";require get_template_directory()."/inc/home-brand-strip.php";echo "</body></html>";' > brand-strip-fixture.html
           npm install --no-save --no-package-lock playwright@1.56.1
-          npx playwright install chromium
+          npx playwright install --with-deps chromium
           python -m http.server 8765 > /tmp/brand-strip-server.log 2>&1 &
       - name: Check actual automatic motion and controls
         run: |
@@ -32,6 +32,7 @@ jobs:
             const root=page.locator('.sdc-brand-strip-v49'),viewport=root.locator('.sdc-bs-viewport');
             assert.equal(await root.locator('.sdc-bs-group').first().locator('img').count(),18);
             await root.locator('img').evaluateAll(async imgs=>{for(const im of imgs){im.loading='eager';await im.decode();if(!im.naturalWidth)throw Error('Image failed: '+im.src);}});
+            await page.mouse.move(600,500);
             const start=await viewport.evaluate(el=>el.scrollLeft);
             await page.waitForTimeout(700);
             assert.ok(await viewport.evaluate(el=>el.scrollLeft)>start+10,'automatic scroll');
