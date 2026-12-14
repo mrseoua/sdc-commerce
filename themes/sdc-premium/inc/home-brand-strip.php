@@ -20,7 +20,7 @@ $sdc_strip_render=static function()use($sdc_strip_brands,$assets){
 ?>
 <section class="sdc-brand-strip-v49" aria-labelledby="sdc-bs-title">
  <div class="sdc-bs-inner">
-  <h2 id="sdc-bs-title">Працюємо<br>з брендами</h2>
+  <h2 id="sdc-bs-title">Працюємо <br>з брендами</h2>
   <button type="button" class="sdc-bs-control sdc-bs-prev" aria-label="Попередні бренди" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
   <div class="sdc-bs-viewport" tabindex="0" aria-label="Бренди SDC">
    <div class="sdc-bs-track">
@@ -57,12 +57,13 @@ $sdc_strip_render=static function()use($sdc_strip_brands,$assets){
  if(!viewport||!group||!copy)return;
  copy.hidden=false;[prev,next,pause].forEach(b=>b.hidden=false);
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
- let paused=motion.matches,hover=false,focused=false,last=0,pos=0,internal=false;
+ let paused=motion.matches,hover=false,focused=false,last=0,pos=0,internal=false,visible=true;
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;}).observe(root);
  function label(){pause.setAttribute('aria-label',paused?'Відновити рух брендів':'Призупинити рух брендів');pause.innerHTML=paused?'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>';}
  function width(){return group.getBoundingClientRect().width;}
  function move(delta){const w=width();if(w<=viewport.clientWidth)return;pos=((pos+delta)%w+w)%w;internal=true;viewport.scrollLeft=pos;internal=false;}
  viewport.addEventListener('scroll',()=>{if(!internal&&Math.abs(viewport.scrollLeft-pos)>2)pos=viewport.scrollLeft;},{passive:true});
- function tick(now){const dt=last?Math.min(now-last,50):0;last=now;if(!paused&&!hover&&!focused&&!document.hidden)move(dt*.032);requestAnimationFrame(tick);}
+ function tick(now){const dt=last?Math.min(now-last,50):0;last=now;if(!paused&&!hover&&!focused&&visible&&!document.hidden)move(dt*.032);requestAnimationFrame(tick);}
  root.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true;});
  root.addEventListener('pointerleave',()=>hover=false);
  root.addEventListener('focusin',()=>focused=true);
