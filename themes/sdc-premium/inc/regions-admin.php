@@ -11,27 +11,29 @@ function sdc_regions_admin_page(): void {
     if(isset($_POST['sdc_regions_save'])){
         check_admin_referer('sdc_regions_save');
         $raw=isset($_POST['regions'])&&is_array($_POST['regions'])?wp_unslash($_POST['regions']):[];
-        $new=[];
+        $new=$regions;$seen=[];
         foreach(array_slice($raw,0,200) as $row){
             if(!is_array($row))continue;
             $id=sanitize_key((string)($row['id']??''));$label=sanitize_text_field((string)($row['label']??''));
-            if(!$id||!$label||strlen($id)>40||in_array($id,['ua','vn-preview'],true)||isset($new[$id]))continue;
+            if(!$label||!preg_match('/^[a-z0-9-]{1,40}$/D',$id)||in_array($id,['ua','vn-preview'],true)||isset($seen[$id]))continue;
+            $seen[$id]=true;
             $phone=preg_replace('/[^+0-9]/','',(string)($row['phone']??''));
             if(!preg_match('/^\+[1-9][0-9]{7,14}$/D',$phone))$phone='';
             $new[$id]=['label'=>$label,'phone'=>$phone,'phone_label'=>sanitize_text_field((string)($row['phone_label']??''))?:$phone,'enabled'=>!empty($row['enabled'])];
         }
         $raw=isset($_POST['warehouses'])&&is_array($_POST['warehouses'])?wp_unslash($_POST['warehouses']):[];
-        $neww=[];
+        $neww=$warehouses;$seen=[];
         foreach(array_slice($raw,0,500) as $row){
             if(!is_array($row))continue;
             $id=sanitize_key((string)($row['id']??''));$city=sanitize_key((string)($row['region']??''));$label=sanitize_text_field((string)($row['label']??''));
-            if(!$id||strlen($id)>40||!$label||!isset($new[$city])||isset($neww[$id]))continue;
+            if(!preg_match('/^[a-z0-9-]{1,40}$/D',$id)||!$label||!isset($new[$city])||isset($seen[$id]))continue;
+            $seen[$id]=true;
             $neww[$id]=['region'=>$city,'label'=>$label,'address'=>sanitize_text_field((string)($row['address']??'')),'manager_email'=>sanitize_email((string)($row['manager_email']??'')),'enabled'=>!empty($row['enabled'])];
         }
         update_option('sdc_regions_v1',$new,false);update_option('sdc_warehouses_v1',$neww,false);$regions=$new;$warehouses=$neww;
         echo '<div class="notice notice-success"><p>Налаштування збережено.</p></div>';
     }
-    echo '<div class="wrap"><h1>Регіони та склади SDC</h1><p>Єдиний каталог України. Додавайте регіони та склади, потім призначайте пропозиції у вкладці «Запаси» товару. ID після створення не змінюйте. Для додавання нового рядка збережіть поточний.</p><p>Ціни, залишки та e-mail менеджерів зберігаються як довідкові дані. Автоматичний розрахунок кошика та надсилання замовлень за складами ще не ввімкнені.</p><form method="post">';
+    echo '<div class="wrap"><h1>Регіони та склади SDC</h1><p>Єдиний каталог України. Додавайте регіони та склади, потім призначайте пропозиції у вкладці «Запаси» товару. ID після створення не змінюйте. Щоб вимкнути регіон або склад, зніміть позначку «Активний». Для додавання нового рядка збережіть поточний.</p><p>Ціни, залишки та e-mail менеджерів зберігаються як довідкові дані. Автоматичний розрахунок кошика та надсилання замовлень за складами ще не ввімкнені.</p><form method="post">';
     wp_nonce_field('sdc_regions_save');
     $table=static function($name,$rows,$fields){
         echo '<table class="widefat striped"><thead><tr>';
@@ -77,11 +79,11 @@ add_action('woocommerce_product_options_inventory_product_data',static function(
     echo '</div>';
 });
 add_action('woocommerce_admin_process_product_object',static function($p){
-    if(!$p->is_type('simple')||!current_user_can('edit_post',$p->get_id())||!isset($_POST['sdc_warehouse_offers_nonce'])||!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['sdc_warehouse_offers_nonce'])),'sdc_warehouse_offers'))return;
+    if(!$p->is_type('simple')||!current_user_can('edit_post',$p->get_id())||!isset($_POST['sdc_warehouse_offers_nonce'])||!is_string($_POST['sdc_warehouse_offers_nonce'])||!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['sdc_warehouse_offers_nonce'])),'sdc_warehouse_offers'))return;
     $raw=isset($_POST['sdc_warehouse_offers'])&&is_array($_POST['sdc_warehouse_offers'])?wp_unslash($_POST['sdc_warehouse_offers']):[];
     $out=$p->get_meta('_sdc_warehouse_offers_v1',true);if(!is_array($out))$out=[];
     foreach(sdc_warehouses() as $id=>$w){
-        if(empty($w['enabled']))continue;
+        if(empty($w['enabled'])||!array_key_exists($id,$raw))continue;
         $o=$raw[$id]??[];if(!is_array($o))continue;
         $status=$o['status']??'';
         if(!in_array($status,['local','request'],true)){unset($out[$id]);continue;}
