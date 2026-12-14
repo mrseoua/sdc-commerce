@@ -47,6 +47,7 @@ require get_template_directory().'/inc/store-context.php';
 <div class="sp-hero-copy"><h1 id="sp-h1">Будуємо<br>надійне<br><em>майбутнє.</em></h1><p>Будівельні матеріали для дому, ремонту та великих проєктів — від фундаменту до покрівлі.</p><div class="sp-hero-buttons"><a class="sp-btn" href="#sp-categories">Перейти в каталог <?php $icon('arrow'); ?></a><a class="sp-btn sp-outline" href="#sp-about">Про SDC</a></div></div>
 <div class="sp-benefits"><div><?php $icon('cube'); ?><span>Широкий<br>асортимент</span></div><div><?php $icon('award'); ?><span>Вибір<br>матеріалів</span></div><div><?php $icon('truck'); ?><span>Доставка<br>по регіону</span></div></div>
 </div></section>
+<?php require get_template_directory().'/inc/home-brand-strip.php'; ?>
 <section class="sp-content" id="sp-categories" aria-labelledby="sp-catalog-title"><div class="sp-wrap"><div class="sp-section-head"><h2 id="sp-catalog-title">Категорії товарів</h2><a class="sp-more" href="<?php echo esc_url($shop); ?>">Весь каталог <?php $icon('arrow'); ?></a></div>
 <div class="sp-grid sp-grid-unified" data-home-grid="16-v2">
 <?php foreach($sdc_directions as $slug=>$direction): $name=$direction['name']; ?>
