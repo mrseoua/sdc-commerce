@@ -23,9 +23,6 @@ function sdc_warehouses(): array {
     $rows=get_option('sdc_warehouses_v1',[]);
     return is_array($rows)?$rows:[];
 }
-function sdc_region_category_match(array $allowed,array $slugs): bool {
-    return (bool)array_intersect($allowed,$slugs);
-}
 function sdc_region_options(): void {
     foreach(sdc_regions() as $id=>$region){
         $attrs=['data-phone'=>$region['phone']??'','data-phone-label'=>$region['phone_label']??'','data-preview'=>empty($region['preview'])?'0':'1'];
