@@ -101,8 +101,10 @@ const fs=require('node:fs');
    const hero=await page.locator('.sp-hero').evaluate(el=>({top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom,art:getComputedStyle(el.querySelector('img')).objectFit,benefits:el.querySelector('.sp-benefits').getBoundingClientRect().bottom}));
    assert.ok(hero.bottom<=height+2,'hero exceeds viewport '+width+'x'+height+': '+hero.bottom);
    assert.ok(hero.benefits<=hero.bottom,'benefits clipped');
-   assert.equal(hero.art,'contain');
-   await page.screenshot({path:'sdc-v50-home-'+width+'x'+height+'.png'});
+   assert.equal(hero.art,'cover');
+   const mask=await page.locator('.sp-hero-art').evaluate(el=>getComputedStyle(el).maskImage);
+   assert.match(mask,/linear-gradient/,'hero artwork edge is blended');
+   await page.screenshot({path:'sdc-v51-home-'+width+'x'+height+'.png'});
   }
   await page.setViewportSize({width:1440,height:1000});
   // Admin registration and existing warehouse reference values.
