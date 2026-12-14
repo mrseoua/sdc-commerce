@@ -129,3 +129,10 @@ require_once get_template_directory() . '/inc/checkout-request.php';
 require_once get_template_directory() . '/inc/cart-notice.php';
 
 require_once get_template_directory() . '/inc/regions.php';
+
+/* V48: shared header controls and home-only footer refinements. */
+add_action('wp_enqueue_scripts',static function(){
+ $dir=get_template_directory();$uri=get_template_directory_uri();
+ wp_enqueue_script('sdc-header-polish-v48',$uri.'/assets/header-polish-v48.js',['sdc-regions'],substr(hash_file('sha256',$dir.'/assets/header-polish-v48.js'),0,16),true);
+ wp_enqueue_style('sdc-polish-v48',$uri.'/assets/polish-v48.css',['sdc-store-header'],substr(hash_file('sha256',$dir.'/assets/polish-v48.css'),0,16));
+},60);

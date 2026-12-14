@@ -2,7 +2,7 @@ name: Verify SDC V46 regional foundation
 on:
   push:
     branches: [regions/v46, header/v47, main]
-    paths: ['.github/workflows/verify-regions-v46.yml', 'themes/sdc-premium/inc/regions*.php', 'themes/sdc-premium/assets/regions.*', 'scripts/*regions-v46*', 'themes/sdc-premium/inc/store-header.php', 'themes/sdc-premium/assets/store-header.css', 'themes/sdc-premium/assets/sdc-logo-v47.svg', 'themes/sdc-premium/premium-home.php']
+    paths: ['.github/workflows/verify-regions-v46.yml', 'themes/sdc-premium/inc/regions*.php', 'themes/sdc-premium/assets/regions.*', 'scripts/*regions-v46*', 'themes/sdc-premium/inc/store-header.php', 'themes/sdc-premium/assets/store-header.css', 'themes/sdc-premium/assets/sdc-logo-v47.svg', 'themes/sdc-premium/premium-home.php', 'themes/sdc-premium/assets/polish-v48.css', 'themes/sdc-premium/assets/header-polish-v48.js', 'themes/sdc-premium/assets/home/*.webp']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,6 +26,7 @@ jobs:
           php -l scripts/fixture-product-v31.php
           php -l scripts/fixture-regions-v46.php
           node --check themes/sdc-premium/assets/regions.js
+          node --check themes/sdc-premium/assets/header-polish-v48.js
           node --check scripts/verify-regions-v46.cjs
           node --check themes/sdc-premium/assets/product-page.js
           node --check scripts/verify-product-v31.cjs
@@ -65,6 +66,7 @@ jobs:
           path: |
             sdc-v46-*.png
             sdc-v47-*.png
+            sdc-v48-*.png
             /tmp/sdc-fixture.json
             /tmp/sdc-wp.log
           if-no-files-found: ignore

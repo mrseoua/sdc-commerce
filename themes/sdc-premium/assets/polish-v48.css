@@ -1,0 +1,71 @@
+/* V48: elegant, restrained focus; accessible controls remain keyboard-visible. */
+body .sp-site-header.sdc-header-v47 .sp-search:focus-within{border-color:#e78a4b;box-shadow:0 0 0 1px #e78a4b30}
+body .sp-site-header.sdc-header-v47 .sp-search input:focus,body .sp-site-header.sdc-header-v47 .sp-search input:focus-visible{outline:none;box-shadow:none}
+body .sp-site-header.sdc-header-v47 a:focus-visible,body .sp-site-header.sdc-header-v47 button:focus-visible,body .sp-site-header.sdc-header-v47 select:focus-visible{outline:1px solid #ffab70;outline-offset:3px}
+body .sp-site-header.sdc-header-v47 .sp-city select[hidden],body .sp-site-header.sdc-header-v47 .sdc-city-options[hidden]{display:none!important}
+body .sp-site-header.sdc-header-v47 .sdc-city-picker{position:relative;min-width:0}
+body .sp-site-header.sdc-header-v47 .sdc-city-trigger{border:0;background:none;color:#f4f3f1;display:flex;align-items:center;gap:14px;font:500 clamp(13px,1.05vw,17px)/1.4 Arial,"Helvetica Neue",sans-serif;padding:8px 0;cursor:pointer;max-width:180px}
+body .sp-site-header.sdc-header-v47 .sdc-city-trigger span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body .sp-site-header.sdc-header-v47 .sdc-city-chevron{display:block;width:7px;height:7px;border-right:1.5px solid #d6d7d9;border-bottom:1.5px solid #d6d7d9;transform:rotate(45deg);flex:none;margin:0 2px 4px}
+body .sp-site-header.sdc-header-v47 .sdc-city-trigger[aria-expanded=true] .sdc-city-chevron{transform:rotate(225deg);margin-top:5px}
+body .sp-site-header.sdc-header-v47 .sdc-city-options{position:absolute;top:calc(100% + 12px);right:-12px;min-width:235px;max-width:calc(100vw - 28px);background:#20262c;color:#f5f4f2;border:1px solid #ffffff25;border-radius:12px;box-shadow:0 14px 38px #0005;padding:7px;z-index:80}
+body .sp-site-header.sdc-header-v47 .sdc-city-caption{padding:10px 12px 8px;color:#b5bbc1;font:500 11px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.09em}
+body .sp-site-header.sdc-header-v47 .sdc-city-option{width:100%;border:0;border-radius:7px;background:transparent;color:#f4f3f1;font:500 15px/1.4 Arial,"Helvetica Neue",sans-serif;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:12px;cursor:pointer}
+body .sp-site-header.sdc-header-v47 .sdc-city-option:hover,body .sp-site-header.sdc-header-v47 .sdc-city-option:focus-visible{background:#303940}
+body .sp-site-header.sdc-header-v47 .sdc-city-option[aria-selected=true]{background:#d65a1820;color:#ffbd8d}
+body .sp-site-header.sdc-header-v47 .sdc-city-check{color:#ff9a55;visibility:hidden}
+body .sp-site-header.sdc-header-v47 .sdc-city-option[aria-selected=true] .sdc-city-check{visibility:visible}
+body.sdc-premium-home .sp-features{gap:16px;margin-top:24px}
+body.sdc-premium-home .sp-feature{border-radius:12px;overflow:hidden;min-height:230px;padding:30px;background:#202326;isolation:isolate}
+body.sdc-premium-home .sp-feature img{width:65%;height:100%;object-fit:cover;object-position:68% center;right:0;left:auto}
+body.sdc-premium-home .sp-feature:after{background:linear-gradient(90deg,#202326 24%,#202326ec 40%,#20232655 68%,transparent 100%);z-index:-1}
+body.sdc-premium-home .sp-feature h3{font-size:clamp(23px,2.15vw,34px);font-weight:750;letter-spacing:-.035em;line-height:1.12;max-width:60%;margin-bottom:12px}
+body.sdc-premium-home .sp-feature p{font-size:14px;line-height:1.55;max-width:55%;color:#edeceb}
+body.sdc-premium-home .sp-feature .sp-more{color:#ffad70;font-size:14px;font-weight:650}
+body.sdc-premium-home .sp-showroom{min-height:310px;background:#202326;align-items:center}
+body.sdc-premium-home .sp-showroom img{width:100%;height:100%;object-fit:cover;object-position:right center;right:0;top:0;bottom:auto}
+body.sdc-premium-home .sp-showroom:after{background:linear-gradient(90deg,#202326 0%,#202326ed 26%,#20232685 43%,transparent 70%)}
+body.sdc-premium-home .sp-showroom .sp-wrap{padding-block:40px}
+body.sdc-premium-home .sp-showroom h2{font-size:clamp(34px,3.4vw,53px);font-weight:750;letter-spacing:-.045em;line-height:1.04}
+body.sdc-premium-home .sp-showroom p{font-size:15px;line-height:1.55;max-width:420px}
+body.sdc-premium-home .sdc-service-panel{display:none;scroll-margin-top:20px;background:#f1ede6;padding:35px 0}
+body.sdc-premium-home .sdc-service-panel:target{display:block}
+body.sdc-premium-home .sdc-service-panel .sp-service-box{border:1px solid #dedbd4;border-radius:14px;padding:clamp(20px,3vw,40px);max-width:900px;margin:auto;box-shadow:0 6px 24px #00000008}
+body.sdc-premium-home .sdc-service-panel .sp-calc-fields input{border:1px solid #d2d4d5;border-radius:7px;padding:12px;min-height:44px}
+body.sdc-premium-home .sdc-service-panel .sdc-service-back{display:inline-block;color:#a74716;font-size:14px;margin-top:18px;text-decoration:underline}
+body.sdc-premium-home .sdc-footer-v48{background:#171d23;color:#f5f4f1;border-top:1px solid #ffffff12;padding:48px 0 0}
+body.sdc-premium-home .sdc-footer-main{display:grid;grid-template-columns:minmax(200px,1.2fr) 1fr 1fr minmax(210px,1.15fr);gap:clamp(24px,3.5vw,56px);padding-bottom:40px}
+body.sdc-premium-home .sdc-footer-v48 .sdc-footer-brand img{width:170px;height:auto;display:block;margin-bottom:20px}
+body.sdc-premium-home .sdc-footer-brand p{font-size:14px;line-height:1.65;max-width:260px;color:#b8bec4;margin:0}
+body.sdc-premium-home .sdc-footer-v48 h3{font-size:16px;font-weight:700;letter-spacing:.005em;margin:0 0 18px;color:#f5f4f1}
+body.sdc-premium-home .sdc-footer-v48 ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+body.sdc-premium-home .sdc-footer-v48 a{color:#cbd0d5;text-decoration:none;font-size:14px;line-height:1.4}
+body.sdc-premium-home .sdc-footer-v48 a:hover{color:#ffad70}
+body.sdc-premium-home .sdc-footer-contacts{display:grid;gap:16px}
+body.sdc-premium-home .sdc-footer-contacts .sdc-footer-contact-row{display:grid;grid-template-columns:21px 1fr;gap:10px;align-items:start}
+body.sdc-premium-home .sdc-footer-contact-row .sp-icon{width:19px;height:19px;color:#e98640;margin-top:2px}
+body.sdc-premium-home .sdc-footer-contact-row strong{display:block;font-size:13px;color:#cbd0d5;font-weight:500;margin-bottom:4px}
+body.sdc-premium-home .sdc-footer-contact-row a{font-size:19px;white-space:nowrap;color:#f5f4f1;font-weight:700;letter-spacing:.015em}
+body.sdc-premium-home .sdc-footer-contact-row span{font-size:13px;line-height:1.55;color:#b8bec4}
+body.sdc-premium-home .sdc-footer-bottom{border-top:1px solid #ffffff20;min-height:60px;padding-block:17px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#aeb5bd;font-size:12px}
+body.sdc-premium-home .sdc-footer-bottom a{font-size:12px}
+body.sdc-premium-home .sdc-footer-v48 a:focus-visible{outline:1px solid #ffad70;outline-offset:4px}
+@media(max-width:1050px){body.sdc-premium-home .sdc-footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}body .sp-site-header.sdc-header-v47 .sdc-city-trigger{max-width:110px;gap:6px;font-size:13px}}
+@media(max-width:760px){
+ body .sp-site-header.sdc-header-v47 .sdc-city-trigger{font-size:12px;max-width:100px;padding:7px 0}
+ body .sp-site-header.sdc-header-v47 .sdc-city-options{right:-40px;min-width:210px}
+ body.sdc-premium-home .sp-feature{min-height:190px;padding:22px}
+ body.sdc-premium-home .sp-feature h3{font-size:23px}
+ body.sdc-premium-home .sp-feature p{font-size:13px;max-width:60%}
+ body.sdc-premium-home .sp-showroom{min-height:390px;align-items:start}
+ body.sdc-premium-home .sp-showroom img{top:auto;bottom:0;height:48%;object-position:78% center}
+ body.sdc-premium-home .sp-showroom:after{background:linear-gradient(180deg,#202326 0%,#202326 46%,#202326a0 57%,transparent 75%)}
+ body.sdc-premium-home .sp-showroom .sp-wrap{padding-block:25px}
+ body.sdc-premium-home .sp-showroom h2{font-size:34px;margin-bottom:12px}
+ body.sdc-premium-home .sp-showroom-copy{max-width:100%}
+ body.sdc-premium-home .sdc-footer-v48{padding-top:30px}
+ body.sdc-premium-home .sdc-footer-main{gap:28px 18px;padding-bottom:26px}
+ body.sdc-premium-home .sdc-footer-brand,body.sdc-premium-home .sdc-footer-contacts{grid-column:1/-1}
+ body.sdc-premium-home .sdc-footer-bottom{align-items:start;flex-direction:column}
+}
+@media(max-width:360px){body .sp-site-header.sdc-header-v47 .sdc-city-trigger{max-width:85px}}
