@@ -727,3 +727,17 @@ body .sp-site-header.sdc-header-v47 .sp-nav a:hover{color:#ffad70}
 }
 @media(max-width:360px){body .sp-site-header.sdc-header-v47 .sdc-brand-logo-v47{width:102px}body .sp-site-header.sdc-header-v47 .sp-city select{max-width:85px}}
 @media(prefers-reduced-motion:reduce){body .sp-site-header.sdc-header-v47 .sp-nav a::after{transition:none}}
+
+@media(min-width:761px) and (max-width:900px){
+ body .sp-site-header.sdc-header-v47 .sp-mainbar{padding-inline:20px;gap:10px}
+ body .sp-site-header.sdc-header-v47 .sdc-brand-logo-v47{width:116px}
+ body .sp-site-header.sdc-header-v47 .sp-mainbar>.sp-catalog-trigger{font-size:12px;padding-inline:10px;gap:7px}
+ body .sp-site-header.sdc-header-v47 .sp-menu-symbol .sp-icon{width:20px;height:20px}
+ body .sp-site-header.sdc-header-v47 .sp-search{min-width:0}
+ body .sp-site-header.sdc-header-v47 .sp-search button{padding:10px}
+ body .sp-site-header.sdc-header-v47 .sp-city{padding-inline:6px;gap:5px}
+ body .sp-site-header.sdc-header-v47 .sp-city select{max-width:100px;font-size:13px}
+ body .sp-site-header.sdc-header-v47 .sp-city .sp-icon{width:20px;height:20px}
+ body .sp-site-header.sdc-header-v47 .sp-actions{gap:8px}
+}
+@media(max-width:360px){body .sp-site-header.sdc-header-v47 .sp-nav a{font-size:11px}}
