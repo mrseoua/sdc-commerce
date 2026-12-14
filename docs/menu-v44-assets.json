@@ -1,0 +1,200 @@
+[
+  {
+    "name": "gas-blocks",
+    "width": 585,
+    "height": 209,
+    "bytes": 28114,
+    "sha256": "0f70d95f5779e681243af37fbb5a67cfa6c1f72698c3a81440d7b6bbe0f2d355",
+    "path": "assets/menu/groups/gas-blocks-0f70d95f5779.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "ceramic-blocks",
+    "width": 585,
+    "height": 209,
+    "bytes": 27788,
+    "sha256": "df6920182198de1f75f6d22d05d74d02cda03389ba940f6fb562057d47e92ba6",
+    "path": "assets/menu/groups/ceramic-blocks-df6920182198.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "metal-roof",
+    "width": 585,
+    "height": 209,
+    "bytes": 28226,
+    "sha256": "72f48444ee6729e3d73e4a50028dd84e394e27a87ca4f63bb40907c83218fe91",
+    "path": "assets/menu/groups/metal-roof-72f48444ee67.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "roof-tiles",
+    "width": 585,
+    "height": 209,
+    "bytes": 35524,
+    "sha256": "f9a4ac949af8bb84c488b58067b498b81106893f0be0fa42a8a383c58e5a35bc",
+    "path": "assets/menu/groups/roof-tiles-f9a4ac949af8.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "roof-accessories",
+    "width": 585,
+    "height": 209,
+    "bytes": 30678,
+    "sha256": "c009f5c6b8890ada9e92a3dd67fa6797b9bc2780e184e03574cb3eb0b547a1f0",
+    "path": "assets/menu/groups/roof-accessories-c009f5c6b889.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "clinker-facade",
+    "width": 585,
+    "height": 209,
+    "bytes": 50242,
+    "sha256": "fe63fe1964d6bab80b8ed3e2deacaa350c5125b266fe9e05414476b7a18c39f7",
+    "path": "assets/menu/groups/clinker-facade-fe63fe1964d6.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "clinker-floor",
+    "width": 585,
+    "height": 209,
+    "bytes": 40390,
+    "sha256": "db97cc2c74dc9ad29a8273dd447dd4d3b2471fa15cc423ca47580db0f38fd7de",
+    "path": "assets/menu/groups/clinker-floor-db97cc2c74dc.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "adhesives",
+    "width": 585,
+    "height": 209,
+    "bytes": 37760,
+    "sha256": "3bc2a482fb8a4312b0f59371f3d5d81b22177a640d3db698aa5a6ee4a8e8ebd2",
+    "path": "assets/menu/groups/adhesives-3bc2a482fb8a.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "plaster",
+    "width": 585,
+    "height": 209,
+    "bytes": 44448,
+    "sha256": "cb81aeaf631e376e050123077c3b59f2557525c7243ad36816ac5259fe5aee9f",
+    "path": "assets/menu/groups/plaster-cb81aeaf631e.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "floor-mixes",
+    "width": 585,
+    "height": 209,
+    "bytes": 22950,
+    "sha256": "98ff48df5dc9f456d8574a19a14869393a5644b7263c29b7f8a9cf4c9a593fff",
+    "path": "assets/menu/groups/floor-mixes-98ff48df5dc9.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "paving",
+    "width": 874,
+    "height": 227,
+    "bytes": 65164,
+    "sha256": "ecad37ef01ff4ed9bcb7216ba9f9443ca61eac9ae060b4840a74bcf1761f91bb",
+    "path": "assets/menu/groups/paving-ecad37ef01ff.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "landscape",
+    "width": 873,
+    "height": 227,
+    "bytes": 63800,
+    "sha256": "4c92d2ad0909752a463ee5abeac71e9a185a18c5a7da44eb83d3cce50da1eb9c",
+    "path": "assets/menu/groups/landscape-4c92d2ad0909.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "cement-binder",
+    "width": 881,
+    "height": 171,
+    "bytes": 26656,
+    "sha256": "53214fc1decc3200638ddf43757b5dfc75cf1cc71a7621fb98177b27756a01b2",
+    "path": "assets/menu/groups/cement-binder-53214fc1decc.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "aggregates",
+    "width": 881,
+    "height": 171,
+    "bytes": 55322,
+    "sha256": "40928ff6b5cd056fb6f66c3e8035991b52b88e4162a9b8ebea909505e7e27242",
+    "path": "assets/menu/groups/aggregates-40928ff6b5cd.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "thermal-insulation",
+    "width": 881,
+    "height": 172,
+    "bytes": 24714,
+    "sha256": "99ded489be79a2fb67394f11185fb66e5852d84df088982332545c9077fa05d3",
+    "path": "assets/menu/groups/thermal-insulation-99ded489be79.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "insulation-install",
+    "width": 881,
+    "height": 172,
+    "bytes": 36710,
+    "sha256": "b09b359e67264ec2a602480792ef038c62331f744b31bff014941ac19d822e52",
+    "path": "assets/menu/groups/insulation-install-b09b359e6726.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "profile-sheets",
+    "width": 881,
+    "height": 171,
+    "bytes": 20324,
+    "sha256": "750e77a36d3e5b3bd0691ec15f49ca4c7583953db245d35951b4bd0702b417e2",
+    "path": "assets/menu/groups/profile-sheets-750e77a36d3e.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "fence",
+    "width": 881,
+    "height": 171,
+    "bytes": 44352,
+    "sha256": "7142f37344bc7b010298ef392c895e2f99c515448270378a7842921cbb8e8c02",
+    "path": "assets/menu/groups/fence-7142f37344bc.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "gutters",
+    "width": 881,
+    "height": 172,
+    "bytes": 26340,
+    "sha256": "810f746c718506b14667e9b99db8b2ab821164fb68743041e8aca099730a68f2",
+    "path": "assets/menu/groups/gutters-810f746c7185.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "gutter-fittings",
+    "width": 881,
+    "height": 172,
+    "bytes": 23198,
+    "sha256": "ecdd51d7af73324c3795494d049fdc9afa87821cf6b1cd9f175cce40e08437e7",
+    "path": "assets/menu/groups/gutter-fittings-ecdd51d7af73.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "roof-windows",
+    "width": 881,
+    "height": 171,
+    "bytes": 18570,
+    "sha256": "848430072ccd665aedfde709319ef745561a4e77fa7410dec058394c84315836",
+    "path": "assets/menu/groups/roof-windows-848430072ccd.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  },
+  {
+    "name": "attic-ladders",
+    "width": 881,
+    "height": 171,
+    "bytes": 8822,
+    "sha256": "17f9b34dc5f2c2b90e5dfcf0d220047fed04070b75c4264ff086709ccf2560eb",
+    "path": "assets/menu/groups/attic-ladders-17f9b34dc5f2.webp",
+    "source": "Generated decorative category illustration, not a specific SKU"
+  }
+]

@@ -1,0 +1,75 @@
+name: Install V44 category artwork and cache-safe URLs
+on:
+  push:
+    branches: [menu/v44]
+    paths: ['.github/workflows/install-menu-v44.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and version category art
+        run: |
+          python -m pip install pillow
+          python - <<'PY'
+          import pathlib, json, base64, hashlib, io, re
+          from PIL import Image
+          root=pathlib.Path('themes/sdc-premium/assets/menu/groups')
+          expected={'cement-binder','aggregates','thermal-insulation','insulation-install','profile-sheets','fence','gutters','gutter-fittings','roof-windows','attic-ladders'}
+          old=json.loads(pathlib.Path('docs/menu-v43-assets.json').read_text())
+          seen=set(); report=[]
+          mapping=pathlib.Path('themes/sdc-premium/inc/menu-group-art.php')
+          source=mapping.read_text()
+          def install(name,data):
+              digest=hashlib.sha256(data).hexdigest()
+              with Image.open(io.BytesIO(data)) as im:
+                  assert im.format=='WEBP' and im.width>=580 and im.height>=165
+                  w,h=im.size
+                  im.verify()
+              assert len(data)<120000
+              target=root/(name+'-'+digest[:12]+'.webp')
+              target.write_bytes(data)
+              return dict(name=name,width=w,height=h,bytes=len(data),sha256=digest,path='assets/menu/groups/'+target.name,source='Generated decorative category illustration, not a specific SKU')
+          for entry in old:
+              name=entry['name'];data=(root/(name+'.webp')).read_bytes()
+              assert hashlib.sha256(data).hexdigest()==entry['sha256']
+              report.append(install(name,data))
+          for f in sorted(pathlib.Path('assets-source/menu-v44').glob('*.json')):
+              for item in json.loads(f.read_text()):
+                  name=item['name']
+                  assert name in expected and name not in seen
+                  data=base64.b64decode(item['data'],validate=True)
+                  assert hashlib.sha256(data).hexdigest()==item['sha256']
+                  report.append(install(name,data));seen.add(name)
+          assert seen==expected and len(report)==22
+          for entry in report:
+              original='assets/menu/groups/'+entry['name']+'.webp'
+              assert source.count('"'+original+'"')==1
+              source=source.replace('"'+original+'"','"'+entry['path']+'"')
+          mapping.write_text(source)
+          pathlib.Path('docs/menu-v44-assets.json').write_text(json.dumps(report,indent=2)+'\n')
+          print('Validated 22 distinct cache-safe group illustration URLs.')
+          PY
+          php -l themes/sdc-premium/inc/menu-group-art.php
+          git rm -r assets-source/menu-v44
+          git add themes/sdc-premium/assets/menu/groups themes/sdc-premium/inc/menu-group-art.php docs/menu-v44-assets.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'V44 publish ten additional illustrations and version all 22 refreshed assets'
+          git push
+      - name: Verify actual theme fixture
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+          php scripts/render-menu-fixture.php > sdc-menu-fixture.html
+          node scripts/verify-staging-menu.cjs --fixture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v44-menu-preview
+          path: sdc-menu-*.png
+          if-no-files-found: ignore
