@@ -1,0 +1,53 @@
+name: Verify V46 regional deployment
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-staging-regions.yml','themes/sdc-premium/assets/regions.js','themes/sdc-premium/inc/regions.php','themes/sdc-premium/inc/store-header.php']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check actual deployed region asset and rendered selector
+        shell: bash
+        run: |
+          set -euo pipefail
+          base='https://www.sdc-dev.mrseo.com.ua'
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          asset="$base/wp-content/themes/sdc-premium/assets/regions.js"
+          status=$(curl --proto '=https' -LsS --connect-timeout 10 --max-time 25 -o "$tmp/regions.js" -w '%{http_code}' "$asset")
+          echo "Regional script HTTP: $status"
+          if [[ "$status" != 200 ]]; then
+            echo "::error::New asset not reachable (HTTP $status). Deployment cannot be confirmed."
+            exit 1
+          fi
+          cmp themes/sdc-premium/assets/regions.js "$tmp/regions.js" || { echo "::error::Deployed regional script differs from repository."; exit 1; }
+          echo "PASS: deployed regional JavaScript matches GitHub byte for byte."
+          status=$(curl --proto '=https' -LsS --connect-timeout 10 --max-time 25 -o "$tmp/home.html" -w '%{http_code}' "$base/")
+          echo "Homepage HTTP: $status"
+          if [[ "$status" != 200 ]]; then
+            echo "::error::Cannot confirm rendered selector (HTTP $status)."
+            exit 1
+          fi
+          python - "$tmp/home.html" <<'PY'
+          import sys
+          from html.parser import HTMLParser
+          class Parser(HTMLParser):
+              inside=False
+              values=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='select' and a.get('id')=='sp-city': self.inside=True
+                  if self.inside and tag=='option': self.values.append(a.get('value'))
+              def handle_endtag(self,tag):
+                  if tag=='select': self.inside=False
+          p=Parser(); p.feed(open(sys.argv[1]).read())
+          print('Rendered region IDs:',p.values)
+          assert {'ua','kr','dn','vn-preview'}.issubset(set(p.values)), 'Old or incomplete regional selector on staging'
+          print('PASS: live V46 regional selector.')
+          PY
