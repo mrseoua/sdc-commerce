@@ -1,7 +1,7 @@
-name: Verify V49 home brand strip
+name: Verify V50 continuous brand strip
 on:
   push:
-    branches: [home/v49-brands, main]
+    branches: [home/v49-brands, home/v50, main]
     paths: ['.github/workflows/verify-brand-strip-v49.yml','themes/sdc-premium/inc/home-brand-strip.php','themes/sdc-premium/premium-home.php']
   workflow_dispatch:
 permissions:
@@ -32,22 +32,24 @@ jobs:
             const root=page.locator('.sdc-brand-strip-v49'),viewport=root.locator('.sdc-bs-viewport');
             assert.equal(await root.locator('.sdc-bs-group').first().locator('img').count(),18);
             await root.locator('img').evaluateAll(async imgs=>{for(const im of imgs){im.loading='eager';await im.decode();if(!im.naturalWidth)throw Error('Image failed: '+im.src);}});
-            await page.mouse.move(600,500);
-            const start=await viewport.evaluate(el=>el.scrollLeft);
+            const track=root.locator('.sdc-bs-track');
+            const x=()=>track.evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).m41);
+            assert.equal(await root.locator('button').count(),0,'no visible controls');
+            const start=await x();
             await page.waitForTimeout(700);
-            assert.ok(await viewport.evaluate(el=>el.scrollLeft)>start+10,'automatic scroll');
-            await root.locator('.sdc-bs-pause').click();
-            const paused=await viewport.evaluate(el=>el.scrollLeft);
-            await page.waitForTimeout(350);
-            assert.equal(await viewport.evaluate(el=>el.scrollLeft),paused);
-            await root.locator('.sdc-bs-next').click();
-            assert.ok(await viewport.evaluate(el=>el.scrollLeft)>paused+100,'manual next');
-            await root.locator('.sdc-bs-prev').click();
-            assert.ok(Math.abs(await viewport.evaluate(el=>el.scrollLeft)-paused)<2,'manual previous');
-            await page.mouse.move(600,500);
-            await root.locator('.sdc-bs-pause').click();
-            await page.locator('body').click({position:{x:600,y:200}});
-            await page.mouse.move(600,500);
+            assert.ok(await x()<start-10,'automatic motion');
+            await viewport.hover();
+            const hovered=await x();
+            await page.waitForTimeout(450);
+            assert.ok(await x()<hovered-5,'motion continues on hover');
+            await viewport.focus();
+            await page.keyboard.press('Space');
+            const paused=await x();
+            await page.waitForTimeout(300);
+            assert.ok(Math.abs(await x()-paused)<1,'keyboard accessibility pause');
+            await page.keyboard.press('Space');
+            await page.waitForTimeout(400);
+            assert.ok(await x()<paused-5,'motion resumes');
             await page.screenshot({path:'sdc-v49-brands-desktop.png'});
             for(const w of [390,320]){
              await page.setViewportSize({width:w,height:844});
@@ -57,8 +59,8 @@ jobs:
             const reduced=await browser.newPage({reducedMotion:'reduce'});
             await reduced.goto('http://127.0.0.1:8765/brand-strip-fixture.html');
             await reduced.waitForTimeout(350);
-            assert.equal(await reduced.locator('.sdc-bs-viewport').evaluate(el=>el.scrollLeft),0,'reduced motion respected');
-            console.log('PASS: 18 decoded logos, continuous scrolling, pause, arrows, responsive widths and reduced motion');
+            assert.equal(await reduced.locator('.sdc-bs-track').evaluate(el=>getComputedStyle(el).animationName),'none','reduced motion respected');
+            console.log('PASS: 18 decoded logos, continuous scrolling, no buttons, no hover pause, keyboard access, responsive widths and reduced motion');
            }finally{await browser.close();}
           })().catch(e=>{console.error(e);process.exitCode=1;});
           JS

@@ -36,6 +36,16 @@ require get_template_directory().'/inc/store-context.php';
 @media(max-width:1000px){.sp-grid-unified{grid-template-columns:repeat(3,minmax(0,1fr))}.sp-grid-unified .sp-tile-caption{left:13px;bottom:13px;right:43px}.sp-grid-unified .sp-tile-arrow{right:9px;bottom:12px;width:28px;height:28px}}
 @media(max-width:760px){.sp-grid-unified{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.sp-grid-unified .sp-tile-title{font-size:19px}.sp-grid-unified .sp-tile-label{font-size:9px}}
 @media(max-width:480px){.sp-grid-unified{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-grid-unified .sp-tile{aspect-ratio:1/1}.sp-grid-unified .sp-tile-caption{left:9px;right:9px;bottom:12px}.sp-grid-unified .sp-tile-title{font-size:clamp(14px,3.9vw,18px)}.sp-grid-unified .sp-tile-label{font-size:8px;letter-spacing:.025em}.sp-grid-unified .sp-tile-arrow{top:9px;right:9px;bottom:auto;width:25px;height:25px}.sp-grid-unified .sp-tile-arrow .sp-icon{width:14px;height:14px}}
+
+/* V50: fit the existing hero into the first desktop viewport without cropping the artwork. */
+@media(min-width:761px){
+ .sp-hero{--sdc-hero-fit:clamp(390px,calc(100svh - 300px),640px);min-height:var(--sdc-hero-fit)}
+ .sp-hero .sp-wrap{padding-block:clamp(18px,calc(var(--sdc-hero-fit)*.055),36px)}
+ .sp-hero-art{width:78%;height:100%;object-fit:contain;object-position:right center}
+ .sp-hero h1{font-size:clamp(38px,min(5.1vw,calc(var(--sdc-hero-fit)*.139)),88px);margin-bottom:clamp(12px,calc(var(--sdc-hero-fit)*.035),22px)}
+ .sp-hero p{font-size:clamp(15px,min(1.4vw,calc(var(--sdc-hero-fit)*.039)),21px);margin-bottom:18px;line-height:1.4}
+ .sp-hero .sp-benefits{margin-top:clamp(16px,calc(var(--sdc-hero-fit)*.055),36px)}
+}
 </style>
 </head>
 <body <?php body_class('sdc-premium-home'); ?>>
@@ -47,6 +57,22 @@ require get_template_directory().'/inc/store-context.php';
 <div class="sp-hero-copy"><h1 id="sp-h1">Будуємо<br>надійне<br><em>майбутнє.</em></h1><p>Будівельні матеріали для дому, ремонту та великих проєктів — від фундаменту до покрівлі.</p><div class="sp-hero-buttons"><a class="sp-btn" href="#sp-categories">Перейти в каталог <?php $icon('arrow'); ?></a><a class="sp-btn sp-outline" href="#sp-about">Про SDC</a></div></div>
 <div class="sp-benefits"><div><?php $icon('cube'); ?><span>Широкий<br>асортимент</span></div><div><?php $icon('award'); ?><span>Вибір<br>матеріалів</span></div><div><?php $icon('truck'); ?><span>Доставка<br>по регіону</span></div></div>
 </div></section>
+<script>
+(()=>{
+ const hero=document.querySelector('.sp-hero'),header=document.querySelector('.sp-site-header');
+ if(!hero||!header)return;
+ function fit(){
+  if(innerWidth<=760){hero.style.removeProperty('--sdc-hero-fit');return;}
+  const top=hero.getBoundingClientRect().top+scrollY;
+  const available=innerHeight-top-(document.body.classList.contains('admin-bar')?54:12);
+  // Reserve space for the larger strip when the viewport has room; prioritize the complete hero.
+  const reserve=available>=530?104:0;
+  hero.style.setProperty('--sdc-hero-fit',Math.round(Math.max(390,Math.min(640,available-reserve)))+'px');
+ }
+ fit();addEventListener('resize',fit,{passive:true});
+ if('ResizeObserver' in window)new ResizeObserver(fit).observe(header);
+})();
+</script>
 <?php require get_template_directory().'/inc/home-brand-strip.php'; ?>
 <section class="sp-content" id="sp-categories" aria-labelledby="sp-catalog-title"><div class="sp-wrap"><div class="sp-section-head"><h2 id="sp-catalog-title">Категорії товарів</h2><a class="sp-more" href="<?php echo esc_url($shop); ?>">Весь каталог <?php $icon('arrow'); ?></a></div>
 <div class="sp-grid sp-grid-unified" data-home-grid="16-v2">
