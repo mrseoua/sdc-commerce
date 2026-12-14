@@ -1,0 +1,4 @@
+/* V46: lightweight regional context, no menu layout changes. */
+.sdc-region-menu-note,.sdc-region-product{font-size:13px;line-height:1.5;color:#526174;background:#f8f5f1;border:1px solid #e6ded5;border-radius:7px;padding:10px 12px;margin:0 0 14px}
+.sdc-region-menu-note[hidden],.sdc-region-product[hidden]{display:none!important}
+.sdc-region-product{margin:12px 0}
