@@ -126,7 +126,10 @@ add_filter('wp_sitemaps_posts_query_args',static function($args,$type){
     return $args;
 },20,2);
 add_filter('wpseo_exclude_from_sitemap_by_post_ids',static fn($ids)=>array_values(array_unique(array_merge((array)$ids,sdc_rseo_excluded_ids()))));
-add_filter('rank_math/sitemap/exclude_post',static fn($exclude,$id)=>$exclude||(bool)(sdc_rseo_data((int)$id)&&!sdc_rseo_indexable((int)$id)),20,2);
+add_filter('rank_math/sitemap/entry',static function($entry,$type,$object){
+    if($type==='post'&&$object instanceof WP_Post&&sdc_rseo_data((int)$object->ID)&&!sdc_rseo_indexable((int)$object->ID))return false;
+    return $entry;
+},20,3);
 add_action('wp_enqueue_scripts',static function(){
     if(!sdc_rseo_current())return;
     $file='/assets/region-seo.css';
