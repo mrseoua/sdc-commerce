@@ -77,7 +77,9 @@ jobs:
                       assert 'Fixture KR-ONLY' in body and 'Fixture DN-ONLY' not in body and 'Fixture UNASSIGNED' not in body
                       assert any(o.get('value')=='kr' and 'selected' in o for o in p.options)
                       assert any(o.get('value')=='ua' and o.get('data-rseo-url')==d['national'] for o in p.options)
-                  if key=='national': assert d['gas'] in p.links
+                  if key=='national':
+                      assert d['gas'] in p.links
+                      assert p.canon==[d['national']],p.canon
                   print('PASS HTTP',key,r.status,p.canon)
           with urllib.request.urlopen('http://127.0.0.1:8080/wp-sitemap-posts-page-1.xml',timeout=15) as r:
               xml=r.read().decode();assert d['gas'] in xml and d['root'] in xml and d['empty'] not in xml and d['dn'] not in xml
