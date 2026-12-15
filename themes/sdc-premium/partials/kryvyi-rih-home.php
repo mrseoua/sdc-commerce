@@ -6,7 +6,7 @@ require get_template_directory().'/inc/catalog-directions.php';
 $hero=$hero?:$assets.'hero.webp';
 $phone=$region['phone']??'';
 $phone_label=$region['phone_label']??$phone;
-$images=['gazobeton'=>'gazobeton-v2.webp'];
+$images=['gazobeton'=>'gazobeton-v2.webp','profnastyl'=>'profnastyl-ta-shtakhetnyk.webp','shtakhetnyk'=>'profnastyl-ta-shtakhetnyk.webp','hipsokarton'=>'hipsokarton-ta-lystovi-materialy.webp','osb-plyty'=>'hipsokarton-ta-lystovi-materialy.webp','cement'=>'cement.webp'];
 ?>
 <style>
 .sdc-kr-home{--kr-ink:#242321;--kr-accent:#d65a18;--kr-paper:#f3efe9;background:var(--kr-paper);color:#252321;overflow:hidden}
@@ -52,7 +52,7 @@ $direction=$sdc_directions[$cat->slug]??[];$image=get_the_post_thumbnail_url($p-
 if(!$image){$thumb=(int)get_term_meta($cat->term_id,'thumbnail_id',true);$image=$thumb?wp_get_attachment_image_url($thumb,'large'):false;}
 if(!$image){$file=$direction['image']??($images[$cat->slug]??'');if($file&&is_readable(get_template_directory().'/'.$file))$image=$assets.$file;}
 ?>
-<a class="sdc-kr-cat" href="<?php echo esc_url(get_permalink($p)); ?>"><?php if($image): ?><img src="<?php echo esc_url($image); ?>" alt="" width="480" height="360" loading="lazy" decoding="async"><?php endif; ?><div><small><?php echo esc_html($direction['label']??'Каталог SDC'); ?></small><strong><?php echo esc_html($cat->name); ?></strong></div><span class="sdc-kr-arrow" aria-hidden="true">↗</span></a>
+<a class="sdc-kr-cat" href="<?php echo esc_url(get_permalink($p)); ?>"><?php if($image): ?><img src="<?php echo esc_url($image); ?>" alt="" width="480" height="360" loading="lazy" decoding="async"><?php endif; ?><div><small><?php echo esc_html($direction['label']??'Каталог SDC'); ?></small><strong><?php echo esc_html(sdc_rseo_catalog_label($p->ID)); ?></strong></div><span class="sdc-kr-arrow" aria-hidden="true">↗</span></a>
 <?php endforeach; ?></div></section><?php endif; ?>
 <section class="sdc-kr-section" id="sdc-local-offers"><h2>Товари у Кривому Розі</h2>
 <?php if($products): ?><div class="sdc-rseo-grid"><?php foreach($products as $p): ?><a class="sdc-rseo-card" href="<?php echo esc_url($p->get_permalink()); ?>"><?php echo wp_kses_post($p->get_image('woocommerce_thumbnail')); ?><strong><?php echo esc_html($p->get_name()); ?></strong><span>Ціну та наявність уточнюйте →</span></a><?php endforeach; ?></div>
