@@ -24,7 +24,28 @@ function sdc_rseo_current(): array {
 }
 function sdc_rseo_url(string $region,int $term=0): string {
     $id=sdc_rseo_find($region,$term);
-    return $id?(string)get_permalink($id):'';
+    return $id&&(sdc_rseo_ready($id)||(string)get_option('blog_public')==='0')?(string)get_permalink($id):'';
+}
+function sdc_rseo_switch_url(string $region): string {
+    $d=sdc_rseo_current();
+    $term=(int)($d['term']??0);
+    $national_category=function_exists('is_product_category')&&is_product_category();
+    if($national_category)$term=(int)get_queried_object_id();
+    if(!$d&&!is_front_page()&&!$national_category)return '';
+    if($region==='ua'){
+        if($term){$url=get_term_link($term,'product_cat');if(!is_wp_error($url))return $url;}
+        return home_url('/');
+    }
+    $url=sdc_rseo_url($region,$term);
+    if($url)return $url;
+    if($d){
+        $root=sdc_rseo_url($region);
+        if($root)return $root;
+        // A city without a configured landing must not appear to have the previous city's assortment.
+        if($term){$url=get_term_link($term,'product_cat');if(!is_wp_error($url))return $url;}
+        return home_url('/');
+    }
+    return '';
 }
 /* Query only products explicitly assigned to enabled local warehouses. National stock is not evidence of local stock. */
 function sdc_rseo_products(string $region,int $term=0,int $limit=24): array {
@@ -68,7 +89,7 @@ function sdc_rseo_ready(int $id): bool {
         return $t&&!is_wp_error($t)&&($parent['region']??'')===$d['region']&&empty($parent['term'])&&sdc_rseo_base_ready((int)$p->post_parent)&&count(sdc_rseo_products($d['region'],$term,1))>0;
     }
     foreach(sdc_rseo_pages($d['region']) as $child){
-        if((int)$child->post_parent===$id&&sdc_rseo_ready((int)$child->ID))return true;
+        if((int)$child->post_parent===$id&&!empty(sdc_rseo_data($child->ID)['term'])&&sdc_rseo_ready((int)$child->ID))return true;
     }
     return false;
 }
