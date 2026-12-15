@@ -2,7 +2,7 @@ name: Verify V53 regional SEO
 on:
   push:
     branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, main]
-    paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php']
+    paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php','scripts/fixture-kr-catalog-v58.php','scripts/fixture-regional-menu-v59.php']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +25,7 @@ jobs:
           find themes/sdc-premium -name '*.php' -print0 | xargs -0 -n1 php -l
           php -l scripts/fixture-region-seo-v53.php
           php -l scripts/fixture-kr-catalog-v58.php
+          php -l scripts/fixture-regional-menu-v59.php
           node --check themes/sdc-premium/assets/regions.js
           node --check themes/sdc-premium/assets/store-header.js
       - name: Local WordPress regional catalog
