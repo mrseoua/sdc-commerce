@@ -35,12 +35,13 @@ function sdc_rseo_layout(string $region): array {
     $focus=(int)($d['focus_term']??0);
     return ['root'=>$root,'mode'=>($d['mode']??'multi')==='single'?'single':'multi','focus'=>$focus];
 }
-function sdc_rseo_local_categories(string $region): array {
+function sdc_rseo_local_categories(string $region,int $parent=0): array {
     $layout=sdc_rseo_layout($region);
     if($layout['mode']==='single')return [];
     $out=[];
     foreach(sdc_rseo_pages($region) as $p){
-        if((int)$p->post_parent!==$layout['root']||empty(sdc_rseo_data($p->ID)['term']))continue;
+        $d=sdc_rseo_data($p->ID);
+        if((int)$p->post_parent!==($parent?:$layout['root'])||empty($d['term'])||!empty($d['catalog_hidden']))continue;
         if(sdc_rseo_ready($p->ID)||(string)get_option('blog_public')==='0')$out[]=$p;
     }
     return $out;
@@ -130,7 +131,16 @@ function sdc_rseo_ready(int $id): bool {
     }
     if($term){
         $t=get_term($term,'product_cat');$parent=sdc_rseo_data((int)$p->post_parent);
-        return $t&&!is_wp_error($t)&&($parent['region']??'')===$d['region']&&empty($parent['term'])&&sdc_rseo_base_ready((int)$p->post_parent)&&count(sdc_rseo_products($d['region'],$term,1))>0;
+        if(!$t||is_wp_error($t)||!empty($d['catalog_hidden'])||count(sdc_rseo_products($d['region'],$term,1))===0)return false;
+        $ancestor=(int)$p->post_parent;$seen=[$id=>true];
+        while($ancestor){
+            if(isset($seen[$ancestor])||!sdc_rseo_base_ready($ancestor))return false;
+            $seen[$ancestor]=true;$a=sdc_rseo_data($ancestor);
+            if(($a['region']??'')!==$d['region']||!empty($a['catalog_hidden']))return false;
+            if($ancestor===$layout['root'])return empty($a['term']);
+            $ancestor=(int)get_post_field('post_parent',$ancestor);
+        }
+        return false;
     }
     foreach(sdc_rseo_pages($d['region']) as $child){
         if((int)$child->post_parent===$id&&!empty(sdc_rseo_data($child->ID)['term'])&&sdc_rseo_ready((int)$child->ID))return true;
@@ -187,3 +197,4 @@ add_action('woocommerce_archive_description',static function(){
     if($links)echo '<nav class="sdc-rseo-region-links" aria-label="Регіональні пропозиції">Регіони: '.implode(' · ',$links).'</nav>';
 },30);
 if(is_admin())require_once __DIR__.'/region-seo-admin.php';
+require_once __DIR__.'/kr-catalog-v56.php';
