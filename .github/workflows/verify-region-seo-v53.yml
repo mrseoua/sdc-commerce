@@ -1,7 +1,7 @@
 name: Verify V53 regional SEO
 on:
   push:
-    branches: [seo/v53, seo/v54, main]
+    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, main]
     paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php']
   workflow_dispatch:
 permissions:
@@ -71,6 +71,14 @@ jobs:
                       assert p.canon==[d[key]],(key,p.canon)
                       blocked=key in ['empty','dn','duplicate']
                       assert ('noindex' in (r.headers.get('X-Robots-Tag') or ''))==blocked,(key,r.headers)
+                  if key=='root':
+                      assert 'data-sdc-kr-home="v55"' in body and 'id="sdc-local-categories"' in body
+                      assert 'Будівельні матеріали у Кривому Розі' in body
+                      assert 'Fixture KR-ONLY' in body and 'Fixture DN-ONLY' not in body and 'Fixture UNASSIGNED' not in body
+                      assert d['gas'] in p.links and d['empty'] not in p.links
+                      assert 'tel:+380675644002' in body
+                  else:
+                      assert 'data-sdc-kr-home="v55"' not in body
                   if key=='gas':
                       assert p.desc==[d['description']],p.desc
                       assert d['title'] in body
