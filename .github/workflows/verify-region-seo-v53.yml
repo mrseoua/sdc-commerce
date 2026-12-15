@@ -1,7 +1,7 @@
 name: Verify V53 regional SEO
 on:
   push:
-    branches: [seo/v53, main]
+    branches: [seo/v53, seo/v54, main]
     paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php']
   workflow_dispatch:
 permissions:
@@ -63,13 +63,13 @@ jobs:
                   if tag=='meta' and a.get('name')=='description': self.desc.append(a.get('content'))
                   if tag=='a': self.links.append(a.get('href',''))
                   if tag=='option': self.options.append(a)
-          for key in ['root','gas','empty','dn','national']:
+          for key in ['root','gas','empty','dn','national','vn','duplicate']:
               with urllib.request.urlopen(d[key],timeout=25) as r:
                   assert r.status==200,(key,r.status)
                   body=r.read().decode(); p=Page(); p.feed(body)
                   if key!='national':
                       assert p.canon==[d[key]],(key,p.canon)
-                      blocked=key in ['empty','dn']
+                      blocked=key in ['empty','dn','duplicate']
                       assert ('noindex' in (r.headers.get('X-Robots-Tag') or ''))==blocked,(key,r.headers)
                   if key=='gas':
                       assert p.desc==[d['description']],p.desc
@@ -77,12 +77,18 @@ jobs:
                       assert 'Fixture KR-ONLY' in body and 'Fixture DN-ONLY' not in body and 'Fixture UNASSIGNED' not in body
                       assert any(o.get('value')=='kr' and 'selected' in o for o in p.options)
                       assert any(o.get('value')=='ua' and o.get('data-rseo-url')==d['national'] for o in p.options)
+                  if key=='vn':
+                      assert 'Fixture VN-GAS' in body and 'Fixture VN-BRICK' not in body and 'Fixture KR-ONLY' not in body
+                      assert 'data-region-mode="single"' in body and 'id="sdc-local-categories"' not in body and 'id="sp-mega"' not in body
+                      assert 'Газобетон у Вінниці' in body and 'tel:+380000000000' in body
+                      assert d['duplicate'] not in p.links
+                  if key=='duplicate': assert 'Fixture VN-GAS' not in body
                   if key=='national':
                       assert d['gas'] in p.links
                       assert p.canon==[d['national']],p.canon
                   print('PASS HTTP',key,r.status,p.canon)
           with urllib.request.urlopen('http://127.0.0.1:8080/wp-sitemap-posts-page-1.xml',timeout=15) as r:
-              xml=r.read().decode();assert d['gas'] in xml and d['root'] in xml and d['empty'] not in xml and d['dn'] not in xml
+              xml=r.read().decode();assert d['gas'] in xml and d['root'] in xml and d['vn'] in xml and d['duplicate'] not in xml and d['empty'] not in xml and d['dn'] not in xml
           print('PASS actual regional sitemap and noindex exclusion')
           PY
       - uses: actions/upload-artifact@v4
