@@ -102,3 +102,35 @@ add_action('admin_init',static function(){
     }catch(Throwable $e){update_option('sdc_rseo_seed_error',sanitize_text_field($e->getMessage()),false);}
     finally{delete_option('sdc_rseo_seed_lock');}
 },35);
+
+/* V55: fill staging-only KR pilot from existing local shop directions.
+ * Existing content, approval, slugs and product warehouse assignments are never overwritten. */
+add_action('admin_init',static function(){
+    if(!current_user_can('manage_woocommerce')||!current_user_can('publish_pages')||!function_exists('sdc_v52_staging_enabled')||!sdc_v52_staging_enabled()||(string)get_option('blog_public')!=='0'||get_option('sdc_rseo_seed_v55')==='yes')return;
+    if(!add_option('sdc_rseo_seed_v55_lock',time(),'','no'))return;
+    try{
+        $root=sdc_rseo_create('kr','kryvyi-rih','Будівельні матеріали у Кривому Розі',0,0,'publish');
+        if(get_post_status($root)!=='publish')return;
+        $d=sdc_rseo_data($root);
+        if(($d['mode']??'multi')!=='multi'||!empty($d['approved']))return;
+        $changed=false;
+        $defaults=['title'=>'Будматеріали у Кривому Розі — купити з доставкою | SDC','description'=>'Будівельні матеріали у Кривому Розі: оберіть товари для будівництва й ремонту. Наявність, ціну, доставку та самовивіз погодьте з менеджером SDC.','delivery'=>'Доставку по Кривому Рогу та самовивіз погоджує менеджер. Повідомте адресу об’єкта й обсяг замовлення, щоб уточнити умови та вартість.'];
+        foreach($defaults as $key=>$value)if(empty($d[$key])){$d[$key]=$value;$changed=true;}
+        if($changed)update_post_meta($root,'_sdc_rseo',$d);
+        if(trim(wp_strip_all_tags(get_post_field('post_content',$root)))===''){
+            $res=wp_update_post(['ID'=>$root,'post_content'=>'<h2>Магазин будматеріалів SDC у Кривому Розі</h2><p>Підберіть матеріали для кладки стін, ремонту, утеплення, покрівлі та благоустрою. Щоб спланувати закупівлю, повідомте менеджеру розміри, потрібну кількість і адресу об’єкта. Умови отримання та остаточну вартість погоджуємо до оплати.</p><p>Контактна адреса магазину: м. Кривий Ріг, вул. Бикова, 10. Перед візитом уточніть графік і наявність потрібних матеріалів.</p>'],true);
+            if(is_wp_error($res))throw new RuntimeException($res->get_error_message());
+        }
+        // Existing local catalogue has 14 directions; common taxonomy combines profile/fence and drywall/OSB.
+        $directions=['cegla'=>'Цегла','gazobeton'=>'Газобетон','trotuarna-plytka'=>'Тротуарна плитка','pokrivlia'=>'Покрівля','profnastyl-ta-shtakhetnyk'=>'Профнастил та штахетник','hipsokarton-ta-lystovi-materialy'=>'Гіпсокартон та листові матеріали','lakofarbovi-materialy'=>'Лакофарбові матеріали','cement-ta-sypuchi'=>'Цемент та сипучі матеріали','budivelni-sumishi'=>'Будівельні суміші','uteplennia'=>'Утеплення та ізоляція','materialy-dlia-pechei-ta-kaminiv'=>'Матеріали для печей та камінів','armatura'=>'Композитна арматура та сітка'];
+        $missing=[];
+        foreach($directions as $slug=>$name){
+            $term=get_term_by('slug',$slug,'product_cat');
+            if(!$term){$missing[]=$slug;continue;}
+            sdc_rseo_create('kr',$slug,$name.' у Кривому Розі',(int)$term->term_id,$root,'publish');
+        }
+        update_option('sdc_rseo_seed_v55_missing',$missing,false);
+        if(!$missing)update_option('sdc_rseo_seed_v55','yes',false);
+    }catch(Throwable $e){update_option('sdc_rseo_seed_v55_error',sanitize_text_field($e->getMessage()),false);}
+    finally{delete_option('sdc_rseo_seed_v55_lock');}
+},36);
