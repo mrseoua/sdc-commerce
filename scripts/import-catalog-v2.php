@@ -17,6 +17,7 @@ if (!is_string($file) || !is_file($file) || filesize($file)>1048576
     || !str_starts_with((string)realpath($file),$base.'/repository/catalog/')) WP_CLI::error('Invalid manifest path.');
 $lock=fopen($base.'/catalog-import.lock','c');
 if (!$lock || !flock($lock,LOCK_EX|LOCK_NB)) WP_CLI::error('Catalog importer is busy.');
+require_once get_template_directory().'/inc/url-standard.php';
 require_once ABSPATH.'wp-admin/includes/file.php';
 require_once ABSPATH.'wp-admin/includes/media.php';
 require_once ABSPATH.'wp-admin/includes/image.php';
@@ -124,10 +125,11 @@ try{
         $seen[$c['slug']]=true;
     }
     foreach($data['products'] as $p){
-        $keys($p,['sku','mode','name','categories','description','short_description','attributes','images','seo','fixture','pilot_source']);
+        $keys($p,['sku','mode','name','slug','categories','description','short_description','attributes','images','seo','fixture','pilot_source']);
         $sku=$p['sku']??null;$mode=$p['mode']??'create';
         if(!is_string($sku)||!preg_match('/^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/D',$sku)||isset($skus[strtolower($sku)])||!in_array($mode,['create','update','upsert'],true))$fail('Invalid or duplicate SKU/mode.');
         $skus[strtolower($sku)]=true;
+        if(isset($p['slug'])&&(!is_string($p['slug'])||strlen($p['slug'])>120||!sdc_latin_slug_valid($p['slug'])))$fail('Invalid product slug.');
         $pilot=isset($p['pilot_source']);
         if($pilot){
             $keys($p['pilot_source'],['url','sku']);
@@ -238,7 +240,8 @@ try{
         $pilot=isset($p['pilot_source']);
         $status=$id?$obj->get_status():($pilot?'publish':'draft');
         $old_price=$obj->get_regular_price('edit');$old_stock=$obj->get_stock_quantity('edit');$old_sale=$obj->get_sale_price('edit');
-        if(!$id){$obj->set_sku($sku);$obj->set_status('draft');}
+        if(!$id){$obj->set_sku($sku);$obj->set_status('draft');$obj->set_slug($p['slug']??sdc_latin_slug($p['name'],'product'));}
+        $old_slug=$id?$obj->get_slug('edit'):'';
         if($pilot){
             $obj->update_meta_data('_sdc_pilot_source_url',$p['pilot_source']['url']);
             $obj->update_meta_data('_sdc_pilot_source_sku',$p['pilot_source']['sku']);
@@ -272,6 +275,7 @@ try{
         if(isset($p['seo']))$set_seo('post',$saved,$p['seo']);
         $check=wc_get_product($saved);
         if(!$check||$check->get_status()!==$status||$check->get_sku()!==$sku||$check->get_regular_price('edit')!==$old_price||$check->get_sale_price('edit')!==$old_sale||$check->get_stock_quantity('edit')!==$old_stock)$fail('Product identity/status/price/stock readback mismatch.');
+        if((!$id&&!sdc_latin_slug_valid($check->get_slug('edit')))||($id&&$old_slug!==''&&$check->get_slug('edit')!==$old_slug))$fail('Product URL readback mismatch.');
         if(isset($p['name'])&&$check->get_name('edit')!==$p['name'])$fail('Product name readback mismatch.');
         foreach(['description','short_description'] as $k)if(isset($p[$k])&&$check->{'get_'.$k}('edit')!==wp_kses_post($p[$k]))$fail('Description readback mismatch.');
         if(isset($p['categories'])){$want=array_values(array_unique(array_map(static fn($s)=>$ids[$s],$p['categories'])));$got=array_map('intval',$check->get_category_ids('edit'));sort($want);sort($got);if($want!==$got)$fail('Product category readback mismatch.');}

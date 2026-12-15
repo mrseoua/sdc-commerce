@@ -136,3 +136,5 @@ add_action('wp_enqueue_scripts',static function(){
  wp_enqueue_script('sdc-header-polish-v48',$uri.'/assets/header-polish-v48.js',['sdc-regions'],substr(hash_file('sha256',$dir.'/assets/header-polish-v48.js'),0,16),true);
  wp_enqueue_style('sdc-polish-v48',$uri.'/assets/polish-v48.css',['sdc-store-header'],substr(hash_file('sha256',$dir.'/assets/polish-v48.css'),0,16));
 },60);
+
+require_once get_template_directory() . '/inc/url-standard.php';
