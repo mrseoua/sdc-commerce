@@ -2,6 +2,10 @@
 if(rtrim(home_url('/'),'/')!=='http://127.0.0.1:8080'||(string)get_option('blog_public')!=='0')throw new RuntimeException('Local fixture only');
 function check_v52($ok,$message){if(!$ok)throw new RuntimeException($message);}
 update_option('sdc_v52_fixture','yes');
+check_v52(sdc_v52_staging_origin('https://sdc-dev.mrseo.com.ua/'),'Non-www staging alias');
+check_v52(sdc_v52_staging_origin('https://www.sdc-dev.mrseo.com.ua'),'WWW staging alias');
+check_v52(!sdc_v52_staging_origin('https://sdc.ua')&&!sdc_v52_staging_origin('https://sdc-dev.mrseo.com.ua.example.org'),'Production and lookalike denied');
+check_v52(!sdc_v52_staging_enabled(),'Local test is not staging');
 check_v52(sdc_latin_slug('Цегла рядова М100 повнотіла керамічна')==='tsegla-riadova-m100-povnotila-keramichna','Ukrainian transliteration');
 check_v52(sdc_latin_slug('Газобетон 600х200×300')==='gazobeton-600x200x300','Dimensions');
 $manifest=json_decode(file_get_contents(__DIR__.'/../catalog/current.json'),true,32,JSON_THROW_ON_ERROR);

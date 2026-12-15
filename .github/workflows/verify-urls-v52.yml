@@ -1,7 +1,7 @@
 name: Verify V52 Latin URLs and redirects
 on:
   push:
-    branches: [seo/v52, main]
+    branches: [seo/v52, seo/v52-fix, main]
     paths: ['.github/workflows/verify-urls-v52.yml','themes/sdc-premium/inc/url-standard.php','scripts/import-catalog-v2.php','scripts/fixture-urls-v52.php']
   workflow_dispatch:
 permissions:
