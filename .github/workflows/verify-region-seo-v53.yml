@@ -1,7 +1,7 @@
 name: Verify V53 regional SEO
 on:
   push:
-    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, main]
+    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, main]
     paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php','scripts/fixture-kr-catalog-v58.php','scripts/fixture-regional-menu-v59.php']
   workflow_dispatch:
 permissions:
@@ -155,6 +155,32 @@ jobs:
           assert 'data-mm-local-leaf' not in panel
           assert 'data-mm-brand="fixture-v59-brand"' in panel and 'filter_brand=' not in panel
           print('PASS: leaf automatically shows regional product and real manufacturer, without other-city products')
+          PY
+      - name: V60 gas concrete icon groups and UDK
+        run: |
+          /tmp/wp-cli.phar eval '$missing=sdc_kr_gas_seed_v60(); if($missing)throw new RuntimeException(wp_json_encode($missing)); $missing=sdc_kr_gas_seed_v60(); if($missing)throw new RuntimeException(wp_json_encode($missing));' --path=/tmp/sdc-wp --url=http://127.0.0.1:8080
+          python - <<'PY'
+          import json, urllib.request
+          from html.parser import HTMLParser
+          d=json.load(open('/tmp/sdc-v58.json'))
+          body=urllib.request.urlopen(d['root'],timeout=25).read().decode()
+          panel=body.split('data-mm-panel="gazobeton"',1)[1].split('<section class="sdc-mm-panel"',1)[0]
+          assert 'data-mm-gas-v60' in panel and '/official/udk.webp' in panel
+          assert 'data-mm-local-leaf' not in panel
+          class Links(HTMLParser):
+              def __init__(self): super().__init__(); self.groups={}; self.glue=''
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='a' and a.get('data-mm-child'): self.groups[a['data-mm-child']]=a['href']
+                  if tag=='a' and 'data-mm-gas-related' in a: self.glue=a['href']
+          p=Links();p.feed(panel)
+          for slug in ['stinovyi-hazobeton','perehorodkovyi-hazobeton','hazobetonovi-u-bloky','hazobetonovi-peremychky']:
+              assert slug in p.groups,slug
+              assert '/kryvyi-rih/gazobeton/' in p.groups[slug]
+              with urllib.request.urlopen(p.groups[slug],timeout=25) as r:
+                  assert r.status==200 and 'noindex' in r.headers.get('X-Robots-Tag','')
+          assert '/kryvyi-rih/budivelni-sumishi/klei-dlia-hazobetonu/' in p.glue
+          print('PASS UDK, real gas groups and relevant local glue')
           PY
       - uses: actions/upload-artifact@v4
         if: always()
