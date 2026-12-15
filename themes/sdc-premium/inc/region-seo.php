@@ -1,0 +1,121 @@
+<?php
+defined('ABSPATH') || exit;
+/* V53: real hierarchical WordPress pages, one national product record per SKU. */
+function sdc_rseo_data(int $id): array {
+    $d=get_post_meta($id,'_sdc_rseo',true);
+    return is_array($d)&&!empty($d['region'])?$d:[];
+}
+function sdc_rseo_pages(string $region=''): array {
+    $pages=get_posts(['post_type'=>'page','post_status'=>'publish','numberposts'=>-1,'meta_key'=>'_sdc_rseo','orderby'=>'menu_order title','order'=>'ASC','suppress_filters'=>false]);
+    return array_values(array_filter($pages,static function($p)use($region){
+        $d=sdc_rseo_data($p->ID);
+        return $d&&($region===''||$d['region']===$region)&&isset(sdc_regions()[$d['region']])&&empty(sdc_regions()[$d['region']]['preview']);
+    }));
+}
+function sdc_rseo_find(string $region,int $term=0): int {
+    foreach(sdc_rseo_pages($region) as $p){
+        $d=sdc_rseo_data($p->ID);
+        if((int)($d['term']??0)===$term)return (int)$p->ID;
+    }
+    return 0;
+}
+function sdc_rseo_current(): array {
+    return is_page()?sdc_rseo_data((int)get_queried_object_id()):[];
+}
+function sdc_rseo_url(string $region,int $term=0): string {
+    $id=sdc_rseo_find($region,$term);
+    return $id?(string)get_permalink($id):'';
+}
+/* Query only products explicitly assigned to enabled local warehouses. National stock is not evidence of local stock. */
+function sdc_rseo_products(string $region,int $term=0,int $limit=24): array {
+    static $cache=[];
+    $key=$region.':'.$term.':'.$limit;
+    if(isset($cache[$key]))return $cache[$key];
+    if(!function_exists('wc_get_product'))return [];
+    $meta=['relation'=>'OR'];
+    foreach(sdc_warehouses() as $id=>$w){
+        if(empty($w['enabled'])||($w['region']??'')!==$region)continue;
+        $meta[]=['key'=>'_sdc_warehouse_offers_v1','value'=>'"'.$id.'";','compare'=>'LIKE'];
+    }
+    if(count($meta)===1)return $cache[$key]=[];
+    $args=['post_type'=>'product','post_status'=>'publish','posts_per_page'=>100,'fields'=>'ids','orderby'=>'ID','order'=>'ASC','no_found_rows'=>true,'meta_query'=>$meta,'tax_query'=>[['taxonomy'=>'product_visibility','field'=>'name','terms'=>['exclude-from-catalog'],'operator'=>'NOT IN']]];
+    if($term)$args['tax_query'][]=['taxonomy'=>'product_cat','field'=>'term_id','terms'=>[$term],'include_children'=>true];
+    $out=[];
+    // Scan candidates in bounded batches; exact offer state is verified after the database prefilter.
+    for($page=1;$page<=50&&count($out)<$limit;$page++){
+        $args['paged']=$page;$ids=get_posts($args);
+        foreach($ids as $id){
+            $p=wc_get_product($id);
+            if(!$p||!isset(sdc_region_product_summary($p)[$region]))continue;
+            $out[]=$p;if(count($out)>=$limit)break;
+        }
+        if(count($ids)<100)break;
+    }
+    return $cache[$key]=$out;
+}
+function sdc_rseo_base_ready(int $id): bool {
+    $p=get_post($id);$d=sdc_rseo_data($id);$region=sdc_regions()[$d['region']??'']??null;
+    if(!$p||$p->post_status!=='publish'||!$d||!$region||!empty($region['preview'])||empty($region['phone'])||empty($d['approved']))return false;
+    // Editorial approval and real local delivery details are mandatory, not a city-name replacement.
+    if(trim(wp_strip_all_tags($p->post_content))===''||empty($d['description'])||empty($d['delivery']))return false;
+    return true;
+}
+function sdc_rseo_ready(int $id): bool {
+    if(!sdc_rseo_base_ready($id))return false;
+    $d=sdc_rseo_data($id);$term=(int)($d['term']??0);$p=get_post($id);
+    if($term){
+        $t=get_term($term,'product_cat');$parent=sdc_rseo_data((int)$p->post_parent);
+        return $t&&!is_wp_error($t)&&($parent['region']??'')===$d['region']&&empty($parent['term'])&&sdc_rseo_base_ready((int)$p->post_parent)&&count(sdc_rseo_products($d['region'],$term,1))>0;
+    }
+    foreach(sdc_rseo_pages($d['region']) as $child){
+        if((int)$child->post_parent===$id&&sdc_rseo_ready((int)$child->ID))return true;
+    }
+    return false;
+}
+function sdc_rseo_indexable(int $id): bool {
+    return (string)get_option('blog_public')==='1'&&sdc_rseo_ready($id);
+}
+add_filter('template_include',static function($template){
+    return sdc_rseo_current()?get_template_directory().'/regional-page.php':$template;
+},99);
+add_action('template_redirect',static function(){
+    $d=sdc_rseo_current();if(!$d)return;
+    if(!sdc_rseo_indexable((int)get_queried_object_id()))header('X-Robots-Tag: noindex, follow',true);
+},5);
+add_filter('wp_robots',static function($robots){
+    if(sdc_rseo_current()&&!sdc_rseo_indexable((int)get_queried_object_id())){unset($robots['index'],$robots['nofollow']);$robots['noindex']=true;$robots['follow']=true;}
+    return $robots;
+},PHP_INT_MAX);
+add_filter('pre_get_document_title',static function($title){
+    $d=sdc_rseo_current();
+    if(!$d||sdc_catalog_seo_external_owner())return $title;
+    return !empty($d['title'])?$d['title']:get_the_title(get_queried_object_id()).' | SDC';
+},30);
+add_action('wp_head',static function(){
+    $d=sdc_rseo_current();if(!$d||sdc_catalog_seo_external_owner()||empty($d['description']))return;
+    echo '<meta name="description" content="'.esc_attr($d['description']).'">'."\n";
+},6);
+/* WordPress provides self-canonical for real pages. Exclude unapproved regional pages from native sitemap. */
+function sdc_rseo_excluded_ids(): array {
+    $ids=get_posts(['post_type'=>'page','post_status'=>'publish','numberposts'=>-1,'fields'=>'ids','meta_key'=>'_sdc_rseo']);
+    return array_values(array_filter(array_map('intval',$ids),static fn($id)=>!sdc_rseo_indexable($id)));
+}
+add_filter('wp_sitemaps_posts_query_args',static function($args,$type){
+    if($type==='page')$args['post__not_in']=array_values(array_unique(array_merge($args['post__not_in']??[],sdc_rseo_excluded_ids())));
+    return $args;
+},20,2);
+add_filter('wpseo_exclude_from_sitemap_by_post_ids',static fn($ids)=>array_values(array_unique(array_merge((array)$ids,sdc_rseo_excluded_ids()))));
+add_filter('rank_math/sitemap/exclude_post',static fn($exclude,$id)=>$exclude||(bool)(sdc_rseo_data((int)$id)&&!sdc_rseo_indexable((int)$id)),20,2);
+add_action('wp_enqueue_scripts',static function(){
+    if(!sdc_rseo_current())return;
+    $file='/assets/region-seo.css';
+    wp_enqueue_style('sdc-region-seo',get_template_directory_uri().$file,['sdc-inner-store'],substr(hash_file('sha256',get_template_directory().$file),0,16));
+},60);
+/* Links are real HTML anchors, not dependent on the city selector or IP detection. */
+add_action('woocommerce_archive_description',static function(){
+    if(!is_product_category())return;
+    $term=(int)get_queried_object_id();$links=[];
+    foreach(sdc_regions() as $id=>$r){$url=sdc_rseo_url($id,$term);if($url)$links[]='<a href="'.esc_url($url).'">'.esc_html($r['label']).'</a>';}
+    if($links)echo '<nav class="sdc-rseo-region-links" aria-label="Регіональні пропозиції">Регіони: '.implode(' · ',$links).'</nav>';
+},30);
+if(is_admin())require_once __DIR__.'/region-seo-admin.php';
