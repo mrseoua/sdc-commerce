@@ -24,18 +24,16 @@ add_filter('wp_insert_post_data',static function($data,$postarr,$raw,$update){
     $old=$id?get_post($id):null;
     $slug=(string)($data['post_name']??'');
     if($old&&$old->post_name!==''&&($slug===$old->post_name||$slug==='')){$data['post_name']=$old->post_name;return $data;}
-    if($slug!==''&&sdc_latin_slug_valid($slug))return $data;
-    $base=sdc_latin_slug($slug!==''?$slug:(string)$data['post_title'],$data['post_type']);
-    $data['post_name']=wp_unique_post_slug($base,$id,$data['post_status'],$data['post_type'],(int)($data['post_parent']??0));
+    $base=sdc_latin_slug_valid($slug)?$slug:sdc_latin_slug(!empty($raw['post_name'])?$slug:(string)$data['post_title'],$data['post_type']);
+    $data['post_name']=wp_unique_post_slug($base,$id,'publish',$data['post_type'],(int)($data['post_parent']??0));
     return $data;
 },30,4);
-add_filter('wp_insert_term_data',static function($data,$taxonomy,$args){
-    if(!in_array($taxonomy,['product_cat','product_tag','product_brand','category','post_tag'],true)&&!str_starts_with($taxonomy,'pa_'))return $data;
-    $slug=(string)($data['slug']??'');
-    if(sdc_latin_slug_valid($slug))return $data;
-    $base=sdc_latin_slug($slug!==''?$slug:(string)$data['name'],'term');
-    $data['slug']=wp_unique_term_slug($base,(object)['taxonomy'=>$taxonomy,'parent'=>(int)($args['parent']??0)]);
-    return $data;
+add_filter('wp_unique_term_slug',static function($slug,$term,$original){
+    $taxonomy=$term->taxonomy??'';
+    if(!empty($term->term_id)||(!in_array($taxonomy,['product_cat','product_tag','product_brand','category','post_tag'],true)&&!str_starts_with($taxonomy,'pa_')))return $slug;
+    if(sdc_latin_slug_valid($slug))return $slug;
+    // Re-run native uniqueness with a Latin base and no potentially Cyrillic parent suffix.
+    return wp_unique_term_slug(sdc_latin_slug($original,'term'),(object)['taxonomy'=>$taxonomy,'parent'=>0]);
 },30,3);
 /* Explicit, bounded migration of the three known pilot products, never of the old production site. */
 function sdc_v52_migrate_pilot_urls(): array {
