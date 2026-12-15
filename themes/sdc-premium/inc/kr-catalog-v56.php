@@ -137,13 +137,14 @@ function sdc_kr_catalog_seed_v58(): array {
     $seed(sdc_kr_catalog_v56(),$root);
     // Do not hide old preview roots until all replacement roots really exist.
     if(count($root_ids)===count(sdc_kr_catalog_v56())){
-        foreach(sdc_rseo_pages('kr') as $p){
+        foreach(sdc_rseo_pages('kr',true) as $p){
             $d=sdc_rseo_data($p->ID);
             if((int)$p->post_parent===$root&&!in_array((int)$p->ID,$root_ids,true)&&empty($d['approved'])){
                 $d['catalog_hidden']=true;update_post_meta($p->ID,'_sdc_rseo',$d);
             }
         }
     }
+    sdc_rseo_pages('kr',true);
     update_option('sdc_kr_catalog_v58_report',['pages'=>count($ids),'roots'=>count($root_ids),'missing'=>$missing],false);
     return $missing;
 }
