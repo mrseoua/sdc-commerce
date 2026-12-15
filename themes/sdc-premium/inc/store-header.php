@@ -10,7 +10,9 @@ $sdc_local_base=$sdc_local_root?:home_url('/');
 <div class="sp-header"><div class="sp-wrap sp-mainbar">
 <a class="sp-logo" href="<?php echo esc_url($sdc_rseo_header_region?$sdc_local_base:home_url('/')); ?>" aria-label="SDC"><img class="sdc-brand-logo-v47" src="<?php echo esc_url($assets.'assets/sdc-logo-v47.svg'); ?>" width="202" height="70" alt="SDC"></a>
 <?php if($sdc_rseo_header_region): ?>
-<a class="sp-btn sp-catalog-trigger sdc-rseo-local-catalog" href="<?php echo esc_url($sdc_local_base.(!$sdc_local_single&&sdc_rseo_local_categories($sdc_rseo_header_region)?'#sdc-local-categories':'#sdc-local-offers')); ?>"><span><?php echo esc_html($sdc_local_single?$sdc_local_label:'Каталог регіону'); ?></span></a>
+<?php if(!$sdc_local_single&&sdc_rseo_local_categories($sdc_rseo_header_region)): ?>
+<details class="sdc-local-menu"><summary class="sp-btn sp-catalog-trigger sdc-rseo-local-catalog"><span>Каталог</span><span aria-hidden="true">⌄</span></summary><nav class="sdc-local-menu-panel" aria-label="Каталог"><a href="<?php echo esc_url($sdc_local_base.'#sdc-local-categories'); ?>">Весь каталог</a><?php sdc_rseo_catalog_tree($sdc_rseo_header_region); ?></nav></details>
+<?php else: ?><a class="sp-btn sp-catalog-trigger sdc-rseo-local-catalog" href="<?php echo esc_url($sdc_local_base.'#sdc-local-offers'); ?>"><span>Каталог</span></a><?php endif; ?>
 <div class="sdc-rseo-local-banner"><strong><?php echo esc_html(($sdc_rseo_header_contact['label']??'Регіон').' · '.($sdc_local_single?$sdc_local_label:'Будівельні матеріали')); ?></strong></div>
 <?php else: ?>
 <a class="sp-btn sp-catalog-trigger" id="sp-catalog-trigger" href="<?php echo esc_url($shop); ?>" aria-controls="sp-mega"><span class="sp-menu-symbol"><?php $icon('menu'); ?></span><span>Каталог товарів</span><svg class="sp-mega-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>

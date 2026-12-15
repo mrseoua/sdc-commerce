@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 get_header();
 while(have_posts()):the_post();
 $id=get_the_ID();$d=sdc_rseo_data($id);$region=sdc_regions()[$d['region']]??[];$term=(int)($d['term']??0);
-$root=sdc_rseo_url($d['region']);$layout=sdc_rseo_layout($d['region']);$single=$layout['mode']==='single';$products=sdc_rseo_storefront_products($d['region'],$term);$categories=sdc_rseo_local_categories($d['region']);
+$root=sdc_rseo_url($d['region']);$layout=sdc_rseo_layout($d['region']);$single=$layout['mode']==='single';$products=sdc_rseo_storefront_products($d['region'],$term);$categories=sdc_rseo_local_categories($d['region'],$term?$id:0);
 $hero=get_the_post_thumbnail_url($id,'full');
 if(($d['region']??'')==='kr'&&!$term&&!$single){require get_template_directory().'/partials/kryvyi-rih-home.php';continue;}
 ?>
@@ -13,8 +13,8 @@ if(($d['region']??'')==='kr'&&!$term&&!$single){require get_template_directory()
 <?php if(!empty($region['phone'])): ?><a class="sdc-rseo-cta" href="<?php echo esc_url('tel:'.$region['phone']); ?>">Зателефонувати · <?php echo esc_html($region['phone_label']??$region['phone']); ?></a><?php endif; ?>
 </div><aside id="sdc-local-delivery"><h2>Доставка та консультація</h2><p><?php echo esc_html($d['delivery']?:'Умови доставки та самовивозу необхідно погодити з менеджером.'); ?></p></aside></section>
 <?php if(!sdc_rseo_ready($id)): ?><p class="sdc-rseo-note">Регіональна сторінка готується. Асортимент та місцеві умови ще потребують підтвердження.</p><?php endif; ?>
-<?php if(!$term&&!$single&&$categories): ?><section id="sdc-local-categories"><h2>Категорії регіону</h2><div class="sdc-rseo-grid">
-<?php foreach($categories as $p): ?><a class="sdc-rseo-card" href="<?php echo esc_url(get_permalink($p)); ?>"><strong><?php echo esc_html($p->post_title); ?></strong><span><?php echo sdc_rseo_ready($p->ID)?'Переглянути пропозиції →':'Уточнити умови →'; ?></span></a><?php endforeach; ?>
+<?php if(!$single&&$categories): ?><section id="sdc-local-categories"><h2><?php echo $term?'Підкатегорії':'Каталог'; ?></h2><div class="sdc-rseo-grid">
+<?php foreach($categories as $p): ?><a class="sdc-rseo-card" href="<?php echo esc_url(get_permalink($p)); ?>"><strong><?php echo esc_html(sdc_rseo_catalog_label($p->ID)); ?></strong><span><?php echo sdc_rseo_ready($p->ID)?'Переглянути пропозиції →':'Уточнити умови →'; ?></span></a><?php endforeach; ?>
 </div></section><?php endif; ?>
 <section id="sdc-local-offers"><h2><?php echo $single?'Товари напряму':'Регіональні пропозиції'; ?></h2><?php if($products): ?><div class="sdc-rseo-grid">
 <?php foreach($products as $p): ?><a class="sdc-rseo-card" href="<?php echo esc_url($p->get_permalink()); ?>"><?php echo wp_kses_post($p->get_image('woocommerce_thumbnail')); ?><strong><?php echo esc_html($p->get_name()); ?></strong><span>Ціну та наявність уточнюйте →</span></a><?php endforeach; ?>
