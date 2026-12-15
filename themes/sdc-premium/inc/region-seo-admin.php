@@ -23,7 +23,7 @@ add_action('admin_menu',static function(){
     add_submenu_page('woocommerce','Регіональне SEO','Регіональне SEO','manage_woocommerce','sdc-region-seo','sdc_rseo_admin');
 });
 function sdc_rseo_admin(): void {
-    if(!current_user_can('manage_woocommerce'))return;
+    if(!current_user_can('manage_woocommerce')||!current_user_can('edit_pages'))return;
     if(isset($_POST['sdc_rseo_create'])){
         check_admin_referer('sdc_rseo_create');
         try{
@@ -72,7 +72,7 @@ add_action('save_post_page',static function($id,$post){
 },20,2);
 /* Only stage previews are provisioned automatically; production never creates city pages on request. */
 add_action('admin_init',static function(){
-    if(!current_user_can('manage_woocommerce')||!current_user_can('edit_pages')||!function_exists('sdc_v52_staging_enabled')||!sdc_v52_staging_enabled()||get_option('sdc_rseo_seed_v53')==='yes')return;
+    if(!current_user_can('manage_woocommerce')||!current_user_can('publish_pages')||!function_exists('sdc_v52_staging_enabled')||!sdc_v52_staging_enabled()||get_option('sdc_rseo_seed_v53')==='yes')return;
     if(!add_option('sdc_rseo_seed_lock',time(),'','no'))return;
     try{
         $root=sdc_rseo_create('kr','kryvyi-rih','Будівельні матеріали у Кривому Розі',0,0,'publish');
