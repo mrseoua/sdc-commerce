@@ -12,7 +12,7 @@ $root=sdc_rseo_url($d['region']);$products=sdc_rseo_products($d['region'],$term)
 </div><aside><h2>Доставка та консультація</h2><p><?php echo esc_html($d['delivery']?:'Умови доставки та самовивозу необхідно погодити з менеджером.'); ?></p></aside></section>
 <?php if(!sdc_rseo_ready($id)): ?><p class="sdc-rseo-note">Регіональна сторінка готується. Асортимент та місцеві умови ще потребують підтвердження.</p><?php endif; ?>
 <?php if(!$term): ?><section><h2>Категорії регіону</h2><div class="sdc-rseo-grid">
-<?php foreach(sdc_rseo_pages($d['region']) as $p): if((int)$p->post_parent!==$id)continue; ?><a class="sdc-rseo-card" href="<?php echo esc_url(get_permalink($p)); ?>"><strong><?php echo esc_html($p->post_title); ?></strong><span><?php echo sdc_rseo_ready($p->ID)?'Переглянути пропозиції →':'Уточнити умови →'; ?></span></a><?php endforeach; ?>
+<?php foreach(sdc_rseo_pages($d['region']) as $p): if((int)$p->post_parent!==$id||(!sdc_rseo_ready($p->ID)&&(string)get_option('blog_public')==='1'))continue; ?><a class="sdc-rseo-card" href="<?php echo esc_url(get_permalink($p)); ?>"><strong><?php echo esc_html($p->post_title); ?></strong><span><?php echo sdc_rseo_ready($p->ID)?'Переглянути пропозиції →':'Уточнити умови →'; ?></span></a><?php endforeach; ?>
 </div></section><?php endif; ?>
 <?php if($products): ?><section><h2>Регіональні пропозиції</h2><div class="sdc-rseo-grid">
 <?php foreach($products as $p): ?><a class="sdc-rseo-card" href="<?php echo esc_url($p->get_permalink()); ?>"><?php echo wp_kses_post($p->get_image('woocommerce_thumbnail')); ?><strong><?php echo esc_html($p->get_name()); ?></strong><span>Ціну та наявність уточнюйте →</span></a><?php endforeach; ?>
