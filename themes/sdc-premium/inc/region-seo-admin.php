@@ -5,6 +5,7 @@ function sdc_rseo_create(string $region,string $slug,string $title,int $term=0,i
     if(!$r||$region==='ua'||!empty($r['preview'])||!sdc_latin_slug_valid($slug)||strlen($slug)>80||!in_array($status,['draft','publish'],true))throw new RuntimeException('Некоректний регіон або URL.');
     if($term){
         $t=get_term($term,'product_cat');$d=sdc_rseo_data($parent);
+        if(($d['mode']??'multi')==='single')throw new RuntimeException('У спеціалізованому регіоні категорії не створюються. Спочатку змініть формат головної.');
         if(!$t||is_wp_error($t)||($d['region']??'')!==$region||!empty($d['term'])||get_post_status($parent)!=='publish')throw new RuntimeException('Спочатку опублікуйте регіональну головну.');
     }elseif($parent)throw new RuntimeException('Некоректна ієрархія.');
     $existing=get_posts(['post_type'=>'page','post_status'=>['publish','draft','pending','private','future'],'numberposts'=>-1,'meta_key'=>'_sdc_rseo']);
@@ -37,7 +38,7 @@ function sdc_rseo_admin(): void {
             echo '<div class="notice notice-success"><p><a href="'.esc_url(get_edit_post_link($id)).'">Відкрити сторінку для редагування</a></p></div>';
         }catch(Throwable $e){echo '<div class="notice notice-error"><p>'.esc_html($e->getMessage()).'</p></div>';}
     }
-    echo '<div class="wrap"><h1>Регіональне SEO SDC</h1><p>Окремі сторінки міст і категорій. Немає дублювання товарів. Індексація дозволяється тільки після заповнення локального контенту, умов доставки, перевірки асортименту та ручного погодження. Тестовий сайт завжди noindex.</p><p>Спочатку створіть і опублікуйте регіональну головну, потім дочірні категорії. Товари підтягуються з явно призначених складів у розділі «Запаси».</p><form method="post">';
+    echo '<div class="wrap"><h1>Регіональне SEO SDC</h1><p>Окремі сторінки міст і категорій. Немає дублювання товарів. Індексація дозволяється тільки після заповнення локального контенту, умов доставки, перевірки асортименту та ручного погодження. Тестовий сайт завжди noindex.</p><p>Створіть регіональну головну та оберіть формат у її налаштуваннях: багатокатегорійний магазин або спеціалізована вітрина одного напряму. Дочірні категорії потрібні лише для багатокатегорійного магазину. Товари підтягуються з явно призначених складів у розділі «Запаси».</p><form method="post">';
     wp_nonce_field('sdc_rseo_create');
     echo '<p><label>Регіон <select name="region">';
     foreach(sdc_regions() as $id=>$r)if($id!=='ua'&&empty($r['preview']))echo '<option value="'.esc_attr($id).'">'.esc_html($r['label']).'</option>';
@@ -56,6 +57,12 @@ add_action('add_meta_boxes_page',static function($post){
     add_meta_box('sdc-rseo','Регіональне SEO SDC',static function($p){
         $d=sdc_rseo_data((int)$p->ID);wp_nonce_field('sdc_rseo_edit','sdc_rseo_nonce');
         echo '<p>Регіон: '.esc_html($d['region']).' · ID категорії: '.(int)$d['term'].'</p><p>H1 — заголовок сторінки. Основний локальний контент редагуйте у редакторі WordPress.</p>';
+        if(empty($d['term'])){
+            echo '<h3>Формат регіональної вітрини</h3><p><label>Формат <select name="sdc_rseo[mode]"><option value="multi" '.selected($d['mode']??'multi','multi',false).'>Магазин з власними категоріями</option><option value="single" '.selected($d['mode']??'multi','single',false).'>Спеціалізована вітрина одного напряму</option></select></label></p>';
+            echo '<p><label>Основний напрям (лише для спеціалізованої вітрини) ';
+            wp_dropdown_categories(['taxonomy'=>'product_cat','hide_empty'=>false,'name'=>'sdc_rseo[focus_term]','id'=>'sdc-rseo-focus-term','show_option_none'=>'Оберіть напрям','option_none_value'=>0,'hierarchical'=>true,'selected'=>(int)($d['focus_term']??0)]);
+            echo '</label></p><p>Спеціалізована головна показує тільки товари вибраного напряму з призначених складів регіону, без загального мегаменю та плиток категорій. Раніше створені дочірні сторінки залишаються збереженими, але не індексуються і не відображаються у навігації. Змінюйте формат лише після перевірки SEO-адрес. Зображення запису — банер регіону.</p>';
+        }
         foreach(['title'=>'SEO Title','description'=>'Meta Description','delivery'=>'Локальні умови доставки / самовивозу (фактичні)'] as $key=>$label){
             echo '<p><label>'.esc_html($label).'<br><textarea name="sdc_rseo['.esc_attr($key).']" rows="'.($key==='delivery'?4:2).'" style="width:100%">'.esc_textarea($d[$key]??'').'</textarea></label></p>';
         }
@@ -68,7 +75,15 @@ add_action('save_post_page',static function($id,$post){
     if(!$d||wp_is_post_revision($id)||wp_is_post_autosave($id)||!current_user_can('manage_woocommerce')||!current_user_can('edit_post',$id)||!isset($_POST['sdc_rseo_nonce'])||!is_string($_POST['sdc_rseo_nonce'])||!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['sdc_rseo_nonce'])),'sdc_rseo_edit'))return;
     $raw=isset($_POST['sdc_rseo'])&&is_array($_POST['sdc_rseo'])?wp_unslash($_POST['sdc_rseo']):[];
     foreach(['title','description','delivery'] as $k)$d[$k]=is_string($raw[$k]??null)?sanitize_textarea_field($raw[$k]):'';
-    $d['approved']=!empty($raw['approved']);update_post_meta($id,'_sdc_rseo',$d);
+    $changed=false;
+    if(empty($d['term'])&&isset($raw['mode'])){
+        $mode=$raw['mode']==='single'?'single':'multi';
+        $focus=absint($raw['focus_term']??0);$t=$focus?get_term($focus,'product_cat'):null;
+        if(!$t||is_wp_error($t)||$mode==='multi')$focus=0;
+        $changed=$mode!==($d['mode']??'multi')||$focus!==(int)($d['focus_term']??0);
+        $d['mode']=$mode;$d['focus_term']=$focus;
+    }
+    $d['approved']=!$changed&&!empty($raw['approved']);update_post_meta($id,'_sdc_rseo',$d);
 },20,2);
 /* Only stage previews are provisioned automatically; production never creates city pages on request. */
 add_action('admin_init',static function(){
