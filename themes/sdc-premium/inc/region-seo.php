@@ -6,11 +6,17 @@ function sdc_rseo_data(int $id): array {
     return is_array($d)&&!empty($d['region'])?$d:[];
 }
 function sdc_rseo_pages(string $region=''): array {
-    $pages=get_posts(['post_type'=>'page','post_status'=>'publish','numberposts'=>-1,'meta_key'=>'_sdc_rseo','orderby'=>'menu_order title','order'=>'ASC','suppress_filters'=>false]);
-    return array_values(array_filter($pages,static function($p)use($region){
-        $d=sdc_rseo_data($p->ID);
-        return $d&&($region===''||$d['region']===$region)&&isset(sdc_regions()[$d['region']])&&empty(sdc_regions()[$d['region']]['preview']);
-    }));
+    static $all=null;
+    $cacheable=!is_admin()&&!(defined('WP_CLI')&&WP_CLI);
+    if(!$cacheable||$all===null){
+        $pages=get_posts(['post_type'=>'page','post_status'=>'publish','numberposts'=>-1,'meta_key'=>'_sdc_rseo','orderby'=>'menu_order title','order'=>'ASC','suppress_filters'=>false]);
+        $regions=sdc_regions();
+        $all=array_values(array_filter($pages,static function($p)use($regions){
+            $d=sdc_rseo_data($p->ID);
+            return $d&&isset($regions[$d['region']])&&empty($regions[$d['region']]['preview']);
+        }));
+    }
+    return $region===''?$all:array_values(array_filter($all,static fn($p)=>sdc_rseo_data($p->ID)['region']===$region));
 }
 function sdc_rseo_find(string $region,int $term=0): int {
     foreach(sdc_rseo_pages($region) as $p){
