@@ -162,3 +162,60 @@ add_action('wp_loaded',static function(){
         update_option('sdc_kr_catalog_v58_retry',time()+60,false);
     }finally{delete_option('sdc_kr_catalog_v58_lock');}
 },30);
+
+/* V60: gas-concrete groups are real local pages, not duplicated parent links.
+ * No products, stock or price are created. Only closed staging is seeded.
+ */
+function sdc_kr_gas_groups_v60(): array {
+    return [
+        'stinovyi-hazobeton'=>'Стінові блоки',
+        'perehorodkovyi-hazobeton'=>'Перегородкові блоки',
+        'hazobetonovi-u-bloky'=>'U-блоки',
+        'hazobetonovi-peremychky'=>'Газобетонні перемички',
+    ];
+}
+function sdc_kr_gas_seed_v60(): array {
+    $fixture=defined('WP_CLI')&&WP_CLI&&get_option('sdc_kr_v58_fixture')==='yes'
+        &&rtrim((string)get_option('home'),'/')==='http://127.0.0.1:8080'
+        &&rtrim((string)get_option('siteurl'),'/')==='http://127.0.0.1:8080';
+    if((string)get_option('blog_public')!=='0'||(!sdc_v52_staging_enabled()&&!$fixture)||!taxonomy_exists('product_cat'))return ['blocked'];
+    require_once __DIR__.'/region-seo-admin.php';
+    $gas=get_term_by('slug','gazobeton','product_cat');
+    if(!$gas||is_wp_error($gas))return ['gazobeton_missing'];
+    $root=sdc_rseo_find('kr',(int)$gas->term_id);
+    if(!$root||sdc_rseo_layout('kr')['mode']!=='multi')return ['local_parent_missing'];
+    $missing=[];$order=0;
+    foreach(sdc_kr_gas_groups_v60() as $slug=>$label){
+        try{
+            $t=get_term_by('slug',$slug,'product_cat');
+            if(!$t){
+                $made=wp_insert_term($label,'product_cat',['slug'=>$slug,'parent'=>(int)$gas->term_id]);
+                if(is_wp_error($made))throw new RuntimeException($made->get_error_code());
+                $t=get_term((int)$made['term_id'],'product_cat');
+            }
+            if(!$t||is_wp_error($t)||$t->slug!==$slug||(int)$t->parent!==(int)$gas->term_id)throw new RuntimeException('taxonomy_conflict');
+            $id=sdc_rseo_create('kr',$slug,$label.' у Кривому Розі',(int)$t->term_id,$root,'publish');
+            if((int)get_post_field('post_parent',$id)!==$root||get_post_status($id)!=='publish')throw new RuntimeException('existing_page_preserved');
+            $d=sdc_rseo_data($id);
+            if(empty($d['approved'])){
+                $d['catalog_label']=$label;unset($d['catalog_hidden']);update_post_meta($id,'_sdc_rseo',$d);
+                if((int)get_post_field('menu_order',$id)!==$order)wp_update_post(['ID'=>$id,'menu_order'=>$order]);
+            }
+        }catch(Throwable $e){$missing[]=$slug.': '.$e->getMessage();}
+        $order++;
+    }
+    sdc_rseo_pages('kr',true);
+    update_option('sdc_kr_gas_v60_report',$missing,false);
+    return $missing;
+}
+add_action('wp_loaded',static function(){
+    if(!function_exists('sdc_v52_staging_enabled')||!sdc_v52_staging_enabled()||get_option('sdc_kr_gas_seed_v60')==='yes'||(int)get_option('sdc_kr_gas_v60_retry',0)>time())return;
+    if(!add_option('sdc_kr_gas_v60_lock',time(),'','no'))return;
+    try{
+        if(!sdc_kr_gas_seed_v60())update_option('sdc_kr_gas_seed_v60','yes',false);
+        else update_option('sdc_kr_gas_v60_retry',time()+60,false);
+    }catch(Throwable $e){
+        update_option('sdc_kr_gas_v60_report',[$e->getMessage()],false);
+        update_option('sdc_kr_gas_v60_retry',time()+60,false);
+    }finally{delete_option('sdc_kr_gas_v60_lock');}
+},31);

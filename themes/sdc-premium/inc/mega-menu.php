@@ -127,7 +127,30 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
    <?php foreach($menu_items as $slug=>$term):$url=$menu_url($term);$kids=$by_parent[(int)$term->term_id]??[];?>
     <section class="sdc-mm-panel" id="sdc-mm-panel-<?php echo (int)$term->term_id; ?>" data-mm-panel="<?php echo esc_attr($slug); ?>" data-mm-photo-panel<?php if($slug==='cegla')echo ' data-mm-brick-panel'; ?>>
      <div class="sdc-mm-panel-heading"><h2><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($term->name); ?></a></h2><a class="sdc-mm-category-all" href="<?php echo esc_url($url); ?>">Усі товари категорії <?php $icon('arrow'); ?></a></div>
-     <?php if($kids):
+     <?php if($sdc_menu_region==='kr'&&$slug==='gazobeton'):
+        $gas_icons=[
+            'stinovyi-hazobeton'=>'M3 5h18v14H3zM3 12h18M9 5v7m6 0v7',
+            'perehorodkovyi-hazobeton'=>'m6 4 10-2 3 3v15l-10 2-3-3zM9 7l10-2M9 7v15',
+            'hazobetonovi-u-bloky'=>'m3 8 7-4 11 5v11l-11 2-7-5zM3 8l7 5 11-4M10 13v9M7 6v6m10-5v4',
+            'hazobetonovi-peremychky'=>'M2 7h20v7H2zM2 17h6v4H2zm14 0h6v4h-6z',
+            'klei-dlia-hazobetonu'=>'M7 3h10l-1 4 3 5v9H5v-9l3-5zM8 7h8M9 14h6',
+        ];
+        $gas_group_icon=static function($slug)use($gas_icons){
+            echo '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'.esc_attr($gas_icons[$slug]??'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10').'"/></svg>';
+        };
+        $gas_glue=get_term_by('slug','klei-dlia-hazobetonu','product_cat');
+        $gas_glue_url=$gas_glue&&!is_wp_error($gas_glue)?sdc_rseo_url('kr',(int)$gas_glue->term_id):'';
+        ?>
+        <div class="sdc-mm-gas" data-mm-gas-v60>
+          <div class="sdc-mm-gas-brand"><img src="<?php echo esc_url($assets.'assets/menu/brands/official/udk.webp'); ?>" width="134" height="52" alt="UDK" loading="lazy" decoding="async"><div><strong>Обирайте за призначенням</strong><span>Блоки та добірні елементи</span></div></div>
+          <?php if($kids||$gas_glue_url): ?><div class="sdc-mm-gas-grid">
+          <?php foreach($kids as $child):$child_url=$menu_url($child);if(!$child_url)continue;?>
+            <div class="sdc-mm-gas-card"><a href="<?php echo esc_url($child_url); ?>" data-mm-child="<?php echo esc_attr($child->slug); ?>"<?php if((int)$child->term_id===$current_id)echo ' aria-current="page"'; ?>><span class="sdc-mm-gas-symbol"><?php $gas_group_icon($child->slug); ?></span><strong><?php echo esc_html($child->name); ?></strong><span class="sdc-mm-gas-arrow" aria-hidden="true">›</span></a><?php $render_nested($by_parent[(int)$child->term_id]??[]); ?></div>
+          <?php endforeach; ?>
+          <?php if($gas_glue_url&&!in_array('klei-dlia-hazobetonu',array_map(static fn($t)=>$t->slug,$kids),true)): ?><div class="sdc-mm-gas-card"><a href="<?php echo esc_url($gas_glue_url); ?>" data-mm-gas-related><span class="sdc-mm-gas-symbol"><?php $gas_group_icon('klei-dlia-hazobetonu'); ?></span><strong>Клей для газобетону<small>Супутній матеріал</small></strong><span class="sdc-mm-gas-arrow" aria-hidden="true">›</span></a></div><?php endif; ?>
+          </div><?php else: ?><a class="sdc-mm-category-all" href="<?php echo esc_url($url); ?>">Переглянути товари <?php $icon('arrow'); ?></a><?php endif; ?>
+        </div>
+     <?php elseif($kids):
       $kid_map=[];foreach($kids as $kid)$kid_map[$kid->slug]=$kid;
       $display_groups=[];$used=[];
       foreach($menu_groups[$slug]??[] as [$heading,$slugs]){
@@ -162,7 +185,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
       <?php if($grouped): ?></section><?php endif; ?>
      <?php endforeach; ?>
      </div><?php endif; ?>
-     <?php if($sdc_menu_region&&!$kids):
+     <?php if($sdc_menu_region&&!$kids&&!($sdc_menu_region==='kr'&&$slug==='gazobeton')):
         $leaf_photo=['gazobeton'=>'assets/menu/groups/gas-blocks-0f70d95f5779.webp','profnastyl'=>'assets/menu/groups/profile-sheets-750e77a36d3e.webp','shtakhetnyk'=>'assets/menu/groups/fence-7142f37344bc.webp','osb-plyty'=>'assets/menu/groups/sheet-materials.webp','trotuarna-plytka'=>'assets/menu/groups/paving-ecad37ef01ff.webp'][$slug]??($sdc_directions[$slug]['image']??'');
         $thumb=(int)get_term_meta((int)$term->term_id,'thumbnail_id',true);
         $leaf_src=$thumb?wp_get_attachment_image_url($thumb,'medium_large'):'';
@@ -178,7 +201,11 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
         <?php if($leaf_src): ?><img class="sdc-mm-group-photo" src="<?php echo esc_url($leaf_src); ?>" alt="" width="353" height="126" loading="lazy" decoding="async" data-mm-art><?php endif; ?>
         <span>Переглянути товари <?php $icon('arrow'); ?></span></a></section></div>
         <?php endif; endif; ?>
-     <?php if($sdc_menu_region)sdc_render_menu_brands(array_values($menu_brands[$slug]??[]),$url,$slug,$assets,true);
+     <?php if($sdc_menu_region){
+         $local_brands=array_values($menu_brands[$slug]??[]);
+         if($sdc_menu_region==='kr'&&$slug==='gazobeton')$local_brands=array_values(array_filter($local_brands,static fn($b)=>!in_array(mb_strtolower($b['name'],'UTF-8'),['udk','юдк'],true)&&$b['slug']!=='udk'));
+         sdc_render_menu_brands($local_brands,$url,$slug,$assets,true);
+     }
      else sdc_render_menu_brands($menu_brands[$slug]??[],$url,$slug,$assets); ?>
     </section>
    <?php endforeach;?>
