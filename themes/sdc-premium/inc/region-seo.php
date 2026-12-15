@@ -76,9 +76,9 @@ function sdc_rseo_switch_url(string $region): string {
     }
     $url=sdc_rseo_url($region,$term);
     if($url)return $url;
+    $root=sdc_rseo_url($region);
+    if($root)return $root;
     if($d){
-        $root=sdc_rseo_url($region);
-        if($root)return $root;
         // A city without a configured landing must not appear to have the previous city's assortment.
         if($term){$url=get_term_link($term,'product_cat');if(!is_wp_error($url))return $url;}
         return home_url('/');
