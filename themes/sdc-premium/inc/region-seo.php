@@ -5,10 +5,10 @@ function sdc_rseo_data(int $id): array {
     $d=get_post_meta($id,'_sdc_rseo',true);
     return is_array($d)&&!empty($d['region'])?$d:[];
 }
-function sdc_rseo_pages(string $region=''): array {
+function sdc_rseo_pages(string $region='',bool $refresh=false): array {
     static $all=null;
     $cacheable=!is_admin()&&!(defined('WP_CLI')&&WP_CLI);
-    if(!$cacheable||$all===null){
+    if($refresh||!$cacheable||$all===null){
         $pages=get_posts(['post_type'=>'page','post_status'=>'publish','numberposts'=>-1,'meta_key'=>'_sdc_rseo','orderby'=>'menu_order title','order'=>'ASC','suppress_filters'=>false]);
         $regions=sdc_regions();
         $all=array_values(array_filter($pages,static function($p)use($regions){

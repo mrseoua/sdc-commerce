@@ -90,55 +90,75 @@ function sdc_rseo_catalog_tree(string $region,int $parent=0): void {
     }
     echo '</ul>';
 }
-if(is_admin()){
-    /* Only the closed staging site is provisioned automatically. Never change
-       production taxonomy, existing URLs, approvals, or product assignments. */
-    add_action('admin_init',static function(){
-        if(!current_user_can('manage_woocommerce')||!current_user_can('publish_pages')||!function_exists('sdc_v52_staging_enabled')||!sdc_v52_staging_enabled()||(string)get_option('blog_public')!=='0'||get_option('sdc_kr_catalog_seed_v56')==='yes')return;
-        if(!add_option('sdc_kr_catalog_v56_lock',time(),'','no'))return;
-        try{
-            $root=sdc_rseo_create('kr','kryvyi-rih','Будівельні матеріали у Кривому Розі',0,0,'publish');
-            $rootdata=sdc_rseo_data($root);
-            if(get_post_status($root)!=='publish'||($rootdata['mode']??'multi')!=='multi')return;
-            $missing=[];$ids=[];
-            $seed=static function(array $nodes,int $parent)use(&$seed,&$missing,&$ids){
-                foreach($nodes as $order=>$node){
-                    [$slug,$label,$children]=$node;
-                    $t=get_term_by('slug',$slug,'product_cat');
-                    if(!$t&&!empty($node[3])){
-                        $taxparent=get_term_by('slug',$node[3],'product_cat');
-                        if($taxparent){
-                            $made=wp_insert_term($label,'product_cat',['slug'=>$slug,'parent'=>(int)$taxparent->term_id]);
-                            if(!is_wp_error($made))$t=get_term((int)$made['term_id'],'product_cat');
-                        }
+/* V58: bounded, idempotent repair of the closed staging catalogue.
+ * Runs before the frontend query as well as in admin. No request-supplied
+ * data, production writes, price/stock changes or changes to existing URLs.
+ */
+function sdc_kr_catalog_seed_v58(): array {
+    $fixture=defined('WP_CLI')&&WP_CLI&&get_option('sdc_kr_v58_fixture')==='yes'
+        &&rtrim((string)get_option('home'),'/')==='http://127.0.0.1:8080'
+        &&rtrim((string)get_option('siteurl'),'/')==='http://127.0.0.1:8080';
+    if((string)get_option('blog_public')!=='0'||(!sdc_v52_staging_enabled()&&!$fixture)||!taxonomy_exists('product_cat'))return ['blocked'];
+    require_once __DIR__.'/region-seo-admin.php';
+    $root=sdc_rseo_create('kr','kryvyi-rih','Будівельні матеріали у Кривому Розі',0,0,'publish');
+    $rootdata=sdc_rseo_data($root);
+    if(get_post_status($root)!=='publish'||($rootdata['mode']??'multi')!=='multi')return ['root_not_ready'];
+    $missing=[];$ids=[];$root_ids=[];
+    $seed=static function(array $nodes,int $parent)use(&$seed,&$missing,&$ids,&$root_ids,$root){
+        foreach($nodes as $order=>$node){
+            [$slug,$label,$children]=$node;
+            try{
+                $t=get_term_by('slug',$slug,'product_cat');
+                if(!$t&&!empty($node[3])){
+                    $taxparent=get_term_by('slug',$node[3],'product_cat');
+                    if($taxparent){
+                        $made=wp_insert_term($label,'product_cat',['slug'=>$slug,'parent'=>(int)$taxparent->term_id]);
+                        if(!is_wp_error($made))$t=get_term((int)$made['term_id'],'product_cat');
+                        else throw new RuntimeException($made->get_error_code());
                     }
-                    if(!$t||is_wp_error($t)){$missing[]=$slug;continue;}
-                    $id=sdc_rseo_create('kr',$slug,$label.' у Кривому Розі',(int)$t->term_id,$parent,'publish');
-                    $d=sdc_rseo_data($id);
-                    if((int)get_post_field('post_parent',$id)!==$parent){
-                        $missing[]=$slug.': existing URL retained';continue;
-                    }
-                    $ids[]=$id;
-                    if(empty($d['approved'])){
-                        $d['catalog_label']=$label;unset($d['catalog_hidden']);
-                        update_post_meta($id,'_sdc_rseo',$d);
-                        wp_update_post(['ID'=>$id,'menu_order'=>$order]);
-                    }
-                    $seed($children,$id);
                 }
-            };
-            $seed(sdc_kr_catalog_v56(),$root);
-            // Hide earlier unapproved grouped preview categories from navigation.
-            // Their URLs and contents remain intact and noindex.
-            foreach(sdc_rseo_pages('kr') as $p){
-                $d=sdc_rseo_data($p->ID);
-                if((int)$p->post_parent===$root&&!in_array((int)$p->ID,$ids,true)&&empty($d['approved'])){
-                    $d['catalog_hidden']=true;update_post_meta($p->ID,'_sdc_rseo',$d);
+                if(!$t||is_wp_error($t)||$t->slug!==$slug)throw new RuntimeException('missing_taxonomy');
+                $id=sdc_rseo_create('kr',$slug,$label.' у Кривому Розі',(int)$t->term_id,$parent,'publish');
+                $d=sdc_rseo_data($id);
+                if((int)get_post_field('post_parent',$id)!==$parent||get_post_status($id)!=='publish')throw new RuntimeException('existing_page_preserved');
+                $ids[]=$id;if($parent===$root)$root_ids[]=$id;
+                if(empty($d['approved'])){
+                    $d['catalog_label']=$label;unset($d['catalog_hidden']);
+                    update_post_meta($id,'_sdc_rseo',$d);
+                    if((int)get_post_field('menu_order',$id)!==$order){
+                        $saved=wp_update_post(['ID'=>$id,'menu_order'=>$order],true);
+                        if(is_wp_error($saved))throw new RuntimeException($saved->get_error_code());
+                    }
                 }
+                $seed($children,$id);
+            }catch(Throwable $e){$missing[]=$slug.': '.$e->getMessage();}
+        }
+    };
+    $seed(sdc_kr_catalog_v56(),$root);
+    // Do not hide old preview roots until all replacement roots really exist.
+    if(count($root_ids)===count(sdc_kr_catalog_v56())){
+        foreach(sdc_rseo_pages('kr',true) as $p){
+            $d=sdc_rseo_data($p->ID);
+            if((int)$p->post_parent===$root&&!in_array((int)$p->ID,$root_ids,true)&&empty($d['approved'])){
+                $d['catalog_hidden']=true;update_post_meta($p->ID,'_sdc_rseo',$d);
             }
-            update_option('sdc_kr_catalog_v56_missing',$missing,false);
-            if(!$missing)update_option('sdc_kr_catalog_seed_v56','yes',false);
-        }catch(Throwable $e){update_option('sdc_kr_catalog_v56_error',sanitize_text_field($e->getMessage()),false);}
-        finally{delete_option('sdc_kr_catalog_v56_lock');}
-    },37);
+        }
+    }
+    sdc_rseo_pages('kr',true);
+    update_option('sdc_kr_catalog_v58_report',['pages'=>count($ids),'roots'=>count($root_ids),'missing'=>$missing],false);
+    return $missing;
 }
+add_action('wp_loaded',static function(){
+    if(!function_exists('sdc_v52_staging_enabled')||!sdc_v52_staging_enabled()||!taxonomy_exists('product_cat')||get_option('sdc_kr_catalog_seed_v58')==='yes')return;
+    // Prevent simultaneous repairs and repeated heavy database work on every request.
+    if((int)get_option('sdc_kr_catalog_v58_retry',0)>time())return;
+    if(!add_option('sdc_kr_catalog_v58_lock',time(),'','no'))return;
+    try{
+        $missing=sdc_kr_catalog_seed_v58();
+        if(!$missing)update_option('sdc_kr_catalog_seed_v58','yes',false);
+        else update_option('sdc_kr_catalog_v58_retry',time()+60,false);
+    }catch(Throwable $e){
+        update_option('sdc_kr_catalog_v58_report',['error'=>$e->getMessage()],false);
+        update_option('sdc_kr_catalog_v58_retry',time()+60,false);
+    }finally{delete_option('sdc_kr_catalog_v58_lock');}
+},30);

@@ -121,6 +121,7 @@ add_action('admin_init',static function(){
             $res=wp_update_post(['ID'=>$root,'post_content'=>'<h2>Магазин будматеріалів SDC у Кривому Розі</h2><p>Підберіть матеріали для кладки стін, ремонту, утеплення, покрівлі та благоустрою. Щоб спланувати закупівлю, повідомте менеджеру розміри, потрібну кількість і адресу об’єкта. Умови отримання та остаточну вартість погоджуємо до оплати.</p><p>Контактна адреса магазину: м. Кривий Ріг, вул. Бикова, 10. Перед візитом уточніть графік і наявність потрібних матеріалів.</p>'],true);
             if(is_wp_error($res))throw new RuntimeException($res->get_error_message());
         }
+        if(get_option('sdc_kr_catalog_seed_v58')==='yes'){update_option('sdc_rseo_seed_v55','yes',false);return;}
         // Existing local catalogue has 14 directions; common taxonomy combines profile/fence and drywall/OSB.
         $directions=['cegla'=>'Цегла','gazobeton'=>'Газобетон','trotuarna-plytka'=>'Тротуарна плитка','pokrivlia'=>'Покрівля','profnastyl-ta-shtakhetnyk'=>'Профнастил та штахетник','hipsokarton-ta-lystovi-materialy'=>'Гіпсокартон та листові матеріали','lakofarbovi-materialy'=>'Лакофарбові матеріали','cement-ta-sypuchi'=>'Цемент та сипучі матеріали','budivelni-sumishi'=>'Будівельні суміші','uteplennia'=>'Утеплення та ізоляція','materialy-dlia-pechei-ta-kaminiv'=>'Матеріали для печей та камінів','armatura'=>'Композитна арматура та сітка'];
         $missing=[];
