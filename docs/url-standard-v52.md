@@ -1,0 +1,9 @@
+# SDC V52 — URL standard
+
+New products, posts, pages and relevant taxonomy terms: lowercase ASCII letters and numbers, hyphen separators, deterministic Ukrainian/Russian transliteration, dimensions as x. Commercial convention (not official passport transliteration); existing Latin spellings such as cegla and gazobeton remain unchanged. Explicit valid product slug is optional in the import manifest for new SKUs. Existing SKUs keep their URL on content updates. Native uniqueness is retained. No global sanitize_title filter, no rewrite of query strings, no mass conversion of historical URLs.
+
+The three verified staging pilot products may be migrated only on the exact noindex development host, after a logged-in WooCommerce manager opens a GET page. SKU and original source URL must match; only published products with non-Latin slugs are changed, and collisions are skipped. Exact old paths are stored before changes, then redirected with HTTP 301 only if they no longer resolve; campaign parameters retained. Product IDs, prices, stock and content unchanged. Existing Latin category slugs (126 manifest entries) retained. Migration outcomes in sdc_v52_migration_report option. This is not an audit of all live database rows.
+
+Production SDC.ua and sdc.kr.ua are not modified. Existing legacy production URLs require a separate inventory, one-to-one redirect map and SEO migration audit before launch. Sitemap/canonical ownership remains with WordPress or the active SEO plugin; verify actual production output before launch. Staging remains noindex.
+
+Tests: actual isolated WordPress/WooCommerce with new slugs, duplicate names, title changes, known pilot conversion, original IDs/price/stock, native canonical and sitemap provider, actual HTTP 301/200 and UTM preservation. The deployment itself must still be verified on the development host.
