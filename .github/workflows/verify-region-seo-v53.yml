@@ -1,8 +1,8 @@
 name: Verify V53 regional SEO
 on:
   push:
-    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, main]
-    paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php']
+    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, main]
+    paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php','scripts/fixture-kr-catalog-v58.php','scripts/fixture-regional-menu-v59.php']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +25,7 @@ jobs:
           find themes/sdc-premium -name '*.php' -print0 | xargs -0 -n1 php -l
           php -l scripts/fixture-region-seo-v53.php
           php -l scripts/fixture-kr-catalog-v58.php
+          php -l scripts/fixture-regional-menu-v59.php
           node --check themes/sdc-premium/assets/regions.js
           node --check themes/sdc-premium/assets/store-header.js
       - name: Local WordPress regional catalog
@@ -132,6 +133,28 @@ jobs:
               with urllib.request.urlopen(url,timeout=25) as r:
                   assert r.status==200 and 'noindex' in r.headers.get('X-Robots-Tag',''),url
           print('PASS: ten actual mix subcategories in shared mega menu and reachable regional pages')
+          PY
+      - name: Dynamic regional menu empty and populated category
+        run: |
+          python - <<'PY'
+          import json, urllib.request
+          d=json.load(open('/tmp/sdc-v58.json'))
+          body=urllib.request.urlopen(d['root'],timeout=25).read().decode()
+          panel=body.split('data-mm-panel="profnastyl"',1)[1].split('<section class="sdc-mm-panel"',1)[0]
+          assert 'data-mm-local-leaf' in panel and 'Переглянути товари' in panel
+          assert '<h3>' not in panel and 'data-mm-local-product' not in panel
+          PY
+          /tmp/wp-cli.phar eval-file scripts/fixture-regional-menu-v59.php --path=/tmp/sdc-wp --url=http://127.0.0.1:8080
+          python - <<'PY'
+          import json, urllib.request
+          d=json.load(open('/tmp/sdc-v58.json'))
+          body=urllib.request.urlopen(d['root'],timeout=25).read().decode()
+          panel=body.split('data-mm-panel="profnastyl"',1)[1].split('<section class="sdc-mm-panel"',1)[0]
+          assert 'data-mm-local-product' in panel and 'Fixture V59 local sheet' in panel
+          assert 'Fixture V59 other city sheet' not in panel
+          assert 'data-mm-local-leaf' not in panel
+          assert 'data-mm-brand="fixture-v59-brand"' in panel and 'filter_brand=' not in panel
+          print('PASS: leaf automatically shows regional product and real manufacturer, without other-city products')
           PY
       - uses: actions/upload-artifact@v4
         if: always()

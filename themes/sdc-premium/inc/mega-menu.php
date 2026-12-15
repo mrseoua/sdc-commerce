@@ -45,9 +45,34 @@ if($sdc_menu_region){
         if(isset($sdc_directions[$alias])&&!isset($sdc_directions[$slug]))$sdc_directions[$slug]=$sdc_directions[$alias];
     }
     $menu_url=static fn($term)=>(string)($menu_local_urls[(int)$term->term_id]??'');
-    // Brand filter URLs on regional WordPress pages are not implemented; never
-    // show unrelated national manufacturers or link to nonfunctional filters.
-    $menu_brands=[];
+    // One bounded regional product sample, shared by all menu panels.
+    // No prices, stock claims or national brand suggestions in local menus.
+    $menu_brands=[];$menu_products=[];$root_for=[];
+    $map_branch=static function($term,$slug,$depth=0)use(&$map_branch,&$root_for,$by_parent){
+        $id=(int)$term->term_id;if($depth>8||isset($root_for[$id]))return;
+        $root_for[$id]=$slug;
+        foreach($by_parent[$id]??[] as $child)$map_branch($child,$slug,$depth+1);
+    };
+    foreach($menu_items as $slug=>$term)$map_branch($term,$slug);
+    $product_sample=$menu_items?sdc_rseo_products($sdc_menu_region,0,120):[];
+    foreach($product_sample as $product){
+        if(!$product->is_visible())continue;
+        $roots=[];
+        foreach($product->get_category_ids() as $cat_id){
+            foreach(array_merge([(int)$cat_id],get_ancestors((int)$cat_id,'product_cat','taxonomy')) as $id){
+                if(isset($root_for[$id])){$roots[$root_for[$id]]=true;break;}
+            }
+        }
+        if(!$roots)continue;
+        $brands=taxonomy_exists('pa_brand')?get_the_terms($product->get_id(),'pa_brand'):[];
+        foreach(array_keys($roots) as $slug){
+            if(count($menu_products[$slug]??[])<3)$menu_products[$slug][]=$product;
+            if(is_array($brands))foreach($brands as $brand){
+                if(count($menu_brands[$slug]??[])>=6)break;
+                $menu_brands[$slug][$brand->term_id]=['id'=>(int)$brand->term_id,'name'=>$brand->name,'slug'=>$brand->slug];
+            }
+        }
+    }
     $menu_root=sdc_rseo_url($sdc_menu_region)?:get_permalink(sdc_rseo_layout($sdc_menu_region)['root']);
     $menu_shop=$menu_root.'#sdc-local-categories';
     $menu_delivery=$menu_root.'#sdc-local-delivery';
@@ -124,10 +149,12 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
       <?php if($grouped): ?><section class="sdc-mm-link-section">
       <?php
       $photo=$menu_art[$slug][$heading]??(!empty($sdc_directions[$slug]['image'])?[$sdc_directions[$slug]['image'],$slug]:null);
-      if($photo): ?>
-       <img class="sdc-mm-group-photo" src="<?php echo esc_url($assets.$photo[0]); ?>" alt="" width="353" height="126" loading="lazy" decoding="async" data-mm-art>
+      $custom_photo='';
+      if($sdc_menu_region&&count($items)===1){$thumb=(int)get_term_meta((int)$items[0]->term_id,'thumbnail_id',true);if($thumb)$custom_photo=wp_get_attachment_image_url($thumb,'medium_large')?:'';}
+      if($photo||$custom_photo): ?>
+       <img class="sdc-mm-group-photo" src="<?php echo esc_url($custom_photo?:$assets.$photo[0]); ?>" alt="" width="353" height="126" loading="lazy" decoding="async" data-mm-art>
       <?php endif; ?>
-      <h3><?php sdc_menu_material_icon($photo?$photo[1]:$slug); ?><?php echo esc_html($heading); ?></h3>
+      <?php if(!$sdc_menu_region||count($items)!==1||$heading!==$items[0]->name): ?><h3><?php sdc_menu_material_icon($photo?$photo[1]:$slug); ?><?php echo esc_html($heading); ?></h3><?php endif; ?>
       <?php endif; ?>
       <?php foreach($items as $child):$child_url=$menu_url($child);if(!$child_url)continue;?>
        <div class="sdc-mm-group"><a class="sdc-mm-child" data-mm-child="<?php echo esc_attr($child->slug); ?>" href="<?php echo esc_url($child_url); ?>"<?php if((int)$child->term_id===$current_id)echo ' aria-current="page"'; ?>><?php echo esc_html($child->name); ?></a><?php $render_nested($by_parent[(int)$child->term_id]??[]); ?></div>
@@ -137,10 +164,22 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
      </div><?php endif; ?>
      <?php if($sdc_menu_region&&!$kids):
         $leaf_photo=['gazobeton'=>'assets/menu/groups/gas-blocks-0f70d95f5779.webp','profnastyl'=>'assets/menu/groups/profile-sheets-750e77a36d3e.webp','shtakhetnyk'=>'assets/menu/groups/fence-7142f37344bc.webp','osb-plyty'=>'assets/menu/groups/sheet-materials.webp','trotuarna-plytka'=>'assets/menu/groups/paving-ecad37ef01ff.webp'][$slug]??($sdc_directions[$slug]['image']??'');
-        if($leaf_photo): ?>
-        <div class="sdc-mm-children sdc-mm-grouped" data-mm-groups data-mm-group-count="1"><section class="sdc-mm-link-section"><img class="sdc-mm-group-photo" src="<?php echo esc_url($assets.$leaf_photo); ?>" alt="" width="353" height="126" loading="lazy" decoding="async" data-mm-art><h3><?php sdc_menu_material_icon($menu_aliases[$slug]??$slug); ?><?php echo esc_html($term->name); ?></h3><div class="sdc-mm-group"><a class="sdc-mm-child" href="<?php echo esc_url($url); ?>">Переглянути товари →</a></div></section></div>
+        $thumb=(int)get_term_meta((int)$term->term_id,'thumbnail_id',true);
+        $leaf_src=$thumb?wp_get_attachment_image_url($thumb,'medium_large'):'';
+        if(!$leaf_src&&$leaf_photo)$leaf_src=$assets.$leaf_photo;
+        $local_products=$menu_products[$slug]??[];
+        if($local_products): ?>
+        <div class="sdc-mm-children sdc-mm-grouped sdc-mm-local-products" data-mm-groups data-mm-group-count="<?php echo count($local_products); ?>">
+        <?php foreach($local_products as $product): ?>
+          <section class="sdc-mm-link-section"><a class="sdc-mm-local-product" href="<?php echo esc_url($product->get_permalink()); ?>" data-mm-local-product><?php echo wp_kses_post($product->get_image('woocommerce_thumbnail',['loading'=>'lazy','decoding'=>'async'])); ?><span><?php echo esc_html($product->get_name()); ?></span></a></section>
+        <?php endforeach; ?></div>
+        <?php else: ?>
+        <div class="sdc-mm-children sdc-mm-grouped" data-mm-groups data-mm-group-count="1"><section class="sdc-mm-link-section sdc-mm-local-leaf"><a class="sdc-mm-local-leaf-link" href="<?php echo esc_url($url); ?>" data-mm-local-leaf>
+        <?php if($leaf_src): ?><img class="sdc-mm-group-photo" src="<?php echo esc_url($leaf_src); ?>" alt="" width="353" height="126" loading="lazy" decoding="async" data-mm-art><?php endif; ?>
+        <span>Переглянути товари <?php $icon('arrow'); ?></span></a></section></div>
         <?php endif; endif; ?>
-     <?php if(!$sdc_menu_region)sdc_render_menu_brands($menu_brands[$slug]??[],$url,$slug,$assets); ?>
+     <?php if($sdc_menu_region)sdc_render_menu_brands(array_values($menu_brands[$slug]??[]),$url,$slug,$assets,true);
+     else sdc_render_menu_brands($menu_brands[$slug]??[],$url,$slug,$assets); ?>
     </section>
    <?php endforeach;?>
    <div class="sdc-mm-assistance"><div class="sdc-mm-assistance-icon"><?php $icon('phone'); ?></div><div><strong>Потрібна допомога з вибором?</strong><span>Підбір матеріалів та консультація</span></div><a href="<?php echo esc_url($menu_delivery); ?>">Зв’язатися з нами <?php $icon('arrow'); ?></a></div>
