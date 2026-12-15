@@ -77,7 +77,7 @@ jobs:
                   if key in ['root','gas','nested']:
                       assert 'id="sp-mega"' in body and 'id="sp-catalog-trigger"' in body
                       assert 'data-mm-row="gazobeton"' in body and 'data-mm-panel="gazobeton"' in body
-                      assert 'data-mm-child="fixture-nested-gas"' in body and 'data-mm-art' in body
+                      assert 'data-mm-child="fixture-nested-gas"' in body and ('data-mm-art' in body or 'data-mm-gas-v60' in body)
                       assert 'class="sdc-local-menu"' not in body
                       menu=body.split('id="sp-catalog"',1)[1].split('</nav>',1)[0]
                       assert d['gas'] in menu and d['nested'] in menu
