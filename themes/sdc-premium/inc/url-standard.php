@@ -35,11 +35,18 @@ add_filter('wp_unique_term_slug',static function($slug,$term,$original){
     // Re-run native uniqueness with a Latin base and no potentially Cyrillic parent suffix.
     return wp_unique_term_slug(sdc_latin_slug($original,'term'),(object)['taxonomy'=>$taxonomy,'parent'=>0]);
 },30,3);
+/* Exact staging host aliases only; never match by suffix or request Host header. */
+function sdc_v52_staging_origin(string $url): bool {
+    return in_array(rtrim($url,'/'),['https://www.sdc-dev.mrseo.com.ua','https://sdc-dev.mrseo.com.ua'],true);
+}
+function sdc_v52_staging_enabled(): bool {
+    return sdc_v52_staging_origin((string)get_option('home'))&&sdc_v52_staging_origin((string)get_option('siteurl'))&&(string)get_option('blog_public')==='0';
+}
 /* Explicit, bounded migration of the three known pilot products, never of the old production site. */
 function sdc_v52_migrate_pilot_urls(): array {
     $home=rtrim((string)get_option('home'),'/');$site=rtrim((string)get_option('siteurl'),'/');
-    $allowed=$home==='https://www.sdc-dev.mrseo.com.ua'||($home==='http://127.0.0.1:8080'&&get_option('sdc_v52_fixture')==='yes');
-    if(!$allowed||$home!==$site||(string)get_option('blog_public')!=='0'||!function_exists('wc_get_product_id_by_sku'))return [];
+    $allowed=sdc_v52_staging_enabled()||($home==='http://127.0.0.1:8080'&&$site===$home&&get_option('sdc_v52_fixture')==='yes'&&(string)get_option('blog_public')==='0');
+    if(!$allowed||!function_exists('wc_get_product_id_by_sku'))return [];
     $targets=[
       'SDC-PILOT-BRICK-M100'=>['tsegla-riadova-m100-povnotila-keramichna','https://sdc.ua/ua/kirpich-ryadovoy-m100-polnotelyy-keramicheskiy/'],
       'SDC-PILOT-BRICK-M200'=>['tsegla-riadova-m200-povnotila-keramichna','https://sdc.ua/ua/ryadovoy-kirpich/4576/'],
@@ -63,15 +70,29 @@ function sdc_v52_migrate_pilot_urls(): array {
     update_option('sdc_v52_migration_report',$report,false);
     return $report;
 }
-add_action('wp_loaded',static function(){
+function sdc_v52_maybe_migrate(): void {
     if(get_option('sdc_v52_migration_checked')==='yes'||($_SERVER['REQUEST_METHOD']??'')!=='GET'||wp_doing_ajax()||wp_doing_cron()||!current_user_can('manage_woocommerce'))return;
-    if(rtrim((string)get_option('home'),'/')!=='https://www.sdc-dev.mrseo.com.ua'||rtrim((string)get_option('siteurl'),'/')!=='https://www.sdc-dev.mrseo.com.ua'||(string)get_option('blog_public')!=='0')return;
+    if(!sdc_v52_staging_enabled())return;
     if(!add_option('sdc_v52_migration_lock',time(),'','no'))return;
     try{
         $result=sdc_v52_migrate_pilot_urls();
         if(count($result)===3&&!array_diff(array_values($result),['migrated','already_latin']))update_option('sdc_v52_migration_checked','yes',false);
     }finally{delete_option('sdc_v52_migration_lock');}
-},30);
+}
+add_action('wp_loaded','sdc_v52_maybe_migrate',30);
+add_action('admin_init','sdc_v52_maybe_migrate',30);
+/* Private diagnostic on product admin screens, not a public endpoint. */
+add_action('admin_notices',static function(){
+    if(!current_user_can('manage_woocommerce')||!sdc_v52_staging_origin((string)get_option('home')))return;
+    $screen=get_current_screen();if(!$screen||$screen->post_type!=='product')return;
+    $report=get_option('sdc_v52_migration_report',[]);
+    $done=get_option('sdc_v52_migration_checked')==='yes';
+    $message=$done?'V52: міграцію URL завершено.':(!sdc_v52_staging_enabled()?'V52: міграцію заблоковано налаштуваннями siteurl / видимості.':'V52: міграцію URL ще не завершено.');
+    echo '<div class="notice '.($done?'notice-success':'notice-warning').'"><p>'.esc_html($message).'</p>';
+    if(is_array($report)&&$report){echo '<ul>';foreach($report as $sku=>$status)echo '<li>'.esc_html($sku.': '.$status).'</li>';echo '</ul>';}
+    if(!$done&&get_option('sdc_v52_migration_lock'))echo '<p>Migration lock active.</p>';
+    echo '</div>';
+});
 add_action('template_redirect',static function(){
     if(!is_404()||!in_array($_SERVER['REQUEST_METHOD']??'',['GET','HEAD'],true))return;
     $path=wp_parse_url($_SERVER['REQUEST_URI']??'',PHP_URL_PATH);
