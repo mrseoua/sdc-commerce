@@ -1,0 +1,89 @@
+<?php
+defined('ABSPATH') || exit;
+function sdc_rseo_create(string $region,string $slug,string $title,int $term=0,int $parent=0,string $status='draft'): int {
+    $r=sdc_regions()[$region]??null;
+    if(!$r||$region==='ua'||!empty($r['preview'])||!sdc_latin_slug_valid($slug)||strlen($slug)>80||!in_array($status,['draft','publish'],true))throw new RuntimeException('Некоректний регіон або URL.');
+    if($term){
+        $t=get_term($term,'product_cat');$d=sdc_rseo_data($parent);
+        if(!$t||is_wp_error($t)||($d['region']??'')!==$region||!empty($d['term'])||get_post_status($parent)!=='publish')throw new RuntimeException('Спочатку опублікуйте регіональну головну.');
+    }elseif($parent)throw new RuntimeException('Некоректна ієрархія.');
+    $existing=get_posts(['post_type'=>'page','post_status'=>['publish','draft','pending','private','future'],'numberposts'=>-1,'meta_key'=>'_sdc_rseo']);
+    foreach($existing as $p){
+        $d=sdc_rseo_data($p->ID);
+        if(($d['region']??'')===$region&&(int)($d['term']??0)===$term)return (int)$p->ID;
+    }
+    $path=$parent?get_page_uri($parent).'/'.$slug:$slug;
+    if(get_page_by_path($path)||wp_unique_post_slug($slug,0,'publish','page',$parent)!==$slug)throw new RuntimeException('URL вже використовується. Існуючу сторінку не змінено.');
+    $id=wp_insert_post(['post_type'=>'page','post_status'=>$status,'post_title'=>$title,'post_name'=>$slug,'post_parent'=>$parent,'meta_input'=>['_sdc_rseo'=>['region'=>$region,'term'=>$term,'title'=>'','description'=>'','delivery'=>'','approved'=>false]]],true);
+    if(is_wp_error($id))throw new RuntimeException($id->get_error_message());
+    if(get_post_field('post_name',$id)!==$slug)throw new RuntimeException('Неочікуваний slug. Перевірте нову чернетку.');
+    return (int)$id;
+}
+add_action('admin_menu',static function(){
+    add_submenu_page('woocommerce','Регіональне SEO','Регіональне SEO','manage_woocommerce','sdc-region-seo','sdc_rseo_admin');
+});
+function sdc_rseo_admin(): void {
+    if(!current_user_can('manage_woocommerce')||!current_user_can('edit_pages'))return;
+    if(isset($_POST['sdc_rseo_create'])){
+        check_admin_referer('sdc_rseo_create');
+        try{
+            $region=sanitize_key((string)($_POST['region']??''));
+            $term=absint($_POST['term']??0);
+            $slug=sanitize_text_field(wp_unslash((string)($_POST['slug']??'')));
+            $title=sanitize_text_field(wp_unslash((string)($_POST['title']??'')));
+            if(!$title)throw new RuntimeException('Заповніть H1.');
+            $parent=$term?sdc_rseo_find($region):0;
+            $id=sdc_rseo_create($region,$slug,$title,$term,$parent);
+            echo '<div class="notice notice-success"><p><a href="'.esc_url(get_edit_post_link($id)).'">Відкрити сторінку для редагування</a></p></div>';
+        }catch(Throwable $e){echo '<div class="notice notice-error"><p>'.esc_html($e->getMessage()).'</p></div>';}
+    }
+    echo '<div class="wrap"><h1>Регіональне SEO SDC</h1><p>Окремі сторінки міст і категорій. Немає дублювання товарів. Індексація дозволяється тільки після заповнення локального контенту, умов доставки, перевірки асортименту та ручного погодження. Тестовий сайт завжди noindex.</p><p>Спочатку створіть і опублікуйте регіональну головну, потім дочірні категорії. Товари підтягуються з явно призначених складів у розділі «Запаси».</p><form method="post">';
+    wp_nonce_field('sdc_rseo_create');
+    echo '<p><label>Регіон <select name="region">';
+    foreach(sdc_regions() as $id=>$r)if($id!=='ua'&&empty($r['preview']))echo '<option value="'.esc_attr($id).'">'.esc_html($r['label']).'</option>';
+    echo '</select></label> <label>Категорія ';
+    wp_dropdown_categories(['taxonomy'=>'product_cat','hide_empty'=>false,'name'=>'term','show_option_none'=>'Головна міста','option_none_value'=>0,'hierarchical'=>true]);
+    echo '</label></p><p><label>Slug <input required name="slug" placeholder="kryvyi-rih" pattern="[a-z0-9]+(-[a-z0-9]+)*"></label> <label>H1 <input required name="title" class="regular-text"></label></p>';
+    submit_button('Створити чернетку','primary','sdc_rseo_create');echo '</form><h2>Регіональні сторінки</h2><table class="widefat striped"><thead><tr><th>Сторінка</th><th>URL</th><th>Стан</th><th>Готовність до індексації</th></tr></thead><tbody>';
+    $pages=get_posts(['post_type'=>'page','post_status'=>['publish','draft','pending','private'],'numberposts'=>-1,'meta_key'=>'_sdc_rseo']);
+    foreach($pages as $p){
+        echo '<tr><td><a href="'.esc_url(get_edit_post_link($p->ID)).'">'.esc_html($p->post_title).'</a></td><td><a href="'.esc_url(get_permalink($p)).'">'.esc_html(get_page_uri($p)).'</a></td><td>'.esc_html($p->post_status).'</td><td>'.(sdc_rseo_ready($p->ID)?'Готова (залежить від видимості сайту)':'noindex — потрібне підтвердження').'</td></tr>';
+    }
+    echo '</tbody></table></div>';
+}
+add_action('add_meta_boxes_page',static function($post){
+    if(!sdc_rseo_data((int)$post->ID)||!current_user_can('manage_woocommerce'))return;
+    add_meta_box('sdc-rseo','Регіональне SEO SDC',static function($p){
+        $d=sdc_rseo_data((int)$p->ID);wp_nonce_field('sdc_rseo_edit','sdc_rseo_nonce');
+        echo '<p>Регіон: '.esc_html($d['region']).' · ID категорії: '.(int)$d['term'].'</p><p>H1 — заголовок сторінки. Основний локальний контент редагуйте у редакторі WordPress.</p>';
+        foreach(['title'=>'SEO Title','description'=>'Meta Description','delivery'=>'Локальні умови доставки / самовивозу (фактичні)'] as $key=>$label){
+            echo '<p><label>'.esc_html($label).'<br><textarea name="sdc_rseo['.esc_attr($key).']" rows="'.($key==='delivery'?4:2).'" style="width:100%">'.esc_textarea($d[$key]??'').'</textarea></label></p>';
+        }
+        echo '<p><label><input type="checkbox" name="sdc_rseo[approved]" value="1" '.checked(!empty($d['approved']),true,false).'> Перевірено фактичний асортимент, локальний контент і умови. Дозволити індексацію, коли виконані всі умови.</label></p>';
+        echo '<p>Поточний стан: '.(sdc_rseo_ready($p->ID)?'готова':'noindex / не готова').'</p>';
+    },'page','normal','high');
+});
+add_action('save_post_page',static function($id,$post){
+    $d=sdc_rseo_data((int)$id);
+    if(!$d||wp_is_post_revision($id)||wp_is_post_autosave($id)||!current_user_can('manage_woocommerce')||!current_user_can('edit_post',$id)||!isset($_POST['sdc_rseo_nonce'])||!is_string($_POST['sdc_rseo_nonce'])||!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['sdc_rseo_nonce'])),'sdc_rseo_edit'))return;
+    $raw=isset($_POST['sdc_rseo'])&&is_array($_POST['sdc_rseo'])?wp_unslash($_POST['sdc_rseo']):[];
+    foreach(['title','description','delivery'] as $k)$d[$k]=is_string($raw[$k]??null)?sanitize_textarea_field($raw[$k]):'';
+    $d['approved']=!empty($raw['approved']);update_post_meta($id,'_sdc_rseo',$d);
+},20,2);
+/* Only stage previews are provisioned automatically; production never creates city pages on request. */
+add_action('admin_init',static function(){
+    if(!current_user_can('manage_woocommerce')||!current_user_can('publish_pages')||!function_exists('sdc_v52_staging_enabled')||!sdc_v52_staging_enabled()||get_option('sdc_rseo_seed_v53')==='yes')return;
+    if(!add_option('sdc_rseo_seed_lock',time(),'','no'))return;
+    try{
+        $root=sdc_rseo_create('kr','kryvyi-rih','Будівельні матеріали у Кривому Розі',0,0,'publish');
+        if(get_post_status($root)!=='publish')return;
+        $complete=true;
+        foreach(['cegla'=>'Цегла у Кривому Розі','gazobeton'=>'Газобетон у Кривому Розі'] as $slug=>$title){
+            $term=get_term_by('slug',$slug,'product_cat');
+            if(!$term){$complete=false;continue;}
+            sdc_rseo_create('kr',$slug,$title,(int)$term->term_id,$root,'publish');
+        }
+        if($complete)update_option('sdc_rseo_seed_v53','yes',false);
+    }catch(Throwable $e){update_option('sdc_rseo_seed_error',sanitize_text_field($e->getMessage()),false);}
+    finally{delete_option('sdc_rseo_seed_lock');}
+},35);

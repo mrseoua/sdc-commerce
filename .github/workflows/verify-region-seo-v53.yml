@@ -1,0 +1,95 @@
+name: Verify V53 regional SEO
+on:
+  push:
+    branches: [seo/v53, main]
+    paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: localtest
+          MARIADB_DATABASE: wordpress
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax and manifest
+        run: |
+          find themes/sdc-premium -name '*.php' -print0 | xargs -0 -n1 php -l
+          php -l scripts/fixture-region-seo-v53.php
+          node --check themes/sdc-premium/assets/regions.js
+      - name: Local WordPress regional catalog
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y php-mysql php-mbstring php-curl php-xml php-gd
+          curl -fLsS https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o /tmp/wp-cli.phar
+          chmod +x /tmp/wp-cli.phar
+          mkdir -p /tmp/sdc-wp
+          /tmp/wp-cli.phar core download --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar config create --path=/tmp/sdc-wp --dbname=wordpress --dbuser=root --dbpass=localtest --dbhost=127.0.0.1:3306
+          /tmp/wp-cli.phar core install --path=/tmp/sdc-wp --url=http://127.0.0.1:8080 --title='SDC local URL verification' --admin_user=fixture --admin_password=local-fixture-only --admin_email=fixture@example.invalid --skip-email
+          /tmp/wp-cli.phar option update blog_public 0 --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar plugin install woocommerce --activate --path=/tmp/sdc-wp
+          cp -r themes/sdc-premium /tmp/sdc-wp/wp-content/themes/
+          /tmp/wp-cli.phar eval 'switch_theme("sdc-premium"); if(get_option("template")!=="sdc-premium"||get_option("stylesheet")!=="sdc-premium")throw new RuntimeException("Theme activation failed");' --skip-themes --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar option update woocommerce_coming_soon no --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar option update woocommerce_store_pages_only no --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar option update home http://127.0.0.1:8080 --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar option update siteurl http://127.0.0.1:8080 --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar option update blog_public 0 --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar rewrite structure '/%postname%/' --path=/tmp/sdc-wp
+          /tmp/wp-cli.phar eval 'if(!function_exists("sdc_latin_slug"))throw new RuntimeException("V52 module not loaded"); echo "PASS: active V52 theme".PHP_EOL;' --path=/tmp/sdc-wp --url=http://127.0.0.1:8080
+          /tmp/wp-cli.phar eval-file scripts/fixture-region-seo-v53.php --path=/tmp/sdc-wp --url=http://127.0.0.1:8080
+          /tmp/wp-cli.phar server --host=127.0.0.1 --port=8080 --path=/tmp/sdc-wp >/tmp/sdc-v53-server.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
+      - name: Actual regional HTML and index gates
+        run: |
+          python - <<'PY'
+          import json, urllib.request, re, html
+          from html.parser import HTMLParser
+          d=json.load(open('/tmp/sdc-v53.json'))
+          class Page(HTMLParser):
+              def __init__(self): super().__init__(); self.canon=[]; self.desc=[]; self.links=[]; self.options=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='link' and a.get('rel')=='canonical': self.canon.append(a.get('href'))
+                  if tag=='meta' and a.get('name')=='description': self.desc.append(a.get('content'))
+                  if tag=='a': self.links.append(a.get('href',''))
+                  if tag=='option': self.options.append(a)
+          for key in ['root','gas','empty','dn','national']:
+              with urllib.request.urlopen(d[key],timeout=25) as r:
+                  assert r.status==200,(key,r.status)
+                  body=r.read().decode(); p=Page(); p.feed(body)
+                  if key!='national':
+                      assert p.canon==[d[key]],(key,p.canon)
+                      blocked=key in ['empty','dn']
+                      assert ('noindex' in (r.headers.get('X-Robots-Tag') or ''))==blocked,(key,r.headers)
+                  if key=='gas':
+                      assert p.desc==[d['description']],p.desc
+                      assert d['title'] in body
+                      assert 'Fixture KR-ONLY' in body and 'Fixture DN-ONLY' not in body and 'Fixture UNASSIGNED' not in body
+                      assert any(o.get('value')=='kr' and 'selected' in o for o in p.options)
+                      assert any(o.get('value')=='ua' and o.get('data-rseo-url')==d['national'] for o in p.options)
+                  if key=='national':
+                      assert d['gas'] in p.links
+                      assert p.canon==[d['national']],p.canon
+                  print('PASS HTTP',key,r.status,p.canon)
+          with urllib.request.urlopen('http://127.0.0.1:8080/wp-sitemap-posts-page-1.xml',timeout=15) as r:
+              xml=r.read().decode();assert d['gas'] in xml and d['root'] in xml and d['empty'] not in xml and d['dn'] not in xml
+          print('PASS actual regional sitemap and noindex exclusion')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sdc-v53-region-verification
+          path: |
+            /tmp/sdc-v53.json
+            /tmp/sdc-v53-server.log
+          if-no-files-found: ignore

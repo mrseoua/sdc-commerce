@@ -26,8 +26,14 @@ function sdc_warehouses(): array {
 function sdc_region_options(): void {
     foreach(sdc_regions() as $id=>$region){
         $attrs=['data-phone'=>$region['phone']??'','data-phone-label'=>$region['phone_label']??'','data-preview'=>empty($region['preview'])?'0':'1'];
+        if(function_exists('sdc_rseo_switch_url')){
+            $url=sdc_rseo_switch_url($id);
+            if($url!=='')$attrs['data-rseo-url']=$url;
+        }
         echo '<option value="'.esc_attr($id).'"';
         foreach($attrs as $k=>$v)echo ' '.$k.'="'.esc_attr($v).'"';
+        $current=function_exists('sdc_rseo_current')?sdc_rseo_current():[];
+        if(($current['region']??'')===$id)echo ' selected';
         echo '>'.esc_html($region['label']).'</option>';
     }
 }

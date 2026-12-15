@@ -138,3 +138,5 @@ add_action('wp_enqueue_scripts',static function(){
 },60);
 
 require_once get_template_directory() . '/inc/url-standard.php';
+
+require_once get_template_directory() . '/inc/region-seo.php';

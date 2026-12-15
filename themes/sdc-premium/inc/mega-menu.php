@@ -1,7 +1,13 @@
 <?php
 defined('ABSPATH') || exit;
 [$menu_items,$by_parent]=sdc_catalog_tree_data($sdc_directions);
-$menu_url=static function($term){$url=get_term_link($term);return is_wp_error($url)?'':$url;};
+$sdc_menu_region=function_exists('sdc_rseo_current')?(sdc_rseo_current()['region']??''):'';
+$menu_url=static function($term)use($sdc_menu_region){
+    if($sdc_menu_region&&function_exists('sdc_rseo_url')){
+        $local=sdc_rseo_url($sdc_menu_region,(int)$term->term_id);if($local)return $local;
+    }
+    $url=get_term_link($term);return is_wp_error($url)?'':$url;
+};
 $menu_items=array_filter($menu_items,static fn($term)=>$menu_url($term)!=='');
 $menu_groups=require __DIR__.'/menu-groups.php';
 $menu_art=require __DIR__.'/menu-group-art.php';

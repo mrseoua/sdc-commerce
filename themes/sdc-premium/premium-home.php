@@ -102,8 +102,8 @@ require get_template_directory().'/inc/store-context.php';
 <?php endforeach; ?><li><a href="<?php echo esc_url($shop); ?>">Усі товари →</a></li></ul></div>
 <div><h3>Покупцям</h3><ul><li><a href="#sp-calculator">Калькулятори</a></li><li><a href="#sp-delivery">Доставка</a></li><li><a href="#sp-payment">Оплата</a></li><li><a href="#sp-about">Про нас</a></li><li><a href="#sp-delivery">Контакти</a></li></ul></div>
 <div class="sdc-footer-contacts"><h3>Зв’язатися з нами</h3>
-<?php foreach(['kr','dn'] as $id): $region=sdc_regions()[$id]??null; if(!$region||empty($region['phone']))continue; ?>
-<div class="sdc-footer-contact-row"><?php $icon('phone'); ?><div><strong><?php echo esc_html($region['label']); ?></strong><a href="<?php echo esc_url('tel:'.$region['phone']); ?>"><?php echo esc_html($region['phone_label']??$region['phone']); ?></a></div></div>
+<?php foreach(sdc_regions() as $id=>$region): if($id==='ua'||!empty($region['preview'])||empty($region['phone']))continue; $local_url=sdc_rseo_url($id); ?>
+<div class="sdc-footer-contact-row"><?php $icon('phone'); ?><div><strong><?php if($local_url): ?><a style="font-size:inherit;font-weight:inherit" href="<?php echo esc_url($local_url); ?>"><?php echo esc_html($region['label']); ?></a><?php else: echo esc_html($region['label']); endif; ?></strong><a href="<?php echo esc_url('tel:'.$region['phone']); ?>"><?php echo esc_html($region['phone_label']??$region['phone']); ?></a></div></div>
 <?php endforeach; ?>
 <div class="sdc-footer-contact-row"><?php $icon('clock'); ?><span>Пн–Пт 09:00–18:00<br>Сб 09:00–14:00</span></div></div></div>
 <div class="sp-wrap sdc-footer-bottom"><span>© <?php echo esc_html(wp_date('Y')); ?> SDC. Усі права захищено.</span><?php if(get_privacy_policy_url()): ?><a href="<?php echo esc_url(get_privacy_policy_url()); ?>">Політика конфіденційності</a><?php endif; ?></div>

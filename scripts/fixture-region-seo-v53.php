@@ -1,0 +1,43 @@
+<?php
+if(rtrim(home_url('/'),'/')!=='http://127.0.0.1:8080'||(string)get_option('blog_public')!=='0')throw new RuntimeException('Local fixture only');
+require_once get_template_directory().'/inc/region-seo-admin.php';
+function verify_v53($ok,$message){if(!$ok)throw new RuntimeException($message);}
+$term=wp_insert_term('Газобетон','product_cat',['slug'=>'gazobeton']);
+$brick=wp_insert_term('Цегла','product_cat',['slug'=>'cegla']);
+verify_v53(!is_wp_error($term)&&!is_wp_error($brick),'Taxonomies');
+$term=(int)$term['term_id'];$brick=(int)$brick['term_id'];
+update_option('sdc_warehouses_v1',[
+ 'kr-test'=>['region'=>'kr','label'=>'Local fixture KR','enabled'=>true],
+ 'dn-test'=>['region'=>'dn','label'=>'Local fixture DN','enabled'=>true],
+ 'kr-disabled'=>['region'=>'kr','label'=>'Disabled fixture','enabled'=>false]
+]);
+$root=sdc_rseo_create('kr','kryvyi-rih','Будівельні матеріали у Кривому Розі',0,0,'publish');
+$gas=sdc_rseo_create('kr','gazobeton','Газобетон у Кривому Розі',$term,$root,'publish');
+$empty=sdc_rseo_create('kr','cegla','Цегла у Кривому Розі',$brick,$root,'publish');
+$dn=sdc_rseo_create('dn','dnipro','Будівельні матеріали у Дніпрі',0,0,'publish');
+verify_v53($root===sdc_rseo_create('kr','kryvyi-rih','Do not overwrite',0,0,'publish'),'Idempotent page creation');
+verify_v53(get_page_uri($gas)==='kryvyi-rih/gazobeton','Nested path');
+foreach(['KR-ONLY'=>['kr-test'=>'local'],'DN-ONLY'=>['dn-test'=>'local'],'DISABLED'=>['kr-disabled'=>'local'],'UNASSIGNED'=>[]] as $sku=>$offers){
+ $p=new WC_Product_Simple();$p->set_name('Fixture '.$sku);$p->set_sku($sku);$p->set_status('publish');$p->set_regular_price('10');$p->set_category_ids([$term]);
+ $data=[];foreach($offers as $warehouse=>$status)$data[$warehouse]=['status'=>$status];
+ $p->update_meta_data('_sdc_warehouse_offers_v1',$data);$p->save();
+}
+verify_v53(array_map(static fn($p)=>$p->get_sku(),sdc_rseo_products('kr',$term))===['KR-ONLY'],'Exact city product isolation');
+verify_v53(array_map(static fn($p)=>$p->get_sku(),sdc_rseo_products('dn',$term))===['DN-ONLY'],'Other city isolation');
+verify_v53(!sdc_rseo_ready($root)&&!sdc_rseo_ready($gas),'Default noindex');
+foreach([$root,$gas,$empty] as $id){
+ wp_update_post(['ID'=>$id,'post_content'=>'Локальні умови — ізольовані тестові дані.']);
+ $d=sdc_rseo_data($id);$d['approved']=true;$d['title']='Fixture SEO '.$id;$d['description']='Fixture description '.$id;$d['delivery']='Fixture delivery details.';update_post_meta($id,'_sdc_rseo',$d);
+}
+verify_v53(sdc_rseo_ready($root)&&sdc_rseo_ready($gas)&&!sdc_rseo_ready($empty),'Readiness requires local inventory');
+verify_v53(!sdc_rseo_indexable($gas),'Staging noindex even after approval');
+update_option('blog_public','1');
+verify_v53(sdc_rseo_indexable($root)&&sdc_rseo_indexable($gas)&&!sdc_rseo_indexable($empty)&&!sdc_rseo_indexable($dn),'Index gates');
+$provider=new WP_Sitemaps_Posts();
+$urls=array_column($provider->get_url_list(1,'page'),'loc');
+verify_v53(in_array(get_permalink($gas),$urls,true)&&in_array(get_permalink($root),$urls,true)&&!in_array(get_permalink($empty),$urls,true)&&!in_array(get_permalink($dn),$urls,true),'Native sitemap exclusion');
+verify_v53(wp_get_canonical_url($gas)===get_permalink($gas),'Self canonical');
+verify_v53(sdc_rseo_url('kr',$term)===get_permalink($gas)&&sdc_rseo_url('kr',$brick)==='','Public links only to ready pages');
+flush_rewrite_rules(false);
+file_put_contents('/tmp/sdc-v53.json',wp_json_encode(['root'=>get_permalink($root),'gas'=>get_permalink($gas),'empty'=>get_permalink($empty),'dn'=>get_permalink($dn),'national'=>get_term_link($term,'product_cat'),'title'=>'Fixture SEO '.$gas,'description'=>'Fixture description '.$gas]));
+echo "PASS: distinct city URLs, product isolation, index gates, canonical and native sitemap.\n";
