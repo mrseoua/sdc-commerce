@@ -5,8 +5,8 @@ function sdc_rseo_create(string $region,string $slug,string $title,int $term=0,i
     if(!$r||$region==='ua'||!empty($r['preview'])||!sdc_latin_slug_valid($slug)||strlen($slug)>80||!in_array($status,['draft','publish'],true))throw new RuntimeException('Некоректний регіон або URL.');
     if($term){
         $t=get_term($term,'product_cat');$d=sdc_rseo_data($parent);
-        if(($d['mode']??'multi')==='single')throw new RuntimeException('У спеціалізованому регіоні категорії не створюються. Спочатку змініть формат головної.');
-        if(!$t||is_wp_error($t)||($d['region']??'')!==$region||!empty($d['term'])||get_post_status($parent)!=='publish')throw new RuntimeException('Спочатку опублікуйте регіональну головну.');
+        if(($d['mode']??'multi')==='single'||sdc_rseo_layout($region)['mode']==='single')throw new RuntimeException('У спеціалізованому регіоні категорії не створюються. Спочатку змініть формат головної.');
+        if(!$t||is_wp_error($t)||($d['region']??'')!==$region||get_post_status($parent)!=='publish')throw new RuntimeException('Спочатку опублікуйте регіональну головну.');
     }elseif($parent)throw new RuntimeException('Некоректна ієрархія.');
     $existing=get_posts(['post_type'=>'page','post_status'=>['publish','draft','pending','private','future'],'numberposts'=>-1,'meta_key'=>'_sdc_rseo']);
     foreach($existing as $p){
