@@ -1,7 +1,7 @@
 name: Verify V53 regional SEO
 on:
   push:
-    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, main]
+    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, main]
     paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php']
   workflow_dispatch:
 permissions:
@@ -25,6 +25,7 @@ jobs:
           find themes/sdc-premium -name '*.php' -print0 | xargs -0 -n1 php -l
           php -l scripts/fixture-region-seo-v53.php
           node --check themes/sdc-premium/assets/regions.js
+          node --check themes/sdc-premium/assets/store-header.js
       - name: Local WordPress regional catalog
         run: |
           sudo apt-get update -qq
@@ -71,6 +72,14 @@ jobs:
                       assert p.canon==[d[key]],(key,p.canon)
                       blocked=key in ['empty','dn','duplicate']
                       assert ('noindex' in (r.headers.get('X-Robots-Tag') or ''))==blocked,(key,r.headers)
+                  if key in ['root','gas','nested']:
+                      assert 'id="sp-mega"' in body and 'id="sp-catalog-trigger"' in body
+                      assert 'data-mm-row="gazobeton"' in body and 'data-mm-panel="gazobeton"' in body
+                      assert 'data-mm-child="fixture-nested-gas"' in body and 'data-mm-art' in body
+                      assert 'class="sdc-local-menu"' not in body
+                      menu=body.split('id="sp-catalog"',1)[1].split('</nav>',1)[0]
+                      assert d['gas'] in menu and d['nested'] in menu
+                      assert d['national'] not in menu and d['empty'] not in menu and d['vn'] not in menu
                   if key=='root':
                       assert 'data-sdc-kr-home="v55"' in body and 'id="sdc-local-categories"' in body
                       assert 'Будівельні матеріали у Кривому Розі' in body
