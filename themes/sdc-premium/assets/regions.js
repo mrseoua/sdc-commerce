@@ -7,7 +7,9 @@
  if(!central)return;
  try{
   const saved=localStorage.getItem('sdc_selected_region')||localStorage.getItem('sdc_contact_city');
-  if(saved&&options.some(o=>o.value===saved))select.value=saved;
+  const current=select.dataset.rseoRegion;
+  if(current&&options.some(o=>o.value===current))select.value=current;
+  else if(saved&&options.some(o=>o.value===saved&&!o.dataset.rseoUrl))select.value=saved;
  }catch(e){}
  function update(){
   const option=select.selectedOptions[0]||central;
@@ -54,6 +56,10 @@
   });
   document.querySelectorAll('[data-sdc-region-order]').forEach(el=>{el.value=preview?'ua':id;});
  }
- select.addEventListener('change',update);
+ select.addEventListener('change',()=>{
+  update();
+  const url=select.selectedOptions[0]?.dataset.rseoUrl;
+  if(url){const dest=new URL(url,location.href);if(dest.origin===location.origin&&dest.pathname!==location.pathname)location.assign(dest.href);}
+ });
  update();
 })();
