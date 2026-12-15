@@ -38,3 +38,10 @@ add_action('wp_head',static function(){
     $description=sdc_catalog_seo_value('description');
     if($description!=='') echo '<meta name="description" content="'.esc_attr($description).'">'."\n";
 },5);
+
+/* V53: the clean national category remains its own canonical destination. */
+add_action('wp_head',static function(){
+    if(sdc_catalog_seo_external_owner()||!is_tax('product_cat')||is_paged()||(function_exists('is_filtered')&&is_filtered()))return;
+    $url=get_term_link(get_queried_object());
+    if(!is_wp_error($url))echo '<link rel="canonical" href="'.esc_url($url).'">'."\n";
+},7);
