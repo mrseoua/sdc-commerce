@@ -28,7 +28,39 @@ function sdc_rseo_find(string $region,int $term=0): int {
 function sdc_rseo_current(): array {
     return is_page()?sdc_rseo_data((int)get_queried_object_id()):[];
 }
+/* V54: root page determines the storefront layout and allowed product range. */
+function sdc_rseo_layout(string $region): array {
+    $root=sdc_rseo_find($region);
+    $d=$root?sdc_rseo_data($root):[];
+    $focus=(int)($d['focus_term']??0);
+    return ['root'=>$root,'mode'=>($d['mode']??'multi')==='single'?'single':'multi','focus'=>$focus];
+}
+function sdc_rseo_local_categories(string $region): array {
+    $layout=sdc_rseo_layout($region);
+    if($layout['mode']==='single')return [];
+    $out=[];
+    foreach(sdc_rseo_pages($region) as $p){
+        if((int)$p->post_parent!==$layout['root']||empty(sdc_rseo_data($p->ID)['term']))continue;
+        if(sdc_rseo_ready($p->ID)||(string)get_option('blog_public')==='0')$out[]=$p;
+    }
+    return $out;
+}
+function sdc_rseo_storefront_products(string $region,int $term=0): array {
+    $layout=sdc_rseo_layout($region);
+    if($layout['mode']==='single')return !$term&&$layout['focus']?sdc_rseo_products($region,$layout['focus']):[];
+    if($term)return sdc_rseo_products($region,$term);
+    $out=[];
+    foreach(sdc_rseo_local_categories($region) as $p){
+        foreach(sdc_rseo_products($region,(int)sdc_rseo_data($p->ID)['term']) as $product){
+            $out[$product->get_id()]=$product;
+            if(count($out)>=24)break 2;
+        }
+    }
+    return array_values($out);
+}
 function sdc_rseo_url(string $region,int $term=0): string {
+    $layout=sdc_rseo_layout($region);
+    if($layout['mode']==='single'&&$term){if($term!==$layout['focus'])return ''; $term=0;}
     $id=sdc_rseo_find($region,$term);
     return $id&&(sdc_rseo_ready($id)||(string)get_option('blog_public')==='0')?(string)get_permalink($id):'';
 }
@@ -44,9 +76,9 @@ function sdc_rseo_switch_url(string $region): string {
     }
     $url=sdc_rseo_url($region,$term);
     if($url)return $url;
+    $root=sdc_rseo_url($region);
+    if($root)return $root;
     if($d){
-        $root=sdc_rseo_url($region);
-        if($root)return $root;
         // A city without a configured landing must not appear to have the previous city's assortment.
         if($term){$url=get_term_link($term,'product_cat');if(!is_wp_error($url))return $url;}
         return home_url('/');
@@ -90,6 +122,12 @@ function sdc_rseo_base_ready(int $id): bool {
 function sdc_rseo_ready(int $id): bool {
     if(!sdc_rseo_base_ready($id))return false;
     $d=sdc_rseo_data($id);$term=(int)($d['term']??0);$p=get_post($id);
+    $layout=sdc_rseo_layout($d['region']);
+    if($layout['mode']==='single'){
+        if($term||$layout['root']!==$id||!$layout['focus'])return false;
+        $focus=get_term($layout['focus'],'product_cat');
+        return $focus&&!is_wp_error($focus)&&count(sdc_rseo_products($d['region'],$layout['focus'],1))>0;
+    }
     if($term){
         $t=get_term($term,'product_cat');$parent=sdc_rseo_data((int)$p->post_parent);
         return $t&&!is_wp_error($t)&&($parent['region']??'')===$d['region']&&empty($parent['term'])&&sdc_rseo_base_ready((int)$p->post_parent)&&count(sdc_rseo_products($d['region'],$term,1))>0;
