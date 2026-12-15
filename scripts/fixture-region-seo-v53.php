@@ -38,6 +38,24 @@ $urls=array_column($provider->get_url_list(1,'page'),'loc');
 verify_v53(in_array(get_permalink($gas),$urls,true)&&in_array(get_permalink($root),$urls,true)&&!in_array(get_permalink($empty),$urls,true)&&!in_array(get_permalink($dn),$urls,true),'Native sitemap exclusion');
 verify_v53(wp_get_canonical_url($gas)===get_permalink($gas),'Self canonical');
 verify_v53(sdc_rseo_url('kr',$term)===get_permalink($gas)&&sdc_rseo_url('kr',$brick)==='','Public links only to ready pages');
+// V54: independent single-direction storefront in an isolated synthetic region.
+$regions=sdc_regions_defaults();$regions['vn-fixture']=['label'=>'Вінниця — fixture','phone'=>'+380000000000','phone_label'=>'Fixture phone','enabled'=>true];update_option('sdc_regions_v1',$regions);
+$warehouses=sdc_warehouses();$warehouses['vn-fixture-warehouse']=['region'=>'vn-fixture','label'=>'Fixture warehouse','enabled'=>true];update_option('sdc_warehouses_v1',$warehouses);
+$vn=sdc_rseo_create('vn-fixture','vinnytsia','Газобетон у Вінниці',0,0,'publish');
+$duplicate=sdc_rseo_create('vn-fixture','gazobeton','Duplicate fixture',$term,$vn,'publish');
+foreach([['VN-GAS',$term],['VN-BRICK',$brick]] as [$sku,$cat]){
+ $p=new WC_Product_Simple();$p->set_name('Fixture '.$sku);$p->set_sku($sku);$p->set_status('publish');$p->set_category_ids([$cat]);$p->set_regular_price('10');$p->update_meta_data('_sdc_warehouse_offers_v1',['vn-fixture-warehouse'=>['status'=>'local']]);$p->save();
+}
+foreach([$vn,$duplicate] as $id){
+ wp_update_post(['ID'=>$id,'post_content'=>'Fixture local content']);
+ $d=sdc_rseo_data($id);$d['approved']=true;$d['title']='Fixture VN title';$d['description']='Fixture VN description';$d['delivery']='Fixture delivery';if($id===$vn){$d['mode']='single';$d['focus_term']=$term;}update_post_meta($id,'_sdc_rseo',$d);
+}
+verify_v53(sdc_rseo_indexable($vn)&&!sdc_rseo_indexable($duplicate),'Single landing indexable without child, duplicate blocked');
+verify_v53(sdc_rseo_url('vn-fixture',$term)===get_permalink($vn)&&sdc_rseo_url('vn-fixture',$brick)==='','Single intent one URL');
+verify_v53(sdc_rseo_local_categories('vn-fixture')===[],'No category grid');
+verify_v53(array_map(static fn($p)=>$p->get_sku(),sdc_rseo_storefront_products('vn-fixture'))===['VN-GAS'],'Focus product scope excludes even local other categories');
+verify_v53(sdc_rseo_storefront_products('vn-fixture',$term)===[],'Old child offers hidden');
+$blocked=false;try{sdc_rseo_create('vn-fixture','cegla','Do not create',$brick,$vn,'publish');}catch(RuntimeException $e){$blocked=true;}verify_v53($blocked,'Single category child creation blocked');
 flush_rewrite_rules(false);
-file_put_contents('/tmp/sdc-v53.json',wp_json_encode(['root'=>get_permalink($root),'gas'=>get_permalink($gas),'empty'=>get_permalink($empty),'dn'=>get_permalink($dn),'national'=>get_term_link($term,'product_cat'),'title'=>'Fixture SEO '.$gas,'description'=>'Fixture description '.$gas]));
+file_put_contents('/tmp/sdc-v53.json',wp_json_encode(['root'=>get_permalink($root),'gas'=>get_permalink($gas),'empty'=>get_permalink($empty),'dn'=>get_permalink($dn),'national'=>get_term_link($term,'product_cat'),'title'=>'Fixture SEO '.$gas,'description'=>'Fixture description '.$gas,'vn'=>get_permalink($vn),'duplicate'=>get_permalink($duplicate)]));
 echo "PASS: distinct city URLs, product isolation, index gates, canonical and native sitemap.\n";
