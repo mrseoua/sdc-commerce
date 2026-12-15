@@ -5,6 +5,7 @@ while(have_posts()):the_post();
 $id=get_the_ID();$d=sdc_rseo_data($id);$region=sdc_regions()[$d['region']]??[];$term=(int)($d['term']??0);
 $root=sdc_rseo_url($d['region']);$layout=sdc_rseo_layout($d['region']);$single=$layout['mode']==='single';$products=sdc_rseo_storefront_products($d['region'],$term);$categories=sdc_rseo_local_categories($d['region']);
 $hero=get_the_post_thumbnail_url($id,'full');
+if(($d['region']??'')==='kr'&&!$term&&!$single){require get_template_directory().'/partials/kryvyi-rih-home.php';continue;}
 ?>
 <main id="content" class="sp-wrap sdc-rseo-page<?php echo $single?' sdc-rseo-single':''; ?>" data-region-mode="<?php echo esc_attr($layout['mode']); ?>">
 <nav class="sdc-rseo-crumb" aria-label="Хлібні крихти"><a href="<?php echo esc_url(home_url('/')); ?>">Головна</a> / <?php if($term&&$root): ?><a href="<?php echo esc_url($root); ?>"><?php echo esc_html($region['label']??'Регіон'); ?></a> / <?php endif; ?><span><?php the_title(); ?></span></nav>
