@@ -56,26 +56,7 @@ require get_template_directory().'/inc/store-context.php';
 <a class="sp-skip" href="#content">Перейти до вмісту</a>
 <?php require get_template_directory().'/inc/store-header.php'; ?>
 <main id="content">
-<section class="sp-hero" aria-labelledby="sp-h1"><img class="sp-hero-art" src="<?php echo esc_url($assets.'hero.webp'); ?>" alt="" width="1672" height="941" fetchpriority="high" decoding="async"><div class="sp-wrap">
-<div class="sp-hero-copy"><h1 id="sp-h1">Будуємо<br>надійне<br><em>майбутнє.</em></h1><p>Будівельні матеріали для дому, ремонту та великих проєктів — від фундаменту до покрівлі.</p><div class="sp-hero-buttons"><a class="sp-btn" href="#sp-categories">Перейти в каталог <?php $icon('arrow'); ?></a><a class="sp-btn sp-outline" href="#sp-about">Про SDC</a></div></div>
-<div class="sp-benefits"><div><?php $icon('cube'); ?><span>Широкий<br>асортимент</span></div><div><?php $icon('award'); ?><span>Вибір<br>матеріалів</span></div><div><?php $icon('truck'); ?><span>Доставка<br>по регіону</span></div></div>
-</div></section>
-<script>
-(()=>{
- const hero=document.querySelector('.sp-hero'),header=document.querySelector('.sp-site-header');
- if(!hero||!header)return;
- function fit(){
-  if(innerWidth<=760){hero.style.removeProperty('--sdc-hero-fit');return;}
-  const top=hero.getBoundingClientRect().top+scrollY;
-  const available=innerHeight-top-(document.body.classList.contains('admin-bar')?54:12);
-  // Reserve space for the larger strip when the viewport has room; prioritize the complete hero.
-  const reserve=available>=530?104:0;
-  hero.style.setProperty('--sdc-hero-fit',Math.round(Math.max(390,Math.min(640,available-reserve)))+'px');
- }
- fit();addEventListener('resize',fit,{passive:true});
- if('ResizeObserver' in window)new ResizeObserver(fit).observe(header);
-})();
-</script>
+<?php $sdc_hero_region='';require get_template_directory().'/inc/home-hero-v62.php'; ?>
 <?php require get_template_directory().'/inc/home-brand-strip.php'; ?>
 <section class="sp-content" id="sp-categories" aria-labelledby="sp-catalog-title"><div class="sp-wrap"><div class="sp-section-head"><h2 id="sp-catalog-title">Категорії товарів</h2><a class="sp-more" href="<?php echo esc_url($shop); ?>">Весь каталог <?php $icon('arrow'); ?></a></div>
 <div class="sp-grid sp-grid-unified" data-home-grid="16-v2">
