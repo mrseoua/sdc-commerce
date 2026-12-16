@@ -1,7 +1,7 @@
 name: Verify V53 regional SEO
 on:
   push:
-    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, main]
+    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, main]
     paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php','scripts/fixture-kr-catalog-v58.php','scripts/fixture-regional-menu-v59.php']
   workflow_dispatch:
 permissions:
@@ -78,6 +78,7 @@ jobs:
                       assert 'id="sp-mega"' in body and 'id="sp-catalog-trigger"' in body
                       assert 'data-mm-row="gazobeton"' in body and 'data-mm-panel="gazobeton"' in body
                       assert 'data-mm-child="fixture-nested-gas"' in body and ('data-mm-art' in body or 'data-mm-gas-v60' in body)
+                      assert 'data-menu-layout="tiles"' in body and 'data-mm-overview-grid' in body
                       assert 'class="sdc-local-menu"' not in body
                       menu=body.split('id="sp-catalog"',1)[1].split('</nav>',1)[0]
                       assert d['gas'] in menu and d['nested'] in menu
