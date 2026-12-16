@@ -7,6 +7,8 @@ function taxonomy_exists($t){return $t==='product_cat';}
 function get_terms($args){global $fixture_terms;return $fixture_terms;}
 function is_wp_error($v){return false;}
 function get_option($v){return 0;}
+function get_term_meta($id,$key,$single=false){return 0;}
+function get_template_directory(){return dirname(__DIR__).'/themes/sdc-premium';}
 function get_term_link($t){return 'https://www.sdc-dev.mrseo.com.ua/product-category/'.$t->slug.'/';}
 function esc_attr($v){return htmlspecialchars((string)$v,ENT_QUOTES,'UTF-8');}
 function esc_html($v){return esc_attr($v);}
