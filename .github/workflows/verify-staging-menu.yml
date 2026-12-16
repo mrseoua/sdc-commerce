@@ -1,7 +1,7 @@
 name: Verify SDC premium menu
 on:
   push:
-    branches: [main, menu/v45, feature/v61-epicentr-catalog-grid]
+    branches: [main, menu/v45, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront]
     paths:
       - 'themes/sdc-premium/inc/mega-menu.php'
       - 'themes/sdc-premium/inc/menu-tiles-v61.php'
@@ -11,6 +11,8 @@ on:
       - 'themes/sdc-premium/assets/menu/**'
       - 'themes/sdc-premium/inc/menu-brands.php'
       - 'themes/sdc-premium/inc/store-header.php'
+      - 'themes/sdc-premium/inc/home-hero-v62.php'
+      - 'themes/sdc-premium/assets/storefront-v62.*'
       - 'themes/sdc-premium/inc/store-context.php'
       - 'themes/sdc-premium/assets/store-header.*'
       - 'themes/sdc-premium/premium-home.php'
@@ -41,6 +43,7 @@ jobs:
         run: |
           find themes/sdc-premium -name '*.php' -print0 | xargs -0 -n1 php -l
           node --check themes/sdc-premium/assets/store-header.js
+          node --check themes/sdc-premium/assets/storefront-v62.js
           node --check scripts/verify-staging-menu.cjs
           node --check themes/sdc-premium/assets/catalog-archive.js
           php scripts/verify-archive-fixture.php
