@@ -1,9 +1,10 @@
 name: Verify SDC premium menu
 on:
   push:
-    branches: [main, menu/v45]
+    branches: [main, menu/v45, feature/v61-epicentr-catalog-grid]
     paths:
       - 'themes/sdc-premium/inc/mega-menu.php'
+      - 'themes/sdc-premium/inc/menu-tiles-v61.php'
       - 'themes/sdc-premium/inc/menu-icons.php'
       - 'themes/sdc-premium/inc/menu-legacy-brands.php'
       - 'themes/sdc-premium/inc/menu-group-art.php'

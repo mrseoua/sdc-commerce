@@ -7,6 +7,7 @@ $menu_groups=require __DIR__.'/menu-groups.php';
 $menu_art=require __DIR__.'/menu-group-art.php';
 require_once __DIR__.'/menu-brands.php';
 require_once __DIR__.'/menu-icons.php';
+require_once __DIR__.'/menu-tiles-v61.php';
 if($sdc_menu_region){
     // Use the exact local WP page hierarchy, not national taxonomy parentage.
     // Term IDs identify shared products; page IDs/URLs identify local navigation.
@@ -91,6 +92,15 @@ if($sdc_menu_region){
         }
     }
 }
+$tile_image=static fn($term,$root_slug)=>sdc_mm_tile_image($term,$root_slug,$sdc_directions,$menu_groups,$menu_art,$assets);
+$overview_slug='sdc-catalog-overview';
+$tile_branch=static function($terms,$root_slug,$depth=0)use(&$tile_branch,$by_parent,$menu_url,$tile_image){
+    if($depth>8)return;
+    foreach($terms as $child){
+        sdc_mm_tile($child,$menu_url($child),$tile_image($child,$root_slug),$root_slug,true);
+        $tile_branch($by_parent[(int)$child->term_id]??[],$root_slug,$depth+1);
+    }
+};
 $branch_names=static function($term,$depth=0)use(&$branch_names,$by_parent){
     $names=[$term->name];
     if($depth<8)foreach($by_parent[(int)$term->term_id]??[] as $child)$names=array_merge($names,$branch_names($child,$depth+1));
@@ -104,7 +114,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
 };
 ?>
 <div class="sdc-mm-flow" id="sp-catalog" inert aria-hidden="true"><div class="sdc-mm-flow-inner">
- <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="25" data-current-root="<?php echo esc_attr($current_root); ?>">
+ <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="61" data-menu-layout="tiles" data-current-root="<?php echo esc_attr($current_root?:$overview_slug); ?>">
   <button type="button" data-mega-close class="sdc-mm-close" aria-label="Закрити каталог">×</button>
   <div class="sdc-mm-layout">
    <div class="sdc-mm-rail">
@@ -113,6 +123,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
      <span class="sdc-mm-screen-reader" data-mega-status aria-live="polite"><?php echo count($menu_items); ?></span>
     </div>
     <ul class="sdc-mm-root-list">
+     <li class="sdc-mm-row sdc-mm-overview-row" data-mm-row="sdc-catalog-overview" data-mm-search="Будівельні матеріали Усі категорії Каталог"><a data-mega-side="sdc-catalog-overview" data-mega-target="sdc-catalog-overview" href="<?php echo esc_url($menu_shop); ?>"><?php sdc_menu_material_icon('cegla'); ?><span>Будівельні матеріали</span></a><button type="button" class="sdc-mm-next" data-mm-open="sdc-catalog-overview" aria-label="Усі категорії" aria-expanded="false" aria-controls="sdc-mm-overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></li>
     <?php foreach($menu_items as $slug=>$term): $url=$menu_url($term);$kids=$by_parent[(int)$term->term_id]??[]; ?>
      <li class="sdc-mm-row" data-mm-row="<?php echo esc_attr($slug); ?>" data-mm-search="<?php echo esc_attr(implode(' ',array_merge($branch_names($term),array_column($menu_brands[$slug]??[],'name')))); ?>">
       <a data-mega-side="<?php echo esc_attr($slug); ?>" data-mega-target="<?php echo esc_attr($slug); ?>" href="<?php echo esc_url($url); ?>"<?php if((int)$term->term_id===$current_id)echo ' aria-current="page"'; ?>><?php sdc_menu_material_icon($sdc_menu_region?($menu_aliases[$slug]??$slug):$slug); ?><span><?php echo esc_html($term->name); ?></span></a>
@@ -124,83 +135,36 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
    </div>
    <div class="sdc-mm-stage">
    <button type="button" class="sdc-mm-back" data-mm-back>← Усі категорії</button>
+   <section class="sdc-mm-panel" id="sdc-mm-overview" data-mm-panel="sdc-catalog-overview">
+      <div class="sdc-mm-panel-heading"><h2>Будівельні матеріали</h2><a class="sdc-mm-category-all" href="<?php echo esc_url($menu_shop); ?>">Усі товари розділу <?php $icon('arrow'); ?></a></div>
+      <div class="sdc-mm-tile-grid" data-mm-overview-grid>
+        <?php foreach($menu_items as $root_slug=>$root_term)sdc_mm_tile($root_term,$menu_url($root_term),$tile_image($root_term,$root_slug),$root_slug); ?>
+      </div>
+   </section>
    <?php foreach($menu_items as $slug=>$term):$url=$menu_url($term);$kids=$by_parent[(int)$term->term_id]??[];?>
     <section class="sdc-mm-panel" id="sdc-mm-panel-<?php echo (int)$term->term_id; ?>" data-mm-panel="<?php echo esc_attr($slug); ?>" data-mm-photo-panel<?php if($slug==='cegla')echo ' data-mm-brick-panel'; ?>>
      <div class="sdc-mm-panel-heading"><h2><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($term->name); ?></a></h2><a class="sdc-mm-category-all" href="<?php echo esc_url($url); ?>">Усі товари категорії <?php $icon('arrow'); ?></a></div>
-     <?php if($sdc_menu_region==='kr'&&$slug==='gazobeton'):
-        $gas_icons=[
-            'stinovyi-hazobeton'=>'M3 5h18v14H3zM3 12h18M9 5v7m6 0v7',
-            'perehorodkovyi-hazobeton'=>'m6 4 10-2 3 3v15l-10 2-3-3zM9 7l10-2M9 7v15',
-            'hazobetonovi-u-bloky'=>'m3 8 7-4 11 5v11l-11 2-7-5zM3 8l7 5 11-4M10 13v9M7 6v6m10-5v4',
-            'hazobetonovi-peremychky'=>'M2 7h20v7H2zM2 17h6v4H2zm14 0h6v4h-6z',
-            'klei-dlia-hazobetonu'=>'M7 3h10l-1 4 3 5v9H5v-9l3-5zM8 7h8M9 14h6',
-        ];
-        $gas_group_icon=static function($slug)use($gas_icons){
-            echo '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'.esc_attr($gas_icons[$slug]??'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10').'"/></svg>';
-        };
-        $gas_glue=get_term_by('slug','klei-dlia-hazobetonu','product_cat');
-        $gas_glue_url=$gas_glue&&!is_wp_error($gas_glue)?sdc_rseo_url('kr',(int)$gas_glue->term_id):'';
-        ?>
-        <div class="sdc-mm-gas" data-mm-gas-v60>
-          <div class="sdc-mm-gas-brand"><img src="<?php echo esc_url($assets.'assets/menu/brands/official/udk.webp'); ?>" width="134" height="52" alt="UDK" loading="lazy" decoding="async"><div><strong>Обирайте за призначенням</strong><span>Блоки та добірні елементи</span></div></div>
-          <?php if($kids||$gas_glue_url): ?><div class="sdc-mm-gas-grid">
-          <?php foreach($kids as $child):$child_url=$menu_url($child);if(!$child_url)continue;?>
-            <div class="sdc-mm-gas-card"><a href="<?php echo esc_url($child_url); ?>" data-mm-child="<?php echo esc_attr($child->slug); ?>"<?php if((int)$child->term_id===$current_id)echo ' aria-current="page"'; ?>><span class="sdc-mm-gas-symbol"><?php $gas_group_icon($child->slug); ?></span><strong><?php echo esc_html($child->name); ?></strong><span class="sdc-mm-gas-arrow" aria-hidden="true">›</span></a><?php $render_nested($by_parent[(int)$child->term_id]??[]); ?></div>
-          <?php endforeach; ?>
-          <?php if($gas_glue_url&&!in_array('klei-dlia-hazobetonu',array_map(static fn($t)=>$t->slug,$kids),true)): ?><div class="sdc-mm-gas-card"><a href="<?php echo esc_url($gas_glue_url); ?>" data-mm-gas-related><span class="sdc-mm-gas-symbol"><?php $gas_group_icon('klei-dlia-hazobetonu'); ?></span><strong>Клей для газобетону<small>Супутній матеріал</small></strong><span class="sdc-mm-gas-arrow" aria-hidden="true">›</span></a></div><?php endif; ?>
-          </div><?php else: ?><a class="sdc-mm-category-all" href="<?php echo esc_url($url); ?>">Переглянути товари <?php $icon('arrow'); ?></a><?php endif; ?>
-        </div>
-     <?php elseif($kids):
-      $kid_map=[];foreach($kids as $kid)$kid_map[$kid->slug]=$kid;
-      $display_groups=[];$used=[];
-      foreach($menu_groups[$slug]??[] as [$heading,$slugs]){
-       $items=[];foreach($slugs as $child_slug)if(isset($kid_map[$child_slug])){$items[]=$kid_map[$child_slug];$used[$child_slug]=true;}
-       if($items)$display_groups[]=[$heading,$items];
-      }
-      $rest=array_diff_key($kid_map,$used);if($rest)$display_groups[]=['Інші матеріали',array_values($rest)];
-     ?>
-     <?php
-     // Presentation only: a single broad group with multiple children is split into real child cards.
-     if(count($display_groups)===1&&count($display_groups[0][1])>1){
-       $single=$display_groups[0][1];$display_groups=[];
-       foreach($single as $child)$display_groups[]=[$child->name,[$child]];
-     }
-     $grouped=true;
-     ?>
-     <div class="sdc-mm-children<?php echo $grouped?' sdc-mm-grouped':''; ?>" data-mm-groups<?php if($grouped)echo ' data-mm-group-count="'.min(3,count($display_groups)).'"'; ?>>
-     <?php foreach($display_groups as [$heading,$items]): ?>
-      <?php if($grouped): ?><section class="sdc-mm-link-section">
-      <?php
-      $photo=$menu_art[$slug][$heading]??(!empty($sdc_directions[$slug]['image'])?[$sdc_directions[$slug]['image'],$slug]:null);
-      $custom_photo='';
-      if($sdc_menu_region&&count($items)===1){$thumb=(int)get_term_meta((int)$items[0]->term_id,'thumbnail_id',true);if($thumb)$custom_photo=wp_get_attachment_image_url($thumb,'medium_large')?:'';}
-      if($photo||$custom_photo): ?>
-       <img class="sdc-mm-group-photo" src="<?php echo esc_url($custom_photo?:$assets.$photo[0]); ?>" alt="" width="353" height="126" loading="lazy" decoding="async" data-mm-art>
-      <?php endif; ?>
-      <?php if(!$sdc_menu_region||count($items)!==1||$heading!==$items[0]->name): ?><h3><?php sdc_menu_material_icon($photo?$photo[1]:$slug); ?><?php echo esc_html($heading); ?></h3><?php endif; ?>
-      <?php endif; ?>
-      <?php foreach($items as $child):$child_url=$menu_url($child);if(!$child_url)continue;?>
-       <div class="sdc-mm-group"><a class="sdc-mm-child" data-mm-child="<?php echo esc_attr($child->slug); ?>" href="<?php echo esc_url($child_url); ?>"<?php if((int)$child->term_id===$current_id)echo ' aria-current="page"'; ?>><?php echo esc_html($child->name); ?></a><?php $render_nested($by_parent[(int)$child->term_id]??[]); ?></div>
-      <?php endforeach; ?>
-      <?php if($grouped): ?></section><?php endif; ?>
-     <?php endforeach; ?>
-     </div><?php endif; ?>
-     <?php if($sdc_menu_region&&!$kids&&!($sdc_menu_region==='kr'&&$slug==='gazobeton')):
-        $leaf_photo=['gazobeton'=>'assets/menu/groups/gas-blocks-0f70d95f5779.webp','profnastyl'=>'assets/menu/groups/profile-sheets-750e77a36d3e.webp','shtakhetnyk'=>'assets/menu/groups/fence-7142f37344bc.webp','osb-plyty'=>'assets/menu/groups/sheet-materials.webp','trotuarna-plytka'=>'assets/menu/groups/paving-ecad37ef01ff.webp'][$slug]??($sdc_directions[$slug]['image']??'');
-        $thumb=(int)get_term_meta((int)$term->term_id,'thumbnail_id',true);
-        $leaf_src=$thumb?wp_get_attachment_image_url($thumb,'medium_large'):'';
-        if(!$leaf_src&&$leaf_photo)$leaf_src=$assets.$leaf_photo;
-        $local_products=$menu_products[$slug]??[];
-        if($local_products): ?>
-        <div class="sdc-mm-children sdc-mm-grouped sdc-mm-local-products" data-mm-groups data-mm-group-count="<?php echo count($local_products); ?>">
-        <?php foreach($local_products as $product): ?>
-          <section class="sdc-mm-link-section"><a class="sdc-mm-local-product" href="<?php echo esc_url($product->get_permalink()); ?>" data-mm-local-product><?php echo wp_kses_post($product->get_image('woocommerce_thumbnail',['loading'=>'lazy','decoding'=>'async'])); ?><span><?php echo esc_html($product->get_name()); ?></span></a></section>
-        <?php endforeach; ?></div>
-        <?php else: ?>
-        <div class="sdc-mm-children sdc-mm-grouped" data-mm-groups data-mm-group-count="1"><section class="sdc-mm-link-section sdc-mm-local-leaf"><a class="sdc-mm-local-leaf-link" href="<?php echo esc_url($url); ?>" data-mm-local-leaf>
-        <?php if($leaf_src): ?><img class="sdc-mm-group-photo" src="<?php echo esc_url($leaf_src); ?>" alt="" width="353" height="126" loading="lazy" decoding="async" data-mm-art><?php endif; ?>
-        <span>Переглянути товари <?php $icon('arrow'); ?></span></a></section></div>
-        <?php endif; endif; ?>
+     <?php $is_kr_gas=$sdc_menu_region==='kr'&&$slug==='gazobeton'; ?>
+     <?php if($is_kr_gas): ?><div class="sdc-mm-gas-brand sdc-mm-tile-brand" data-mm-gas-v60><img src="<?php echo esc_url($assets.'assets/menu/brands/official/udk.webp'); ?>" width="120" height="44" alt="UDK" loading="lazy" decoding="async"><span>Обирайте за призначенням</span></div><?php endif; ?>
+     <?php if($kids||$is_kr_gas): ?>
+       <div class="sdc-mm-tile-grid" data-mm-groups>
+         <?php $tile_branch($kids,$slug); ?>
+         <?php if($is_kr_gas):
+           $glue=get_term_by('slug','klei-dlia-hazobetonu','product_cat');
+           if($glue&&!is_wp_error($glue)&&!in_array($glue->slug,array_map(static fn($t)=>$t->slug,$kids),true)){
+             $glue_url=sdc_rseo_url('kr',(int)$glue->term_id);
+             if($glue_url)sdc_mm_tile($glue,$glue_url,$tile_image($glue,'budivelni-sumishi'),'budivelni-sumishi',false,'Клей для газобетону','related');
+           }
+           if(!$kids)sdc_mm_tile($term,$url,$tile_image($term,$slug),$slug,false,'Переглянути товари');
+         endif; ?>
+       </div>
+     <?php elseif($sdc_menu_region&&!empty($menu_products[$slug])): ?>
+       <div class="sdc-mm-tile-grid" data-mm-groups><?php foreach($menu_products[$slug] as $product): ?>
+         <a class="sdc-mm-tile" href="<?php echo esc_url($product->get_permalink()); ?>" data-mm-local-product><span class="sdc-mm-tile-media"><?php echo wp_kses_post($product->get_image('woocommerce_thumbnail',['loading'=>'lazy','decoding'=>'async'])); ?></span><span class="sdc-mm-tile-label"><?php echo esc_html($product->get_name()); ?></span></a>
+       <?php endforeach; ?></div>
+     <?php else: ?>
+       <div class="sdc-mm-tile-grid" data-mm-groups><?php sdc_mm_tile($term,$url,$tile_image($term,$slug),$slug,false,'Переглянути товари',$sdc_menu_region?'leaf':''); ?></div>
+     <?php endif; ?>
      <?php if($sdc_menu_region){
          $local_brands=array_values($menu_brands[$slug]??[]);
          if($sdc_menu_region==='kr'&&$slug==='gazobeton')$local_brands=array_values(array_filter($local_brands,static fn($b)=>!in_array(mb_strtolower($b['name'],'UTF-8'),['udk','юдк'],true)&&$b['slug']!=='udk'));
