@@ -1,7 +1,7 @@
 name: Verify V53 regional SEO
 on:
   push:
-    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, main]
+    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront, main]
     paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php','scripts/fixture-kr-catalog-v58.php','scripts/fixture-regional-menu-v59.php']
   workflow_dispatch:
 permissions:
@@ -28,6 +28,7 @@ jobs:
           php -l scripts/fixture-regional-menu-v59.php
           node --check themes/sdc-premium/assets/regions.js
           node --check themes/sdc-premium/assets/store-header.js
+          node --check themes/sdc-premium/assets/storefront-v62.js
       - name: Local WordPress regional catalog
         run: |
           sudo apt-get update -qq
@@ -83,7 +84,10 @@ jobs:
                       menu=body.split('id="sp-catalog"',1)[1].split('</nav>',1)[0]
                       assert d['gas'] in menu and d['nested'] in menu
                       assert d['national'] not in menu and d['empty'] not in menu and d['vn'] not in menu
+                  assert 'data-sdc-header-v62' in body and 'data-sdc-favorites-open' in body
                   if key=='root':
+                      assert 'data-sdc-hero-v62' in body and 'data-sdc-slide-next' in body
+                      assert 'name="sdc_q"' in body
                       assert 'data-sdc-kr-home="v55"' in body and 'id="sdc-local-categories"' in body
                       assert 'Будівельні матеріали у Кривому Розі' in body
                       assert 'Fixture KR-ONLY' in body and 'Fixture DN-ONLY' not in body and 'Fixture UNASSIGNED' not in body
@@ -114,6 +118,18 @@ jobs:
           with urllib.request.urlopen('http://127.0.0.1:8080/wp-sitemap-posts-page-1.xml',timeout=15) as r:
               xml=r.read().decode();assert d['gas'] in xml and d['root'] in xml and d['vn'] in xml and d['duplicate'] not in xml and d['empty'] not in xml and d['dn'] not in xml and d['nested'] in xml
           print('PASS actual regional sitemap and noindex exclusion')
+          PY
+      - name: V62 regional search isolation
+        run: |
+          python - <<'PY'
+          import json, urllib.request, urllib.parse
+          d=json.load(open('/tmp/sdc-v53.json'))
+          url=d['root']+'?'+urllib.parse.urlencode({'sdc_q':'Fixture KR-ONLY'})
+          with urllib.request.urlopen(url,timeout=25) as r:
+              body=r.read().decode()
+              assert r.status==200 and 'noindex' in r.headers.get('X-Robots-Tag','')
+              assert 'Результати пошуку:' in body and 'Fixture KR-ONLY' in body and 'Fixture DN-ONLY' not in body
+          print('PASS local search and noindex')
           PY
       - name: Full KR catalogue migration and actual subcategory links
         run: |

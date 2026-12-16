@@ -140,3 +140,14 @@ add_action('wp_enqueue_scripts',static function(){
 require_once get_template_directory() . '/inc/url-standard.php';
 
 require_once get_template_directory() . '/inc/region-seo.php';
+
+/* V62: reference storefront layout and browser-local wishlist. */
+add_action('wp_enqueue_scripts',static function(){
+    $d=get_template_directory();$u=get_template_directory_uri();
+    wp_enqueue_style('sdc-storefront-v62',$u.'/assets/storefront-v62.css',['sdc-store-header','sdc-polish-v48'],substr(hash_file('sha256',$d.'/assets/storefront-v62.css'),0,16));
+    wp_enqueue_script('sdc-storefront-v62',$u.'/assets/storefront-v62.js',['sdc-store-header','sdc-header-polish-v48'],substr(hash_file('sha256',$d.'/assets/storefront-v62.js'),0,16),true);
+},100);
+add_action('woocommerce_single_product_summary',static function(){
+    global $product;if(!$product instanceof WC_Product)return;
+    printf('<button type="button" class="sdc-v62-save" data-sdc-save-product="%s" data-product-name="%s" data-product-url="%s" aria-pressed="false">♡ Додати до обраного</button>',esc_attr((string)$product->get_id()),esc_attr($product->get_name()),esc_url($product->get_permalink()));
+},39);

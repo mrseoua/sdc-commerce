@@ -29,15 +29,8 @@ $images=['gazobeton'=>'gazobeton-v2.webp','profnastyl'=>'profnastyl-ta-shtakhetn
 @media(max-width:760px){.sdc-kr-hero{min-height:560px;align-items:start}.sdc-kr-hero>img{width:100%;height:58%;top:auto;bottom:0;mask-image:none}.sdc-kr-hero:after{background:linear-gradient(180deg,#242321 0%,#242321 31%,#242321d0 45%,transparent 85%)}.sdc-kr-copy{width:100%;max-width:550px}.sdc-kr-hero h1{font-size:clamp(35px,8.5vw,52px)}.sdc-kr-hero .sdc-kr-wrap{padding-block:28px}.sdc-kr-servicebar .sdc-kr-wrap{grid-template-columns:1fr;gap:13px;padding-block:18px}.sdc-kr-grid,.sdc-kr-home .sdc-rseo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sdc-kr-cat{aspect-ratio:1/1;padding:12px}.sdc-kr-cat strong{font-size:clamp(15px,4vw,20px)}.sdc-kr-arrow{width:26px;height:26px}.sdc-kr-local{grid-template-columns:1fr}.sdc-kr-btn{padding:12px 15px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.sdc-kr-cat img{transition:none}}
 </style>
-<main id="content" class="sdc-kr-home" data-region-mode="multi" data-sdc-kr-home="v55">
-<section class="sdc-kr-hero" aria-labelledby="sdc-kr-h1">
-<img src="<?php echo esc_url($hero); ?>" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
-<div class="sdc-kr-wrap"><div class="sdc-kr-copy">
-<span class="sdc-kr-eyebrow">SDC / Кривий Ріг</span>
-<h1 id="sdc-kr-h1"><?php the_title(); ?></h1>
-<p><?php echo esc_html($d['description']?:'Матеріали для будівництва, ремонту та благоустрою. Підберемо потрібні позиції й погодимо доставку на ваш об’єкт.'); ?></p>
-<div class="sdc-kr-actions"><a class="sdc-kr-btn" href="<?php echo $categories?'#sdc-local-categories':'#sdc-local-offers'; ?>">Перейти до каталогу <span aria-hidden="true">→</span></a><?php if($phone): ?><a class="sdc-kr-btn sdc-kr-btn-alt" href="<?php echo esc_url('tel:'.$phone); ?>">Зателефонувати</a><?php endif; ?></div>
-</div></div></section>
+<main id="content" class="sdc-kr-home" data-region-mode="multi" <?php if($d['region']==='kr'): ?>data-sdc-kr-home="v55"<?php endif; ?> data-sdc-region-home="v62">
+<?php $sdc_hero_region=$d['region'];require get_template_directory().'/inc/home-hero-v62.php'; ?>
 <?php require get_template_directory().'/inc/home-brand-strip.php'; ?>
 <div class="sdc-kr-servicebar"><div class="sdc-kr-wrap">
 <a href="#sdc-local-delivery"><b>01</b> Доставка по місту<span>Умови та вартість уточнить менеджер</span></a>
@@ -54,12 +47,12 @@ if(!$image){$file=$direction['image']??($images[$cat->slug]??'');if($file&&is_re
 ?>
 <a class="sdc-kr-cat" href="<?php echo esc_url(get_permalink($p)); ?>"><?php if($image): ?><img src="<?php echo esc_url($image); ?>" alt="" width="480" height="360" loading="lazy" decoding="async"><?php endif; ?><div><small><?php echo esc_html($direction['label']??'Каталог SDC'); ?></small><strong><?php echo esc_html(sdc_rseo_catalog_label($p->ID)); ?></strong></div><span class="sdc-kr-arrow" aria-hidden="true">↗</span></a>
 <?php endforeach; ?></div></section><?php endif; ?>
-<section class="sdc-kr-section" id="sdc-local-offers"><h2>Товари у Кривому Розі</h2>
+<section class="sdc-kr-section" id="sdc-local-offers"><h2><?php echo esc_html($search!==''?'Результати пошуку: '.$search:'Товари · '.($region['label']??'SDC')); ?></h2>
 <?php if($products): ?><div class="sdc-rseo-grid"><?php foreach($products as $p): ?><a class="sdc-rseo-card" href="<?php echo esc_url($p->get_permalink()); ?>"><?php echo wp_kses_post($p->get_image('woocommerce_thumbnail')); ?><strong><?php echo esc_html($p->get_name()); ?></strong><span>Ціну та наявність уточнюйте →</span></a><?php endforeach; ?></div>
-<?php else: ?><p>Зверніться до менеджера для підбору матеріалів та уточнення наявності.</p><?php endif; ?></section>
+<?php else: ?><p><?php echo $search!==''?'За вашим запитом товарів не знайдено.':'Зверніться до менеджера для підбору матеріалів та уточнення наявності.'; ?></p><?php endif; ?></section>
 <section class="sdc-kr-section" id="sdc-local-delivery"><h2>Доставка, оплата та контакти</h2><div class="sdc-kr-local">
-<article><h3>Доставка та самовивіз</h3><p><?php echo esc_html($d['delivery']?:'Підберемо варіант доставки по Кривому Рогу або погодимо самовивіз. Вартість залежить від обсягу замовлення та адреси.'); ?></p><p><strong>Оплата після погодження.</strong> Менеджер підтвердить наявність, підсумкову вартість та спосіб оплати. Заздалегідь сплачувати не потрібно.</p></article>
-<article class="sdc-kr-contact" id="sdc-local-contact"><span class="sdc-kr-eyebrow">Ваш регіональний магазин</span><h3>SDC Кривий Ріг</h3><?php if($phone): ?><p><a href="<?php echo esc_url('tel:'.$phone); ?>"><?php echo esc_html($phone_label); ?></a></p><a class="sdc-kr-btn" href="<?php echo esc_url('tel:'.$phone); ?>">Зв’язатися з менеджером</a><?php endif; ?></article>
+<article><h3>Доставка та самовивіз</h3><p><?php echo esc_html($d['delivery']?:'Підберемо варіант доставки по місту або погодимо самовивіз. Вартість залежить від обсягу замовлення та адреси.'); ?></p><p><strong>Оплата після погодження.</strong> Менеджер підтвердить наявність, підсумкову вартість та спосіб оплати. Заздалегідь сплачувати не потрібно.</p></article>
+<article class="sdc-kr-contact" id="sdc-local-contact"><span class="sdc-kr-eyebrow">Ваш регіональний магазин</span><h3>SDC · <?php echo esc_html($region['label']??'Регіон'); ?></h3><?php if($phone): ?><p><a href="<?php echo esc_url('tel:'.$phone); ?>"><?php echo esc_html($phone_label); ?></a></p><a class="sdc-kr-btn" href="<?php echo esc_url('tel:'.$phone); ?>">Зв’язатися з менеджером</a><?php endif; ?></article>
 </div></section>
 <section class="sdc-kr-section" id="sdc-local-about"><div class="sdc-rseo-content"><?php if(trim(wp_strip_all_tags(get_post_field('post_content',$id)))!==''){the_content();}else{ ?><h2>Будматеріали для вашого проєкту</h2><p>Підбирайте матеріали для зведення стін, покрівлі, ремонту й облаштування подвір’я. Уточніть у менеджера сумісність матеріалів, потрібну кількість та умови отримання замовлення.</p><?php } ?></div></section>
 </div></main>
