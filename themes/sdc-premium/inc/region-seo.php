@@ -87,9 +87,13 @@ function sdc_rseo_switch_url(string $region): string {
     return '';
 }
 /* Query only products explicitly assigned to enabled local warehouses. National stock is not evidence of local stock. */
-function sdc_rseo_products(string $region,int $term=0,int $limit=24): array {
+function sdc_rseo_search_phrase(): string {
+    $q=$_GET['sdc_q']??'';
+    return is_string($q)?mb_substr(trim(sanitize_text_field(wp_unslash($q))),0,120):'';
+}
+function sdc_rseo_products(string $region,int $term=0,int $limit=24,string $search=''): array {
     static $cache=[];
-    $key=$region.':'.$term.':'.$limit;
+    $key=$region.':'.$term.':'.$limit.':'.$search;
     if(isset($cache[$key]))return $cache[$key];
     if(!function_exists('wc_get_product'))return [];
     $meta=['relation'=>'OR'];
@@ -99,6 +103,7 @@ function sdc_rseo_products(string $region,int $term=0,int $limit=24): array {
     }
     if(count($meta)===1)return $cache[$key]=[];
     $args=['post_type'=>'product','post_status'=>'publish','posts_per_page'=>100,'fields'=>'ids','orderby'=>'ID','order'=>'ASC','no_found_rows'=>true,'meta_query'=>$meta,'tax_query'=>[['taxonomy'=>'product_visibility','field'=>'name','terms'=>['exclude-from-catalog'],'operator'=>'NOT IN']]];
+    if($search!=='')$args['s']=$search;
     if($term)$args['tax_query'][]=['taxonomy'=>'product_cat','field'=>'term_id','terms'=>[$term],'include_children'=>true];
     $out=[];
     // Scan candidates in bounded batches; exact offer state is verified after the database prefilter.
@@ -155,10 +160,10 @@ add_filter('template_include',static function($template){
 },99);
 add_action('template_redirect',static function(){
     $d=sdc_rseo_current();if(!$d)return;
-    if(!sdc_rseo_indexable((int)get_queried_object_id()))header('X-Robots-Tag: noindex, follow',true);
+    if(sdc_rseo_search_phrase()!==''||!sdc_rseo_indexable((int)get_queried_object_id()))header('X-Robots-Tag: noindex, follow',true);
 },5);
 add_filter('wp_robots',static function($robots){
-    if(sdc_rseo_current()&&!sdc_rseo_indexable((int)get_queried_object_id())){unset($robots['index'],$robots['nofollow']);$robots['noindex']=true;$robots['follow']=true;}
+    if(sdc_rseo_current()&&(sdc_rseo_search_phrase()!==''||!sdc_rseo_indexable((int)get_queried_object_id()))){unset($robots['index'],$robots['nofollow']);$robots['noindex']=true;$robots['follow']=true;}
     return $robots;
 },PHP_INT_MAX);
 add_filter('pre_get_document_title',static function($title){
