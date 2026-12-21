@@ -10,3 +10,12 @@
 - Validate and sanitize inputs, check capabilities and escape output. Require authentication and appropriate permissions for write endpoints.
 - Keep the theme lightweight, responsive and accessible; support reduced motion. Prefer progressive enhancement.
 - Test PHP syntax and key store flows before deploying. Deploy only explicitly managed theme/plugin directories; never overwrite wp-config.php, uploads, databases, or another site's files.
+
+## Economical development and continuity
+- Start each task with PROJECT_STATUS.md, latest main commit, relevant DECISIONS_LOG.md entries and only necessary source files. Project knowledge files are background, not current deployment evidence.
+- Keep one scoped PR per logical task; reuse existing components, make minimal diffs, avoid speculative redesigns and image generation unless requested.
+- Use deterministic scripts for bulk catalog imports, matching, validation, parsing and scheduled synchronization; AI for architecture and ambiguous cases only.
+- Update PROJECT_STATUS.md and DECISIONS_LOG.md in the same PR for substantial changes. Report commit, tests, actual staging verification and blockers separately.
+- Preserve V62 graphite/orange design, regional independence, one WooCommerce product identity, existing URLs and SEO gates.
+- 1C/BAS integration is strictly one-way into SDC: assortment, groups, prices, warehouses, stock. No order export, reservation writeback or other writes to 1C. Use least-privilege read/export access. Protect SEO fields and manual site price overrides. No live integration until sample data and access are verified.
+- Never skip security, data integrity or SEO tests to save usage. Do not treat a merged commit as a verified deployment.
