@@ -27,7 +27,10 @@ function sdc_kr_category_photo($term,array &$used): string {
     static $candidates=[];
     $id=(int)$term->term_id;
     if(!array_key_exists($id,$candidates)){
-        $candidates[$id]=[];
+        $key='sdc_kr_photo_v71_'.$id;
+        $cached=get_transient($key);
+        $candidates[$id]=is_array($cached)?$cached:[];
+        if(!is_array($cached)){
         // Directly assigned products from this region; never use stock or products from another city.
         foreach(sdc_rseo_products('kr',$id,12) as $product){
             if(!$product->is_visible()||!in_array($id,array_map('intval',$product->get_category_ids()),true)||!$product->get_image_id())continue;
@@ -35,6 +38,8 @@ function sdc_kr_category_photo($term,array &$used): string {
             if(!$info||$info[1]<90||$info[2]<90||max($info[1],$info[2])/min($info[1],$info[2])>3)continue;
             if(preg_match('/\.svg(?:\?|$)/i',$info[0]))continue;
             $candidates[$id][]=$info[0];
+        }
+        set_transient($key,array_values(array_unique($candidates[$id])),empty($candidates[$id])?15*MINUTE_IN_SECONDS:6*HOUR_IN_SECONDS);
         }
     }
     foreach($candidates[$id] as $src){
