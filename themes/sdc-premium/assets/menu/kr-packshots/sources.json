@@ -68,6 +68,17 @@
     "sha256": "e039e3acd80992f32a57c7b0b0e98c6459d67b4687c5a20e55efe92cacfcc7b6",
     "reviewed": true
   },
+  "fanera": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Birch_plywood.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/7/73/Birch_plywood.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Bystander",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_title": "File:Birch plywood.jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "3caa5fb99c92fef5986e4af5e224d186f77c8b0af57796c346c9278055a93b3d",
+    "reviewed": true
+  },
   "fasadna-plytka": {
     "product_title": "Фасадная плитка клинкер",
     "sha256": "3090d236cb0a0a4892b0027dab9ba0ceb6584f847c3b78334fcad8156fc58f0c",
@@ -252,6 +263,17 @@
     "source_image": "https://sdc.ua/content/images/12/266x400l90nn0/okno-mansardnoe-roto-designo-premium-r75-07-14-74x140sm-plastik-42215117892171.webp",
     "source_page": "https://sdc.ua/mansardnye-okna/"
   },
+  "marmur": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Brown_marble_(GeoDIL_number_-_508).jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Brown_marble_%28GeoDIL_number_-_508%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Nessa Eull",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_title": "File:Brown marble (GeoDIL number - 508).jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "46929b0e977a033e09f053977cc498f0e024f0a446af6ae436baf6b05951a2c7",
+    "reviewed": true
+  },
   "metalevi-vodostoky": {
     "sha256": "462ff9421c6264fa73453d2133a8040daa6e6ec85d64f3dc57dcd180e9d22db8",
     "source_image": "https://sdc.ua/content/images/27/400x274l90nn0/zhelob-vodostochnyy-ruukki-kvadratnyy-51988443479017.webp",
@@ -350,6 +372,17 @@
     "source_image": "https://sdc.kr.ua/content/images/32/500x500l85nn0/plyta-dlia-pechi-chavunna-bdk-550550-mm-235kh-6-kilets-47958065965913.webp",
     "source_page": "https://sdc.kr.ua/plyty-dlia-pechi/"
   },
+  "pokrivelna-ventyliatsiia": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Gravity_Roof_Vent.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/9/94/Gravity_Roof_Vent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Roofvents",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_title": "File:Gravity Roof Vent.jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "78fab503cf022fa2d35bf5f26b9312e9ad1a1a435f45620ce441bbc5003a177f",
+    "reviewed": true
+  },
   "pokrivelni-membrany": {
     "sha256": "216ea13fbd1c34fa1b5ce258c161d0480d36d3f718cd7f6fd83097b7aba1f11c",
     "source_image": "https://sdc.ua/content/images/25/400x302l90nn0/krovelnaya-membrana-ruukki-170-55439303651457.webp",
@@ -369,6 +402,17 @@
     "sha256": "27f8aabc40288b7ddb675531dcea6a0967ac891fd767962871570625347fa53e",
     "source_image": "https://sdc.kr.ua/content/images/36/500x333l85nn0/profnastyl-t07-76291779673891.webp",
     "source_page": "https://sdc.kr.ua/profnastil/"
+  },
+  "pryrodnyi-kamin": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Marble_breccia_(GeoDIL_number_-_467).jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Marble_breccia_%28GeoDIL_number_-_467%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Darla Sondrol",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_title": "File:Marble breccia (GeoDIL number - 467).jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "bb53173ab532d237685fa7f749d783fc38d2995f3cf3659f3764798b6833c10b",
+    "reviewed": true
   },
   "riadova-tsehla": {
     "sha256": "67a92c1613d67f1f60fbda13fcda0c3ef6ebd1d3486761043a89351a44a5965b",
@@ -469,6 +513,17 @@
     "source_image": "https://sdc-stroy.com.ua/content/images/33/400x400l85nn0/termostiiyi-sylikonovyi-hermetyk-hercul-ht350-gasket-maker-chornyi-280ml-53550328307710.webp",
     "source_page": "https://sdc-stroy.com.ua/termostiiki-hermetyky/"
   },
+  "travertyn": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Travertine_(GeoDIL_number_-_489).jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/0/04/Travertine_%28GeoDIL_number_-_489%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Nessa Eull",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_title": "File:Travertine (GeoDIL number - 489).jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "40fc2cc979c7f7a3a808e1670aa3eed67442a4c840c48f59ba4b3d322ed3d899",
+    "reviewed": true
+  },
   "tsehla-m100": {
     "sha256": "6ab829171e0d9674b6d0649957a7173b4df05176e452b20599fce0d6ca39afa5",
     "source_image": "https://sdc.kr.ua/content/images/40/500x500l85nn0/tsehla-riadova-m100-kirovohrad-1-47637986012149.webp",
@@ -528,6 +583,17 @@
     "sha256": "2ba94631202c17960199cefbd58fee654b6ac3dbbc697e9031ec3f8789e107e8",
     "source_image": "https://sdc.ua/content/images/32/400x400l90nn0/74880395968797.webp",
     "source_page": "https://sdc.ua/zhelob-vodostochnyy/"
+  },
+  "vodovidvidni-lotky": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Beton_channel_super_300.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/6/65/Beton_channel_super_300.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Belt777",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_title": "File:Beton channel super 300.jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "028e541c2f3fe751a1d20ed1697fd0acc0f80674608356b3677a7cebe731e354",
+    "reviewed": true
   },
   "vohnestiikyi-hipsokarton": {
     "sha256": "0065aa3c07e010423faf30b066a17d3759984ee324f6ed84a8f85db44969b507",
