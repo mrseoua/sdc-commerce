@@ -2,7 +2,7 @@
 """Collect explicitly identified, reusable photographs; do not auto-publish unreviewed assets."""
 import base64,html,io,json,re,math,hashlib
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin
 from concurrent.futures import ThreadPoolExecutor
 import requests
 from bs4 import BeautifulSoup
@@ -44,11 +44,13 @@ def getinfo(name):
     if not re.match(r'^(CC BY(?:-SA)? [1-4]\.0|CC0|Public domain)',lic,re.I):raise ValueError('not commercially reusable')
     artist=val('Artist')
     if not artist and not lic.lower().startswith(('cc0','public domain')):raise ValueError('missing author')
-    src=inf.get('thumburl') or inf['url']
-    if urlparse(src).hostname!='upload.wikimedia.org':raise ValueError('asset host')
+    allowed={'upload.wikimedia.org','commons.wikimedia.org'}
+    urls=[urljoin('https://commons.wikimedia.org/',v) for v in (inf.get('thumburl'),inf.get('url')) if v]
+    src=next((v for v in urls if urlparse(v).scheme=='https' and urlparse(v).hostname in allowed),None)
+    if not src:raise ValueError('asset host '+str([urlparse(v).hostname for v in urls]))
     with session.get(src,timeout=(8,25),stream=True) as a:
         a.raise_for_status()
-        if urlparse(a.url).hostname!='upload.wikimedia.org':raise ValueError('redirect')
+        if urlparse(a.url).hostname not in allowed:raise ValueError('redirect host '+str(urlparse(a.url).hostname))
         data=bytearray()
         for c in a.iter_content(65536):
             data.extend(c)
