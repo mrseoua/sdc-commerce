@@ -356,11 +356,15 @@ function sdc_kr_catalog_seed_v63(): array {
                     update_term_meta((int)$t->term_id,'_sdc_kr_v63_only',1);
                 }
                 if(!$t||is_wp_error($t)||$t->slug!==$slug)throw new RuntimeException('missing_taxonomy');
+                $existing=sdc_rseo_find('kr',(int)$t->term_id);
                 $id=sdc_rseo_create('kr',$slug,$label.' у Кривому Розі',(int)$t->term_id,$parent,'publish');
                 if(get_post_status($id)!=='publish')throw new RuntimeException('existing_page_preserved');
                 if((int)get_post_field('post_parent',$id)!==$parent)continue;
                 $d=sdc_rseo_data($id);
-                $d['catalog_label']=$label;unset($d['catalog_hidden']);
+                $d['catalog_label']=$label;
+                if(!$existing)unset($d['catalog_hidden']);
+                // V58 hid obsolete preview roots; explicitly restore approved V63 directions, never alter SEO approval.
+                if($parent===$root&&empty($d['approved']))unset($d['catalog_hidden']);
                 update_post_meta($id,'_sdc_rseo',$d);
                 if($parent===$root&&(int)get_post_field('menu_order',$id)!==$order){
                     $saved=wp_update_post(['ID'=>$id,'menu_order'=>$order],true);
