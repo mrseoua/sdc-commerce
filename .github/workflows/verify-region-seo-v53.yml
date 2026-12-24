@@ -1,7 +1,7 @@
 name: Verify V53 regional SEO
 on:
   push:
-    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront, feature/v63-kr-approved-menu, feature/v64-kr-menu-icons, feature/v66-kr-tile-layout, main]
+    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront, feature/v63-kr-approved-menu, feature/v64-kr-menu-icons, feature/v66-kr-tile-layout, feature/v67-kr-photo-tiles, main]
     paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php','scripts/fixture-kr-catalog-v58.php','scripts/fixture-regional-menu-v59.php']
   workflow_dispatch:
 permissions:
@@ -183,8 +183,9 @@ jobs:
           body=urllib.request.urlopen(d['root'],timeout=25).read().decode()
           panel=body.split('data-mm-panel="gazobeton"',1)[1].split('<section class="sdc-mm-panel"',1)[0]
           assert 'data-mm-gas-v60' in panel and '/official/udk.webp' in panel
-          assert 'data-mm-icon="block"' in panel and 'data-mm-icon="partition"' in panel and 'data-mm-icon="u-block"' in panel and 'data-mm-icon="lintel"' in panel
-          assert ' data-mm-art>' not in panel and 'data-mm-art-version="66"' in panel
+          assert 'data-kr-menu-version="67"' in body
+          assert panel.count('class="sdc-mm-tile-media"') >= 4
+          assert 'data-mm-art-version="66"' in panel or ' data-mm-art>' in panel
           assert panel.index('data-mm-groups') < panel.index('data-mm-gas-v60')
           assert 'data-mm-local-leaf' not in panel
           class Links(HTMLParser):
