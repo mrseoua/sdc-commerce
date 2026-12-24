@@ -157,12 +157,7 @@ $tile_image=static function($term,$root_slug)use($sdc_menu_region,$sdc_direction
     $id=(int)$term->term_id;
     if(array_key_exists($id,$kr_photo_by_term))return $kr_photo_by_term[$id];
     $slug=(string)$term->slug;
-    if(preg_match('/^[a-z0-9-]+$/D',$slug)){
-        $path='assets/menu/kr-packshots/'.$slug.'.webp';
-        if(is_readable(get_template_directory().'/'.$path)){
-            return $kr_photo_by_term[$id]=$assets.$path;
-        }
-    }
+    if($photo=sdc_kr_packshot_url($slug))return $kr_photo_by_term[$id]=$photo;
     // Exact local product photos only. Never reuse editorial/category banners or SVG.
     foreach($kr_photo_candidates[$id]??[] as $src){
         if(!$src||isset($kr_photo_used[$src])||preg_match('/\.svg(?:\?|$)/i',$src))continue;
@@ -180,6 +175,10 @@ $tile_branch=static function($terms,$root_slug,$depth=0)use(&$tile_branch,$by_pa
         sdc_mm_tile($child,$menu_url($child),$tile_image($child,$root_slug),$root_slug,true,'','',$kr_icons);
         $tile_branch($by_parent[(int)$child->term_id]??[],$root_slug,$depth+1);
     }
+};
+$branch_terms=static function($terms,$depth=0)use(&$branch_terms,$by_parent){
+    if($depth>8)return [];
+    $out=[];foreach($terms as $term){$out[]=$term;$out=array_merge($out,$branch_terms($by_parent[(int)$term->term_id]??[],$depth+1));}return $out;
 };
 $branch_names=static function($term,$depth=0)use(&$branch_names,$by_parent){
     $names=[$term->name];
@@ -245,6 +244,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
        <div class="sdc-mm-tile-grid" data-mm-groups><?php sdc_mm_tile($term,$url,$tile_image($term,$slug),$slug,false,'Переглянути товари',$sdc_menu_region?'leaf':'',$kr_icons); ?></div>
      <?php endif; ?>
      <?php if($is_kr_gas): ?><div class="sdc-mm-gas-brand sdc-mm-tile-brand" data-mm-gas-v60><a href="https://udk.ua/" target="_blank" rel="noopener noreferrer" aria-label="UDK — джерело фотографій"><img src="<?php echo esc_url($assets.'assets/menu/brands/official/udk.webp'); ?>" width="120" height="44" alt="UDK" loading="lazy" decoding="async"></a><span>Обирайте за призначенням · <a href="https://udk.ua/" target="_blank" rel="noopener noreferrer">Фото: UDK</a></span></div><?php endif; ?>
+     <?php if($kr_icons)sdc_kr_packshot_credits($branch_terms($kids?:[$term])); ?>
      <?php if($sdc_menu_region){
          $local_brands=array_values($menu_brands[$slug]??[]);
          if($sdc_menu_region==='kr'&&$slug==='gazobeton')$local_brands=array_values(array_filter($local_brands,static fn($b)=>!in_array(mb_strtolower($b['name'],'UTF-8'),['udk','юдк'],true)&&$b['slug']!=='udk'));
