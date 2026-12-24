@@ -1,0 +1,26 @@
+name: Collect reusable KR packshots V70
+on:
+  push:
+    branches: [feature/v70-kr-menu-completion]
+    paths: ['.github/workflows/collect-kr-packshots-v70.yml','scripts/collect-kr-packshots-v70.py']
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'rembg[cpu]' requests beautifulsoup4 pillow
+      - run: python scripts/collect-kr-packshots-v70.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/v70-photo-review/
+          git diff --cached --quiet && exit 0
+          git commit -m "V70: candidate real photos for visual review"
+          git pull --rebase origin feature/v70-kr-menu-completion
+          git push origin HEAD:feature/v70-kr-menu-completion

@@ -29,3 +29,6 @@ V67 visual rejected: do not mix SVG icons, editorial banners or wall photos with
 
 ## V69 — uniform KR menu alignment
 Use one full-width left-aligned panel grid, fixed media and caption rows, stable scrollbar; five desktop and two mobile columns. Never substitute packaging, wall scenes or a drawing for the requested object photo. Keep all category links and SEO gates. Record the remaining photography gaps separately; no claim of full coverage.
+
+## V70 — KR material grouping and shared photo registry
+Keep only gas-concrete products in the gas-concrete menu panel; use a separate building-blocks navigation group without changing existing URLs or inventing pages. Reuse reviewed photographs on regional category cards. Accept externally sourced photos only with recorded commercial-use license, attribution and visual review. Preserve approved grid and regional SEO; do not claim photographic completion while verified photos are missing.

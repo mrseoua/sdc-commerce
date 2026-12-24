@@ -1,5 +1,41 @@
 <?php
 defined('ABSPATH') || exit;
+/* V70: one verified local packshot registry for every KR storefront template. */
+function sdc_kr_packshot_registry(): array {
+    static $registry=null;
+    if($registry!==null)return $registry;
+    $file=get_template_directory().'/assets/menu/kr-packshots/sources.json';
+    $data=is_readable($file)?json_decode((string)file_get_contents($file),true):null;
+    return $registry=is_array($data)?$data:[];
+}
+function sdc_kr_packshot_url(string $slug): string {
+    if(!preg_match('/^[a-z0-9-]+$/D',$slug))return '';
+    $data=sdc_kr_packshot_registry()[$slug]??[];
+    if(!empty($data['review_required'])||empty($data['sha256']))return '';
+    $path='/assets/menu/kr-packshots/'.$slug.'.webp';
+    if(!is_readable(get_template_directory().$path))return '';
+    return add_query_arg('v',substr((string)$data['sha256'],0,12),get_template_directory_uri().$path);
+}
+function sdc_kr_packshot_credits(array $terms): void {
+    $registry=sdc_kr_packshot_registry();$credits=[];
+    foreach($terms as $term){
+        if(!$term||is_wp_error($term)||isset($credits[$term->slug]))continue;
+        $data=$registry[$term->slug]??[];
+        if(empty($data['credit'])||!sdc_kr_packshot_url($term->slug))continue;
+        $credits[$term->slug]=[$term->name,$data];
+    }
+    if(!$credits)return;
+    echo '<details class="sdc-kr-photo-credits"><summary>Джерела фотографій</summary><ul>';
+    foreach($credits as [$name,$data]){
+        echo '<li>'.esc_html($name).': ';
+        if(!empty($data['source_page']))echo '<a href="'.esc_url($data['source_page']).'" rel="noopener noreferrer" target="_blank">'.esc_html($data['credit']).'</a>';
+        else echo esc_html($data['credit']);
+        if(!empty($data['license_url'])&&!empty($data['license']))echo ' · <a href="'.esc_url($data['license_url']).'" rel="noopener noreferrer" target="_blank">'.esc_html(str_starts_with($data['license'],'CC')?$data['license']:'Джерело').'</a>';
+        echo ' · адаптовано фон та розмір.</li>';
+    }
+    echo '</ul></details>';
+}
+
 // V61: compact catalogue tiles. A category thumbnail always wins over decorative art.
 function sdc_mm_tile_image($term,string $root_slug,array $directions,array $groups,array $art,string $assets): string {
     $id=(int)$term->term_id;

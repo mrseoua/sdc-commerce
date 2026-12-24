@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 $sdc_menu_region=function_exists('sdc_rseo_current')?(sdc_rseo_current()['region']??''):'';
-$menu_local_urls=[];$current_id=0;$current_root='';
+$menu_local_urls=[];$current_id=0;$current_root='';$kr_blocks_group='';
 $menu_aliases=['gazobeton'=>'budivelni-bloky','profnastyl'=>'profnastyl-ta-shtakhetnyk','shtakhetnyk'=>'profnastyl-ta-shtakhetnyk','hipsokarton'=>'hipsokarton-ta-lystovi-materialy','osb-plyty'=>'hipsokarton-ta-lystovi-materialy','cement'=>'cement-ta-sypuchi'];
 $menu_groups=require __DIR__.'/menu-groups.php';
 $menu_art=require __DIR__.'/menu-group-art.php';
@@ -42,6 +42,41 @@ if($sdc_menu_region){
                 $linked[]=$menu_items[$member];unset($menu_items[$member]);
             }
             $by_parent[$gid]=array_merge($linked,$by_parent[$gid]??[]);
+        }
+    }
+    // V70: gas concrete is a material, not a synonym for all masonry blocks.
+    // Split unrelated blocks into a presentation-only sibling panel; preserve every local URL.
+    if($sdc_menu_region==='kr'&&isset($menu_items['gazobeton'])){
+        $gas_id=(int)$menu_items['gazobeton']->term_id;
+        $other_slugs=['betonni-bloky','keramichni-bloky','shlakobloky'];
+        $other=[];$gas_children=[];
+        foreach($by_parent[$gas_id]??[] as $child){
+            if(in_array($child->slug,$other_slugs,true))$other[]=$child;
+            else $gas_children[]=$child;
+        }
+        $parent=get_term_by('slug','budivelni-bloky','product_cat');
+        if($other&&$parent&&!is_wp_error($parent)){
+            $parent=clone $parent;$parent->name='Будівельні блоки';
+            $pid=(int)$parent->term_id;
+            $by_parent[$gas_id]=$gas_children;
+            $existing=$by_parent[$pid]??[];
+            $seen_ids=array_map(static fn($t)=>(int)$t->term_id,$existing);
+            foreach($other as $t)if(!in_array((int)$t->term_id,$seen_ids,true))$existing[]=$t;
+            $by_parent[$pid]=$existing;
+            $local=sdc_rseo_url('kr',$pid);
+            if($local)$menu_local_urls[$pid]=$local;
+            else{
+                $menu_local_urls[$pid]='#sdc-mm-panel-'.$pid;
+                $kr_blocks_group='budivelni-bloky';
+            }
+            $reordered=[];
+            foreach($menu_items as $key=>$item){
+                if($key==='budivelni-bloky')continue;
+                $reordered[$key]=$item;
+                if($key==='gazobeton')$reordered['budivelni-bloky']=$parent;
+            }
+            $menu_items=$reordered;
+            foreach($other as $child)if((int)$child->term_id===$current_id)$current_root='budivelni-bloky';
         }
     }
     // Regional groups are presentation only. Actual local children are never added or removed.
@@ -122,12 +157,7 @@ $tile_image=static function($term,$root_slug)use($sdc_menu_region,$sdc_direction
     $id=(int)$term->term_id;
     if(array_key_exists($id,$kr_photo_by_term))return $kr_photo_by_term[$id];
     $slug=(string)$term->slug;
-    if(preg_match('/^[a-z0-9-]+$/D',$slug)){
-        $path='assets/menu/kr-packshots/'.$slug.'.webp';
-        if(is_readable(get_template_directory().'/'.$path)){
-            return $kr_photo_by_term[$id]=$assets.$path;
-        }
-    }
+    if($photo=sdc_kr_packshot_url($slug))return $kr_photo_by_term[$id]=$photo;
     // Exact local product photos only. Never reuse editorial/category banners or SVG.
     foreach($kr_photo_candidates[$id]??[] as $src){
         if(!$src||isset($kr_photo_used[$src])||preg_match('/\.svg(?:\?|$)/i',$src))continue;
@@ -146,6 +176,10 @@ $tile_branch=static function($terms,$root_slug,$depth=0)use(&$tile_branch,$by_pa
         $tile_branch($by_parent[(int)$child->term_id]??[],$root_slug,$depth+1);
     }
 };
+$branch_terms=static function($terms,$depth=0)use(&$branch_terms,$by_parent){
+    if($depth>8)return [];
+    $out=[];foreach($terms as $term){$out[]=$term;$out=array_merge($out,$branch_terms($by_parent[(int)$term->term_id]??[],$depth+1));}return $out;
+};
 $branch_names=static function($term,$depth=0)use(&$branch_names,$by_parent){
     $names=[$term->name];
     if($depth<8)foreach($by_parent[(int)$term->term_id]??[] as $child)$names=array_merge($names,$branch_names($child,$depth+1));
@@ -159,7 +193,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
 };
 ?>
 <div class="sdc-mm-flow" id="sp-catalog" inert aria-hidden="true"><div class="sdc-mm-flow-inner">
- <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="61" data-menu-layout="tiles"<?php if($kr_icons)echo ' data-menu-style="material-icons" data-kr-menu-version="69"'; ?> data-current-root="<?php echo esc_attr($current_root?:$overview_slug); ?>">
+ <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="61" data-menu-layout="tiles"<?php if($kr_icons)echo ' data-menu-style="material-icons" data-kr-menu-version="70"'; ?> data-current-root="<?php echo esc_attr($current_root?:$overview_slug); ?>">
   <button type="button" data-mega-close class="sdc-mm-close" aria-label="Закрити каталог">×</button>
   <div class="sdc-mm-layout">
    <div class="sdc-mm-rail">
@@ -171,7 +205,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
      <?php if(!$kr_icons): ?><li class="sdc-mm-row sdc-mm-overview-row" data-mm-row="sdc-catalog-overview" data-mm-search="Будівельні матеріали Усі категорії Каталог"><a data-mega-side="sdc-catalog-overview" data-mega-target="sdc-catalog-overview" href="<?php echo esc_url($menu_shop); ?>"><?php sdc_menu_material_icon('cegla'); ?><span>Будівельні матеріали</span></a><button type="button" class="sdc-mm-next" data-mm-open="sdc-catalog-overview" aria-label="Усі категорії" aria-expanded="false" aria-controls="sdc-mm-overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></li><?php endif; ?>
     <?php foreach($menu_items as $slug=>$term): $url=$menu_url($term);$kids=$by_parent[(int)$term->term_id]??[]; ?>
      <li class="sdc-mm-row" data-mm-row="<?php echo esc_attr($slug); ?>" data-mm-search="<?php echo esc_attr(implode(' ',array_merge($branch_names($term),array_column($menu_brands[$slug]??[],'name')))); ?>">
-      <a data-mega-side="<?php echo esc_attr($slug); ?>" data-mega-target="<?php echo esc_attr($slug); ?>" href="<?php echo esc_url($url); ?>"<?php if((int)$term->term_id===$current_id)echo ' aria-current="page"'; ?>><?php sdc_menu_material_icon($sdc_menu_region?($menu_aliases[$slug]??$slug):$slug); ?><span><?php echo esc_html($term->name); ?></span></a>
+      <a data-mega-side="<?php echo esc_attr($slug); ?>" data-mega-target="<?php echo esc_attr($slug); ?>"<?php if($slug===$kr_blocks_group)echo ' data-mm-presentation-group'; ?> href="<?php echo esc_url($url); ?>"<?php if((int)$term->term_id===$current_id)echo ' aria-current="page"'; ?>><?php sdc_menu_material_icon($sdc_menu_region?($menu_aliases[$slug]??$slug):$slug); ?><span><?php echo esc_html($term->name); ?></span></a>
       <?php if($kids): ?><button type="button" class="sdc-mm-next" data-mm-open="<?php echo esc_attr($slug); ?>" aria-label="<?php echo esc_attr('Підкатегорії: '.$term->name); ?>" aria-expanded="false" aria-controls="sdc-mm-panel-<?php echo (int)$term->term_id; ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><?php endif; ?>
      </li>
     <?php endforeach; ?>
@@ -188,7 +222,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
    </section><?php endif; ?>
    <?php foreach($menu_items as $slug=>$term):$url=$menu_url($term);$kids=$by_parent[(int)$term->term_id]??[];?>
     <section class="sdc-mm-panel" id="sdc-mm-panel-<?php echo (int)$term->term_id; ?>" data-mm-panel="<?php echo esc_attr($slug); ?>" data-mm-photo-panel<?php if($slug==='cegla')echo ' data-mm-brick-panel'; ?>>
-     <div class="sdc-mm-panel-heading"><h2><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($term->name); ?></a></h2><a class="sdc-mm-category-all" href="<?php echo esc_url($url); ?>">Усі товари категорії <?php $icon('arrow'); ?></a></div>
+     <div class="sdc-mm-panel-heading"><h2><?php if($slug===$kr_blocks_group): ?><?php echo esc_html($term->name); ?><?php else: ?><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($term->name); ?></a><?php endif; ?></h2><?php if($slug!==$kr_blocks_group): ?><a class="sdc-mm-category-all" href="<?php echo esc_url($url); ?>">Усі товари категорії <?php $icon('arrow'); ?></a><?php endif; ?></div>
      <?php $is_kr_gas=$sdc_menu_region==='kr'&&$slug==='gazobeton'; ?>
      <?php if($kids||$is_kr_gas): ?>
        <div class="sdc-mm-tile-grid" data-mm-groups>
@@ -210,6 +244,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
        <div class="sdc-mm-tile-grid" data-mm-groups><?php sdc_mm_tile($term,$url,$tile_image($term,$slug),$slug,false,'Переглянути товари',$sdc_menu_region?'leaf':'',$kr_icons); ?></div>
      <?php endif; ?>
      <?php if($is_kr_gas): ?><div class="sdc-mm-gas-brand sdc-mm-tile-brand" data-mm-gas-v60><a href="https://udk.ua/" target="_blank" rel="noopener noreferrer" aria-label="UDK — джерело фотографій"><img src="<?php echo esc_url($assets.'assets/menu/brands/official/udk.webp'); ?>" width="120" height="44" alt="UDK" loading="lazy" decoding="async"></a><span>Обирайте за призначенням · <a href="https://udk.ua/" target="_blank" rel="noopener noreferrer">Фото: UDK</a></span></div><?php endif; ?>
+     <?php if($kr_icons)sdc_kr_packshot_credits($branch_terms($kids?:[$term])); ?>
      <?php if($sdc_menu_region){
          $local_brands=array_values($menu_brands[$slug]??[]);
          if($sdc_menu_region==='kr'&&$slug==='gazobeton')$local_brands=array_values(array_filter($local_brands,static fn($b)=>!in_array(mb_strtolower($b['name'],'UTF-8'),['udk','юдк'],true)&&$b['slug']!=='udk'));
