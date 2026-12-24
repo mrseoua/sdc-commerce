@@ -14,6 +14,17 @@
     "source_image": "https://sdc.ua/content/images/46/700x700l80mc0/betonnaya-plitka-zolotoy-mandarin-plita-900kh450-greys-65093324651799.webp",
     "source_page": "https://sdc.ua/betonnaya-plitka-zolotoy-mandarin-plita-900kh450-greys/"
   },
+  "betonni-bloky": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Concrete_Masonry_blocks.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Concrete_Masonry_blocks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Salil Kumar Mukherjee",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_title": "File:Concrete Masonry blocks.jpg",
+    "transformation": "isolated actual photographic subject on white; normalized to category tile",
+    "sha256": "a9fc1642407bbe7f46663da969d910ce71660a9d5dcd434dbcdb5071ec1dcc16",
+    "reviewed": true
+  },
   "bitumna-cherepytsia": {
     "product_title": "Битумная черепица",
     "sha256": "a135a60dde3042188d321c25f8e6b88a0222535870b337db0c717938590b3775",
@@ -93,6 +104,17 @@
     "sha256": "8f9dfc3a4c0751c3c7ea48562846811680d41d735551cdb21165e7cc07beac15",
     "source_image": "https://sdc.kr.ua/content/images/24/352x352l80nn0/56857155493507.webp",
     "source_page": "https://sdc.kr.ua/gipsokarton/"
+  },
+  "inshi-kriplennia": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Two_spire_clips.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/4/49/Two_spire_clips.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Lithopsian",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_title": "File:Two spire clips.jpg",
+    "transformation": "isolated actual photographic subject on white; normalized to category tile",
+    "sha256": "62f0a855330d5d4aa0316d4d995fab5a3fca8e66f633e63adaf8f3471c50acf9",
+    "reviewed": true
   },
   "izoliatsiia-dlia-kamina": {
     "sha256": "aad4237b12c27ef5381a1d19f05f55ca28bb41c71280c5d8ea4ae9605ba65e17",
@@ -193,6 +215,17 @@
     "source_image": "https://sdc.ua/content/images/18/400x400l90nn0/kronshteyn-zheloba-pvkh-galeco-temno-korichnevyy-87291425855197.webp",
     "source_page": "https://sdc.ua/vodostochnye-sistemy/"
   },
+  "lysty-polikarbonatu": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Twinwall_Polycarbonate_Sheet.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Twinwall_Polycarbonate_Sheet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "MaterialScience100",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_title": "File:Twinwall Polycarbonate Sheet.jpg",
+    "transformation": "isolated actual photographic subject on white; normalized to category tile",
+    "sha256": "850feac3c8dbea45b5d3d88a22af31ae8cc44846281edb728b7118ad6d281b4f",
+    "reviewed": true
+  },
   "mansardni-vikna": {
     "sha256": "a3d7a9e8a55188131e28a0a856d0223a0249f511736c3b1b5d699a3fb3785b40",
     "source_image": "https://sdc.ua/content/images/12/266x400l90nn0/okno-mansardnoe-roto-designo-premium-r75-07-14-74x140sm-plastik-42215117892171.webp",
@@ -222,6 +255,17 @@
     "sha256": "d1f97609051aa4b915df9137653505eaad43c7e3b66c05f49690b0e0a4c706c8",
     "source_image": "https://sdc.kr.ua/content/images/20/500x284l85nn0/osb-plyta-1250kh2500kh12-mm-51765627959489.webp",
     "source_page": "https://sdc.kr.ua/osb-plyta/"
+  },
+  "paroizoliatsiini-plivky": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dampfbremsfolie_Dachabdichtung_baupark24.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/5/51/Dampfbremsfolie_Dachabdichtung_baupark24.jpg",
+    "credit": "Baumeister2012",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_title": "File:Dampfbremsfolie Dachabdichtung baupark24.jpg",
+    "transformation": "isolated actual photographic subject on white; normalized to category tile",
+    "sha256": "b6e1e1297573221262229175f2ab30d5cff9d098f8c80e84fcf4a4ec172919f2",
+    "reviewed": true
   },
   "perehorodkovyi-hazobeton": {
     "credit": "ТОВ «ЮДК»",
@@ -298,6 +342,17 @@
     "sha256": "67a92c1613d67f1f60fbda13fcda0c3ef6ebd1d3486761043a89351a44a5965b",
     "source_image": "https://sdc.kr.ua/content/images/49/499x361l85nn0/tsehla-riadova-povnotila-m-100-250kh120kh65-mm-kahamlyk-30072818007076.webp",
     "source_page": "https://sdc.kr.ua/zahalnobudivelna-tsehla-m100/"
+  },
+  "samorizy": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Selftap.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Selftap.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "在原ヶ谷戸",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source_title": "File:Selftap.jpg",
+    "transformation": "isolated actual photographic subject on white; normalized to category tile",
+    "sha256": "a295cafa7bfb470d54e37f68570933be6b6a5e31b80fdde5bcf9f2432f991fa4",
+    "reviewed": true
   },
   "shchebin-u-mishkakh": {
     "sha256": "7c9d2773c5de1f0d56f8b4fc039ce36474be91739330a295ef7488710566e33f",
