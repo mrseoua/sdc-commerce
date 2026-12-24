@@ -31,7 +31,9 @@ def norm(t):
     return re.sub(r'[^a-zа-яіїєґ0-9]+',' ',unicodedata.normalize('NFKC',t).lower()).strip()
 def soup(url):
     time.sleep(.15)
-    return BeautifulSoup(get(url),'html.parser')
+    raw=get(url)
+    if len(raw)<1000:print('SOURCE_RESPONSE',url,len(raw),repr(raw[:300]),flush=True)
+    return BeautifulSoup(raw,'html.parser')
 def source_url(base,href):
     if not href:return None
     u=urljoin(base,href)
@@ -120,6 +122,15 @@ manifest_path=DEST/'sources.json'
 manifest=json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
 used={v['sha256'] for v in manifest.values()}
 cache={}
+# Direct image link from the actual legacy M125 product gallery.
+direct={'tsehla-m125':('https://sdc.kr.ua/tsehla-keramichna-riadova-m-125/','https://sdc.kr.ua/content/images/41/800x526l80mc0/tsehla-keramichna-riadova-m-125-48916916646581.webp')}
+for slug,(page,src) in direct.items():
+    if slug in manifest:continue
+    try:
+        data=normalize(get(src));digest=hashlib.sha256(data).hexdigest()
+        if digest not in used:
+            (DEST/(slug+'.webp')).write_bytes(data);manifest[slug]={'source_page':page,'source_image':src,'sha256':digest};used.add(digest);print('OK',slug,src,flush=True)
+    except Exception as e:print('DIRECT_FAILED',slug,type(e).__name__,str(e),flush=True)
 for slug,label in labels.items():
     if slug in manifest:continue
     pages=list(dict.fromkeys(([explicit[slug]] if slug in explicit else [])+[u for name in [label]+aliases.get(slug,[]) for u in linkmap.get(norm(name),[])]))
