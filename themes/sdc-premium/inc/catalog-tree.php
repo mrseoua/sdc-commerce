@@ -5,7 +5,7 @@ function sdc_catalog_tree_data(array $directions): array {
     if(is_wp_error($terms))$terms=[];
     $children=[];$roots=[];$by_slug=[];$default=(int)get_option('default_product_cat');
     foreach($terms as $t){
-        if((int)$t->term_id===$default||str_starts_with($t->slug,'sdc-test-'))continue;
+        if((int)$t->term_id===$default||str_starts_with($t->slug,'sdc-test-')||get_term_meta((int)$t->term_id,'_sdc_kr_v63_only',true))continue;
         $children[(int)$t->parent][]=$t;$by_slug[$t->slug]=$t;
     }
     foreach($directions as $slug=>$d)if(isset($by_slug[$slug])&&(int)$by_slug[$slug]->parent===0)$roots[$slug]=$by_slug[$slug];
