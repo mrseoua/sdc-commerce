@@ -27,3 +27,6 @@ Solid isometric category illustrations on white, retaining V64 navigation and ti
 
 ## V66 KR catalogue presentation
 Larger square category media; four desktop columns, three intermediate, two mobile; centered illustrations and consistent labels. Gas brand moved below grid. Expanded material art and optical fit. Live acceptance and runtime checks pending.
+
+## V67 KR photo-first tiles
+Five desktop columns, compact white cards, 12px image-to-label gap. Prefer existing category thumbnails and exact regional product photos, then existing repository raster art, then V66 category illustration when no distinct image exists. Full photographic coverage and staging appearance unverified.
