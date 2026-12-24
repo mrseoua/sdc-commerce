@@ -40,13 +40,14 @@ $images=['gazobeton'=>'gazobeton-v2.webp','profnastyl'=>'profnastyl-ta-shtakhetn
 <div class="sdc-kr-wrap">
 <?php if(!sdc_rseo_ready($id)): ?><p class="sdc-rseo-note">Регіональна вітрина готується. Наявність матеріалів та умови замовлення уточнюйте у менеджера.</p><?php endif; ?>
 <?php if($categories): ?><section class="sdc-kr-section" id="sdc-local-categories"><h2>Каталог будматеріалів</h2><div class="sdc-kr-grid">
-<?php foreach($categories as $p): $cat=get_term((int)sdc_rseo_data($p->ID)['term'],'product_cat');if(!$cat||is_wp_error($cat))continue;
+<?php $used_photos=[];$credit_terms=[];foreach($categories as $p): $cat=get_term((int)sdc_rseo_data($p->ID)['term'],'product_cat');if(!$cat||is_wp_error($cat))continue;
 $direction=$sdc_directions[$cat->slug]??[];$image=get_the_post_thumbnail_url($p->ID,'large');
+if($d['region']==='kr'&&function_exists('sdc_kr_category_photo')&&($photo=sdc_kr_category_photo($cat,$used_photos))){$image=$photo;$credit_terms[]=$cat;}
 if(!$image){$thumb=(int)get_term_meta($cat->term_id,'thumbnail_id',true);$image=$thumb?wp_get_attachment_image_url($thumb,'large'):false;}
 if(!$image){$file=$direction['image']??($images[$cat->slug]??'');if($file&&is_readable(get_template_directory().'/'.$file))$image=$assets.$file;}
 ?>
 <a class="sdc-kr-cat" href="<?php echo esc_url(get_permalink($p)); ?>"><?php if($image): ?><img src="<?php echo esc_url($image); ?>" alt="" width="480" height="360" loading="lazy" decoding="async"><?php endif; ?><div><small><?php echo esc_html($direction['label']??'Каталог SDC'); ?></small><strong><?php echo esc_html(sdc_rseo_catalog_label($p->ID)); ?></strong></div><span class="sdc-kr-arrow" aria-hidden="true">↗</span></a>
-<?php endforeach; ?></div></section><?php endif; ?>
+<?php endforeach; ?></div><?php if($d['region']==='kr'&&function_exists('sdc_kr_packshot_credits'))sdc_kr_packshot_credits($credit_terms); ?></section><?php endif; ?>
 <section class="sdc-kr-section" id="sdc-local-offers"><h2><?php echo esc_html($search!==''?'Результати пошуку: '.$search:'Товари · '.($region['label']??'SDC')); ?></h2>
 <?php if($products): ?><div class="sdc-rseo-grid"><?php foreach($products as $p): ?><a class="sdc-rseo-card" href="<?php echo esc_url($p->get_permalink()); ?>"><?php echo wp_kses_post($p->get_image('woocommerce_thumbnail')); ?><strong><?php echo esc_html($p->get_name()); ?></strong><span>Ціну та наявність уточнюйте →</span></a><?php endforeach; ?></div>
 <?php else: ?><p><?php echo $search!==''?'За вашим запитом товарів не знайдено.':'Зверніться до менеджера для підбору матеріалів та уточнення наявності.'; ?></p><?php endif; ?></section>
