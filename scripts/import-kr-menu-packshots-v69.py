@@ -16,7 +16,7 @@ manifest=json.loads((DEST/'sources.json').read_text())
 rules={
  'stinovyi-hazobeton':r'(газобетон|газоблок).*(600.{0,4}200.{0,4}(250|300|375|400|500))',
  'hazobetonovi-peremychky':r'(газобетон|газоблок).*(перемыч|перемич)|(перемыч|перемич).*(газобетон|газоблок)',
- 'betonni-bloky':r'(блок|block).*(бетонн|бетонний)|(бетонн|бетонний).*(блок)',
+ 'betonni-bloky':r'(?<!газо)бетонн[ыиі]?й?\s+(стенов[оыий]+\s+)?блок|блок\s+бетонн',
  'shlakobloky':r'шлакоблок',
  'klinkerna-tsehla-kerameya':r'(клинкер|клінкер).*(керамей|kerameya)|(керамей|kerameya).*(кирпич|цегл)',
  'tsehla-ruchnoho-formuvannia':r'(кирпич|цегл).*(ручн|handform)',
@@ -99,6 +99,16 @@ def normalize(data):
     canvas=Image.new('RGB',(336,280),'white');canvas.paste(im,((336-im.width)//2,(280-im.height)//2))
     out=io.BytesIO();canvas.save(out,'WEBP',quality=88,method=6)
     return out.getvalue()
+# V69: visually checked U-block asset was incorrectly assigned to concrete blocks.
+if 'betonni-bloky' in manifest and 'u-block' in manifest['betonni-bloky'].get('source_image','').lower():
+    from shutil import copyfile
+    copyfile(DEST/'betonni-bloky.webp',DEST/'hazobetonovi-u-bloky.webp')
+    manifest['hazobetonovi-u-bloky']=manifest.pop('betonni-bloky')
+    (DEST/'betonni-bloky.webp').unlink()
+# The legacy yellow UDK pallet is not a photograph of the block itself.
+for bad in ('perehorodkovyi-hazobeton','stinovyi-hazobeton'):
+    if bad in manifest and not manifest[bad].get('reviewed'):
+        manifest.pop(bad);(DEST/(bad+'.webp')).unlink(missing_ok=True)
 used={v['sha256'] for v in manifest.values()}
 used_names={urlparse(v['source_image']).path.rsplit('/',1)[-1] for v in manifest.values()}
 def save(slug,page,src,title):
@@ -131,6 +141,11 @@ def inspect(doc,page):
                 src=urljoin(page,im.get('content') or im.get('data-src') or im.get('src') or '')
                 save(slug,page,src,t)
 def main():
+    direct={
+      'stinovyi-hazobeton':('https://sdc.ua/gazobetonnyy-blok-gazoblok-udk-block-400-600200300-mm/','https://sdc.ua/content/images/20/496x530l80mc0/gazobetonnyy-blok-gazoblok-udk-block-400-600200300-mm-91600494751622.webp'),
+      'perehorodkovyi-hazobeton':('https://sdc.ua/gazobetonnyy-blok-gazoblok-udk-block-400-600200100-mm/','https://sdc.ua/content/images/49/496x530l80mc0/gazobetonnyy-blok-gazoblok-udk-block-400-600200100-mm-97987060880162.webp'),
+    }
+    for slug,(page,src) in direct.items():save(slug,page,src,slug)
     with sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True)
         ctx=browser.new_context()
