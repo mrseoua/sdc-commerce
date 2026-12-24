@@ -15,9 +15,21 @@ if(!$term&&!$single){require get_template_directory().'/partials/kryvyi-rih-home
 <?php if(!empty($region['phone'])): ?><a class="sdc-rseo-cta" href="<?php echo esc_url('tel:'.$region['phone']); ?>">Зателефонувати · <?php echo esc_html($region['phone_label']??$region['phone']); ?></a><?php endif; ?>
 </div><aside id="sdc-local-delivery"><h2>Доставка та консультація</h2><p><?php echo esc_html($d['delivery']?:'Умови доставки та самовивозу необхідно погодити з менеджером.'); ?></p></aside></section>
 <?php if(!sdc_rseo_ready($id)): ?><p class="sdc-rseo-note">Регіональна сторінка готується. Асортимент та місцеві умови ще потребують підтвердження.</p><?php endif; ?>
-<?php if(!$single&&$categories): ?><section id="sdc-local-categories"><h2><?php echo $term?'Підкатегорії':'Каталог'; ?></h2><div class="sdc-rseo-grid">
-<?php $credit_terms=[];foreach($categories as $p): $ct=get_term((int)(sdc_rseo_data($p->ID)['term']??0),'product_cat');$photo=$d['region']==='kr'&&$ct&&!is_wp_error($ct)&&function_exists('sdc_kr_packshot_url')?sdc_kr_packshot_url($ct->slug):'';if($photo)$credit_terms[]=$ct; ?><a class="sdc-rseo-card" href="<?php echo esc_url(get_permalink($p)); ?>"><?php if($photo): ?><img src="<?php echo esc_url($photo); ?>" width="336" height="280" alt="" loading="lazy" decoding="async"><?php endif; ?><strong><?php echo esc_html(sdc_rseo_catalog_label($p->ID)); ?></strong><span><?php echo sdc_rseo_ready($p->ID)?'Переглянути пропозиції →':'Уточнити умови →'; ?></span></a><?php endforeach; ?>
-</div><?php if($d['region']==='kr'&&function_exists('sdc_kr_packshot_credits'))sdc_kr_packshot_credits($credit_terms); ?></section><?php endif; ?>
+<?php if(!$single&&$categories):
+$category_groups=[['id'=>'sdc-local-categories','title'=>$term?'Підкатегорії':'Каталог','pages'=>$categories]];
+$active_term=$term?get_term($term,'product_cat'):null;
+if($d['region']==='kr'&&$active_term&&!is_wp_error($active_term)&&$active_term->slug==='gazobeton'){
+    $gas=[];$other=[];
+    foreach($categories as $p){$ct=get_term((int)(sdc_rseo_data($p->ID)['term']??0),'product_cat');
+        if($ct&&!is_wp_error($ct)&&in_array($ct->slug,['betonni-bloky','keramichni-bloky','shlakobloky'],true))$other[]=$p;else $gas[]=$p;}
+    $category_groups[0]['pages']=$gas;
+    if($other)$category_groups[]=['id'=>'sdc-local-other-blocks','title'=>'Інші будівельні блоки','pages'=>$other];
+}
+foreach($category_groups as $group):if(!$group['pages'])continue; ?>
+<section id="<?php echo esc_attr($group['id']); ?>"><h2><?php echo esc_html($group['title']); ?></h2><div class="sdc-rseo-grid">
+<?php $credit_terms=[];foreach($group['pages'] as $p): $ct=get_term((int)(sdc_rseo_data($p->ID)['term']??0),'product_cat');$photo=$d['region']==='kr'&&$ct&&!is_wp_error($ct)&&function_exists('sdc_kr_packshot_url')?sdc_kr_packshot_url($ct->slug):'';if($photo)$credit_terms[]=$ct; ?><a class="sdc-rseo-card" href="<?php echo esc_url(get_permalink($p)); ?>"><?php if($photo): ?><img src="<?php echo esc_url($photo); ?>" width="336" height="280" alt="" loading="lazy" decoding="async"><?php endif; ?><strong><?php echo esc_html(sdc_rseo_catalog_label($p->ID)); ?></strong><span><?php echo sdc_rseo_ready($p->ID)?'Переглянути пропозиції →':'Уточнити умови →'; ?></span></a><?php endforeach; ?>
+</div><?php if($d['region']==='kr'&&function_exists('sdc_kr_packshot_credits'))sdc_kr_packshot_credits($credit_terms); ?></section>
+<?php endforeach;endif; ?>
 <section id="sdc-local-offers"><h2><?php echo esc_html($search!==''?'Результати пошуку: '.$search:($single?'Товари напряму':'Регіональні пропозиції')); ?></h2><?php if($products): ?><div class="sdc-rseo-grid">
 <?php foreach($products as $p): ?><a class="sdc-rseo-card" href="<?php echo esc_url($p->get_permalink()); ?>"><?php echo wp_kses_post($p->get_image('woocommerce_thumbnail')); ?><strong><?php echo esc_html($p->get_name()); ?></strong><span>Ціну та наявність уточнюйте →</span></a><?php endforeach; ?>
 </div><?php else: ?><p><?php echo $search!==''?'За вашим запитом товарів не знайдено.':'Підтверджені регіональні пропозиції ще не додані.'; ?></p><?php endif; ?></section>
