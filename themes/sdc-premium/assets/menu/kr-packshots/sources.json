@@ -14,12 +14,6 @@
     "source_image": "https://sdc.ua/content/images/46/700x700l80mc0/betonnaya-plitka-zolotoy-mandarin-plita-900kh450-greys-65093324651799.webp",
     "source_page": "https://sdc.ua/betonnaya-plitka-zolotoy-mandarin-plita-900kh450-greys/"
   },
-  "betonni-bloky": {
-    "product_title": "Газобетонный блок (Газоблок) UDK U-Block",
-    "sha256": "526884ad62ce373f84a8ff6ea8abb2e75507ace7e013bd5e31eede2d22b06fc8",
-    "source_image": "https://sdc.ua/content/images/24/400x311l90nn0/gazobetonnyy-blok-gazoblok-udk-u-block-65049246711330.webp",
-    "source_page": "https://sdc.ua/gazobetonnye-bloki/"
-  },
   "bitumna-cherepytsia": {
     "product_title": "Битумная черепица",
     "sha256": "a135a60dde3042188d321c25f8e6b88a0222535870b337db0c717938590b3775",
@@ -74,9 +68,10 @@
     "source_page": "https://sdc.kr.ua/gazobeton/"
   },
   "hazobetonovi-u-bloky": {
-    "sha256": "3b34138e55403772b5fdd73d93e1198b498d10cd13525c79ed8d840ca626d168",
-    "source_image": "https://sdc.kr.ua/content/images/39/600x466l80mc0/20973157867106.webp",
-    "source_page": "https://sdc.kr.ua/hazobeton-udk/"
+    "product_title": "Газобетонный блок (Газоблок) UDK U-Block",
+    "sha256": "526884ad62ce373f84a8ff6ea8abb2e75507ace7e013bd5e31eede2d22b06fc8",
+    "source_image": "https://sdc.ua/content/images/24/400x311l90nn0/gazobetonnyy-blok-gazoblok-udk-u-block-65049246711330.webp",
+    "source_page": "https://sdc.ua/gazobetonnye-bloki/"
   },
   "hermetyky": {
     "product_title": "Термостійий силіконовий герметик HERCUL HT350 GASKET MAKER чорний 280мл",
@@ -228,11 +223,6 @@
     "source_image": "https://sdc.kr.ua/content/images/20/500x284l85nn0/osb-plyta-1250kh2500kh12-mm-51765627959489.webp",
     "source_page": "https://sdc.kr.ua/osb-plyta/"
   },
-  "perehorodkovyi-hazobeton": {
-    "sha256": "bbdd4510a16d90d24063ee68e18d4218735f6c3a4d99b3267aa572c292350af4",
-    "source_image": "https://sdc.kr.ua/content/images/7/500x500l80mc0/hazobetonnyi-blok-hazoblok-udk-block-400-600200100-mm-57202911732316.webp",
-    "source_page": "https://sdc.kr.ua/hazobetonnyi-blok-hazoblok-udk-block-400-600200100-mm/"
-  },
   "pichna-shpaklivka": {
     "product_title": "Шпаклівка пічна жаростійка вогнетривка до 1200 ° С Жарок 3 кг",
     "sha256": "15880b257ade74b34d225a83b8ad65527092cb4a96b186b034f9940f726303a3",
@@ -328,6 +318,12 @@
     "sha256": "a85577b3cee858b0422fff422e94617e82c34b8663bfe9eadfc053436b17ef56",
     "source_image": "https://sdc.kr.ua/content/images/19/500x500l85nn0/hipsokarton-knauf-2500kh1200kh95-mm-3-m.kv.-stelovyi-volohostiikyi-34012890319156.webp",
     "source_page": "https://sdc.kr.ua/stelovyi-hipsokarton-knauf/"
+  },
+  "stinovyi-hazobeton": {
+    "product_title": "Головна",
+    "sha256": "bbdd4510a16d90d24063ee68e18d4218735f6c3a4d99b3267aa572c292350af4",
+    "source_image": "https://sdc.kr.ua/content/images/10/500x500l80mc0/hazobetonnyi-blok-hazoblok-udk-block-400-600200300-mm-74770278194390.webp",
+    "source_page": "https://sdc.kr.ua/hazobetonnyi-blok-hazoblok-udk-block-400-600200300-mm/"
   },
   "stinovyi-hipsokarton": {
     "sha256": "d6f95c4d58a461c597ff0155467b83f6330ce641cbad1d71f4ebf44674fccf5b",
