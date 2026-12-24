@@ -29,6 +29,21 @@ if($sdc_menu_region){
         foreach(sdc_rseo_local_categories($sdc_menu_region,(int)$p->ID) as $child)$walk($child,$id,$root_slug,$depth+1);
     };
     foreach($local_pages as $p)$walk($p,0,'');
+    if($sdc_menu_region==='kr'&&function_exists('sdc_kr_catalog_v63')){
+        // Presentation grouping only: retain original regional URLs and page hierarchy.
+        $ordered=[];
+        foreach(sdc_kr_catalog_v63() as $node)if(isset($menu_items[$node[0]]))$ordered[$node[0]]=$menu_items[$node[0]];
+        $menu_items=$ordered+$menu_items;
+        foreach(['profnastyl-ta-shtakhetnyk'=>['profnastyl','shtakhetnyk'],'cement-ta-sypuchi'=>['cement'],'derevyna-ta-plyty'=>['osb-plyty']] as $group=>$members){
+            if(!isset($menu_items[$group]))continue;
+            $gid=(int)$menu_items[$group]->term_id;
+            $linked=[];
+            foreach($members as $member)if(isset($menu_items[$member])){
+                $linked[]=$menu_items[$member];unset($menu_items[$member]);
+            }
+            $by_parent[$gid]=array_merge($linked,$by_parent[$gid]??[]);
+        }
+    }
     // Regional groups are presentation only. Actual local children are never added or removed.
     if($sdc_menu_region==='kr'){
         $menu_groups['cegla']=[
