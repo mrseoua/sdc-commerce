@@ -1,0 +1,173 @@
+{
+  "bordyury-0": {
+    "slug": "bordyury",
+    "source_page": "https://sdc-stroy.com.ua/bordiur-trotuarnyi-brukland/",
+    "source_image": "https://sdc-stroy.com.ua/content/images/32/520x420l80mc0/bordiur-trotuarnyi-brukland-43811414307135.webp",
+    "product_title": "Бордюр тротуарний Brukland",
+    "sha256": "4a38a3034f05090da24b9eb010c1df89eb325783550c9f2909c3746626aef89a"
+  },
+  "bordyury-1": {
+    "slug": "bordyury",
+    "source_page": "https://sdc-stroy.com.ua/bordiur-trotuarnyi-brukland/",
+    "source_image": "https://sdc-stroy.com.ua/content/images/32/520x420l80mc0/bordiur-trotuarnyi-brukland-51935644827279.webp",
+    "product_title": "Бордюр тротуарний Brukland",
+    "sha256": "b6797e953ac5a4af493985515f89e7b732eb1ce0449702987ade804793aa243f"
+  },
+  "vodovidvidni-lotky-0": {
+    "slug": "vodovidvidni-lotky",
+    "source_page": "https://sdc-stroy.com.ua/ru/vodostik-betonnyi-trotuarnyi-brukland/",
+    "source_image": "https://sdc-stroy.com.ua/content/images/31/520x420l80mc0/vodostik-betonnyi-trotuarnyi-brukland-15961611926137.webp",
+    "product_title": "Водосток бетонный тротуарный Brukland",
+    "sha256": "4e0aa9a8dc52b8ead5a37ad8b5dee0f5b0b2cd0e6dedde8efaa557f84eb223d2"
+  },
+  "vodovidvidni-lotky-1": {
+    "slug": "vodovidvidni-lotky",
+    "source_page": "https://sdc-stroy.com.ua/ru/vodostik-betonnyi-trotuarnyi-brukland/",
+    "source_image": "https://sdc-stroy.com.ua/content/images/31/520x420l80mc0/vodostik-betonnyi-trotuarnyi-brukland-74692864444966.webp",
+    "product_title": "Водосток бетонный тротуарный Brukland",
+    "sha256": "1571b57acf0d8d26d510328503bae841e8d0001fa5577af31ed7ff4c523bf080"
+  },
+  "pokrivelna-ventyliatsiia-10": {
+    "slug": "pokrivelna-ventyliatsiia",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Gravity_Roof_Vent.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/9/94/Gravity_Roof_Vent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Roofvents",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_title": "File:Gravity Roof Vent.jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "78fab503cf022fa2d35bf5f26b9312e9ad1a1a435f45620ce441bbc5003a177f"
+  },
+  "shlakobloky-10": {
+    "slug": "shlakobloky",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Cinder_block.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Cinder_block.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Sergei S. Scurfield",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_title": "File:Cinder block.jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "f014f8b9a95663eb233dc23f055fb8b3fb9283ca300674fab106ffb00bf87ba6"
+  },
+  "bordyury-10": {
+    "slug": "bordyury",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Concrete_Curbs_-_PREFA_Su%C4%8Dany_-_Slovakia_03.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Concrete_Curbs_-_PREFA_Su%C4%8Dany_-_Slovakia_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Oto Zapletal",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_title": "File:Concrete Curbs - PREFA Sučany - Slovakia 03.jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "812ce72659b1d2a0fc4cfb7539e950b2a7456a1c9206de4084f99c5a11ad61a9"
+  },
+  "vodovidvidni-lotky-10": {
+    "slug": "vodovidvidni-lotky",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Beton_channel_super_300.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/6/65/Beton_channel_super_300.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Belt777",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_title": "File:Beton channel super 300.jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "028e541c2f3fe751a1d20ed1697fd0acc0f80674608356b3677a7cebe731e354"
+  },
+  "fanera-10": {
+    "slug": "fanera",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Birch_plywood.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/7/73/Birch_plywood.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Bystander",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_title": "File:Birch plywood.jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "3caa5fb99c92fef5986e4af5e224d186f77c8b0af57796c346c9278055a93b3d"
+  },
+  "tsviakhy-10": {
+    "slug": "tsviakhy",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Metal_nails.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Metal_nails.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Boatbuilder",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_title": "File:Metal nails.jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "cd565a7738006dd1644b076e92047413b23ab39f09f4189802e76b261710660a"
+  },
+  "staleva-armatura-10": {
+    "slug": "staleva-armatura",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Rebarbundles.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Rebarbundles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Useradd",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_title": "File:Rebarbundles.jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "0e8b6a1f95ac95effd7504f7b8eb217ee6016b0dd5d2ea6d3eaa7937660ff89d"
+  },
+  "travertyn-10": {
+    "slug": "travertyn",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Travertine_(GeoDIL_number_-_489).jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/0/04/Travertine_%28GeoDIL_number_-_489%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Nessa Eull",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_title": "File:Travertine (GeoDIL number - 489).jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "40fc2cc979c7f7a3a808e1670aa3eed67442a4c840c48f59ba4b3d322ed3d899"
+  },
+  "marmur-10": {
+    "slug": "marmur",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Brown_marble_(GeoDIL_number_-_508).jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Brown_marble_%28GeoDIL_number_-_508%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Nessa Eull",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_title": "File:Brown marble (GeoDIL number - 508).jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "46929b0e977a033e09f053977cc498f0e024f0a446af6ae436baf6b05951a2c7"
+  },
+  "pryrodnyi-kamin-10": {
+    "slug": "pryrodnyi-kamin",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Marble_breccia_(GeoDIL_number_-_467).jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Marble_breccia_%28GeoDIL_number_-_467%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Darla Sondrol",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_title": "File:Marble breccia (GeoDIL number - 467).jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "bb53173ab532d237685fa7f749d783fc38d2995f3cf3659f3764798b6833c10b"
+  },
+  "pylomaterialy-10": {
+    "slug": "pylomaterialy",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Stacked_Lumber_(53832000192).jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Stacked_Lumber_%2853832000192%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Tony Webster",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_title": "File:Stacked Lumber (53832000192).jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "cbf6d384bb691313992fb51d6cb76ba728d1e08e2143ab511b156a63d95b8cc5"
+  },
+  "profilni-truby-10": {
+    "slug": "profilni-truby",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Metal_pipes_24.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Metal_pipes_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Kaycallypse",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_title": "File:Metal pipes 24.jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "4c47ed7176656b0bdc84b8f971985c041fb521c40f02aef331f04c0c96dac5ef"
+  },
+  "metaleva-sitka-10": {
+    "slug": "metaleva-sitka",
+    "source_page": "https://commons.wikimedia.org/wiki/File:GI_welded_mesh_100mm_6mm_(1).jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/d/d7/GI_welded_mesh_100mm_6mm_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "YKMGROUP",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_title": "File:GI welded mesh 100mm 6mm (1).jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "496435a3a7ce407f8df715a366212ea9a20129934f1afccbe3c15d2ba82a9eae"
+  }
+}
