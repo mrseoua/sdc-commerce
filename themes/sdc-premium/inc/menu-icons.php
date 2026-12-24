@@ -68,7 +68,33 @@ function sdc_mm_material_tile_icon(string $slug,string $root): void {
     foreach($rules as $key=>$pattern)if(preg_match($pattern,$slug)){$kind=$key;break;}
     if(isset($roots[$slug]))$kind=$roots[$slug];
 
-    // V65: orthographic material objects; x right/down, y left/down, z up.
+
+    // V66: specific material families take priority over generic root art.
+    $specific=[
+        'betonni-bloky'=>'concrete-block','shlakobloky'=>'cinder-block',
+        'bitumna-cherepytsia'=>'shingle','keramichna-cherepytsia'=>'roof-ceramic','kompozytna-cherepytsia'=>'roof-composite','tsementno-pishchana-cherepytsia'=>'roof-cement',
+        'metalocherepytsia'=>'roof-metal','pokrivelni-planky'=>'flashing','snihzatrymuvachi'=>'snowguard','aksesuary-dlia-pokrivli'=>'flashing',
+        'plastykovi-vodostoky'=>'gutter-plastic','metalevi-vodostoky'=>'gutter-metal','vodovidvidni-lotky'=>'drain-channel',
+        'betonna-brukivka'=>'paving','klinkerna-brukivka'=>'paving-clay',
+        'fasadna-plytka'=>'tile-facade','pidlohova-plytka'=>'tile-floor','plytka-ruchnoho-formuvannia'=>'tile-hand',
+        'pinoplast'=>'foam','mineralna-vata'=>'wool','ekstrudovanyi-pinopolistyrol'=>'xps',
+        'fibrotsementni-paneli'=>'fiber-panel','fibrotsementnyi-saiding'=>'fiber-siding','vinilovyi-saiding'=>'vinyl-siding','sofity'=>'soffit',
+        'osb-plyty'=>'osb','fanera'=>'plywood','metalevi-lysty'=>'metal-sheet',
+        'vohnestiikyi-hipsokarton'=>'gypsum-fire','stinovyi-hipsokarton'=>'gypsum-wall','stelovyi-hipsokarton'=>'gypsum-ceiling',
+        'shtukaturni-maiaky'=>'beacon','oklady-dlia-mansardnykh-vikon'=>'flashing-window','aksesuary-dlia-mansardnykh-vikon'=>'window-accessory',
+        'yevroparkany'=>'fence-concrete','profili-polikarbonatu'=>'poly-profile','komplektuiuchi-polikarbonatu'=>'fastener',
+        'inshi-kriplennia'=>'fastener','kriplennia-fasadnykh-panelei'=>'fastener','komplektuiuchi-dlia-ohorozhi'=>'fastener',
+        'plyty-dlia-pechi'=>'fireboard','izoliatsiia-dlia-kamina'=>'wool-fire','teploizoliatsiinyi-karton'=>'cardboard','vohnetryvni-shnury'=>'cord',
+        'pisok-u-mishkakh'=>'sand','shchebin-u-mishkakh'=>'gravel','hidroizoliatsiia'=>'waterproof',
+        'sypuchi-materialy'=>'aggregate','paroizoliatsiini-plivky'=>'film','pichna-shpaklivka'=>'bag',
+    ];
+    if(isset($specific[$slug]))$kind=$specific[$slug];
+    // Different compositions of related materials, without implying SKU specifications.
+    $seed=hexdec(substr(hash('sha256',$slug),0,7));
+    $variant=$seed%7;
+    $offset=($seed%5)-2;
+
+    // V66: orthographic material objects; x right/down, y left/down, z up.
     // All geometry is internal, not a representation of a specific SKU.
     $art='';
     $project=static fn($x,$y,$z)=>[40+0.75*($x-$y),48+0.32*($x+$y)-0.9*$z];
@@ -94,12 +120,56 @@ function sdc_mm_material_tile_icon(string $slug,string $root): void {
         if($hole){$inner=[];for($i=0;$i<$n;$i++){$a=2*M_PI*$i/$n;$inner[]=[$x+.72*$r*cos($a),$y+.72*$r*sin($a),$z+$h+.02];}$poly($inner,$c[2]);}
     };
     $con=['#e1ded4','#bfbdb4','#96968f'];$clay=['#d99771','#b56543','#914931'];$steel=['#cbd3d8','#8e9da5','#65747f'];$wood=['#e3bd83','#ba884c','#996634'];$dark=['#727c84','#46515a','#2b343b'];$wool=['#ebd78b','#c5aa59','#ab8b43'];$white=['#f3f2ed','#d4d3cb','#afafaa'];$green=['#b1ccac','#7c9c78','#587957'];
+
+    $paper=['#e5d3af','#c7b28c','#a78e64'];
+    $brickColors=[
+        'sylikatna-tsehla'=>['#efeee5','#d5d2c6','#b8b6aa'],
+        'vohnetryvka-tsehla'=>['#e4c58b','#c9a46b','#a88751'],
+        'pichna-tsehla'=>['#d8845b','#b45a39','#91402b'],
+        'klinkerna-tsehla'=>['#b77453','#925039','#713a2b'],
+        'klinkerna-tsehla-kerameya'=>['#bd8060','#975a43','#754232'],
+        'klinkerna-tsehla-evroton'=>['#aa715e','#895342','#653b30'],
+        'hiperpresovana-tsehla-evrotsehla'=>['#d0b29a','#a58a74','#806855'],
+        'oblytsiuvalna-tsehla'=>['#d6a57d','#ae7c57','#885d42'],
+        'tsehla-ruchnoho-formuvannia'=>['#c88f72','#a36851','#805040'],
+    ];
     switch($kind){
+    case 'concrete-block': case 'cinder-block':
+        $c=$kind==='cinder-block'?['#a2a09a','#777873','#555752']:$con;
+        $box(-24,-16,0,48,32,25,$c);for($i=0;$i<2;$i++){$x=-18+$i*23;$poly([[$x,-10,25.1],[$x+15,-10,25.1],[$x+15,10,25.1],[$x,10,25.1]],$c[2]);}break;
+    case 'shingle': case 'roof-ceramic': case 'roof-composite': case 'roof-cement': case 'roof-metal':
+        $c=$kind==='shingle'?$dark:($kind==='roof-cement'?$con:($kind==='roof-metal'?$steel:$clay));
+        for($y=-20;$y<20;$y+=12)for($x=-25;$x<25;$x+=17){$box($x,$y,0,16,13,3,$c);if($kind!=='shingle')$box($x+4,$y,3,7,13,4,$c);}break;
+    case 'flashing': case 'flashing-window': case 'poly-profile': case 'beacon':
+        $c=$kind==='poly-profile'?$green:$steel;$box(-29,-10,0,58,20,2,$c);$box(-29,-10,2,58,3,12,$c);if($kind==='flashing-window')$box(-29,7,2,58,3,12,$c);break;
+    case 'snowguard': $box(-26,-12,0,52,24,3,$steel);foreach([-20,20] as $x)$box($x,-7,3,4,14,24,$steel);$box(-26,-3,19,52,6,4,$steel);$box(-26,-3,9,52,6,4,$steel);break;
+    case 'gutter-plastic': case 'gutter-metal': case 'drain-channel':
+        $c=$kind==='gutter-plastic'?$dark:($kind==='drain-channel'?$con:$steel);
+        $box(-28,-13,0,56,26,4,$c);$box(-28,-13,4,56,4,15,$c);$box(-28,9,4,56,4,15,$c);if($kind==='drain-channel')for($x=-25;$x<28;$x+=5)$box($x,-9,19,2,18,2,$steel);break;
+    case 'paving-clay': for($y=-18;$y<19;$y+=12)for($x=-24;$x<25;$x+=17)$box($x,$y,0,15,10,8,$clay);break;
+    case 'tile-floor': case 'tile-facade': case 'tile-hand':
+        $c=$kind==='tile-floor'?$con:$clay;for($i=0;$i<3;$i++)$box(-24+$i*3,-18+$i*2,$i*4,($kind==='tile-facade'?43:35),($kind==='tile-facade'?17:31),3,$c);break;
+    case 'foam': case 'xps': case 'wool': case 'wool-fire': case 'fireboard': case 'cardboard':
+        $c=$kind==='foam'?$white:($kind==='xps'?['#a6cddd','#7aa9bd','#608b9c']:($kind==='wool'||$kind==='wool-fire'?$wool:($kind==='cardboard'?$paper:$con)));
+        for($i=0;$i<3;$i++)$box(-25+$i*2,-17+$i*2,$i*7,45,31,($kind==='cardboard'?2:7),$c);break;
+    case 'fiber-panel': case 'fiber-siding': case 'vinyl-siding': case 'soffit':
+        $c=$kind==='vinyl-siding'?$white:($kind==='soffit'?$steel:$con);for($i=0;$i<4;$i++){$box(-25,-12+$i*7,$i*3,50,10,3,$c);if($kind==='soffit')for($x=-20;$x<25;$x+=7)$line([$x,-10+$i*7,$i*3+3.1],[$x+2,-10+$i*7,$i*3+3.1],$c[2],1);}break;
+    case 'osb': case 'plywood': case 'metal-sheet': case 'gypsum-fire': case 'gypsum-wall': case 'gypsum-ceiling':
+        $c=$kind==='metal-sheet'?$steel:($kind==='osb'||$kind==='plywood'?$wood:($kind==='gypsum-fire'?['#e0b4b5','#c99999','#a97f7f']:$white));
+        for($i=0;$i<3;$i++)$box(-25+$i*2,-16+$i*2,$i*5,46,30,($kind==='gypsum-ceiling'?2:4),$c);
+        if($kind==='osb')for($i=0;$i<25;$i++){$x=-19+($i*13)%38;$y=-11+($i*7)%24;$line([$x,$y,14.1],[$x+3,$y+1,14.1],$wood[2],.8);}break;
+    case 'window-accessory': case 'fastener': for($i=0;$i<3;$i++){$x=-18+$i*18;$cyl($x,0,0,7,5,$steel,true);$cyl($x,0,5,3,18,$steel);}break;
+    case 'fence-concrete': for($i=0;$i<3;$i++)$box(-25,-4,$i*11,50,8,10,$con);$box(-29,-6,0,5,12,36,$con);$box(25,-6,0,5,12,36,$con);break;
+    case 'cord': for($i=0;$i<3;$i++)$cyl(0,0,$i*4,18,4,$white,true);break;
+    case 'film': $box(-26,-18,0,52,36,1,$green);$cyl(10,0,1,12,25,$green,true);break;
+    case 'waterproof': $cyl(0,0,0,16,27,$dark);$cyl(0,0,27,17,3,$steel);break;
+    case 'gravel': case 'aggregate': for($i=0;$i<10;$i++){$x=-21+($i*13)%42;$y=-13+($i*7)%26;$box($x,$y,0,8+($i%3),8,5+($i%4)*2,$con);}break;
+
     case 'block': $box(-24,-15,0,48,30,24,$con);break;
     case 'partition': $box(-25,-5,0,50,10,36,$con);break;
     case 'u-block': $box(-24,-16,0,48,32,7,$con);$box(-24,-16,7,48,7,20,$con);$box(-24,9,7,48,7,20,$con);break;
     case 'lintel': $box(-34,-7,0,68,14,14,$con);break;
-    case 'brick': $box(-24,-12,0,48,24,15,$clay);$box(-18,-9,15,36,18,15,$clay);break;
+    case 'brick': $c=$brickColors[$slug]??$clay;$box(-24,-12,0,48,24,12+$variant,$c);$box(-18+$offset,-9,12+$variant,36,18,12,$c);break;
     case 'ceramic': $box(-22,-16,0,44,32,26,$clay);for($x=-17;$x<20;$x+=9)for($y=-11;$y<15;$y+=9)$poly([[$x,$y,26.1],[$x+5,$y,26.1],[$x+5,$y+5,26.1],[$x,$y+5,26.1]],'#703b2b');break;
     case 'roof': case 'profile': $c=$kind==='roof'?['#a76b58','#79483b','#63382f']:$steel;for($i=0;$i<6;$i++){$x=-27+$i*9;$box($x,-20,0,9,40,2,$c);$box($x+2,-20,2,4,40,4,$c);}break;
     case 'roofroll': $box(-24,-17,0,48,34,1,$dark);$cyl(12,-7,1,14,30,$dark,true);break;
@@ -115,7 +185,7 @@ function sdc_mm_material_tile_icon(string $slug,string $root): void {
     case 'tile': case 'sheet': case 'poly': case 'insulation': $c=$kind==='tile'?$clay:($kind==='insulation'?$wool:($kind==='poly'?$green:$white));for($i=0;$i<3;$i++)$box(-25+$i*2,-18+$i*2,$i*6,46,32,$kind==='insulation'?5:2,$c);break;
     case 'corner': $box(-24,-16,0,48,8,6,$clay);$box(-24,-8,0,8,28,6,$clay);break;
     case 'steps': for($i=0;$i<3;$i++)$box(-24,-18+$i*12,0,48,12,8*(3-$i),$con);break;
-    case 'bag': case 'trowel': $box(-16,-11,0,32,22,39,['#e5d3af','#c7b28c','#a78e64']);$poly([[-12,11.1,10],[12,11.1,10],[12,11.1,26],[-12,11.1,26]],'#838f91');$line([-12,11.2,32],[12,11.2,32],'#a78e64',2);break;
+    case 'bag': case 'trowel': $bands=['#71848c','#b2804b','#89986b','#997b72','#687d99','#a99b6a','#849a98'];$w=15+$offset;$h=35+$variant;$box(-$w,-11,0,2*$w,22,$h,$paper);$poly([[-$w+3,11.1,9],[$w-3,11.1,9],[$w-3,11.1,19+$variant],[-$w+3,11.1,19+$variant]],$bands[$variant]);$line([-$w+3,11.2,$h-5],[$w-3,11.2,$h-5],'#a78e64',2);break;
     case 'tube': case 'can': case 'paint': $r=$kind==='paint'?15:($kind==='tube'?6:8);$h=$kind==='paint'?24:41;$cyl(0,0,0,$r,$h,$white);$cyl(0,0,$h,$r+1,3,$steel);if($kind==='tube')$cyl(0,0,$h+3,2,7,$white);break;
     case 'sand': case 'stone': $c=$kind==='sand'?['#d9be85','#baa06b','#a28759']:$con;$poly([[-30,-17,0],[22,-17,0],[28,18,0],[-22,21,0]],$c[1]);$poly([[-30,-17,0],[22,-17,0],[0,0,29]],$c[0]);$poly([[22,-17,0],[28,18,0],[0,0,29]],$c[2]);$poly([[28,18,0],[-22,21,0],[0,0,29]],$c[1]);break;
     case 'facade': for($i=0;$i<4;$i++)$box(-25,-6,$i*8,50,8,7,$clay);break;
@@ -129,5 +199,5 @@ function sdc_mm_material_tile_icon(string $slug,string $root): void {
     case 'stove': $box(-18,-14,0,36,28,38,$dark);$poly([[-13,14.1,7],[13,14.1,7],[13,14.1,30],[-13,14.1,30]],'#22272b');$poly([[-8,14.2,8],[8,14.2,8],[3,14.2,22],[0,14.2,15],[-4,14.2,19]],'#d98a3e');$cyl(0,0,38,6,10,$dark);break;
     default: $box(-23,-15,0,46,30,12,$con);
     }
-    echo '<svg class="sdc-mm-material-tile-icon" data-mm-icon="'.esc_attr($kind).'" data-mm-art-version="65" viewBox="-4 -4 88 82" aria-hidden="true" focusable="false"><ellipse cx="40" cy="62" rx="31" ry="7" fill="#f4f4f3"/><ellipse cx="40" cy="61" rx="25" ry="4" fill="#e9e9e7"/>'.$art.'</svg>';
+    echo '<svg class="sdc-mm-material-tile-icon" data-mm-icon="'.esc_attr($kind).'" data-mm-art-version="66" viewBox="-4 -4 88 82" aria-hidden="true" focusable="false"><ellipse cx="40" cy="62" rx="31" ry="7" fill="#f4f4f3"/><ellipse cx="40" cy="61" rx="25" ry="4" fill="#e9e9e7"/>'.$art.'</svg>';
 }
