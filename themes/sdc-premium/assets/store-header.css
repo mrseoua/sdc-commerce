@@ -840,3 +840,7 @@ body .sp-site-header.sdc-header-v47 .sp-nav a:hover{color:#ffad70}
 @media(max-width:1200px){.sp-mega-v7[data-kr-menu-version="68"] .sdc-mm-tile-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:950px){.sp-mega-v7[data-kr-menu-version="68"] .sdc-mm-tile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.sp-mega-v7[data-kr-menu-version="68"] .sdc-mm-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sp-mega-v7[data-kr-menu-version="68"] .sdc-mm-tile-label{font-size:13px}}
+
+/* V68: missing packshot stays an accessible link, never old artwork. */
+.sp-mega-v7[data-kr-menu-version="68"] .sdc-mm-tile:has([data-mm-photo-missing]){justify-content:center;min-height:60px}
+.sp-mega-v7[data-kr-menu-version="68"] .sdc-mm-tile:has([data-mm-photo-missing]) .sdc-mm-tile-label{align-items:center;min-height:36px}
