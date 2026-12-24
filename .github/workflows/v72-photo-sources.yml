@@ -1,0 +1,27 @@
+name: V72 source photographs
+on:
+  push:
+    branches: [feature/v72-kr-packshot-completion]
+    paths: ['.github/workflows/v72-photo-sources.yml','scripts/v72-photo-sources.py']
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'rembg[cpu]' pillow requests beautifulsoup4 playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/v72-photo-sources.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- scripts/v72-photo-review/
+          git diff --cached --quiet && exit 0
+          git commit -m "V72: photographic candidates and source records"
+          git pull --rebase origin feature/v72-kr-packshot-completion
+          git push origin HEAD:feature/v72-kr-packshot-completion
