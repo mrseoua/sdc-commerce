@@ -13,8 +13,8 @@ THEME=ROOT/'themes/sdc-premium'
 DEST=THEME/'assets/menu/kr-packshots'
 DEST.mkdir(parents=True,exist_ok=True)
 CATALOG=(THEME/'inc/kr-catalog-v56.php').read_text()
-SOURCES=['https://sdc.kr.ua/','https://sdc-stroy.com.ua/']
-HOSTS={'sdc.kr.ua','www.sdc.kr.ua','sdc-stroy.com.ua','www.sdc-stroy.com.ua'}
+SOURCES=['https://sdc.kr.ua/','https://sdc-stroy.com.ua/','https://sdc.ua/']
+HOSTS={'sdc.kr.ua','www.sdc.kr.ua','sdc-stroy.com.ua','www.sdc-stroy.com.ua','sdc.ua','www.sdc.ua'}
 session=requests.Session()
 session.headers['User-Agent']='SDC catalog migration/1.0 (own site asset migration)'
 def get(url,limit=5_000_000):
@@ -81,7 +81,7 @@ def normalize(data):
     white=Image.new('RGBA',im.size,'white');white.alpha_composite(im)
     im=white.convert('RGB')
     # Do not confuse a wide photo banner with an isolated object.
-    if im.width/im.height>2.0 or im.height/im.width>2.0:raise ValueError('banner ratio')
+    if im.width/im.height>4.0 or im.height/im.width>4.0:raise ValueError('extreme ratio')
     small=im.copy();small.thumbnail((120,120))
     w,h=small.size;p=small.load()
     edge=[p[x,y] for x in range(w) for y in (0,h-1)]+[p[x,y] for y in range(h) for x in (0,w-1)]
@@ -113,6 +113,35 @@ aliases={
  'betonna-brukivka':['Тротуарна плитка'],
  'sypuchi-materialy':['Сипучі матеріали'],
 }
+# Exact translated labels from the verified SDC.ua public catalogue.
+translated={
+ 'keramichni-bloky':['Керамические блоки','Керамические блоки Porotherm','Керамические блоки КЕРАТЕРМ®'],
+ 'tsehla-ruchnoho-formuvannia':['Кирпич ручной формовки'],
+ 'klinkerna-tsehla-kerameya':['Керамейя'],
+ 'klinkerna-tsehla':['Клинкерный кирпич'],
+ 'riadova-tsehla':['Рядовой кирпич'],
+ 'oblytsiuvalna-tsehla':['Облицовочный кирпич'],
+ 'keramichna-cherepytsia':['Керамическая черепица'],
+ 'bitumna-cherepytsia':['Битумная черепица'],
+ 'kompozytna-cherepytsia':['Композитная черепица'],
+ 'tsementno-pishchana-cherepytsia':['Цементно-песчаная черепица'],
+ 'aksesuary-dlia-pokrivli':['Аксессуары для кровли'],
+ 'pokrivelni-membrany':['Кровельные мембраны'],
+ 'pokrivelna-ventyliatsiia':['Вентиляция'],
+ 'metalocherepytsia':['Металлочерепица'],
+ 'vodostichni-systemy':['Водосточные системы'],
+ 'klinkerna-brukivka':['Клинкерная брусчатка'],
+ 'betonna-brukivka':['Бетонная брусчатка'],
+ 'fasadna-plytka':['Фасадная плитка'],
+ 'pidlohova-plytka':['Напольная плитка'],
+ 'plytka-dlia-skhodynok':['Плитка для ступеней'],
+ 'plytka-ruchnoho-formuvannia':['Плитка ручной формовки'],
+ 'klinkerna-plytka':['Клинкерная плитка'],
+ 'mansardni-vikna':['Мансардные окна','Мансардные окна Fakro','Мансардные окна Roto','Мансардные окна Velux'],
+ 'skhody-na-horyshche':['Чердачные лестницы','Чердачные лестницы Oman'],
+ 'fibrotsementni-paneli':['Фасадные панели','KMEW'],
+}
+for k,v in translated.items():aliases.setdefault(k,[]).extend(v)
 # Prefer exact category URLs from the user-owned KR site. No competitor hotlinks.
 linkmap={}
 for home in SOURCES:
@@ -178,4 +207,5 @@ for slug,label in labels.items():
     if slug not in manifest:print('MISSING',slug,flush=True)
 manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
 print('COVERAGE',len(manifest),'/',len(labels))
+if browser is not None:browser.close();browser_manager.stop()
 if not manifest:raise SystemExit('No verified photos; do not commit empty assets')
