@@ -36,3 +36,6 @@ Compact 5-column white cards, 12px caption gap, local category packshots from ex
 
 ## V69 — KR stable panel layout and photograph correction
 All 20 panels tested on desktop 1440px and mobile 390px in local WordPress/Chromium, run 51640504252 passed including regional URLs and indexing. Identical panel left origin and width; fixed 110px media row and 12px caption gap. Original product packshots supplemented; wall and partition blocks use individually reviewed manufacturer images with source link; U-block corrected. 84 source records in manifest; 43 category photo gaps remain against fixture-derived list, excluding synthetic fixture. Full visual acceptance and live deployment unconfirmed.
+
+## V70 — KR catalogue correction
+Gas concrete separated from concrete, ceramic and cinder blocks in navigation and on the gas-concrete landing page. Existing regional URLs and taxonomy retained. 21 panels tested at desktop and mobile widths; regional SEO and menu test run 51646419354 passed. Five additional reviewed, licensed photographs added (89 source records); shared packshots and attribution on regional subcategory cards. 38 missing visible category photos in the audited fixture, excluding synthetic fixture; full photographic coverage and staging deployment not confirmed. No 1C or inventory changes.
