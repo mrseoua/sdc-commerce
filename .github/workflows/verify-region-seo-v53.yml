@@ -184,7 +184,8 @@ jobs:
           panel=body.split('data-mm-panel="gazobeton"',1)[1].split('<section class="sdc-mm-panel"',1)[0]
           assert 'data-mm-gas-v60' in panel and '/official/udk.webp' in panel
           assert 'data-mm-icon="block"' in panel and 'data-mm-icon="partition"' in panel and 'data-mm-icon="u-block"' in panel and 'data-mm-icon="lintel"' in panel
-          assert 'data-mm-art' not in panel
+          assert ' data-mm-art>' not in panel and 'data-mm-art-version="66"' in panel
+          assert panel.index('data-mm-groups') < panel.index('data-mm-gas-v60')
           assert 'data-mm-local-leaf' not in panel
           class Links(HTMLParser):
               def __init__(self): super().__init__(); self.groups={}; self.glue=''
