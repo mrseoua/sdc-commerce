@@ -63,7 +63,7 @@ if($sdc_menu_region){
     $menu_url=static fn($term)=>(string)($menu_local_urls[(int)$term->term_id]??'');
     // One bounded regional product sample, shared by all menu panels.
     // No prices, stock claims or national brand suggestions in local menus.
-    $menu_brands=[];$menu_products=[];$root_for=[];
+    $menu_brands=[];$menu_products=[];$root_for=[];$kr_photo_candidates=[];
     $map_branch=static function($term,$slug,$depth=0)use(&$map_branch,&$root_for,$by_parent){
         $id=(int)$term->term_id;if($depth>8||isset($root_for[$id]))return;
         $root_for[$id]=$slug;
@@ -74,6 +74,12 @@ if($sdc_menu_region){
     foreach($product_sample as $product){
         if(!$product->is_visible())continue;
         $roots=[];
+        if($sdc_menu_region==='kr'&&$product->get_image_id()){
+            $photo=wp_get_attachment_image_url($product->get_image_id(),'medium_large');
+            if($photo)foreach($product->get_category_ids() as $cat_id){
+                $kr_photo_candidates[(int)$cat_id][]=$photo;
+            }
+        }
         foreach($product->get_category_ids() as $cat_id){
             foreach(array_merge([(int)$cat_id],get_ancestors((int)$cat_id,'product_cat','taxonomy')) as $id){
                 if(isset($root_for[$id])){$roots[$root_for[$id]]=true;break;}
@@ -107,14 +113,32 @@ if($sdc_menu_region){
         }
     }
 }
-$tile_image=static fn($term,$root_slug)=>sdc_mm_tile_image($term,$root_slug,$sdc_directions,$menu_groups,$menu_art,$assets);
+$kr_photo_candidates=$kr_photo_candidates??[];
+$kr_photo_used=[];
+$kr_photo_by_term=[];
+$tile_image=static function($term,$root_slug)use($sdc_menu_region,$sdc_directions,$menu_groups,$menu_art,$assets,&$kr_photo_used,&$kr_photo_by_term,$kr_photo_candidates){
+    if($sdc_menu_region!=='kr')return sdc_mm_tile_image($term,$root_slug,$sdc_directions,$menu_groups,$menu_art,$assets);
+    $id=(int)$term->term_id;
+    if(array_key_exists($id,$kr_photo_by_term))return $kr_photo_by_term[$id];
+    $thumb=(int)get_term_meta($id,'thumbnail_id',true);
+    $candidates=$thumb?[wp_get_attachment_image_url($thumb,'medium_large')]:[];
+    $candidates=array_merge($candidates,$kr_photo_candidates[$id]??[]);
+    $existing=sdc_mm_tile_image($term,$root_slug,$sdc_directions,$menu_groups,$menu_art,$assets);
+    if($existing&&!preg_match('/\.svg(?:\?|$)/i',$existing))$candidates[]=$existing;
+    foreach($candidates as $src){
+        if(!$src||isset($kr_photo_used[$src]))continue;
+        $kr_photo_used[$src]=$id;
+        return $kr_photo_by_term[$id]=$src;
+    }
+    return $kr_photo_by_term[$id]='';
+};
 $overview_slug='sdc-catalog-overview';
 $kr_icons=$sdc_menu_region==='kr';
 if($kr_icons&&!isset($menu_items[$current_root]))$current_root=isset($menu_items['gazobeton'])?'gazobeton':(string)array_key_first($menu_items);
 $tile_branch=static function($terms,$root_slug,$depth=0)use(&$tile_branch,$by_parent,$menu_url,$tile_image,$kr_icons){
     if($depth>8)return;
     foreach($terms as $child){
-        sdc_mm_tile($child,$menu_url($child),$kr_icons?'':$tile_image($child,$root_slug),$root_slug,true,'','',$kr_icons);
+        sdc_mm_tile($child,$menu_url($child),$tile_image($child,$root_slug),$root_slug,true,'','',$kr_icons);
         $tile_branch($by_parent[(int)$child->term_id]??[],$root_slug,$depth+1);
     }
 };
@@ -131,7 +155,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
 };
 ?>
 <div class="sdc-mm-flow" id="sp-catalog" inert aria-hidden="true"><div class="sdc-mm-flow-inner">
- <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="61" data-menu-layout="tiles"<?php if($kr_icons)echo ' data-menu-style="material-icons" data-kr-menu-version="66"'; ?> data-current-root="<?php echo esc_attr($current_root?:$overview_slug); ?>">
+ <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="61" data-menu-layout="tiles"<?php if($kr_icons)echo ' data-menu-style="material-icons" data-kr-menu-version="67"'; ?> data-current-root="<?php echo esc_attr($current_root?:$overview_slug); ?>">
   <button type="button" data-mega-close class="sdc-mm-close" aria-label="Закрити каталог">×</button>
   <div class="sdc-mm-layout">
    <div class="sdc-mm-rail">
@@ -169,9 +193,9 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
            $glue=get_term_by('slug','klei-dlia-hazobetonu','product_cat');
            if($glue&&!is_wp_error($glue)&&!in_array($glue->slug,array_map(static fn($t)=>$t->slug,$kids),true)){
              $glue_url=sdc_rseo_url('kr',(int)$glue->term_id);
-             if($glue_url)sdc_mm_tile($glue,$glue_url,$kr_icons?'':$tile_image($glue,'budivelni-sumishi'),'budivelni-sumishi',false,'Клей для газобетону','related',$kr_icons);
+             if($glue_url)sdc_mm_tile($glue,$glue_url,$tile_image($glue,'budivelni-sumishi'),'budivelni-sumishi',false,'Клей для газобетону','related',$kr_icons);
            }
-           if(!$kids)sdc_mm_tile($term,$url,$kr_icons?'':$tile_image($term,$slug),$slug,false,'Переглянути товари','',$kr_icons);
+           if(!$kids)sdc_mm_tile($term,$url,$tile_image($term,$slug),$slug,false,'Переглянути товари','',$kr_icons);
          endif; ?>
        </div>
      <?php elseif($sdc_menu_region&&!empty($menu_products[$slug])): ?>
@@ -179,7 +203,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
          <a class="sdc-mm-tile" href="<?php echo esc_url($product->get_permalink()); ?>" data-mm-local-product><span class="sdc-mm-tile-media"><?php echo wp_kses_post($product->get_image('woocommerce_thumbnail',['loading'=>'lazy','decoding'=>'async'])); ?></span><span class="sdc-mm-tile-label"><?php echo esc_html($product->get_name()); ?></span></a>
        <?php endforeach; ?></div>
      <?php else: ?>
-       <div class="sdc-mm-tile-grid" data-mm-groups><?php sdc_mm_tile($term,$url,$kr_icons?'':$tile_image($term,$slug),$slug,false,'Переглянути товари',$sdc_menu_region?'leaf':'',$kr_icons); ?></div>
+       <div class="sdc-mm-tile-grid" data-mm-groups><?php sdc_mm_tile($term,$url,$tile_image($term,$slug),$slug,false,'Переглянути товари',$sdc_menu_region?'leaf':'',$kr_icons); ?></div>
      <?php endif; ?>
      <?php if($is_kr_gas): ?><div class="sdc-mm-gas-brand sdc-mm-tile-brand" data-mm-gas-v60><img src="<?php echo esc_url($assets.'assets/menu/brands/official/udk.webp'); ?>" width="120" height="44" alt="UDK" loading="lazy" decoding="async"><span>Обирайте за призначенням</span></div><?php endif; ?>
      <?php if($sdc_menu_region){

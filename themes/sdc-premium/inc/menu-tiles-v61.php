@@ -37,7 +37,7 @@ function sdc_mm_tile($term,string $url,string $image,string $root_slug,bool $chi
     if(!$url)return;
     ?>
     <a class="sdc-mm-tile" href="<?php echo esc_url($url); ?>" <?php if($child): ?>data-mm-child="<?php echo esc_attr($term->slug); ?>"<?php else: ?>data-mm-catalog-tile="<?php echo esc_attr($term->slug); ?>"<?php endif; ?><?php if($attribute==='leaf')echo ' data-mm-local-leaf';if($attribute==='related')echo ' data-mm-gas-related'; ?>>
-      <span class="sdc-mm-tile-media"><?php if($material_icon): sdc_mm_material_tile_icon($term->slug,$root_slug); elseif($image): ?><img src="<?php echo esc_url($image); ?>" width="210" height="126" alt="" loading="lazy" decoding="async" data-mm-art><?php else:sdc_menu_material_icon($root_slug);endif; ?></span>
+      <span class="sdc-mm-tile-media"><?php if($material_icon&&!$image): sdc_mm_material_tile_icon($term->slug,$root_slug); elseif($image): ?><img src="<?php echo esc_url($image); ?>" width="210" height="126" alt="" loading="lazy" decoding="async" data-mm-art><?php else:sdc_menu_material_icon($root_slug);endif; ?></span>
       <span class="sdc-mm-tile-label"><?php echo esc_html($label?:$term->name); ?></span>
     </a>
     <?php
