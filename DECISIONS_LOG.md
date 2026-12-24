@@ -35,3 +35,6 @@ Keep only gas-concrete products in the gas-concrete menu panel; use a separate b
 
 ## V71 — photographic coverage
 Use actual category-specific local product photography beyond the bounded initial menu product sample when an approved packshot is unavailable. Preserve the source registry and attribution; never substitute synthetic artwork or an unrelated product to conceal a gap. Cache exact-category lookup and preserve regional product isolation. Six additional reviewed photographs installed; full coverage remains an acceptance requirement.
+
+## V72 — full coverage release gate
+Do not publish another partial photographic release. Retain the approved V70/V71 structure and layout; require every displayed real category to have a distinct, decodable photograph. Continue only with actual photographs from authorized sources; never disguise generated illustrations as photographs. Staging deployment must be checked separately from GitHub merge.
