@@ -75,7 +75,8 @@ if($sdc_menu_region){
         if(!$product->is_visible())continue;
         $roots=[];
         if($sdc_menu_region==='kr'&&$product->get_image_id()){
-            $photo=wp_get_attachment_image_url($product->get_image_id(),'medium_large');
+            $image_info=wp_get_attachment_image_src($product->get_image_id(),'medium_large');
+            $photo=$image_info&&$image_info[1]>0&&$image_info[2]>0&&$image_info[1]/$image_info[2]<=2&&$image_info[2]/$image_info[1]<=2?$image_info[0]:'';
             if($photo)foreach($product->get_category_ids() as $cat_id){
                 $kr_photo_candidates[(int)$cat_id][]=$photo;
             }
@@ -120,13 +121,16 @@ $tile_image=static function($term,$root_slug)use($sdc_menu_region,$sdc_direction
     if($sdc_menu_region!=='kr')return sdc_mm_tile_image($term,$root_slug,$sdc_directions,$menu_groups,$menu_art,$assets);
     $id=(int)$term->term_id;
     if(array_key_exists($id,$kr_photo_by_term))return $kr_photo_by_term[$id];
-    $thumb=(int)get_term_meta($id,'thumbnail_id',true);
-    $candidates=$thumb?[wp_get_attachment_image_url($thumb,'medium_large')]:[];
-    $candidates=array_merge($candidates,$kr_photo_candidates[$id]??[]);
-    $existing=sdc_mm_tile_image($term,$root_slug,$sdc_directions,$menu_groups,$menu_art,$assets);
-    if($existing&&!preg_match('/\.svg(?:\?|$)/i',$existing))$candidates[]=$existing;
-    foreach($candidates as $src){
-        if(!$src||isset($kr_photo_used[$src]))continue;
+    $slug=(string)$term->slug;
+    if(preg_match('/^[a-z0-9-]+$/D',$slug)){
+        $path='assets/menu/kr-packshots/'.$slug.'.webp';
+        if(is_readable(get_template_directory().'/'.$path)){
+            return $kr_photo_by_term[$id]=$assets.$path;
+        }
+    }
+    // Exact local product photos only. Never reuse editorial/category banners or SVG.
+    foreach($kr_photo_candidates[$id]??[] as $src){
+        if(!$src||isset($kr_photo_used[$src])||preg_match('/\.svg(?:\?|$)/i',$src))continue;
         $kr_photo_used[$src]=$id;
         return $kr_photo_by_term[$id]=$src;
     }
@@ -155,7 +159,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
 };
 ?>
 <div class="sdc-mm-flow" id="sp-catalog" inert aria-hidden="true"><div class="sdc-mm-flow-inner">
- <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="61" data-menu-layout="tiles"<?php if($kr_icons)echo ' data-menu-style="material-icons" data-kr-menu-version="67"'; ?> data-current-root="<?php echo esc_attr($current_root?:$overview_slug); ?>">
+ <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="61" data-menu-layout="tiles"<?php if($kr_icons)echo ' data-menu-style="material-icons" data-kr-menu-version="68"'; ?> data-current-root="<?php echo esc_attr($current_root?:$overview_slug); ?>">
   <button type="button" data-mega-close class="sdc-mm-close" aria-label="Закрити каталог">×</button>
   <div class="sdc-mm-layout">
    <div class="sdc-mm-rail">
