@@ -4,6 +4,7 @@ import hashlib, io, json, re, time, unicodedata
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 import requests
+from playwright.sync_api import sync_playwright
 from bs4 import BeautifulSoup
 from PIL import Image, ImageChops, ImageOps
 
@@ -29,11 +30,29 @@ def get(url,limit=5_000_000):
         return bytes(data)
 def norm(t):
     return re.sub(r'[^a-zа-яіїєґ0-9]+',' ',unicodedata.normalize('NFKC',t).lower()).strip()
+browser_manager=None
+browser=None
+context=None
 def soup(url):
+    global browser_manager,browser,context
     time.sleep(.15)
     raw=get(url)
-    if len(raw)<1000:print('SOURCE_RESPONSE',url,len(raw),repr(raw[:300]),flush=True)
-    return BeautifulSoup(raw,'html.parser')
+    doc=BeautifulSoup(raw,'html.parser')
+    if len(doc.select('a[href]'))>0:return doc
+    # Normal public browser navigation: allow the website's own JS to render.
+    # No challenge solving, header spoofing, cookie injection or access bypass.
+    if browser is None:
+        browser_manager=sync_playwright().start()
+        browser=browser_manager.chromium.launch(headless=True)
+        context=browser.new_context()
+    page=context.new_page()
+    try:
+        page.goto(url,wait_until='domcontentloaded',timeout=15000)
+        try:page.locator('a[href]').first.wait_for(timeout=9000)
+        except Exception:pass
+        if urlparse(page.url).hostname not in HOSTS:raise ValueError('unexpected domain')
+        return BeautifulSoup(page.content(),'html.parser')
+    finally:page.close()
 def source_url(base,href):
     if not href:return None
     u=urljoin(base,href)
