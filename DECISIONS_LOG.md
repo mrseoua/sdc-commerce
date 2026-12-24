@@ -11,3 +11,6 @@ Append dated decisions when requirements change; distinguish proposals from conf
 
 ## 2026-12-24 — catalogue and publication
 KR only: preserve approved tile menu, gas concrete first; expand agreed directions, retain gypsum, paint and stove materials. Keep original regional URLs; group existing leaf links in presentation. Preserve all exported records; positive stock is not a publication requirement. Confirm order-on-request availability independently. No source catalogue or private data in public GitHub. New pages on closed staging remain subject to existing SEO gates. No changes to 1C other than the authorized one-time export configuration.
+
+## V64 — KR menu presentation
+Remove redundant building materials overview, gas concrete first. Preserve tile geometry and gaps, use graphite/orange material icons, retain brand logos and actual product photos. No national or other regional menu changes.

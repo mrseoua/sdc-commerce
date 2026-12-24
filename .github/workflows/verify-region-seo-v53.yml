@@ -1,7 +1,7 @@
 name: Verify V53 regional SEO
 on:
   push:
-    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront, feature/v63-kr-approved-menu, main]
+    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront, feature/v63-kr-approved-menu, feature/v64-kr-menu-icons, main]
     paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php','scripts/fixture-kr-catalog-v58.php','scripts/fixture-regional-menu-v59.php']
   workflow_dispatch:
 permissions:
@@ -79,7 +79,7 @@ jobs:
                       assert 'id="sp-mega"' in body and 'id="sp-catalog-trigger"' in body
                       assert 'data-mm-row="gazobeton"' in body and 'data-mm-panel="gazobeton"' in body
                       assert 'data-mm-child="fixture-nested-gas"' in body and ('data-mm-art' in body or 'data-mm-gas-v60' in body)
-                      assert 'data-menu-layout="tiles"' in body and 'data-mm-overview-grid' in body
+                      assert 'data-menu-layout="tiles"' in body and 'data-menu-style="material-icons"' in body and 'data-mm-overview-grid' not in body
                       assert 'class="sdc-local-menu"' not in body
                       menu=body.split('id="sp-catalog"',1)[1].split('</nav>',1)[0]
                       assert d['gas'] in menu and d['nested'] in menu
@@ -183,6 +183,8 @@ jobs:
           body=urllib.request.urlopen(d['root'],timeout=25).read().decode()
           panel=body.split('data-mm-panel="gazobeton"',1)[1].split('<section class="sdc-mm-panel"',1)[0]
           assert 'data-mm-gas-v60' in panel and '/official/udk.webp' in panel
+          assert 'data-mm-icon="block"' in panel and 'data-mm-icon="partition"' in panel and 'data-mm-icon="u-block"' in panel and 'data-mm-icon="lintel"' in panel
+          assert 'data-mm-art' not in panel
           assert 'data-mm-local-leaf' not in panel
           class Links(HTMLParser):
               def __init__(self): super().__init__(); self.groups={}; self.glue=''
@@ -209,7 +211,7 @@ jobs:
           expected=['gazobeton','cegla','pokrivlia','vodostichni-systemy','trotuarna-plytka','klinkerna-plytka','budivelni-sumishi','cement-ta-sypuchi','uteplennia','fasadni-paneli','profnastyl-ta-shtakhetnyk','mansardni-vikna-ta-skhody','pryrodnyi-ta-dekoratyvnyi-kamin','armatura','derevyna-ta-plyty','kriplennia','polikarbonat','hipsokarton','lakofarbovi-materialy','materialy-dlia-pechei-ta-kaminiv']
           body=urllib.request.urlopen(d['root'],timeout=30).read().decode()
           rows=re.findall(r'data-mm-row="([^"]+)"',body)
-          assert rows[:21]==['sdc-catalog-overview']+expected,rows
+          assert rows[:20]==expected,rows
           class Links(HTMLParser):
               def __init__(self): super().__init__(); self.urls=[]
               def handle_starttag(self,t,attrs):
