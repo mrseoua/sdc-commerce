@@ -791,3 +791,8 @@ body .sp-site-header.sdc-header-v47 .sp-nav a:hover{color:#ffad70}
  .sp-mega-v7[data-menu-layout="tiles"] .sdc-mm-tile-label{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.sp-mega-v7[data-menu-layout="tiles"] .sdc-mm-tile-media img{transition:none}}
+
+/* V64 KR: change illustrations only. Tile dimensions, grid and gaps unchanged. */
+.sp-mega-v7[data-menu-style="material-icons"] .sdc-mm-material-tile-icon{display:block;width:64%;height:80%;max-width:116px;max-height:94px;flex:none}
+.sp-mega-v7[data-menu-style="material-icons"] .sdc-mm-tile-media:has(.sdc-mm-material-tile-icon){background:#f2f2f1}
+.sp-mega-v7[data-menu-style="material-icons"] .sdc-mm-tile:hover .sdc-mm-tile-media:has(.sdc-mm-material-tile-icon){background:#fff4eb}
