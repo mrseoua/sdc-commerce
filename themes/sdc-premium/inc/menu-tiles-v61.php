@@ -16,6 +16,34 @@ function sdc_kr_packshot_url(string $slug): string {
     if(!is_readable(get_template_directory().$path))return '';
     return add_query_arg('v',substr((string)$data['sha256'],0,12),get_template_directory_uri().$path);
 }
+/* V71: resolve actual local product images for categories not yet in the packshot registry.
+ * Never claim product availability from a category photograph. Bound per-category lookup.
+ * Only exact category assignments, no ancestor/sibling substitution or editorial thumbnails.
+ */
+function sdc_kr_category_photo($term,array &$used): string {
+    if(!$term||is_wp_error($term))return '';
+    if($src=sdc_kr_packshot_url((string)$term->slug))return $src;
+    if(!function_exists('sdc_rseo_products'))return '';
+    static $candidates=[];
+    $id=(int)$term->term_id;
+    if(!array_key_exists($id,$candidates)){
+        $candidates[$id]=[];
+        // Directly assigned products from this region; never use stock or products from another city.
+        foreach(sdc_rseo_products('kr',$id,12) as $product){
+            if(!$product->is_visible()||!in_array($id,array_map('intval',$product->get_category_ids()),true)||!$product->get_image_id())continue;
+            $info=wp_get_attachment_image_src($product->get_image_id(),'medium_large');
+            if(!$info||$info[1]<90||$info[2]<90||max($info[1],$info[2])/min($info[1],$info[2])>3)continue;
+            if(preg_match('/\.svg(?:\?|$)/i',$info[0]))continue;
+            $candidates[$id][]=$info[0];
+        }
+    }
+    foreach($candidates[$id] as $src){
+        if(isset($used[$src])&&$used[$src]!==$id)continue;
+        $used[$src]=$id;return $src;
+    }
+    return '';
+}
+
 function sdc_kr_packshot_credits(array $terms): void {
     $registry=sdc_kr_packshot_registry();$credits=[];
     foreach($terms as $term){
