@@ -36,6 +36,7 @@
    row.addEventListener('pointerenter',e=>{if(mobile.matches||e.pointerType!=='mouse'||row.hidden)return;cancel();if(slug===active)return;timer=setTimeout(()=>{if(isOpen()&&!row.hidden)choose(slug);},hoverDelay);});
    row.addEventListener('pointerleave',cancel);
    link?.addEventListener('focus',()=>{if(!mobile.matches)choose(slug);});
+   if(link?.hasAttribute('data-mm-presentation-group'))link.addEventListener('click',e=>{e.preventDefault();lastControl=link;choose(slug,true,true);});
    link?.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const visible=rows.filter(r=>!r.hidden),i=visible.indexOf(row),next=visible[(i+(e.key==='ArrowDown'?1:-1)+visible.length)%visible.length];next?.querySelector('a')?.focus();}else if(e.key==='ArrowRight'&&button){e.preventDefault();lastControl=link;choose(slug,true,true);if(!mobile.matches)panels.find(p=>p.dataset.mmPanel===slug)?.querySelector('a')?.focus();}});
    button?.addEventListener('click',()=>{lastControl=button;choose(slug,true,true);if(!mobile.matches)panels.find(p=>p.dataset.mmPanel===slug)?.querySelector('a')?.focus();});
  });
