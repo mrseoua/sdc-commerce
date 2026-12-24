@@ -1,7 +1,7 @@
 name: Verify V53 regional SEO
 on:
   push:
-    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront, main]
+    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront, feature/v63-kr-approved-menu, main]
     paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php','scripts/fixture-kr-catalog-v58.php','scripts/fixture-regional-menu-v59.php']
   workflow_dispatch:
 permissions:
@@ -198,6 +198,32 @@ jobs:
                   assert r.status==200 and 'noindex' in r.headers.get('X-Robots-Tag','')
           assert '/kryvyi-rih/budivelni-sumishi/klei-dlia-hazobetonu/' in p.glue
           print('PASS UDK, real gas groups and relevant local glue')
+          PY
+      - name: V63 approved KR menu and URL preservation
+        run: |
+          /tmp/wp-cli.phar eval '$before=[]; foreach(sdc_rseo_pages("kr") as $p)$before[$p->ID]=get_permalink($p); $m=sdc_kr_catalog_seed_v63(); if($m)throw new RuntimeException(wp_json_encode($m)); if(sdc_kr_catalog_seed_v63())throw new RuntimeException("not idempotent"); foreach($before as $id=>$url)if(get_permalink($id)!==$url)throw new RuntimeException("URL changed"); flush_rewrite_rules(false);' --path=/tmp/sdc-wp --url=http://127.0.0.1:8080
+          python - <<'PY'
+          import urllib.request, re, json
+          from html.parser import HTMLParser
+          d=json.load(open('/tmp/sdc-v58.json'))
+          expected=['gazobeton','cegla','pokrivlia','vodostichni-systemy','trotuarna-plytka','klinkerna-plytka','budivelni-sumishi','cement-ta-sypuchi','uteplennia','fasadni-paneli','profnastyl-ta-shtakhetnyk','mansardni-vikna-ta-skhody','pryrodnyi-ta-dekoratyvnyi-kamin','armatura','derevyna-ta-plyty','kriplennia','polikarbonat','hipsokarton','lakofarbovi-materialy','materialy-dlia-pechei-ta-kaminiv']
+          body=urllib.request.urlopen(d['root'],timeout=30).read().decode()
+          rows=re.findall(r'data-mm-row="([^"]+)"',body)
+          assert rows[:21]==['sdc-catalog-overview']+expected,rows
+          class Links(HTMLParser):
+              def __init__(self): super().__init__(); self.urls=[]
+              def handle_starttag(self,t,attrs):
+                  a=dict(attrs)
+                  if 'data-mega-side' in a and a['data-mega-side'] in expected:self.urls.append(a['href'])
+          p=Links();p.feed(body)
+          assert len(p.urls)==20
+          for url in p.urls:
+              assert '/kryvyi-rih/' in url,url
+              with urllib.request.urlopen(url,timeout=30) as r:
+                  assert r.status==200 and 'noindex' in r.headers.get('X-Robots-Tag',''),url
+          national=urllib.request.urlopen('http://127.0.0.1:8080/',timeout=25).read().decode()
+          assert 'data-mm-row="polikarbonat"' not in national
+          print('PASS KR order, real regional URLs, index gates and national menu isolation')
           PY
       - uses: actions/upload-artifact@v4
         if: always()
