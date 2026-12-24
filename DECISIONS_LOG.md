@@ -26,3 +26,6 @@ Approved reference: white cards, smaller tiles, centered labels with more separa
 
 ## V68 — KR real photographs
 V67 visual rejected: do not mix SVG icons, editorial banners or wall photos with packshots. Use individually matched actual product images from SDC's existing catalogues, normalize to white, preserve navigation, region and SEO. For incremental staging only, retain accessible text links for missing images, never synthetic product imagery. Full photo coverage is still required for final acceptance.
+
+## V69 — uniform KR menu alignment
+Use one full-width left-aligned panel grid, fixed media and caption rows, stable scrollbar; five desktop and two mobile columns. Never substitute packaging, wall scenes or a drawing for the requested object photo. Keep all category links and SEO gates. Record the remaining photography gaps separately; no claim of full coverage.

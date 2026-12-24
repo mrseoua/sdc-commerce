@@ -33,3 +33,6 @@ Five desktop columns, compact white cards, 12px image-to-label gap. Prefer exist
 
 ## V68 KR catalogue photo replacement — development, not released
 Compact 5-column white cards, 12px caption gap, local category packshots from existing SDC catalogues. Old editorial artwork and SVG fallback disabled in V68. Import normalizes and records original image provenance. Incremental staging publication is requested: use real photos where available and compact text links where missing; no old illustrations. Full photo coverage and visual acceptance remain pending.
+
+## V69 — KR stable panel layout and photograph correction
+All 20 panels tested on desktop 1440px and mobile 390px in local WordPress/Chromium, run 51640504252 passed including regional URLs and indexing. Identical panel left origin and width; fixed 110px media row and 12px caption gap. Original product packshots supplemented; wall and partition blocks use individually reviewed manufacturer images with source link; U-block corrected. 84 source records in manifest; 43 category photo gaps remain against fixture-derived list, excluding synthetic fixture. Full visual acceptance and live deployment unconfirmed.
