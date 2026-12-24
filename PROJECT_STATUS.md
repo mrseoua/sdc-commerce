@@ -24,3 +24,6 @@ Remove redundant overview row and panel; default to gas concrete on KR home, pre
 
 ## V65 KR material art
 Solid isometric category illustrations on white, retaining V64 navigation and tile dimensions. Staging and visual acceptance pending.
+
+## V66 KR catalogue presentation
+Larger square category media; four desktop columns, three intermediate, two mobile; centered illustrations and consistent labels. Gas brand moved below grid. Expanded material art and optical fit. Live acceptance and runtime checks pending.
