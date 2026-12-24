@@ -32,3 +32,6 @@ Use one full-width left-aligned panel grid, fixed media and caption rows, stable
 
 ## V70 — KR material grouping and shared photo registry
 Keep only gas-concrete products in the gas-concrete menu panel; use a separate building-blocks navigation group without changing existing URLs or inventing pages. Reuse reviewed photographs on regional category cards. Accept externally sourced photos only with recorded commercial-use license, attribution and visual review. Preserve approved grid and regional SEO; do not claim photographic completion while verified photos are missing.
+
+## V71 — photographic coverage
+Use actual category-specific local product photography beyond the bounded initial menu product sample when an approved packshot is unavailable. Preserve the source registry and attribution; never substitute synthetic artwork or an unrelated product to conceal a gap. Cache exact-category lookup and preserve regional product isolation. Six additional reviewed photographs installed; full coverage remains an acceptance requirement.

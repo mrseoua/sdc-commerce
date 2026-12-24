@@ -61,6 +61,13 @@
     "source_image": "https://sdc.kr.ua/content/images/31/500x466l85nn0/27175728957701.webp",
     "source_page": "https://sdc.kr.ua/shtukaturky-dekoratyvni/"
   },
+  "ekstrudovanyi-pinopolistyrol": {
+    "source_page": "https://sdc.kr.ua/utepliuvach-ekstrudovanyi-xps-styroplit-tekhnopleks-pinopolistyrol-118058040-upakovka-10-plyt/",
+    "source_image": "https://sdc.kr.ua/content/images/14/550x550l80mc0/20561361905975.webp",
+    "product_title": "Утеплювач екструдований XPS STYROPLIT (ТЕХНОПЛЕКС) (пінополістирол) 1180*580*40 (упаковка 10 плит)",
+    "sha256": "e039e3acd80992f32a57c7b0b0e98c6459d67b4687c5a20e55efe92cacfcc7b6",
+    "reviewed": true
+  },
   "fasadna-plytka": {
     "product_title": "Фасадная плитка клинкер",
     "sha256": "3090d236cb0a0a4892b0027dab9ba0ceb6584f847c3b78334fcad8156fc58f0c",
@@ -151,6 +158,13 @@
     "source_image": "https://sdc.kr.ua/content/images/22/500x500l85nn0/klei-dlia-plytky-ceresit-sm-11-25-kh-68832939996843.webp",
     "source_page": "https://sdc.kr.ua/klei-dlia-plytky/"
   },
+  "klei-dlia-teploizoliatsii": {
+    "source_page": "https://sdc.kr.ua/udk-tig-kleyova-sumish-dlya-teploizolyatsiyi-pps-ta-mv/",
+    "source_image": "https://sdc.kr.ua/content/images/38/940x940l80mc0/49996319860929.webp",
+    "product_title": "UDK TIG Клейова суміш для теплоізоляції ППС та МВ",
+    "sha256": "ee7a13e3c4c7368bf8172b0a9e45f293c8ad8ec5aa44faa31905cff0765a8a2c",
+    "reviewed": true
+  },
   "klinkerna-brukivka": {
     "product_title": "Клинкерная брусчатка",
     "sha256": "824c4ddd970fa1bcadda015d8a11adce428f3983b1034afa809585767e33620f",
@@ -182,6 +196,13 @@
     "sha256": "f4e4e5aa78fafad95195d18e61b5cd7f0420bc233f77ff51766b4d36d7831ba5",
     "source_image": "https://sdc.kr.ua/content/images/36/500x277l85nn0/50535043334237.webp",
     "source_page": "https://sdc.kr.ua/kompozitnaya-armatura/"
+  },
+  "kompozytna-armatura-arvit": {
+    "source_page": "https://sdc.kr.ua/ru/kompozytna-armatura-skloplastykova-arvit-12-mm/",
+    "source_image": "https://sdc.kr.ua/content/images/46/750x350l80mc0/kompozytna-armatura-skloplastykova-arvit-12-mm-28899378292690.webp",
+    "product_title": "Композитная арматура (стеклопластиковая) Arvit 12 мм",
+    "sha256": "b2cb504c8b489462050d754aaaf79e45b7289faf14360ce6ede213368abd5926",
+    "reviewed": true
   },
   "kompozytna-armatura-hard": {
     "sha256": "e8e4e9a77c4ecfaebe16adf23f482e07e3f3a8ceb87d106b8b715eec4cbe5c22",
@@ -298,6 +319,17 @@
     "source_image": "https://sdc.kr.ua/content/images/10/406x401l85nn0/plyty-polistyrolni-pinoplast-100-500-1000-hirsch-13-kg-m3-14999003923244.webp",
     "source_page": "https://sdc.kr.ua/pinoplast-dlia-uteplennia/"
   },
+  "piskovyk": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Jacobsville_Sandstone_sample.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/6/60/Jacobsville_Sandstone_sample.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Chris857",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_title": "File:Jacobsville Sandstone sample.jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "a4bf4c9ce5eff460a8223c921d8af6cfdb39b656223850526bf4efb849c2f246",
+    "reviewed": true
+  },
   "pisok-u-mishkakh": {
     "sha256": "7c412fb93429dad21959d8878112ff113a1bf297d5d9b4f350dd086f8a5ef5fd",
     "source_image": "https://sdc-stroy.com.ua/content/images/10/1000x1000l80mc0/pisok-u-mishkakh-40-kh-32315288340464.webp",
@@ -379,6 +411,17 @@
     "source_image": "https://sdc.ua/content/images/6/267x400l90nn0/cherdachnaya-lestnitsa-komfort-h280-280-sm-44250182362272.webp",
     "source_page": "https://sdc.ua/cherdachnye-lestnitsy/"
   },
+  "snihzatrymuvachi": {
+    "source_page": "https://commons.wikimedia.org/wiki/File:Roofing-Snow-Fence.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Roofing-Snow-Fence.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "CNWPhoto",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_title": "File:Roofing-Snow-Fence.jpg",
+    "transformation": "background isolated; resized to category tile",
+    "sha256": "996c815739585378df000fef7477c0c60826b35ee58708248dabd3080551d22f",
+    "reviewed": true
+  },
   "stelovyi-hipsokarton": {
     "sha256": "a85577b3cee858b0422fff422e94617e82c34b8663bfe9eadfc053436b17ef56",
     "source_image": "https://sdc.kr.ua/content/images/19/500x500l85nn0/hipsokarton-knauf-2500kh1200kh95-mm-3-m.kv.-stelovyi-volohostiikyi-34012890319156.webp",
@@ -413,6 +456,13 @@
     "sha256": "6c67df21b54f9f19f14c280594c02ccdfc1bf608d3ca79fdfb7c6303f626fa80",
     "source_image": "https://sdc-stroy.com.ua/content/images/10/480x480l85nn0/pisok-u-mishkakh-40-kh-32315288340464.webp",
     "source_page": "https://sdc-stroy.com.ua/sypuchi-materialy/"
+  },
+  "teploizoliatsiinyi-karton": {
+    "source_page": "https://sdc.kr.ua/karton-bazaltovyi-teploizoliatsiinyi-zhorstkyi-tk-1-5-118085010/",
+    "source_image": "https://sdc.kr.ua/content/images/29/700x451l80mc0/44707653254011.webp",
+    "product_title": "Картон базальтовий теплоізоляційний",
+    "sha256": "9bc52551ff1429234a7a3ee8af53b44aba67fd6562a34601167eeae1a5fd12f4",
+    "reviewed": true
   },
   "termostiiki-hermetyky": {
     "sha256": "6bfdc39466265a23ede3b5dffdb7c63f1a4f74fc09768dffce3cd8b9d5db10d3",
