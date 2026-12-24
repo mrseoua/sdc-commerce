@@ -8,3 +8,6 @@ One scoped PR per logical task; read status and relevant code only; automate rep
 - V45 shared menu; V47 graphite/orange logo and header; V49–50 continuous brand strip; V51 full-width hero; V52 Latin URLs; V53 regional SEO gates; V54 regional modes; V55–60 KR catalog and UDK groups; V61 Epicentr-inspired tile grid; V62 full reference header and first screen. Preserve approved design.
 - Staging first; production requires explicit approval. Merged code is not proof of deployment.
 Append dated decisions when requirements change; distinguish proposals from confirmed decisions.
+
+## 2026-12-24 — catalogue and publication
+KR only: preserve approved tile menu, gas concrete first; expand agreed directions, retain gypsum, paint and stove materials. Keep original regional URLs; group existing leaf links in presentation. Preserve all exported records; positive stock is not a publication requirement. Confirm order-on-request availability independently. No source catalogue or private data in public GitHub. New pages on closed staging remain subject to existing SEO gates. No changes to 1C other than the authorized one-time export configuration.
