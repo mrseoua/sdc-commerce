@@ -14,6 +14,18 @@
     "source_image": "https://sdc.ua/content/images/46/700x700l80mc0/betonnaya-plitka-zolotoy-mandarin-plita-900kh450-greys-65093324651799.webp",
     "source_page": "https://sdc.ua/betonnaya-plitka-zolotoy-mandarin-plita-900kh450-greys/"
   },
+  "betonni-bloky": {
+    "product_title": "Газобетонный блок (Газоблок) UDK U-Block",
+    "sha256": "526884ad62ce373f84a8ff6ea8abb2e75507ace7e013bd5e31eede2d22b06fc8",
+    "source_image": "https://sdc.ua/content/images/24/400x311l90nn0/gazobetonnyy-blok-gazoblok-udk-u-block-65049246711330.webp",
+    "source_page": "https://sdc.ua/gazobetonnye-bloki/"
+  },
+  "bitumna-cherepytsia": {
+    "product_title": "Битумная черепица",
+    "sha256": "a135a60dde3042188d321c25f8e6b88a0222535870b337db0c717938590b3775",
+    "source_image": "https://sdc.ua/content/images/29/167x100l80mc0/71974454597597.webp",
+    "source_page": "https://sdc.ua/bitumnaya-cherepitsa/"
+  },
   "budivelni-sumishi": {
     "sha256": "87c444f172b77bafe0aa7e779287f96200d04eb200f73b85a28c5648ca4a262b",
     "source_image": "https://sdc.kr.ua/content/images/13/500x500l85nn0/stiazhka-tsementna-dlia-ulashtuvannia-pidlohy-vf-150-36533281511218.webp",
@@ -44,6 +56,18 @@
     "source_image": "https://sdc.kr.ua/content/images/31/500x466l85nn0/27175728957701.webp",
     "source_page": "https://sdc.kr.ua/shtukaturky-dekoratyvni/"
   },
+  "fasadna-plytka": {
+    "product_title": "Фасадная плитка клинкер",
+    "sha256": "3090d236cb0a0a4892b0027dab9ba0ceb6584f847c3b78334fcad8156fc58f0c",
+    "source_image": "https://sdc.ua/content/images/26/1000x1000l80mc0/60932949845685.webp",
+    "source_page": "https://sdc.ua/klinkernaya-plitka-dlya-sten/"
+  },
+  "fibrotsementni-paneli": {
+    "product_title": "Фасадная панель Kmew Япония AH5354U",
+    "sha256": "36e09d6eec6b7627786404a8d24f7922bdeb80ef3d96c73f172cbd2d3eb38764",
+    "source_image": "https://sdc.ua/content/images/25/400x127l90nn0/fasadnaya-panel-kmew-yaponiya-ah5354u-95740085086213.webp",
+    "source_page": "https://sdc.ua/fasadnye-paneli-kmew/"
+  },
   "gazobeton": {
     "sha256": "278c2c7ceb53eedae38471784cabe1cca5243b982f8dfdee3168d99ed9f3b6b7",
     "source_image": "https://sdc.kr.ua/content/images/7/500x500l85nn0/hazobetonnyi-blok-hazoblok-udk-block-400-600200100-mm-57202911732316.webp",
@@ -53,6 +77,12 @@
     "sha256": "3b34138e55403772b5fdd73d93e1198b498d10cd13525c79ed8d840ca626d168",
     "source_image": "https://sdc.kr.ua/content/images/39/600x466l80mc0/20973157867106.webp",
     "source_page": "https://sdc.kr.ua/hazobeton-udk/"
+  },
+  "hermetyky": {
+    "product_title": "Термостійий силіконовий герметик HERCUL HT350 GASKET MAKER чорний 280мл",
+    "sha256": "53168193a416c21bc7c05a46e31c16f224a2fa660945e37de6c2262da0904f35",
+    "source_image": "https://sdc.kr.ua/content/images/33/150x337l85nn0/termostiiyi-sylikonovyi-hermetyk-hercul-ht350-gasket-maker-chornyi-280ml-41600720147437.webp",
+    "source_page": "https://sdc.kr.ua/termostiiki-hermetyky/"
   },
   "hidroizoliatsiia": {
     "sha256": "a2643ced491fcfe169c3035c6f523c49b139ee6945384ee04b28acdf0c9383be",
@@ -104,6 +134,12 @@
     "source_image": "https://sdc.kr.ua/content/images/22/500x500l85nn0/klei-dlia-plytky-ceresit-sm-11-25-kh-68832939996843.webp",
     "source_page": "https://sdc.kr.ua/klei-dlia-plytky/"
   },
+  "klinkerna-brukivka": {
+    "product_title": "Клинкерная брусчатка",
+    "sha256": "824c4ddd970fa1bcadda015d8a11adce428f3983b1034afa809585767e33620f",
+    "source_image": "https://sdc.ua/content/images/17/551x464l80mc0/92206177884001.webp",
+    "source_page": "https://sdc.ua/klinkernaya-bruschatka/"
+  },
   "klinkerna-plytka": {
     "sha256": "24e0314f0423c64b2bdf82c71c06f0a01355adea78871aa547fe2d7245e6bb18",
     "source_image": "https://sdc.ua/content/images/15/400x400l85nn0/gresmanc-fuji-97822525061355.webp",
@@ -119,6 +155,12 @@
     "source_image": "https://sdc.kr.ua/content/images/15/500x400l85nn0/81589060314008.gif",
     "source_page": "https://sdc.kr.ua/klinkerna-tsehla-yevroton/"
   },
+  "klinkerna-tsehla-kerameya": {
+    "product_title": "Клінкерна цегла Керамейя в Кривому Розі",
+    "sha256": "c5e9cea94540380de8df76a50f039c9dba46c35922c4036b3984a789ae3f84d5",
+    "source_image": "https://sdc.kr.ua/content/images/31/600x600l80mc0/40733909023706.webp",
+    "source_page": "https://sdc.kr.ua/klinkerna-tsehla-kerameiia/"
+  },
   "kompozytna-armatura": {
     "sha256": "f4e4e5aa78fafad95195d18e61b5cd7f0420bc233f77ff51766b4d36d7831ba5",
     "source_image": "https://sdc.kr.ua/content/images/36/500x277l85nn0/50535043334237.webp",
@@ -128,6 +170,12 @@
     "sha256": "e8e4e9a77c4ecfaebe16adf23f482e07e3f3a8ceb87d106b8b715eec4cbe5c22",
     "source_image": "https://sdc-stroy.com.ua/content/images/36/480x265l85nn0/50535043334237.webp",
     "source_page": "https://sdc-stroy.com.ua/kompozytna-armatura-hard/"
+  },
+  "kompozytna-cherepytsia": {
+    "product_title": "Композитная черепица",
+    "sha256": "a4bbed0596735310f43ffcf8e4258520c232e698aa0f2c4807b67c95d49f1b7c",
+    "source_image": "https://sdc.ua/content/images/28/160x100l80mc0/53819125640503.webp",
+    "source_page": "https://sdc.ua/kompozitnaya-cherepitsa/"
   },
   "kompozytna-sitka": {
     "sha256": "7523dc36430a02b029751de480c7630ada0aadd65d89c2413a653b44bef3c68f",
@@ -143,6 +191,12 @@
     "sha256": "d91ffb3e25d48c637d5b21a2aa5005fc02b535bb03cb1ea5048bff6b0e888216",
     "source_image": "https://sdc.kr.ua/content/images/49/500x500l85nn0/sitka-kompozytna-kladkova-hardplus-50kh50d-2-0.5-93672317083185.webp",
     "source_page": "https://sdc.kr.ua/kompozytna-sitka-hard/"
+  },
+  "kronshteiny-vodostoku": {
+    "product_title": "Кронштейн желоба ПВХ Galeco темно-коричневый",
+    "sha256": "1b2c564994be93c6f0938b8e28e71b9e596ebd93cc0bc0fd6ba2087f67f0d3a7",
+    "source_image": "https://sdc.ua/content/images/18/400x400l90nn0/kronshteyn-zheloba-pvkh-galeco-temno-korichnevyy-87291425855197.webp",
+    "source_page": "https://sdc.ua/vodostochnye-sistemy/"
   },
   "mansardni-vikna": {
     "sha256": "a3d7a9e8a55188131e28a0a856d0223a0249f511736c3b1b5d699a3fb3785b40",
@@ -178,6 +232,12 @@
     "sha256": "bbdd4510a16d90d24063ee68e18d4218735f6c3a4d99b3267aa572c292350af4",
     "source_image": "https://sdc.kr.ua/content/images/7/500x500l80mc0/hazobetonnyi-blok-hazoblok-udk-block-400-600200100-mm-57202911732316.webp",
     "source_page": "https://sdc.kr.ua/hazobetonnyi-blok-hazoblok-udk-block-400-600200100-mm/"
+  },
+  "pichna-shpaklivka": {
+    "product_title": "Шпаклівка пічна жаростійка вогнетривка до 1200 ° С Жарок 3 кг",
+    "sha256": "15880b257ade74b34d225a83b8ad65527092cb4a96b186b034f9940f726303a3",
+    "source_image": "https://sdc.kr.ua/content/images/43/500x433l85nn0/shpaklivka-pichna-zharostiika-vohnetryvka-do-1200-s-zharok-3-kh-41910482741624.webp",
+    "source_page": "https://sdc.kr.ua/shpaklivka-pichna/"
   },
   "pichna-tsehla": {
     "sha256": "4a41bc042ea538915a30d1186018a27c2f456b4d5b87384e3f203046dddb0978",
@@ -304,19 +364,49 @@
     "source_image": "https://sdc.kr.ua/content/images/41/800x526l80mc0/tsehla-keramichna-riadova-m-125-48916916646581.webp",
     "source_page": "https://sdc.kr.ua/tsehla-keramichna-riadova-m-125/"
   },
+  "tsehla-ruchnoho-formuvannia": {
+    "product_title": "Кирпич ручной формовки",
+    "sha256": "0a9376fd62ee2676cc44f3a0ffd96f0a4327e4bc948e15c1ef8e4b2253ad572d",
+    "source_image": "https://sdc.ua/content/images/22/512x342l80mc0/32650300624137.webp",
+    "source_page": "https://sdc.ua/kirpich-ruchnoy-formovki/"
+  },
   "tsementna-stiazhka": {
     "sha256": "9792db23607de97634fb91bc53b4c6844583e4f74edde3daef65806064be15ff",
     "source_image": "https://sdc.kr.ua/content/images/35/500x500l85nn0/99708249170211.webp",
     "source_page": "https://sdc.kr.ua/stiazhka-tsementna/"
+  },
+  "tsementno-pishchana-cherepytsia": {
+    "product_title": "Цементно-песчаная черепица Аляска Двойная римская Терракотовая матовая",
+    "sha256": "4c401210f27cee06bb5e30a70394591cc2cd182e20ca416aaf504155a869b09a",
+    "source_image": "https://sdc.ua/content/images/24/220x220l90nn0/tsementno-peschanaya-cherepitsa-alyaska-dvoynaya-rimskaya-terrakotovaya-matovaya-31056011671353.webp",
+    "source_page": "https://sdc.ua/tsementno-peschanaya-cherepitsa-alyaska/"
   },
   "tsementno-pishchani-sumishi": {
     "sha256": "68f232abf62d4241c6fce2c90d24eb560e8d48ba2d937c1b20a63b352e769bdc",
     "source_image": "https://sdc.kr.ua/content/images/17/500x500l85nn0/tsementno-pishchana-sumish-vss-15-vanmix-50744567517024.webp",
     "source_page": "https://sdc.kr.ua/tsementno-pishchana-sumish/"
   },
+  "vodostichni-kolina": {
+    "product_title": "Колено 67° Galeco темно-коричневый",
+    "sha256": "a93df776ad0e3645e1680701dcf23c224b58adabb451465d73fc373f460c1232",
+    "source_image": "https://sdc.ua/content/images/24/400x373l90nn0/76538410132248.webp",
+    "source_page": "https://sdc.ua/vodostochnye-sistemy/"
+  },
+  "vodostichni-liiky": {
+    "product_title": "Воронка сливная Galeco Система 110 темно-коричневая",
+    "sha256": "13dcc64e87d1c634407249bf844d272d86a1b7dfba81a70b7f330547f8bda145",
+    "source_image": "https://sdc.ua/content/images/14/400x400l90nn0/voronka-slivnaya-galeco-temno-korichnevaya-56061807605340.webp",
+    "source_page": "https://sdc.ua/vodostochnye-sistemy/"
+  },
   "vodostichni-systemy": {
     "sha256": "60411f206a6bcb90c2ff6245c674b5931b9bc6f7e0ca10b00515097623923536",
     "source_image": "https://sdc.ua/content/images/12/400x400l90nn0/zhelob-vodostochnyy-galeco-temno-korichnevyy-2-m-80145749985086.webp",
+    "source_page": "https://sdc.ua/vodostochnye-sistemy/"
+  },
+  "vodostichni-truby": {
+    "product_title": "Труба водосточная 2 м Galeco темно-коричневый",
+    "sha256": "512fe69c6cb4ccc2d006976c5d50f63f15b7aae458fa87f00a401339c92ff018",
+    "source_image": "https://sdc.ua/content/images/22/400x400l90nn0/truba-vodostochnaya-2-m-galeco-temno-korichnevyy-66516913354968.webp",
     "source_page": "https://sdc.ua/vodostochnye-sistemy/"
   },
   "vodostichni-zholoby": {
@@ -338,5 +428,11 @@
     "sha256": "ed3a8d286fabf400b8861f8ccee4b69d70cb9886dbce7abd972c16b385e8b161",
     "source_image": "https://sdc.kr.ua/content/images/35/500x500l85nn0/shnur-hrafitovyi-zi-sklovolokna-diametr-12mm-europolit-43033204243483.webp",
     "source_page": "https://sdc.kr.ua/shnury-vohnetryvki/"
+  },
+  "zahylushky-vodostoku": {
+    "product_title": "Заглушка желоба правая Galeco темно-коричневый",
+    "sha256": "2cf2be131e5d25ab9a88b5198887c6ed736b9307152ea99d8135bea5c0de7f5a",
+    "source_image": "https://sdc.ua/content/images/20/400x400l90nn0/zaglushka-zheloba-pravaya-galeco-temno-korichnevyy-75520216034991.webp",
+    "source_page": "https://sdc.ua/vodostochnye-sistemy/"
   }
 }
