@@ -219,3 +219,167 @@ add_action('wp_loaded',static function(){
         update_option('sdc_kr_gas_v60_retry',time()+60,false);
     }finally{delete_option('sdc_kr_gas_v60_lock');}
 },31);
+
+/* V63: approved KR catalogue additions. Existing page parents/URLs are immutable.
+ * New shared taxonomy terms are not assigned any stock or products.
+ */
+function sdc_kr_catalog_v63(): array {
+    return [
+        ['gazobeton','Газобетон та блоки',[
+            ['keramichni-bloky','Керамічні блоки',[]],
+            ['betonni-bloky','Бетонні блоки',[],'budivelni-bloky'],
+            ['shlakobloky','Шлакоблоки',[],'budivelni-bloky'],
+        ]],
+        ['cegla','Цегла',[
+            ['riadova-tsehla','Рядова цегла',[]],
+            ['oblytsiuvalna-tsehla','Облицювальна цегла',[]],
+            ['klinkerna-tsehla','Клінкерна цегла',[]],
+            ['tsehla-ruchnoho-formuvannia','Цегла ручного формування',[]],
+        ]],
+        ['pokrivlia','Покрівля',[
+            ['bitumna-cherepytsia','Бітумна черепиця',[]],
+            ['keramichna-cherepytsia','Керамічна черепиця',[]],
+            ['kompozytna-cherepytsia','Композитна черепиця',[]],
+            ['tsementno-pishchana-cherepytsia','Цементно-піщана черепиця',[]],
+            ['aksesuary-dlia-pokrivli','Покрівельні аксесуари',[
+                ['pokrivelni-membrany','Покрівельні мембрани',[]],
+                ['pokrivelna-ventyliatsiia','Покрівельна вентиляція',[]],
+                ['pokrivelni-planky','Добірні елементи',[]],
+                ['snihzatrymuvachi','Снігозатримувачі',[]],
+            ]],
+        ]],
+        ['vodostichni-systemy','Водостічні системи',[
+            ['plastykovi-vodostoky','Пластикові водостоки',[],'vodostichni-systemy'],
+            ['metalevi-vodostoky','Металеві водостоки',[],'vodostichni-systemy'],
+            ['vodostichni-zholoby','Жолоби',[]],['vodostichni-truby','Труби',[]],
+            ['vodostichni-liiky','Лійки',[]],['vodostichni-kolina','Коліна',[]],
+            ['kronshteiny-vodostoku','Кронштейни та хомути',[]],
+            ['zahylushky-vodostoku','Заглушки та з’єднувачі',[]],
+        ]],
+        ['trotuarna-plytka','Тротуарна плитка',[
+            ['betonna-brukivka','Бруківка',[]],['klinkerna-brukivka','Клінкерна бруківка',[]],
+            ['bordyury','Бордюри',[]],['vodovidvidni-lotky','Водовідвідні лотки',[]],
+        ]],
+        ['klinkerna-plytka','Клінкерна плитка',[
+            ['fasadna-plytka','Фасадна плитка',[]],['pidlohova-plytka','Підлогова плитка',[]],
+            ['plytka-dlia-skhodynok','Клінкерні сходинки',[]],
+            ['kutova-klinkerna-plytka','Кутова плитка',[],'klinkerna-plytka'],
+            ['plytka-ruchnoho-formuvannia','Плитка ручного формування',[]],
+        ]],
+        ['budivelni-sumishi','Будівельні суміші',[
+            ['kladochni-sumishi','Кладочні суміші',[],'budivelni-sumishi'],
+            ['zatyrky-dlia-shviv','Затирки',[]],
+            ['montazhna-pina','Монтажна піна',[],'budivelni-sumishi'],
+            ['hermetyky','Герметики',[],'budivelni-sumishi'],
+        ]],
+        ['cement','Цемент та сипучі матеріали',[
+            ['sypuchi-materialy','Сипучі матеріали',[
+                ['pisok-u-mishkakh','Пісок',[]],['shchebin-u-mishkakh','Щебінь',[]],
+            ]],
+        ]],
+        ['uteplennia','Утеплення та ізоляція',[
+            ['ekstrudovanyi-pinopolistyrol','Пінополістирол (XPS)',[]],
+            ['paroizoliatsiini-plivky','Пароізоляція',[]],
+        ]],
+        ['fasadni-paneli','Фасадні матеріали',[
+            ['fibrotsementni-paneli','Фіброцементні панелі',[]],
+            ['fibrotsementnyi-saiding','Фіброцементний сайдинг',[]],
+            ['vinilovyi-saiding','Вініловий сайдинг',[],'fasadni-paneli'],
+            ['sofity','Софіти',[],'fasadni-paneli'],
+            ['kriplennia-fasadnykh-panelei','Комплектуючі',[]],
+        ]],
+        ['profnastyl','Профнастил та огорожі',[
+            ['yevroparkany','Європаркани',[],'profnastyl-ta-shtakhetnyk'],
+            ['komplektuiuchi-dlia-ohorozhi','Комплектуючі для огорож',[]],
+        ]],
+        ['mansardni-vikna-ta-skhody','Мансардні вікна та сходи',[
+            ['mansardni-vikna','Мансардні вікна',[]],['oklady-dlia-mansardnykh-vikon','Оклади',[]],
+            ['skhody-na-horyshche','Горищні сходи',[]],
+            ['aksesuary-dlia-mansardnykh-vikon','Аксесуари',[]],
+        ]],
+        ['pryrodnyi-ta-dekoratyvnyi-kamin','Природний та декоративний камінь',[
+            ['pryrodnyi-kamin','Природний камінь',[],'pryrodnyi-ta-dekoratyvnyi-kamin'],
+            ['dekoratyvnyi-kamin','Декоративний камінь',[],'pryrodnyi-ta-dekoratyvnyi-kamin'],
+            ['travertyn','Травертин',[],'pryrodnyi-ta-dekoratyvnyi-kamin'],
+            ['marmur','Мармур',[],'pryrodnyi-ta-dekoratyvnyi-kamin'],
+            ['piskovyk','Пісковик',[],'pryrodnyi-ta-dekoratyvnyi-kamin'],
+        ],''],
+        ['armatura','Металопрокат та арматура',[
+            ['staleva-armatura','Сталева арматура',[],'armatura'],
+            ['profilni-truby','Профільні труби',[],'armatura'],
+            ['metalevi-lysty','Металеві листи',[],'armatura'],
+            ['metaleva-sitka','Металева сітка',[],'armatura'],
+        ]],
+        ['osb-plyty','Деревина та плити',[
+            ['fanera','Фанера',[],'hipsokarton-ta-lystovi-materialy'],
+            ['pylomaterialy','Пиломатеріали',[],'hipsokarton-ta-lystovi-materialy'],
+        ]],
+        ['kriplennia','Кріплення',[
+            ['samorizy','Саморізи',[],'kriplennia'],
+            ['tsviakhy','Цвяхи',[],'kriplennia'],
+            ['inshi-kriplennia','Інші кріплення',[],'kriplennia'],
+        ],''],
+        ['polikarbonat','Полікарбонат',[
+            ['lysty-polikarbonatu','Листи',[],'polikarbonat'],
+            ['profili-polikarbonatu','Профілі',[],'polikarbonat'],
+            ['komplektuiuchi-polikarbonatu','Комплектуючі',[],'polikarbonat'],
+        ],''],
+        ['hipsokarton','Гіпсокартон',[]],
+        ['lakofarbovi-materialy','Лакофарбові матеріали',[]],
+        ['materialy-dlia-pechei-ta-kaminiv','Матеріали для печей та камінів',[]],
+        ['shtakhetnyk','Штахетник',[]],
+    ];
+}
+function sdc_kr_catalog_seed_v63(): array {
+    $fixture=defined('WP_CLI')&&WP_CLI&&get_option('sdc_kr_v58_fixture')==='yes'
+        &&rtrim((string)get_option('home'),'/')==='http://127.0.0.1:8080'
+        &&rtrim((string)get_option('siteurl'),'/')==='http://127.0.0.1:8080';
+    if((string)get_option('blog_public')!=='0'||(!sdc_v52_staging_enabled()&&!$fixture)||!taxonomy_exists('product_cat'))return ['blocked'];
+    require_once __DIR__.'/region-seo-admin.php';
+    $root=sdc_rseo_find('kr');
+    if(!$root||sdc_rseo_layout('kr')['mode']!=='multi')return ['root_not_ready'];
+    $missing=[];
+    $seed=static function(array $nodes,int $parent)use(&$seed,&$missing,$root){
+        foreach($nodes as $order=>$node){
+            [$slug,$label,$children]=$node;
+            try{
+                $t=get_term_by('slug',$slug,'product_cat');
+                if(!$t&&array_key_exists(3,$node)){
+                    $taxparent=$node[3]===''?0:get_term_by('slug',$node[3],'product_cat');
+                    if($node[3]!==''&&!$taxparent)throw new RuntimeException('missing_tax_parent');
+                    $made=wp_insert_term($label,'product_cat',['slug'=>$slug,'parent'=>$taxparent?(int)$taxparent->term_id:0]);
+                    if(is_wp_error($made))throw new RuntimeException($made->get_error_code());
+                    $t=get_term((int)$made['term_id'],'product_cat');
+                    update_term_meta((int)$t->term_id,'_sdc_kr_v63_only',1);
+                }
+                if(!$t||is_wp_error($t)||$t->slug!==$slug)throw new RuntimeException('missing_taxonomy');
+                $id=sdc_rseo_create('kr',$slug,$label.' у Кривому Розі',(int)$t->term_id,$parent,'publish');
+                if(get_post_status($id)!=='publish'||(int)get_post_field('post_parent',$id)!==$parent)throw new RuntimeException('existing_page_preserved');
+                $d=sdc_rseo_data($id);
+                $d['catalog_label']=$label;unset($d['catalog_hidden']);
+                update_post_meta($id,'_sdc_rseo',$d);
+                if($parent===$root&&(int)get_post_field('menu_order',$id)!==$order){
+                    $saved=wp_update_post(['ID'=>$id,'menu_order'=>$order],true);
+                    if(is_wp_error($saved))throw new RuntimeException($saved->get_error_code());
+                }
+                $seed($children,$id);
+            }catch(Throwable $e){$missing[]=$slug.': '.$e->getMessage();}
+        }
+    };
+    $seed(sdc_kr_catalog_v63(),$root);
+    sdc_rseo_pages('kr',true);
+    update_option('sdc_kr_catalog_v63_report',$missing,false);
+    return $missing;
+}
+add_action('wp_loaded',static function(){
+    if(!function_exists('sdc_v52_staging_enabled')||!sdc_v52_staging_enabled()||get_option('sdc_kr_catalog_seed_v63')==='yes'||(int)get_option('sdc_kr_catalog_v63_retry',0)>time())return;
+    if(get_option('sdc_kr_catalog_seed_v58')!=='yes'||get_option('sdc_kr_gas_seed_v60')!=='yes')return;
+    if(!add_option('sdc_kr_catalog_v63_lock',time(),'','no'))return;
+    try{
+        if(!sdc_kr_catalog_seed_v63())update_option('sdc_kr_catalog_seed_v63','yes',false);
+        else update_option('sdc_kr_catalog_v63_retry',time()+120,false);
+    }catch(Throwable $e){
+        update_option('sdc_kr_catalog_v63_report',[$e->getMessage()],false);
+        update_option('sdc_kr_catalog_v63_retry',time()+120,false);
+    }finally{delete_option('sdc_kr_catalog_v63_lock');}
+},32);
