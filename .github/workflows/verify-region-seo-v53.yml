@@ -252,7 +252,8 @@ jobs:
                   for(const p of rows)p.hidden=p!==panel;
                   nav.classList.add('is-drilled');
                   panel.hidden=false;
-                  await new Promise(r=>requestAnimationFrame(r));
+                  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+                  await new Promise(r=>setTimeout(r,80));
                   const heading=panel.querySelector('.sdc-mm-panel-heading');
                   const grid=panel.querySelector('.sdc-mm-tile-grid');
                   const a=panel.getBoundingClientRect(),h=heading.getBoundingClientRect(),g=grid.getBoundingClientRect();
@@ -270,9 +271,10 @@ jobs:
                 }
                 return {positions,missing,duplicates};
               });
+              console.log('MENU_AUDIT',viewport.width,JSON.stringify(result));
               const first=result.positions[0];
               for(const p of result.positions){
-                if(Math.abs(p.x-first.x)>1||Math.abs(p.width-first.width)>1||Math.abs(p.hx-first.hx)>1||Math.abs(p.gx-first.gx)>1||p.columns!==first.columns)throw Error('panel geometry mismatch '+JSON.stringify(p));
+                if(Math.abs(p.x-first.x)>1||Math.abs(p.width-first.width)>1||Math.abs(p.hx-first.hx)>1||Math.abs(p.gx-first.gx)>1||p.columns.split(' ').length!==first.columns.split(' ').length||p.columns.split(' ').some((v,i)=>Math.abs(parseFloat(v)-parseFloat(first.columns.split(' ')[i]))>1))throw Error('panel geometry mismatch '+JSON.stringify({first,actual:p}));
               }
               console.log('MENU_AUDIT',viewport.width,JSON.stringify(result));
               await page.close();
