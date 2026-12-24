@@ -1,5 +1,5 @@
 # SDC — current status
-Updated 2026-12-24. Latest storefront release V62, commit 8e5f7ac39776d35beed9024cd74ee9fcd16448d3 (PR 36). Documentation changes do not increment storefront version.
+Updated 2026-12-24. Previous storefront release V63, commit 58c36da0263e4c3bcf4098735eaffee307bb78ef (PR 38). Documentation changes do not increment storefront version.
 ## Confirmed
 - V61 shared compact category grid; V62 shared header, hero, regional search and browser-local favorites merged.
 - Regional SEO and continuous brand strip CI passed on V62.
@@ -18,3 +18,6 @@ Keep this file concise; update alongside substantial changes. No secrets or actu
 
 ## V63 KR navigation
 Approved KR-only menu expansion on closed staging, gas concrete first after overview; existing page URLs retained. Grouped links preserve old cement, profiled sheet, picket fence and OSB pages. No products, prices or stock imported. V63 staging availability and CI require verification; actual source mapping and regional assortment remain pending.
+
+## V64 KR menu presentation
+Remove redundant overview row and panel; default to gas concrete on KR home, preserve current category on category pages. Material-specific inline SVG icons replace category tile photos only; original grid dimensions and logos unchanged. V63 regional CI passed; user screenshot confirms expanded staging menu. V64 live verification pending. No catalog or 1C changes.
