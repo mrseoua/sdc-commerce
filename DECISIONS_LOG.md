@@ -20,3 +20,6 @@ Replace V64 outline tile icons with solid material-specific isometric illustrati
 
 ## V66 — KR tile sizing
 User requested larger squares and illustrations, differentiated categories and consistent dropdown alignment. Preserve regional URLs, menu order, product images and SEO; KR-only visual changes.
+
+## V67 — KR compact photo-first menu
+Approved reference: white cards, smaller tiles, centered labels with more separation. Preserve SDC branding and existing navigation; no invented product photographs or assortment. Existing raster art and SVG remain temporary fallbacks until verified photos are available.
