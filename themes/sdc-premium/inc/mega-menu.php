@@ -109,10 +109,12 @@ if($sdc_menu_region){
 }
 $tile_image=static fn($term,$root_slug)=>sdc_mm_tile_image($term,$root_slug,$sdc_directions,$menu_groups,$menu_art,$assets);
 $overview_slug='sdc-catalog-overview';
-$tile_branch=static function($terms,$root_slug,$depth=0)use(&$tile_branch,$by_parent,$menu_url,$tile_image){
+$kr_icons=$sdc_menu_region==='kr';
+if($kr_icons&&!isset($menu_items[$current_root]))$current_root=isset($menu_items['gazobeton'])?'gazobeton':(string)array_key_first($menu_items);
+$tile_branch=static function($terms,$root_slug,$depth=0)use(&$tile_branch,$by_parent,$menu_url,$tile_image,$kr_icons){
     if($depth>8)return;
     foreach($terms as $child){
-        sdc_mm_tile($child,$menu_url($child),$tile_image($child,$root_slug),$root_slug,true);
+        sdc_mm_tile($child,$menu_url($child),$kr_icons?'':$tile_image($child,$root_slug),$root_slug,true,'','',$kr_icons);
         $tile_branch($by_parent[(int)$child->term_id]??[],$root_slug,$depth+1);
     }
 };
@@ -129,7 +131,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
 };
 ?>
 <div class="sdc-mm-flow" id="sp-catalog" inert aria-hidden="true"><div class="sdc-mm-flow-inner">
- <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="61" data-menu-layout="tiles" data-current-root="<?php echo esc_attr($current_root?:$overview_slug); ?>">
+ <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="61" data-menu-layout="tiles"<?php if($kr_icons)echo ' data-menu-style="material-icons" data-kr-menu-version="64"'; ?> data-current-root="<?php echo esc_attr($current_root?:$overview_slug); ?>">
   <button type="button" data-mega-close class="sdc-mm-close" aria-label="Закрити каталог">×</button>
   <div class="sdc-mm-layout">
    <div class="sdc-mm-rail">
@@ -138,7 +140,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
      <span class="sdc-mm-screen-reader" data-mega-status aria-live="polite"><?php echo count($menu_items); ?></span>
     </div>
     <ul class="sdc-mm-root-list">
-     <li class="sdc-mm-row sdc-mm-overview-row" data-mm-row="sdc-catalog-overview" data-mm-search="Будівельні матеріали Усі категорії Каталог"><a data-mega-side="sdc-catalog-overview" data-mega-target="sdc-catalog-overview" href="<?php echo esc_url($menu_shop); ?>"><?php sdc_menu_material_icon('cegla'); ?><span>Будівельні матеріали</span></a><button type="button" class="sdc-mm-next" data-mm-open="sdc-catalog-overview" aria-label="Усі категорії" aria-expanded="false" aria-controls="sdc-mm-overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></li>
+     <?php if(!$kr_icons): ?><li class="sdc-mm-row sdc-mm-overview-row" data-mm-row="sdc-catalog-overview" data-mm-search="Будівельні матеріали Усі категорії Каталог"><a data-mega-side="sdc-catalog-overview" data-mega-target="sdc-catalog-overview" href="<?php echo esc_url($menu_shop); ?>"><?php sdc_menu_material_icon('cegla'); ?><span>Будівельні матеріали</span></a><button type="button" class="sdc-mm-next" data-mm-open="sdc-catalog-overview" aria-label="Усі категорії" aria-expanded="false" aria-controls="sdc-mm-overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></li><?php endif; ?>
     <?php foreach($menu_items as $slug=>$term): $url=$menu_url($term);$kids=$by_parent[(int)$term->term_id]??[]; ?>
      <li class="sdc-mm-row" data-mm-row="<?php echo esc_attr($slug); ?>" data-mm-search="<?php echo esc_attr(implode(' ',array_merge($branch_names($term),array_column($menu_brands[$slug]??[],'name')))); ?>">
       <a data-mega-side="<?php echo esc_attr($slug); ?>" data-mega-target="<?php echo esc_attr($slug); ?>" href="<?php echo esc_url($url); ?>"<?php if((int)$term->term_id===$current_id)echo ' aria-current="page"'; ?>><?php sdc_menu_material_icon($sdc_menu_region?($menu_aliases[$slug]??$slug):$slug); ?><span><?php echo esc_html($term->name); ?></span></a>
@@ -150,12 +152,12 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
    </div>
    <div class="sdc-mm-stage">
    <button type="button" class="sdc-mm-back" data-mm-back>← Усі категорії</button>
-   <section class="sdc-mm-panel" id="sdc-mm-overview" data-mm-panel="sdc-catalog-overview">
+   <?php if(!$kr_icons): ?><section class="sdc-mm-panel" id="sdc-mm-overview" data-mm-panel="sdc-catalog-overview">
       <div class="sdc-mm-panel-heading"><h2>Будівельні матеріали</h2><a class="sdc-mm-category-all" href="<?php echo esc_url($menu_shop); ?>">Усі товари розділу <?php $icon('arrow'); ?></a></div>
       <div class="sdc-mm-tile-grid" data-mm-overview-grid>
         <?php foreach($menu_items as $root_slug=>$root_term)sdc_mm_tile($root_term,$menu_url($root_term),$tile_image($root_term,$root_slug),$root_slug); ?>
       </div>
-   </section>
+   </section><?php endif; ?>
    <?php foreach($menu_items as $slug=>$term):$url=$menu_url($term);$kids=$by_parent[(int)$term->term_id]??[];?>
     <section class="sdc-mm-panel" id="sdc-mm-panel-<?php echo (int)$term->term_id; ?>" data-mm-panel="<?php echo esc_attr($slug); ?>" data-mm-photo-panel<?php if($slug==='cegla')echo ' data-mm-brick-panel'; ?>>
      <div class="sdc-mm-panel-heading"><h2><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($term->name); ?></a></h2><a class="sdc-mm-category-all" href="<?php echo esc_url($url); ?>">Усі товари категорії <?php $icon('arrow'); ?></a></div>
@@ -168,9 +170,9 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
            $glue=get_term_by('slug','klei-dlia-hazobetonu','product_cat');
            if($glue&&!is_wp_error($glue)&&!in_array($glue->slug,array_map(static fn($t)=>$t->slug,$kids),true)){
              $glue_url=sdc_rseo_url('kr',(int)$glue->term_id);
-             if($glue_url)sdc_mm_tile($glue,$glue_url,$tile_image($glue,'budivelni-sumishi'),'budivelni-sumishi',false,'Клей для газобетону','related');
+             if($glue_url)sdc_mm_tile($glue,$glue_url,$kr_icons?'':$tile_image($glue,'budivelni-sumishi'),'budivelni-sumishi',false,'Клей для газобетону','related',$kr_icons);
            }
-           if(!$kids)sdc_mm_tile($term,$url,$tile_image($term,$slug),$slug,false,'Переглянути товари');
+           if(!$kids)sdc_mm_tile($term,$url,$kr_icons?'':$tile_image($term,$slug),$slug,false,'Переглянути товари','',$kr_icons);
          endif; ?>
        </div>
      <?php elseif($sdc_menu_region&&!empty($menu_products[$slug])): ?>
@@ -178,7 +180,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
          <a class="sdc-mm-tile" href="<?php echo esc_url($product->get_permalink()); ?>" data-mm-local-product><span class="sdc-mm-tile-media"><?php echo wp_kses_post($product->get_image('woocommerce_thumbnail',['loading'=>'lazy','decoding'=>'async'])); ?></span><span class="sdc-mm-tile-label"><?php echo esc_html($product->get_name()); ?></span></a>
        <?php endforeach; ?></div>
      <?php else: ?>
-       <div class="sdc-mm-tile-grid" data-mm-groups><?php sdc_mm_tile($term,$url,$tile_image($term,$slug),$slug,false,'Переглянути товари',$sdc_menu_region?'leaf':''); ?></div>
+       <div class="sdc-mm-tile-grid" data-mm-groups><?php sdc_mm_tile($term,$url,$kr_icons?'':$tile_image($term,$slug),$slug,false,'Переглянути товари',$sdc_menu_region?'leaf':'',$kr_icons); ?></div>
      <?php endif; ?>
      <?php if($sdc_menu_region){
          $local_brands=array_values($menu_brands[$slug]??[]);
