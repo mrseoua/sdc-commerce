@@ -23,3 +23,6 @@ User requested larger squares and illustrations, differentiated categories and c
 
 ## V67 — KR compact photo-first menu
 Approved reference: white cards, smaller tiles, centered labels with more separation. Preserve SDC branding and existing navigation; no invented product photographs or assortment. Existing raster art and SVG remain temporary fallbacks until verified photos are available.
+
+## V68 — KR real photographs
+V67 visual rejected: do not mix SVG icons, editorial banners or wall photos with packshots. Use individually matched actual product images from SDC's existing catalogues, normalize to white, preserve navigation, region and SEO. No release with missing photo cards or unverified synthetic product imagery.
