@@ -845,3 +845,13 @@ body .sp-site-header.sdc-header-v47 .sp-nav a:hover{color:#ffad70}
 @media(max-width:1200px){.sp-mega-v7[data-kr-menu-version="69"] .sdc-mm-tile-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:950px){.sp-mega-v7[data-kr-menu-version="69"] .sdc-mm-tile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.sp-site-header .sdc-mm-flow .sp-mega-v7[data-kr-menu-version="69"] .sdc-mm-stage{padding:12px}.sp-site-header .sdc-mm-flow .sp-mega-v7[data-kr-menu-version="69"] .sdc-mm-panel-heading{flex-wrap:wrap;justify-content:flex-start;gap:6px}.sp-mega-v7[data-kr-menu-version="69"] .sdc-mm-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sp-mega-v7[data-kr-menu-version="69"] .sdc-mm-tile-label{font-size:13px}}
+
+/* Keep scroll area and heading baseline independent of the active panel's content. */
+@media(min-width:761px){
+  .sp-site-header .sdc-mm-flow .sp-mega-v7[data-kr-menu-version="69"] .sdc-mm-stage{width:100%;min-width:0;box-sizing:border-box;overflow-y:scroll;overflow-x:hidden;scrollbar-gutter:stable}
+  .sp-site-header .sdc-mm-flow .sp-mega-v7[data-kr-menu-version="69"] .sdc-mm-panel-heading{height:56px;min-height:56px;box-sizing:border-box}
+}
+@media(max-width:760px){
+  .sp-site-header .sdc-mm-flow .sp-mega-v7[data-kr-menu-version="69"] .sdc-mm-panel-heading{min-height:66px}
+}
+.sp-site-header .sdc-mm-flow .sp-mega-v7[data-kr-menu-version="69"] .sdc-mm-panel[hidden]{display:none!important}
