@@ -143,6 +143,14 @@ used={v['sha256'] for v in manifest.values()}
 cache={}
 # Direct image link from the actual legacy M125 product gallery.
 direct={'tsehla-m125':('https://sdc.kr.ua/tsehla-keramichna-riadova-m-125/','https://sdc.kr.ua/content/images/41/800x526l80mc0/tsehla-keramichna-riadova-m-125-48916916646581.webp')}
+direct.update({
+ 'perehorodkovyi-hazobeton':('https://sdc.kr.ua/hazobetonnyi-blok-hazoblok-udk-block-400-600200100-mm/','https://sdc.kr.ua/content/images/7/500x500l80mc0/hazobetonnyi-blok-hazoblok-udk-block-400-600200100-mm-57202911732316.webp'),
+ 'vohnestiikyi-hipsokarton':('https://sdc.kr.ua/hipsokarton-knauf-stinovyi-vohnestiikyi-2500kh1200kh125mm-3-m.kv./','https://sdc.kr.ua/content/images/15/500x500l80mc0/hipsokarton-knauf-stinovyi-vohnestiikyi-2500kh1200kh125mm-3-m.kv.-77873258508356.webp'),
+ 'sylikatna-tsehla':('https://sdc.kr.ua/tsehla-sylikatna-povnotila-khsm-m-150/','https://sdc.kr.ua/content/images/32/1000x625l80mc0/tsehla-sylikatna-povnotila-khsm-m-150-48472708207501.webp'),
+ 'vohnetryvka-tsehla':('https://sdc.kr.ua/tsehla-shamotna-sha-1-2-5-360sht.-zaporizhzhia/','https://sdc.kr.ua/content/images/2/799x721l80mc0/tsehla-shamotna-sha-1-2-5-360sht.-zaporizhzhia-49704035923808.webp'),
+ 'klinkerna-tsehla-evroton':('https://sdc.kr.ua/tsehla-klinkerna-yevroton-250kh120kh65-korsika/','https://sdc.kr.ua/content/images/15/894x715l80mc0/81589060314008.gif'),
+})
+labels.update({'stinovyi-hazobeton':'Стінові блоки','perehorodkovyi-hazobeton':'Перегородкові блоки','hazobetonovi-u-bloky':'U-блоки','hazobetonovi-peremychky':'Газобетонні перемички'})
 for slug,(page,src) in direct.items():
     if slug in manifest:continue
     try:
