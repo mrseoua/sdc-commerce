@@ -38,6 +38,8 @@ def source_url(base,href):
     if urlparse(u).scheme=='https' and urlparse(u).hostname in HOSTS:return u
 def images_from_category(url):
     doc=soup(url)
+    print('DIAG',url,'title',doc.title.get_text(strip=True) if doc.title else '', 'images',len(doc.select('img')),'links',len(doc.select('a[href]')),flush=True)
+    print('DIAG IMG',[(im.get('class'),str(im.get('src'))[:160],str(im.get('data-src'))[:160],str(im.get('alt'))[:100]) for im in doc.select('img')[:12]],flush=True)
     seen=set()
     selectors=['.catalogCard-image img','.catalogCard-img','.catalogCard img','.catalog-card img','[itemtype$="/Product"] img','[itemtype$="Product"] img']
     for im in doc.select(','.join(selectors)):
@@ -94,7 +96,9 @@ aliases={
 linkmap={}
 for home in SOURCES:
     try:
-        for a in soup(home).select('a[href]'):
+        doc=soup(home)
+        print('DIAG HOME',home,doc.title.get_text(strip=True) if doc.title else '',len(doc.select('a[href]')),flush=True)
+        for a in doc.select('a[href]'):
             name=norm(a.get_text(' ',strip=True))
             u=source_url(home,a.get('href'))
             if name and u and urlparse(u).path.strip('/'):
