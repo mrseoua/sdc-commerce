@@ -97,7 +97,12 @@ function sdc_mm_material_tile_icon(string $slug,string $root): void {
     // V66: orthographic material objects; x right/down, y left/down, z up.
     // All geometry is internal, not a representation of a specific SKU.
     $art='';
-    $project=static fn($x,$y,$z)=>[40+0.75*($x-$y),48+0.32*($x+$y)-0.9*$z];
+    $bounds=[INF,INF,-INF,-INF];
+    $project=static function($x,$y,$z)use(&$bounds){
+        $px=40+0.75*($x-$y);$py=48+0.32*($x+$y)-0.9*$z;
+        $bounds=[min($bounds[0],$px),min($bounds[1],$py),max($bounds[2],$px),max($bounds[3],$py)];
+        return [$px,$py];
+    };
     $poly=static function($points,$color,$stroke='none')use(&$art,$project){
         $p=[];foreach($points as $v){[$x,$y]=$project(...$v);$p[]=round($x,2).','.round($y,2);}
         $art.='<polygon points="'.implode(' ',$p).'" fill="'.$color.'" stroke="'.$stroke.'" stroke-width=".25" stroke-linejoin="round"/>';
@@ -199,5 +204,11 @@ function sdc_mm_material_tile_icon(string $slug,string $root): void {
     case 'stove': $box(-18,-14,0,36,28,38,$dark);$poly([[-13,14.1,7],[13,14.1,7],[13,14.1,30],[-13,14.1,30]],'#22272b');$poly([[-8,14.2,8],[8,14.2,8],[3,14.2,22],[0,14.2,15],[-4,14.2,19]],'#d98a3e');$cyl(0,0,38,6,10,$dark);break;
     default: $box(-23,-15,0,46,30,12,$con);
     }
-    echo '<svg class="sdc-mm-material-tile-icon" data-mm-icon="'.esc_attr($kind).'" data-mm-art-version="66" viewBox="-4 -4 88 82" aria-hidden="true" focusable="false"><ellipse cx="40" cy="62" rx="31" ry="7" fill="#f4f4f3"/><ellipse cx="40" cy="61" rx="25" ry="4" fill="#e9e9e7"/>'.$art.'</svg>';
+    // Fit each silhouette to a common optical size, with padding for strokes.
+    $w=max(1,$bounds[2]-$bounds[0]);$h=max(1,$bounds[3]-$bounds[1]);
+    $scale=min(70/$w,65/$h);
+    $tx=40-$scale*($bounds[0]+$bounds[2])/2;
+    $ty=37-$scale*($bounds[1]+$bounds[3])/2;
+    $art='<g transform="translate('.round($tx,3).' '.round($ty,3).') scale('.round($scale,4).')">'.$art.'</g>';
+    echo '<svg class="sdc-mm-material-tile-icon" data-mm-icon="'.esc_attr($kind).'" data-mm-art-version="66" viewBox="0 0 80 74" aria-hidden="true" focusable="false"><ellipse cx="40" cy="69" rx="30" ry="4" fill="#f4f4f3"/><ellipse cx="40" cy="68" rx="25" ry="2" fill="#e9e9e7"/>'.$art.'</svg>';
 }
