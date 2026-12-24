@@ -134,6 +134,11 @@
     "source_image": "https://sdc.kr.ua/content/images/20/500x284l85nn0/osb-plyta-1250kh2500kh12-mm-51765627959489.webp",
     "source_page": "https://sdc.kr.ua/osb-plyta/"
   },
+  "perehorodkovyi-hazobeton": {
+    "sha256": "bbdd4510a16d90d24063ee68e18d4218735f6c3a4d99b3267aa572c292350af4",
+    "source_image": "https://sdc.kr.ua/content/images/7/500x500l80mc0/hazobetonnyi-blok-hazoblok-udk-block-400-600200100-mm-57202911732316.webp",
+    "source_page": "https://sdc.kr.ua/hazobetonnyi-blok-hazoblok-udk-block-400-600200100-mm/"
+  },
   "pichna-tsehla": {
     "sha256": "4a41bc042ea538915a30d1186018a27c2f456b4d5b87384e3f203046dddb0978",
     "source_image": "https://sdc.kr.ua/content/images/50/500x500l85nn0/keramichna-riadova-tsehla-m-200-rusyniia-250kh120kh65-mm-36402676423076.webp",
