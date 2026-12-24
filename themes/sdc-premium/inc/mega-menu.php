@@ -164,7 +164,7 @@ $tile_image=static function($term,$root_slug)use($sdc_menu_region,$sdc_direction
         $kr_photo_used[$src]=$id;
         return $kr_photo_by_term[$id]=$src;
     }
-    return $kr_photo_by_term[$id]='';
+    return $kr_photo_by_term[$id]=sdc_kr_category_photo($term,$kr_photo_used);
 };
 $overview_slug='sdc-catalog-overview';
 $kr_icons=$sdc_menu_region==='kr';
@@ -193,7 +193,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
 };
 ?>
 <div class="sdc-mm-flow" id="sp-catalog" inert aria-hidden="true"><div class="sdc-mm-flow-inner">
- <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="61" data-menu-layout="tiles"<?php if($kr_icons)echo ' data-menu-style="material-icons" data-kr-menu-version="70"'; ?> data-current-root="<?php echo esc_attr($current_root?:$overview_slug); ?>">
+ <nav class="sp-mega sp-mega-v7" id="sp-mega" aria-label="Каталог товарів" data-menu-version="61" data-menu-layout="tiles"<?php if($kr_icons)echo ' data-menu-style="material-icons" data-kr-menu-version="71"'; ?> data-current-root="<?php echo esc_attr($current_root?:$overview_slug); ?>">
   <button type="button" data-mega-close class="sdc-mm-close" aria-label="Закрити каталог">×</button>
   <div class="sdc-mm-layout">
    <div class="sdc-mm-rail">
