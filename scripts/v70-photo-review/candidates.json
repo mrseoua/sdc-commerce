@@ -1,0 +1,46 @@
+{
+  "lysty-polikarbonatu-0": {
+    "slug": "lysty-polikarbonatu",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Twinwall_Polycarbonate_Sheet.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Twinwall_Polycarbonate_Sheet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "MaterialScience100",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_title": "File:Twinwall Polycarbonate Sheet.jpg",
+    "transformation": "isolated actual photographic subject on white; normalized to category tile",
+    "sha256": "850feac3c8dbea45b5d3d88a22af31ae8cc44846281edb728b7118ad6d281b4f"
+  },
+  "samorizy-0": {
+    "slug": "samorizy",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Selftap.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Selftap.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "在原ヶ谷戸",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source_title": "File:Selftap.jpg",
+    "transformation": "isolated actual photographic subject on white; normalized to category tile",
+    "sha256": "a295cafa7bfb470d54e37f68570933be6b6a5e31b80fdde5bcf9f2432f991fa4"
+  },
+  "paroizoliatsiini-plivky-0": {
+    "slug": "paroizoliatsiini-plivky",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dampfbremse-WIRBAU-Climaroll-DB2.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Dampfbremse-WIRBAU-Climaroll-DB2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "EU-Baustoffhandel",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_title": "File:Dampfbremse-WIRBAU-Climaroll-DB2.jpg",
+    "transformation": "isolated actual photographic subject on white; normalized to category tile",
+    "sha256": "e70ff1b5ab385725be9e1fa93a6b0d943183c432ca3a621aaa1d649ab9fe1898"
+  },
+  "paroizoliatsiini-plivky-1": {
+    "slug": "paroizoliatsiini-plivky",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dampfbremsfolie_Dachabdichtung_baupark24.jpg",
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/5/51/Dampfbremsfolie_Dachabdichtung_baupark24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Baumeister2012",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_title": "File:Dampfbremsfolie Dachabdichtung baupark24.jpg",
+    "transformation": "isolated actual photographic subject on white; normalized to category tile",
+    "sha256": "b6e1e1297573221262229175f2ab30d5cff9d098f8c80e84fcf4a4ec172919f2"
+  }
+}
