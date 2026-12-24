@@ -1,7 +1,7 @@
 name: Verify V53 regional SEO
 on:
   push:
-    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront, feature/v63-kr-approved-menu, feature/v64-kr-menu-icons, feature/v66-kr-tile-layout, feature/v67-kr-photo-tiles, feature/v68-kr-packshots, main]
+    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront, feature/v63-kr-approved-menu, feature/v64-kr-menu-icons, feature/v66-kr-tile-layout, feature/v67-kr-photo-tiles, feature/v68-kr-packshots, feature/v69-kr-complete-photos, main]
     paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php','scripts/fixture-kr-catalog-v58.php','scripts/fixture-regional-menu-v59.php']
   workflow_dispatch:
 permissions:
@@ -183,8 +183,8 @@ jobs:
           body=urllib.request.urlopen(d['root'],timeout=25).read().decode()
           panel=body.split('data-mm-panel="gazobeton"',1)[1].split('<section class="sdc-mm-panel"',1)[0]
           assert 'data-mm-gas-v60' in panel and '/official/udk.webp' in panel
-          assert 'data-kr-menu-version="68"' in body
-          assert panel.count('class="sdc-mm-tile-media"') + panel.count('data-mm-photo-missing') >= 4
+          assert 'data-kr-menu-version="69"' in body
+          assert panel.count('class="sdc-mm-tile-media"') >= 4
           assert 'data-mm-art-version=' not in panel and 'sdc-mm-material-tile-icon' not in panel
           assert ' data-mm-art>' in panel or 'data-mm-photo-missing' in panel
           assert panel.index('data-mm-groups') < panel.index('data-mm-gas-v60')
@@ -230,6 +230,56 @@ jobs:
           assert 'data-mm-row="polikarbonat"' not in national
           print('PASS KR order, real regional URLs, index gates and national menu isolation')
           PY
+      - name: V69 uniform desktop and mobile panel geometry
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const fs=require('fs');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
+              const page=await browser.newPage({viewport});
+              await page.goto(JSON.parse(fs.readFileSync('/tmp/sdc-v58.json')).root,{waitUntil:'domcontentloaded'});
+              await page.locator('#sp-catalog-trigger').click();
+              const result=await page.evaluate(async()=>{
+                const nav=document.querySelector('#sp-mega');
+                if(!nav)throw Error('menu absent');
+                const rows=[...nav.querySelectorAll('[data-mm-panel]')];
+                const positions=[],missing=[],duplicates=[];
+                for(const panel of rows){
+                  for(const p of rows)p.hidden=p!==panel;
+                  nav.classList.add('is-drilled');
+                  panel.hidden=false;
+                  await new Promise(r=>requestAnimationFrame(r));
+                  const heading=panel.querySelector('.sdc-mm-panel-heading');
+                  const grid=panel.querySelector('.sdc-mm-tile-grid');
+                  const a=panel.getBoundingClientRect(),h=heading.getBoundingClientRect(),g=grid.getBoundingClientRect();
+                  const tiles=[...grid.querySelectorAll('.sdc-mm-tile')];
+                  const seen=new Set();
+                  for(const t of tiles){
+                    const media=t.querySelector('.sdc-mm-tile-media'),label=t.querySelector('.sdc-mm-tile-label'),img=media?.querySelector('img');
+                    if(!media||!label)throw Error('missing row structure');
+                    const m=media.getBoundingClientRect(),l=label.getBoundingClientRect();
+                    if(Math.abs(l.top-m.bottom-12)>1.5)throw Error('caption baseline drift '+t.textContent);
+                    if(!img)missing.push([panel.dataset.mmPanel,t.dataset.mmChild||t.dataset.mmCatalogTile||t.textContent.trim()]);
+                    else {const src=img.getAttribute('src');if(seen.has(src))duplicates.push([panel.dataset.mmPanel,src]);seen.add(src);}
+                  }
+                  positions.push({panel:panel.dataset.mmPanel,x:a.x,width:a.width,hx:h.x,gx:g.x,columns:getComputedStyle(grid).gridTemplateColumns});
+                }
+                return {positions,missing,duplicates};
+              });
+              const first=result.positions[0];
+              for(const p of result.positions){
+                if(Math.abs(p.x-first.x)>1||Math.abs(p.width-first.width)>1||Math.abs(p.hx-first.hx)>1||Math.abs(p.gx-first.gx)>1||p.columns!==first.columns)throw Error('panel geometry mismatch '+JSON.stringify(p));
+              }
+              console.log('MENU_AUDIT',viewport.width,JSON.stringify(result));
+              await page.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
