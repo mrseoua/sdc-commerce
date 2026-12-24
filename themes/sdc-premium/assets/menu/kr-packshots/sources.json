@@ -14,17 +14,6 @@
     "source_image": "https://sdc.ua/content/images/46/700x700l80mc0/betonnaya-plitka-zolotoy-mandarin-plita-900kh450-greys-65093324651799.webp",
     "source_page": "https://sdc.ua/betonnaya-plitka-zolotoy-mandarin-plita-900kh450-greys/"
   },
-  "betonni-bloky": {
-    "credit": "Gustafson, Robert S.",
-    "license": "Public domain",
-    "license_url": "",
-    "review_required": true,
-    "sha256": "8e8519a864e74283be01ec1d4cc9204cea0b17795bdfce46933cc0c95bbd9ca6",
-    "source_image": "https://upload.wikimedia.org/wikipedia/commons/3/31/Block_wall_first_course.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "source_page": "https://commons.wikimedia.org/wiki/File:Block_wall_first_course.jpg",
-    "source_title": "File:Block wall first course.jpg",
-    "transformation": "cropped and normalized white background"
-  },
   "bitumna-cherepytsia": {
     "product_title": "Битумная черепица",
     "sha256": "a135a60dde3042188d321c25f8e6b88a0222535870b337db0c717938590b3775",
@@ -234,6 +223,16 @@
     "source_image": "https://sdc.kr.ua/content/images/20/500x284l85nn0/osb-plyta-1250kh2500kh12-mm-51765627959489.webp",
     "source_page": "https://sdc.kr.ua/osb-plyta/"
   },
+  "perehorodkovyi-hazobeton": {
+    "credit": "ТОВ «ЮДК»",
+    "license": "manufacturer source credit required",
+    "license_url": "https://udk.ua/",
+    "reviewed": true,
+    "sha256": "76b8add40da0c18dfb7cb49ab116fd3f4c78c7f776fd9642caf6de31b14289ab",
+    "source_image": "https://udk.ua/wp-content/uploads/2025/03/UDK-600x200x100.jpeg",
+    "source_page": "https://udk.ua/",
+    "transformation": "isolated product silhouette on white"
+  },
   "pichna-shpaklivka": {
     "product_title": "Шпаклівка пічна жаростійка вогнетривка до 1200 ° С Жарок 3 кг",
     "sha256": "15880b257ade74b34d225a83b8ad65527092cb4a96b186b034f9940f726303a3",
@@ -334,6 +333,7 @@
     "credit": "ТОВ «ЮДК»",
     "license": "manufacturer source credit required",
     "license_url": "https://udk.ua/",
+    "reviewed": true,
     "sha256": "91bc335d62103be43098a034934f072e9472721addf987938231a8b79ebc087f",
     "source_image": "https://udk.ua/wp-content/uploads/2025/03/UDK-600x200x300.jpeg",
     "source_page": "https://udk.ua/gazobeton/stinovyj-udk-block/",
