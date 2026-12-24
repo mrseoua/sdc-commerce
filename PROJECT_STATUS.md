@@ -30,3 +30,6 @@ Larger square category media; four desktop columns, three intermediate, two mobi
 
 ## V67 KR photo-first tiles
 Five desktop columns, compact white cards, 12px image-to-label gap. Prefer existing category thumbnails and exact regional product photos, then existing repository raster art, then V66 category illustration when no distinct image exists. Full photographic coverage and staging appearance unverified.
+
+## V68 KR catalogue photo replacement — development, not released
+Compact 5-column white cards, 12px caption gap, local category packshots from existing SDC catalogues. Old editorial artwork and SVG fallback disabled in V68. Import normalizes and records original image provenance. Release is blocked until every displayed subcategory has a suitable distinct photo and visual acceptance is checked. V67 remains live/main until then.
