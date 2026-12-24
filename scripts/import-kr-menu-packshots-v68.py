@@ -60,11 +60,16 @@ def source_url(base,href):
 def images_from_category(url):
     doc=soup(url)
     print('DIAG',url,'title',doc.title.get_text(strip=True) if doc.title else '', 'images',len(doc.select('img')),'links',len(doc.select('a[href]')),flush=True)
-    print('DIAG IMG',[(im.get('class'),str(im.get('src'))[:160],str(im.get('data-src'))[:160],str(im.get('alt'))[:100]) for im in doc.select('img')[:12]],flush=True)
+    # Inspect gallery images only, not banners or editorial illustrations.
     seen=set()
     selectors=['.catalogCard-image img','.catalogCard-img','.catalogCard img','.catalog-card img','[itemtype$="/Product"] img','[itemtype$="Product"] img']
     for im in doc.select(','.join(selectors)):
         for key in ('data-src','data-original','data-lazy-src','src'):
+            v=source_url(url,im.get(key))
+            if v and '/content/images/' in v and v not in seen:
+                seen.add(v);yield v
+    for im in doc.select('.product-gallery img,.gallery__photos img,.product-photo img,.product__photo img,.product-gallery__image img'):
+        for key in ('data-src','data-original','src'):
             v=source_url(url,im.get(key))
             if v and '/content/images/' in v and v not in seen:
                 seen.add(v);yield v
@@ -74,6 +79,22 @@ def images_from_category(url):
         v=source_url(url,im.get('content') or im.get('src'))
         if v and '/content/images/' in v and v not in seen:
             seen.add(v);yield v
+def gallery_candidates(url):
+    doc=soup(url)
+    seen=set()
+    # Product detail links from the actual catalogue cards only.
+    for a in doc.select('.catalogCard a[href],.catalog-card a[href],[itemtype$="/Product"] a[href]'):
+        page=source_url(url,a.get('href'))
+        if not page or page==url or page in seen:continue
+        seen.add(page)
+        if len(seen)>5:break
+        try:
+            d=soup(page)
+            for im in d.select('meta[property="og:image"],[itemprop="image"],.product-gallery img,.gallery__photos img,.product-photo img'):
+                for k in ('content','data-src','data-original','src'):
+                    v=source_url(page,im.get(k))
+                    if v and '/content/images/' in v:yield page,v
+        except Exception as e:print('GALLERY',page,type(e).__name__,flush=True)
 def normalize(data):
     im=Image.open(io.BytesIO(data))
     if im.width*im.height>25_000_000 or min(im.size)<100:raise ValueError('invalid dimensions')
@@ -141,7 +162,48 @@ translated={
  'skhody-na-horyshche':['Чердачные лестницы','Чердачные лестницы Oman'],
  'fibrotsementni-paneli':['Фасадные панели','KMEW'],
 }
+translated.update({
+ 'plastykovi-vodostoky':['Пластиковые водосточные системы','Водосточные системы Galeco'],
+ 'metalevi-vodostoky':['Металлические водосточные системы','Водосточные системы Ruukki'],
+ 'vodostichni-zholoby':['Желоб водосточный'],
+ 'vodostichni-truby':['Труба водосточная','Водосточная труба'],
+ 'vodostichni-liiky':['Воронка водосточная','Воронка'],
+ 'vodostichni-kolina':['Колено трубы','Колено водосточное','Колено'],
+ 'kronshteiny-vodostoku':['Кронштейн желоба','Кронштейн водосточный','Хомут трубы'],
+ 'zahylushky-vodostoku':['Заглушка желоба','Соединитель желоба'],
+ 'pokrivelna-ventyliatsiia':['Вентиляция','Вентиляция крыши'],
+ 'pokrivelni-planky':['Доборные элементы','Планки'],
+ 'snihzatrymuvachi':['Снегозадержатели'],
+ 'bordyury':['Бордюры','Бордюр'],
+ 'vodovidvidni-lotky':['Водоотводные лотки'],
+ 'kutova-klinkerna-plytka':['Угловая клинкерная плитка','Угловая плитка'],
+ 'kladochni-sumishi':['Кладочные смеси','Кладочные растворы'],
+ 'zatyrky-dlia-shviv':['Затирки','Затирки для швов'],
+ 'montazhna-pina':['Монтажная пена'],
+ 'hermetyky':['Герметики'],
+ 'ekstrudovanyi-pinopolistyrol':['Экструдированный пенополистирол','Экструзионный пенополистирол'],
+ 'paroizoliatsiini-plivky':['Пароизоляция','Пароизоляционные пленки'],
+ 'fibrotsementnyi-saiding':['Фиброцементный сайдинг'],
+ 'vinilovyi-saiding':['Виниловый сайдинг'],
+ 'sofity':['Софиты'],
+ 'oklady-dlia-mansardnykh-vikon':['Оклады','Оклады для мансардных окон'],
+ 'aksesuary-dlia-mansardnykh-vikon':['Аксессуары для мансардных окон'],
+ 'betonni-bloky':['Бетонные блоки'],
+ 'shlakobloky':['Шлакоблоки','Шлакоблок'],
+ 'pryrodnyi-kamin':['Природный камень'],
+ 'dekoratyvnyi-kamin':['Декоративный камень'],
+ 'travertyn':['Травертин'],'marmur':['Мрамор'],'piskovyk':['Песчаник'],
+ 'staleva-armatura':['Стальная арматура'],'profilni-truby':['Профильные трубы'],
+ 'metalevi-lysty':['Металлические листы'],'metaleva-sitka':['Металлическая сетка'],
+ 'fanera':['Фанера'],'pylomaterialy':['Пиломатериалы'],
+ 'samorizy':['Саморезы'],'tsviakhy':['Гвозди'],'inshi-kriplennia':['Крепеж'],
+ 'lysty-polikarbonatu':['Листы поликарбоната'],'profili-polikarbonatu':['Профили для поликарбоната'],
+ 'komplektuiuchi-polikarbonatu':['Комплектующие для поликарбоната'],
+})
 for k,v in translated.items():aliases.setdefault(k,[]).extend(v)
+# Avoid ambiguous navigation names with no material context.
+for k in ['kriplennia-fasadnykh-panelei','komplektuiuchi-polikarbonatu','lysty-polikarbonatu','profili-polikarbonatu','aksesuary-dlia-mansardnykh-vikon']:
+    if k in labels:labels[k]=aliases.get(k,[labels[k]])[0]
 # Prefer exact category URLs from the user-owned KR site. No competitor hotlinks.
 linkmap={}
 for home in SOURCES:
@@ -165,6 +227,8 @@ explicit={
  'vohnetryvka-tsehla':'https://sdc.kr.ua/vohnetryvka-tsehla/',
  'hiperpresovana-tsehla-evrotsehla':'https://sdc.kr.ua/oblytsiuvalna-hiperpresovana-tsehla-yevrotsehla/',
  'klinkerna-tsehla-evroton':'https://sdc.kr.ua/klinkerna-tsehla-yevroton/',
+ 'hazobetonovi-u-bloky':'https://sdc.kr.ua/hazobetonnyi-blok-hazoblok-udk-u-block/',
+ 'vodostichni-zholoby':'https://sdc.ua/zhelob-vodostochnyy/',
 }
 manifest_path=DEST/'sources.json'
 manifest=json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
@@ -202,6 +266,15 @@ for slug,label in labels.items():
                     manifest[slug]={'source_page':page,'source_image':src,'sha256':digest}
                     used.add(digest);print('OK',slug,src,flush=True);break
                 except Exception as e:print('REJECT',slug,type(e).__name__,str(e),flush=True)
+            if slug not in manifest:
+                for product,src in gallery_candidates(page):
+                    try:
+                        data=normalize(get(src));digest=hashlib.sha256(data).hexdigest()
+                        if digest in used:continue
+                        (DEST/(slug+'.webp')).write_bytes(data)
+                        manifest[slug]={'source_page':product,'source_image':src,'sha256':digest}
+                        used.add(digest);print('OK GALLERY',slug,src,flush=True);break
+                    except Exception:continue
             if slug in manifest:break
         except Exception as e:print('PAGE',slug,type(e).__name__,str(e),flush=True)
     if slug not in manifest:print('MISSING',slug,flush=True)
