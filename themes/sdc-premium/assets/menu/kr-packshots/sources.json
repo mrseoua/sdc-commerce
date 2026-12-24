@@ -1,7 +1,252 @@
 {
+  "akrylova-emal": {
+    "sha256": "ef59efaf0fedd19c67361780068ddb08f8ba5c016091f29c3f0b40a39ad4b236",
+    "source_image": "https://sdc.kr.ua/content/images/4/500x436l85nn0/emal-akrylova-metalik-belife-zelene-zoloto-bronza-400ml-139-21759086520320.webp",
+    "source_page": "https://sdc.kr.ua/emal-akrylova/"
+  },
+  "budivelni-sumishi": {
+    "sha256": "87c444f172b77bafe0aa7e779287f96200d04eb200f73b85a28c5648ca4a262b",
+    "source_image": "https://sdc.kr.ua/content/images/13/500x500l85nn0/stiazhka-tsementna-dlia-ulashtuvannia-pidlohy-vf-150-36533281511218.webp",
+    "source_page": "https://sdc.kr.ua/suhie-smesi/"
+  },
+  "cegla": {
+    "sha256": "181fb3eb73e8b3742bfd69cafbb5154358b5cb53929a59d86e6f77b3bb00f18b",
+    "source_image": "https://sdc.kr.ua/content/images/33/500x500l80nn0/42769583818723.webp",
+    "source_page": "https://sdc.kr.ua/kirpich/"
+  },
+  "cement": {
+    "sha256": "d602402fdd8832ff3cba3821ca7ef6b35a5709d043d929706f8d002dae1f3490",
+    "source_image": "https://sdc.kr.ua/content/images/48/500x500l85nn0/tsement-heidelbergcement-pts-i-500-n-25kh-malynovyi-23659138411970.webp",
+    "source_page": "https://sdc.kr.ua/czement/"
+  },
+  "cement-m400": {
+    "sha256": "3d69735061ffd04627182d79bdd52284cc5e86477a55c699a563ec8fe003904c",
+    "source_image": "https://sdc.kr.ua/content/images/49/452x500l85nn0/tsement-heidelbergcement-pts-ii-b-sh-400-25kh-zelenyi-50700594627818.webp",
+    "source_page": "https://sdc.kr.ua/tsement-m400/"
+  },
+  "cement-m500": {
+    "sha256": "c23465e019402935635146aca009a522db0f3466ef0f8e71f0cd5076908feade",
+    "source_image": "https://sdc-stroy.com.ua/content/images/48/369x480l85nn0/tsement-heidelbergcement-pts-i-500-n-25kh-malynovyi-50257808426894.webp",
+    "source_page": "https://sdc-stroy.com.ua/tsement-m500/"
+  },
+  "dekoratyvni-shtukaturky": {
+    "sha256": "f8e1c8deb2dbfa969db430c91cf38bb80657a386d6b3cf8b72af06bde89d5d54",
+    "source_image": "https://sdc.kr.ua/content/images/31/500x466l85nn0/27175728957701.webp",
+    "source_page": "https://sdc.kr.ua/shtukaturky-dekoratyvni/"
+  },
+  "gazobeton": {
+    "sha256": "278c2c7ceb53eedae38471784cabe1cca5243b982f8dfdee3168d99ed9f3b6b7",
+    "source_image": "https://sdc.kr.ua/content/images/7/500x500l85nn0/hazobetonnyi-blok-hazoblok-udk-block-400-600200100-mm-57202911732316.webp",
+    "source_page": "https://sdc.kr.ua/gazobeton/"
+  },
+  "hidroizoliatsiia": {
+    "sha256": "a2643ced491fcfe169c3035c6f523c49b139ee6945384ee04b28acdf0c9383be",
+    "source_image": "https://sdc.kr.ua/content/images/24/500x500l85nn0/vanmix-fw-20-hidroizoliatsiia-odnokomponentna-25kh-77255967890048.webp",
+    "source_page": "https://sdc.kr.ua/hidroizoliatsiia/"
+  },
+  "hiperpresovana-tsehla-evrotsehla": {
+    "sha256": "6cd4ef038069ea859cf5eaeffe76678b6cd0acf712f9a53c5ac5fbfa80a30655",
+    "source_image": "https://sdc.kr.ua/content/images/6/500x500l85nn0/oblytsiuvalna-tsehla-hladka-250kh120kh65-chorna-83519187840339.webp",
+    "source_page": "https://sdc.kr.ua/oblytsiuvalna-hiperpresovana-tsehla-yevrotsehla/"
+  },
+  "hipsokarton": {
+    "sha256": "8f9dfc3a4c0751c3c7ea48562846811680d41d735551cdb21165e7cc07beac15",
+    "source_image": "https://sdc.kr.ua/content/images/24/352x352l80nn0/56857155493507.webp",
+    "source_page": "https://sdc.kr.ua/gipsokarton/"
+  },
+  "izoliatsiia-dlia-kamina": {
+    "sha256": "aad4237b12c27ef5381a1d19f05f55ca28bb41c71280c5d8ea4ae9605ba65e17",
+    "source_image": "https://sdc.kr.ua/content/images/27/500x500l85nn0/izoliatsiia-dlia-kamina-paroc-fireplace-slab-90-al1-30kh600kh1000-6-kv.m.-66432898407971.webp",
+    "source_page": "https://sdc.kr.ua/yzoliatsyia-dlia-kamyna/"
+  },
+  "klei-dlia-hazobetonu": {
+    "sha256": "e27fafd0ffb40ab5653478bb5695e2a4f0673a2d4ed79721694a72dbec01591a",
+    "source_image": "https://sdc.kr.ua/content/images/14/500x500l85nn0/kleiova-sumish-dlia-hazobetona-vanmix-99579322374527.webp",
+    "source_page": "https://sdc.kr.ua/klei-dlia-hazobetonu/"
+  },
+  "klei-dlia-kaminiv": {
+    "sha256": "d2d41a9d8cd4f1f9bbd6f89aa53c9e70f6384312a95ed28cf626038d81fc019e",
+    "source_image": "https://sdc.kr.ua/content/images/34/500x500l85nn0/98613714546555.webp",
+    "source_page": "https://sdc.kr.ua/klei-dlia-kaminiv/"
+  },
+  "klei-dlia-kaminiv-ta-pechei": {
+    "sha256": "c785e51f5e0adb6a9c940a9551731c17a7f15fb1cc30642e649fc694ed14cc76",
+    "source_image": "https://sdc.kr.ua/content/images/30/239x393l85nn0/klei-dlia-kaminiv-ta-pechei-km-17-profline-do-2000s-81152650636300.webp",
+    "source_page": "https://sdc.kr.ua/klei-dlia-kaminiv-ta-pechei/"
+  },
+  "klei-dlia-plytky": {
+    "sha256": "dfe5ad3236d21fa259b53edf68558a2348784ba8dfec58f042bc5707401361d3",
+    "source_image": "https://sdc.kr.ua/content/images/22/500x500l85nn0/klei-dlia-plytky-ceresit-sm-11-25-kh-68832939996843.webp",
+    "source_page": "https://sdc.kr.ua/klei-dlia-plytky/"
+  },
+  "klinkerna-tsehla": {
+    "sha256": "a2ca41c9fe6fc89cad3068187fa6f05f126d314ab86bfe768009409f2eab716d",
+    "source_image": "https://sdc.kr.ua/content/images/16/500x366l85nn0/21193570831440.gif",
+    "source_page": "https://sdc.kr.ua/klinkerna-tsehla-yevroton/"
+  },
+  "klinkerna-tsehla-evroton": {
+    "sha256": "ec79f84fc2d573c114d0071e25818d613f012f80c6091a5ae2053ad29233ab8d",
+    "source_image": "https://sdc.kr.ua/content/images/15/500x400l85nn0/81589060314008.gif",
+    "source_page": "https://sdc.kr.ua/klinkerna-tsehla-yevroton/"
+  },
+  "kompozytna-armatura": {
+    "sha256": "f4e4e5aa78fafad95195d18e61b5cd7f0420bc233f77ff51766b4d36d7831ba5",
+    "source_image": "https://sdc.kr.ua/content/images/36/500x277l85nn0/50535043334237.webp",
+    "source_page": "https://sdc.kr.ua/kompozitnaya-armatura/"
+  },
+  "kompozytna-armatura-hard": {
+    "sha256": "e8e4e9a77c4ecfaebe16adf23f482e07e3f3a8ceb87d106b8b715eec4cbe5c22",
+    "source_image": "https://sdc-stroy.com.ua/content/images/36/480x265l85nn0/50535043334237.webp",
+    "source_page": "https://sdc-stroy.com.ua/kompozytna-armatura-hard/"
+  },
+  "kompozytna-sitka": {
+    "sha256": "7523dc36430a02b029751de480c7630ada0aadd65d89c2413a653b44bef3c68f",
+    "source_image": "https://sdc.kr.ua/content/images/45/500x375l85nn0/72696567684385.webp",
+    "source_page": "https://sdc.kr.ua/kompozytna-sitka/1153/"
+  },
+  "kompozytna-sitka-arvit": {
+    "sha256": "77e9dc7b6c2afdf4e0847893213067049c5656f94503f10263b902f621d07559",
+    "source_image": "https://sdc.kr.ua/content/images/47/500x500l85nn0/sitka-kompozytna-kladkova-arvit-100kh100-diametr-2-mm-96630011814995.webp",
+    "source_page": "https://sdc.kr.ua/kompozytna-sitka-arvit/"
+  },
+  "kompozytna-sitka-hard": {
+    "sha256": "d91ffb3e25d48c637d5b21a2aa5005fc02b535bb03cb1ea5048bff6b0e888216",
+    "source_image": "https://sdc.kr.ua/content/images/49/500x500l85nn0/sitka-kompozytna-kladkova-hardplus-50kh50d-2-0.5-93672317083185.webp",
+    "source_page": "https://sdc.kr.ua/kompozytna-sitka-hard/"
+  },
+  "metalocherepytsia": {
+    "sha256": "6128f172aaf92083b7023b49fc5ade86aad88d8ad98b86df5f858fa5c01fcf06",
+    "source_image": "https://sdc-stroy.com.ua/content/images/14/480x455l85nn0/metalocherepytsia-era-19935596802577.webp",
+    "source_page": "https://sdc-stroy.com.ua/metalocherepytsia/"
+  },
+  "mineralna-vata": {
+    "sha256": "05554a7213f4fb1acbe9711f4973211cf2d9f4c40dba5cd9e4c048e58c5ebf20",
+    "source_image": "https://sdc.kr.ua/content/images/14/477x476l85nn0/mineralna-vata-utepluvach-tekhnonikol-tekhnoblok-1200600100-upakovka-4-plyty-21871619955801.webp",
+    "source_page": "https://sdc.kr.ua/mineralna-vata/"
+  },
+  "oblytsiuvalna-tsehla": {
+    "sha256": "96bc3002b6531af86a70baa8091037599d7f815d814bfd272ac04e88459f9051",
+    "source_image": "https://sdc.kr.ua/content/images/7/500x500l85nn0/oblytsiuvalna-tsehla-hladka-250kh120kh65-zhovta-88699977708110.webp",
+    "source_page": "https://sdc.kr.ua/oblytsiuvalna-hiperpresovana-tsehla-yevrotsehla/"
+  },
+  "osb-plyty": {
+    "sha256": "d1f97609051aa4b915df9137653505eaad43c7e3b66c05f49690b0e0a4c706c8",
+    "source_image": "https://sdc.kr.ua/content/images/20/500x284l85nn0/osb-plyta-1250kh2500kh12-mm-51765627959489.webp",
+    "source_page": "https://sdc.kr.ua/osb-plyta/"
+  },
+  "pichna-tsehla": {
+    "sha256": "4a41bc042ea538915a30d1186018a27c2f456b4d5b87384e3f203046dddb0978",
+    "source_image": "https://sdc.kr.ua/content/images/50/500x500l85nn0/keramichna-riadova-tsehla-m-200-rusyniia-250kh120kh65-mm-36402676423076.webp",
+    "source_page": "https://sdc.kr.ua/pichna-tsehla-horyn/"
+  },
+  "pinoplast": {
+    "sha256": "efaf181be2ca5c4063c703e894a051f4433cadc9b422a9fdfc668f8e15ffd2db",
+    "source_image": "https://sdc.kr.ua/content/images/10/406x401l85nn0/plyty-polistyrolni-pinoplast-100-500-1000-hirsch-13-kg-m3-14999003923244.webp",
+    "source_page": "https://sdc.kr.ua/pinoplast-dlia-uteplennia/"
+  },
+  "plyty-dlia-pechi": {
+    "sha256": "ec55328e0bda81e5a6c121fd6d27e3c179858d75dff5832f1e51eac310c7c438",
+    "source_image": "https://sdc.kr.ua/content/images/32/500x500l85nn0/plyta-dlia-pechi-chavunna-bdk-550550-mm-235kh-6-kilets-47958065965913.webp",
+    "source_page": "https://sdc.kr.ua/plyty-dlia-pechi/"
+  },
+  "pokrivlia": {
+    "sha256": "935aeb67c6f63b3c53acdfa2a099f368f1dcc9a1d3c0a1c510124ad59fe9acd6",
+    "source_image": "https://sdc-stroy.com.ua/content/images/13/449x480l85nn0/metalocherepytsia-venera-48267525682101.webp",
+    "source_page": "https://sdc-stroy.com.ua/krovlya/"
+  },
+  "profil-dlia-hipsokartonu": {
+    "sha256": "46762336b5250d52f1110ba77baa98f7caa7844e35a66e9ad31fa2aec9cb3c26",
+    "source_image": "https://sdc.kr.ua/content/images/22/460x345l85nn0/profil-dlia-hipsokartonu-cd-60-27-3m.-040-mm-65101264587519.webp",
+    "source_page": "https://sdc.kr.ua/profil-dlia-hipsokartonu/"
+  },
+  "profnastyl": {
+    "sha256": "27f8aabc40288b7ddb675531dcea6a0967ac891fd767962871570625347fa53e",
+    "source_image": "https://sdc.kr.ua/content/images/36/500x333l85nn0/profnastyl-t07-76291779673891.webp",
+    "source_page": "https://sdc.kr.ua/profnastil/"
+  },
+  "riadova-tsehla": {
+    "sha256": "67a92c1613d67f1f60fbda13fcda0c3ef6ebd1d3486761043a89351a44a5965b",
+    "source_image": "https://sdc.kr.ua/content/images/49/499x361l85nn0/tsehla-riadova-povnotila-m-100-250kh120kh65-mm-kahamlyk-30072818007076.webp",
+    "source_page": "https://sdc.kr.ua/zahalnobudivelna-tsehla-m100/"
+  },
+  "shchebin-u-mishkakh": {
+    "sha256": "7c9d2773c5de1f0d56f8b4fc039ce36474be91739330a295ef7488710566e33f",
+    "source_image": "https://sdc-stroy.com.ua/content/images/11/435x480l85nn0/shchebin-u-mishkakh-40-kh-77961802472689.webp",
+    "source_page": "https://sdc-stroy.com.ua/shchebin-u-mishkakh/"
+  },
+  "shtukaturky": {
+    "sha256": "05a160f0d58a75fb33ad1929daa216dcf5a5964892ac08ee12a6c8e7fdd8d9eb",
+    "source_image": "https://sdc.kr.ua/content/images/49/333x500l85nn0/30831726239993.webp",
+    "source_page": "https://sdc.kr.ua/shtukaturky/"
+  },
+  "shtukaturni-maiaky": {
+    "sha256": "b0337ab54362c5d1820786320404b62129c2cf427cc6ff32d6392154c4e6c383",
+    "source_image": "https://sdc.kr.ua/content/images/33/500x500l85nn0/maiak-shtukaturnyi-6-kh-25-ekonom-z-pokryttiam-25420841396787.webp",
+    "source_page": "https://sdc.kr.ua/maiaky-shtukaturni/"
+  },
+  "stelovyi-hipsokarton": {
+    "sha256": "a85577b3cee858b0422fff422e94617e82c34b8663bfe9eadfc053436b17ef56",
+    "source_image": "https://sdc.kr.ua/content/images/19/500x500l85nn0/hipsokarton-knauf-2500kh1200kh95-mm-3-m.kv.-stelovyi-volohostiikyi-34012890319156.webp",
+    "source_page": "https://sdc.kr.ua/stelovyi-hipsokarton-knauf/"
+  },
+  "stinovyi-hipsokarton": {
+    "sha256": "d6f95c4d58a461c597ff0155467b83f6330ce641cbad1d71f4ebf44674fccf5b",
+    "source_image": "https://sdc.kr.ua/content/images/16/500x500l85nn0/hipsokarton-knauf-2500kh1200kh125-mm-3-m.kv.-stinovyi-23269275603639.webp",
+    "source_page": "https://sdc.kr.ua/stinovyi-hipsokarton-knauf/"
+  },
+  "sumishi-dlia-utepliuvacha": {
+    "sha256": "815cb19edb9160ec1e6cfb0b087457cc85d5bf4fab0430ef14e353dd1314f36e",
+    "source_image": "https://sdc.kr.ua/content/images/38/500x500l85nn0/49996319860929.webp",
+    "source_page": "https://sdc.kr.ua/sumish-dlia-utepliuvacha/"
+  },
+  "sylikatna-tsehla": {
+    "sha256": "49fd0caf025927092071006cfafea97cd498c32420520dfc2b9568a4df4a242b",
+    "source_image": "https://sdc.kr.ua/content/images/32/500x313l85nn0/tsehla-sylikatna-povnotila-khsm-m-150-48472708207501.webp",
+    "source_page": "https://sdc.kr.ua/sylikatna-tsehla/"
+  },
+  "sypuchi-materialy": {
+    "sha256": "6c67df21b54f9f19f14c280594c02ccdfc1bf608d3ca79fdfb7c6303f626fa80",
+    "source_image": "https://sdc-stroy.com.ua/content/images/10/480x480l85nn0/pisok-u-mishkakh-40-kh-32315288340464.webp",
+    "source_page": "https://sdc-stroy.com.ua/sypuchi-materialy/"
+  },
+  "termostiiki-hermetyky": {
+    "sha256": "6bfdc39466265a23ede3b5dffdb7c63f1a4f74fc09768dffce3cd8b9d5db10d3",
+    "source_image": "https://sdc-stroy.com.ua/content/images/33/400x400l85nn0/termostiiyi-sylikonovyi-hermetyk-hercul-ht350-gasket-maker-chornyi-280ml-53550328307710.webp",
+    "source_page": "https://sdc-stroy.com.ua/termostiiki-hermetyky/"
+  },
+  "tsehla-m100": {
+    "sha256": "6ab829171e0d9674b6d0649957a7173b4df05176e452b20599fce0d6ca39afa5",
+    "source_image": "https://sdc.kr.ua/content/images/40/500x500l85nn0/tsehla-riadova-m100-kirovohrad-1-47637986012149.webp",
+    "source_page": "https://sdc.kr.ua/zahalnobudivelna-tsehla-m100/"
+  },
   "tsehla-m125": {
     "sha256": "7dfe04ae033afe662cac1186e3046db76c21e3bc6a172f816d7f9ebe648eff8f",
     "source_image": "https://sdc.kr.ua/content/images/41/800x526l80mc0/tsehla-keramichna-riadova-m-125-48916916646581.webp",
     "source_page": "https://sdc.kr.ua/tsehla-keramichna-riadova-m-125/"
+  },
+  "tsementna-stiazhka": {
+    "sha256": "9792db23607de97634fb91bc53b4c6844583e4f74edde3daef65806064be15ff",
+    "source_image": "https://sdc.kr.ua/content/images/35/500x500l85nn0/99708249170211.webp",
+    "source_page": "https://sdc.kr.ua/stiazhka-tsementna/"
+  },
+  "tsementno-pishchani-sumishi": {
+    "sha256": "68f232abf62d4241c6fce2c90d24eb560e8d48ba2d937c1b20a63b352e769bdc",
+    "source_image": "https://sdc.kr.ua/content/images/17/500x500l85nn0/tsementno-pishchana-sumish-vss-15-vanmix-50744567517024.webp",
+    "source_page": "https://sdc.kr.ua/tsementno-pishchana-sumish/"
+  },
+  "vohnestiikyi-hipsokarton": {
+    "sha256": "0065aa3c07e010423faf30b066a17d3759984ee324f6ed84a8f85db44969b507",
+    "source_image": "https://sdc.kr.ua/content/images/15/500x500l85nn0/hipsokarton-knauf-stinovyi-vohnestiikyi-2500kh1200kh125mm-3-m.kv.-77873258508356.webp",
+    "source_page": "https://sdc.kr.ua/vohnestiikyi-hipsokarton-knauf/"
+  },
+  "vohnetryvka-tsehla": {
+    "sha256": "5ca8652fb053c1ec2f6b83c560e0b9edfd258ea03ea1e520e8e4f92426483d08",
+    "source_image": "https://sdc.kr.ua/content/images/2/500x451l85nn0/tsehla-shamotna-sha-1-2-5-360sht.-zaporizhzhia-49704035923808.webp",
+    "source_page": "https://sdc.kr.ua/vohnetryvka-tsehla/"
+  },
+  "vohnetryvni-shnury": {
+    "sha256": "ed3a8d286fabf400b8861f8ccee4b69d70cb9886dbce7abd972c16b385e8b161",
+    "source_image": "https://sdc.kr.ua/content/images/35/500x500l85nn0/shnur-hrafitovyi-zi-sklovolokna-diametr-12mm-europolit-43033204243483.webp",
+    "source_page": "https://sdc.kr.ua/shnury-vohnetryvki/"
   }
 }
