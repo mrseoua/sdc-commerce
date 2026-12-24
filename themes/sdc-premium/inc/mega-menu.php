@@ -209,7 +209,7 @@ $render_nested=static function($terms,$depth=0)use(&$render_nested,$by_parent,$m
      <?php else: ?>
        <div class="sdc-mm-tile-grid" data-mm-groups><?php sdc_mm_tile($term,$url,$tile_image($term,$slug),$slug,false,'Переглянути товари',$sdc_menu_region?'leaf':'',$kr_icons); ?></div>
      <?php endif; ?>
-     <?php if($is_kr_gas): ?><div class="sdc-mm-gas-brand sdc-mm-tile-brand" data-mm-gas-v60><img src="<?php echo esc_url($assets.'assets/menu/brands/official/udk.webp'); ?>" width="120" height="44" alt="UDK" loading="lazy" decoding="async"><span>Обирайте за призначенням</span></div><?php endif; ?>
+     <?php if($is_kr_gas): ?><div class="sdc-mm-gas-brand sdc-mm-tile-brand" data-mm-gas-v60><a href="https://udk.ua/" target="_blank" rel="noopener noreferrer" aria-label="UDK — джерело фотографій"><img src="<?php echo esc_url($assets.'assets/menu/brands/official/udk.webp'); ?>" width="120" height="44" alt="UDK" loading="lazy" decoding="async"></a><span>Обирайте за призначенням · <a href="https://udk.ua/" target="_blank" rel="noopener noreferrer">Фото: UDK</a></span></div><?php endif; ?>
      <?php if($sdc_menu_region){
          $local_brands=array_values($menu_brands[$slug]??[]);
          if($sdc_menu_region==='kr'&&$slug==='gazobeton')$local_brands=array_values(array_filter($local_brands,static fn($b)=>!in_array(mb_strtolower($b['name'],'UTF-8'),['udk','юдк'],true)&&$b['slug']!=='udk'));
