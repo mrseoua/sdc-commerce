@@ -21,3 +21,6 @@ Approved KR-only menu expansion on closed staging, gas concrete first after over
 
 ## V64 KR menu presentation
 Remove redundant overview row and panel; default to gas concrete on KR home, preserve current category on category pages. Material-specific inline SVG icons replace category tile photos only; original grid dimensions and logos unchanged. V63 regional CI passed; user screenshot confirms expanded staging menu. V64 live verification pending. No catalog or 1C changes.
+
+## V65 KR material art
+Solid isometric category illustrations on white, retaining V64 navigation and tile dimensions. Staging and visual acceptance pending.

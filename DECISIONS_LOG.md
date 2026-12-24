@@ -14,3 +14,6 @@ KR only: preserve approved tile menu, gas concrete first; expand agreed directio
 
 ## V64 — KR menu presentation
 Remove redundant building materials overview, gas concrete first. Preserve tile geometry and gaps, use graphite/orange material icons, retain brand logos and actual product photos. No national or other regional menu changes.
+
+## V65 — KR material art
+Replace V64 outline tile icons with solid material-specific isometric illustrations on white. Keep menu, URLs, layout, product images and brand logos unchanged.
