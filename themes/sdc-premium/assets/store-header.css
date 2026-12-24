@@ -799,3 +799,16 @@ body .sp-site-header.sdc-header-v47 .sp-nav a:hover{color:#ffad70}
 
 /* V65: white illustration surface, unchanged tile geometry. */
 .sp-mega-v7[data-menu-style="material-icons"] .sdc-mm-tile-media:has([data-mm-art-version="65"]),.sp-mega-v7[data-menu-style="material-icons"] .sdc-mm-tile:hover .sdc-mm-tile-media:has([data-mm-art-version="65"]){background:#fff}
+
+/* V66: KR only — square, larger art surfaces and consistent centered labels. */
+.sp-mega-v7[data-kr-menu-version="66"] .sdc-mm-tile-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px;align-items:stretch}
+.sp-site-header .sdc-mm-flow .sp-mega-v7[data-kr-menu-version="66"] .sdc-mm-tile{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;text-align:center}
+.sp-mega-v7[data-kr-menu-version="66"] .sdc-mm-tile-media,.sp-mega-v7[data-kr-menu-version="66"] .sdc-mm-tile:hover .sdc-mm-tile-media{aspect-ratio:1;display:grid;place-items:center;background:#fff;min-width:0}
+.sp-mega-v7[data-kr-menu-version="66"] .sdc-mm-material-tile-icon{width:95%;height:95%;max-width:none;max-height:none;display:block}
+.sp-mega-v7[data-kr-menu-version="66"] .sdc-mm-tile-media img{width:90%;height:90%;object-fit:contain;object-position:center}
+.sp-mega-v7[data-kr-menu-version="66"] .sdc-mm-tile-label{display:flex;align-items:flex-start;justify-content:center;text-align:center;min-height:44px;font-size:14px;line-height:1.35;margin:0;padding:0 4px}
+.sp-site-header .sdc-mm-flow .sp-mega-v7[data-kr-menu-version="66"] .sdc-mm-panel-heading{display:flex;align-items:center;justify-content:space-between;text-align:left;min-height:42px;margin:0 0 14px}
+.sp-mega-v7[data-kr-menu-version="66"] .sdc-mm-panel-heading h2{margin:0;text-align:left;justify-content:flex-start}
+.sp-mega-v7[data-kr-menu-version="66"] .sdc-mm-tile-brand{margin:14px 0 0}
+@media(max-width:1200px){.sp-mega-v7[data-kr-menu-version="66"] .sdc-mm-tile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.sp-mega-v7[data-kr-menu-version="66"] .sdc-mm-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.sp-mega-v7[data-kr-menu-version="66"] .sdc-mm-tile-label{font-size:13px}}
