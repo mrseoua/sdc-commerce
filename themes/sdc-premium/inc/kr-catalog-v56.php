@@ -225,7 +225,7 @@ add_action('wp_loaded',static function(){
  */
 function sdc_kr_catalog_v63(): array {
     return [
-        ['gazobeton','Газобетон та блоки',[
+        ['gazobeton','Газобетон',[
             ['keramichni-bloky','Керамічні блоки',[]],
             ['betonni-bloky','Бетонні блоки',[],'budivelni-bloky'],
             ['shlakobloky','Шлакоблоки',[],'budivelni-bloky'],
@@ -272,7 +272,7 @@ function sdc_kr_catalog_v63(): array {
             ['montazhna-pina','Монтажна піна',[],'budivelni-sumishi'],
             ['hermetyky','Герметики',[],'budivelni-sumishi'],
         ]],
-        ['cement','Цемент та сипучі матеріали',[
+        ['cement-ta-sypuchi','Цемент та сипучі матеріали',[
             ['sypuchi-materialy','Сипучі матеріали',[
                 ['pisok-u-mishkakh','Пісок',[]],['shchebin-u-mishkakh','Щебінь',[]],
             ]],
@@ -288,7 +288,7 @@ function sdc_kr_catalog_v63(): array {
             ['sofity','Софіти',[],'fasadni-paneli'],
             ['kriplennia-fasadnykh-panelei','Комплектуючі',[]],
         ]],
-        ['profnastyl','Профнастил та огорожі',[
+        ['profnastyl-ta-shtakhetnyk','Профнастил та огорожі',[
             ['yevroparkany','Європаркани',[],'profnastyl-ta-shtakhetnyk'],
             ['komplektuiuchi-dlia-ohorozhi','Комплектуючі для огорож',[]],
         ]],
@@ -310,10 +310,10 @@ function sdc_kr_catalog_v63(): array {
             ['metalevi-lysty','Металеві листи',[],'armatura'],
             ['metaleva-sitka','Металева сітка',[],'armatura'],
         ]],
-        ['osb-plyty','Деревина та плити',[
-            ['fanera','Фанера',[],'hipsokarton-ta-lystovi-materialy'],
-            ['pylomaterialy','Пиломатеріали',[],'hipsokarton-ta-lystovi-materialy'],
-        ]],
+        ['derevyna-ta-plyty','Деревина та плити',[
+            ['fanera','Фанера',[],'derevyna-ta-plyty'],
+            ['pylomaterialy','Пиломатеріали',[],'derevyna-ta-plyty'],
+        ],''],
         ['kriplennia','Кріплення',[
             ['samorizy','Саморізи',[],'kriplennia'],
             ['tsviakhy','Цвяхи',[],'kriplennia'],
@@ -328,6 +328,9 @@ function sdc_kr_catalog_v63(): array {
         ['lakofarbovi-materialy','Лакофарбові матеріали',[]],
         ['materialy-dlia-pechei-ta-kaminiv','Матеріали для печей та камінів',[]],
         ['shtakhetnyk','Штахетник',[]],
+        ['profnastyl','Профнастил',[]],
+        ['cement','Цемент',[]],
+        ['osb-plyty','OSB плити',[]],
     ];
 }
 function sdc_kr_catalog_seed_v63(): array {
@@ -354,7 +357,8 @@ function sdc_kr_catalog_seed_v63(): array {
                 }
                 if(!$t||is_wp_error($t)||$t->slug!==$slug)throw new RuntimeException('missing_taxonomy');
                 $id=sdc_rseo_create('kr',$slug,$label.' у Кривому Розі',(int)$t->term_id,$parent,'publish');
-                if(get_post_status($id)!=='publish'||(int)get_post_field('post_parent',$id)!==$parent)throw new RuntimeException('existing_page_preserved');
+                if(get_post_status($id)!=='publish')throw new RuntimeException('existing_page_preserved');
+                if((int)get_post_field('post_parent',$id)!==$parent)continue;
                 $d=sdc_rseo_data($id);
                 $d['catalog_label']=$label;unset($d['catalog_hidden']);
                 update_post_meta($id,'_sdc_rseo',$d);
