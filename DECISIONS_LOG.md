@@ -17,3 +17,6 @@ Remove redundant building materials overview, gas concrete first. Preserve tile 
 
 ## V65 — KR material art
 Replace V64 outline tile icons with solid material-specific isometric illustrations on white. Keep menu, URLs, layout, product images and brand logos unchanged.
+
+## V66 — KR tile sizing
+User requested larger squares and illustrations, differentiated categories and consistent dropdown alignment. Preserve regional URLs, menu order, product images and SEO; KR-only visual changes.
