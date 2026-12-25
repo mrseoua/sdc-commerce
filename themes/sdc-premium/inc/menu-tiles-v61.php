@@ -50,13 +50,16 @@ function sdc_kr_category_photo($term,array &$used): string {
 }
 
 function sdc_kr_packshot_credits(array $terms): void {
-    $registry=sdc_kr_packshot_registry();$credits=[];
+    $registry=sdc_kr_packshot_registry();$credits=[];$illustrative=false;
     foreach($terms as $term){
         if(!$term||is_wp_error($term)||isset($credits[$term->slug]))continue;
         $data=$registry[$term->slug]??[];
-        if(empty($data['credit'])||!sdc_kr_packshot_url($term->slug))continue;
+        if(!sdc_kr_packshot_url($term->slug))continue;
+        if(!empty($data['generated'])&&($data['source_type']??'')==='category_illustration')$illustrative=true;
+        if(empty($data['credit']))continue;
         $credits[$term->slug]=[$term->name,$data];
     }
+    if($illustrative)echo '<p class="sdc-kr-photo-note">Зображення окремих категорій ілюстративні; не є фотографіями конкретних товарів.</p>';
     if(!$credits)return;
     echo '<details class="sdc-kr-photo-credits"><summary>Джерела фотографій</summary><ul>';
     foreach($credits as [$name,$data]){
