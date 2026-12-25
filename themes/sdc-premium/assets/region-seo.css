@@ -71,3 +71,6 @@
 
 /* V75: available facet counts and sourced quote cards. */
 .sdc-gas-v74-filters label span{flex:1;min-width:0}.sdc-gas-v74-filters label small{color:#767676;font-size:12px;flex:none}.sdc-gas-v74-filters label:has(input:disabled){opacity:.45;cursor:default}.sdc-gas-v74-quick button:disabled{opacity:.45;cursor:default}.sdc-gas-v75-photo-note,.sdc-gas-v75-source{font-size:12px;line-height:1.5;color:#6e7375}.sdc-gas-v75-source{margin:16px 0 0}.sdc-gas-v74-photo img{max-height:240px}
+
+/* V76: actual gas-block silhouette, not packaging. */
+.sdc-gas-v74-hero-art{width:48%;object-fit:contain;object-position:85% center;filter:none}.sdc-gas-v74-hero:after{background:linear-gradient(90deg,#f6f3f0 34%,#f6f3f0e0 47%,transparent 76%)}

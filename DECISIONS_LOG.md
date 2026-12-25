@@ -50,3 +50,6 @@ Approved refined SDC mockup with «Дізнатися ціну». Implement on K
 
 ## V75 — source-backed gas catalogue preview
 Use public sdc.kr.ua gas product references for nine real UDK products as an explicitly closed-staging, quote-only fallback in empty gas categories; no production activation, fake warehouse data, duplicate WooCommerce entities or prices. Use actual source dimensions and manufacturer density; do not add D500/200 mm or lintels without a matching SDC product. Real WC records take priority. Reconcile legacy article and source URL to 1C external identity before import. Quick filters are client-side UX and no indexable facet pages yet.
+
+## V76 — acceptance must inspect deployed page
+Use category-specific block imagery rather than packaging in gas hero. Add release marker and independent live browser checks for populated gas categories and filters. Do not declare hosting updated from local CI or a merged commit. Keep staging-only preview and noindex safeguards.
