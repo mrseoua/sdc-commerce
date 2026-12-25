@@ -35,9 +35,9 @@ const calc=document.querySelector('[data-gas-calculator]');
 if(!calc)return;
 const form=calc.querySelector('[data-calc-form]'),fields=calc.querySelector('[data-calc-fields]'),openingList=calc.querySelector('[data-calc-openings]'),preset=calc.querySelector('[data-calc-preset]');
 const get=k=>calc.querySelector('[data-calc-input="'+k+'"]');
-const mode=()=>form.querySelector('input[name="sdc_calc_mode"]:checked')?.value||'length';
+const mode=()=>form.querySelector('input[name="sdc_calc_mode"]:checked')?.value||'area';
 const val=el=>el.valueAsNumber;
-const status=calc.querySelector('[data-calc-status]'),copy=calc.querySelector('[data-calc-copy]'),add=calc.querySelector('[data-calc-add]');
+const status=calc.querySelector('[data-calc-status]'),copy=calc.querySelector('[data-calc-copy]'),add=calc.querySelector('[data-calc-add]'),joint=calc.querySelector('[data-calc-joint]'),custom=calc.querySelector('[data-calc-custom]');
 const fmt=new Intl.NumberFormat('uk-UA',{maximumFractionDigits:3}),fmtInt=new Intl.NumberFormat('uk-UA',{maximumFractionDigits:0});
 const keys=['order','net','wallVolume','base','orderVolume','pallets','packed'];
 const integerKeys=new Set(['base','order','pallets','packed']);
@@ -59,6 +59,7 @@ function syncMode(){
     for(const panel of calc.querySelectorAll('[data-calc-mode]')){const active=panel.dataset.calcMode===mode();panel.hidden=!active;for(const input of panel.querySelectorAll('input'))input.disabled=!active;}
 }
 function syncPreset(){
+    if(custom)custom.hidden=!!preset?.value;
     if(!preset||!preset.value)return;
     const dims=preset.value.split('x').map(Number);
     if(dims.length===3&&dims.every(n=>valid(n,20,2000))){['blockLength','blockHeight','blockThickness'].forEach((k,i)=>get(k).value=String(dims[i]));}
@@ -68,9 +69,31 @@ function syncCustom(){
     const match=[get('blockLength').value,get('blockHeight').value,get('blockThickness').value].join('x');
     preset.value=[...preset.options].some(o=>o.value===match)?match:'';
 }
-form.addEventListener('input',e=>{if(e.target.name==='sdc_calc_mode')syncMode();if(e.target.matches('[data-calc-input^="block"]'))syncCustom();update();});
+function syncJoint(){
+    if(!joint)return;
+    const v=get('jointV').value,h=get('jointH').value;
+    joint.value=v===h?v:'';
+    joint.placeholder=v===h?'0':'Різні';
+}
+function edited(e){
+    delete calc.dataset.calcSubmitted;
+    if(e.target.name==='sdc_calc_mode')syncMode();
+    if(e.target===joint){
+        get('jointV').value=joint.value;get('jointH').value=joint.value;
+    }else if(e.target===get('jointV')||e.target===get('jointH'))syncJoint();
+    if(e.target.matches('[data-calc-input^="block"]'))syncCustom();
+    update();
+}
+form.addEventListener('input',edited);
 form.addEventListener('change',e=>{if(e.target.name==='sdc_calc_mode')syncMode();if(e.target===preset)syncPreset();update();});
-form.addEventListener('submit',e=>{e.preventDefault();update();if(!last){const invalid=[...form.querySelectorAll('input:not(:disabled)')].find(input=>!input.validity.valid);invalid?.focus();}});
+form.addEventListener('submit',e=>{
+    e.preventDefault();update();
+    if(last){calc.dataset.calcSubmitted='true';status.textContent='Розрахунок готовий. З урахуванням запасу '+fmt.format(last.v.reserve)+'%.';}
+    else {
+        const invalid=[...form.querySelectorAll('input:not(:disabled)')].find(input=>!input.validity.valid&&input!==joint);
+        if(invalid){const detail=invalid.closest('details');if(detail)detail.open=true;if(custom?.contains(invalid))custom.hidden=false;invalid.focus();}
+    }
+});
 add.addEventListener('click',()=>{
     if(openingList.children.length>=30)return;
     const row=calc.querySelector('[data-calc-opening-template]').content.cloneNode(true);
@@ -87,5 +110,5 @@ copy.addEventListener('click',async()=>{
     try{await navigator.clipboard.writeText(lines.join('\n'));status.textContent='Розрахунок скопійовано.';}
     catch(e){status.textContent='Не вдалося скопіювати. Перепишіть результати з таблиці.';}
 });
-fields.disabled=false;syncMode();syncPreset();update();
+fields.disabled=false;syncMode();syncPreset();syncJoint();update();
 })();

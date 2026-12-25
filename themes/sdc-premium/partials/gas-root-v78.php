@@ -31,9 +31,9 @@ $gas_faq=[
  ['Як дізнатися актуальну ціну?','Натисніть «Дізнатися ціну» біля потрібного товару або зателефонуйте менеджеру SDC. Ціну та наявність підтверджує менеджер.'],
 ];
 ?>
-<main id="content" class="sp-wrap sdc-rseo-page sdc-gas-listing-v74 sdc-gas-root-v78" data-region-mode="multi" data-gas-root-release="80">
+<main id="content" class="sp-wrap sdc-rseo-page sdc-gas-listing-v74 sdc-gas-root-v78" data-region-mode="multi" data-gas-root-release="81">
   <nav class="sdc-rseo-crumb" aria-label="Хлібні крихти"><a href="<?php echo esc_url(home_url('/')); ?>">Головна</a> / <a href="<?php echo esc_url($root); ?>">Кривий Ріг</a> / <span>Газобетон</span></nav>
-  <div class="sdc-gas-v78-hero" data-gas-release="80">
+  <div class="sdc-gas-v78-hero" data-gas-release="81">
     <div class="sdc-gas-v78-hero-copy">
       <h1>Газобетон</h1>
       <p>Газоблоки для стін, перегородок, U-блоки та перемички. Газобетон UDK, консультація та доставка по Кривому Рогу.</p>
