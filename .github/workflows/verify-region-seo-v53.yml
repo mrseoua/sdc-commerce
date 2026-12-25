@@ -1,7 +1,7 @@
 name: Verify V53 regional SEO
 on:
   push:
-    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront, feature/v63-kr-approved-menu, feature/v64-kr-menu-icons, feature/v66-kr-tile-layout, feature/v67-kr-photo-tiles, feature/v68-kr-packshots, feature/v69-kr-complete-photos, feature/v70-kr-menu-completion, feature/v71-kr-photo-coverage, feature/v72-kr-packshot-completion, feature/v73-clean-menu, feature/v74-gas-listing, feature/v75-gas-assortment, feature/v77-internal-gas-product-pages, feature/v78-gas-root-approved-design, main]
+    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront, feature/v63-kr-approved-menu, feature/v64-kr-menu-icons, feature/v66-kr-tile-layout, feature/v67-kr-photo-tiles, feature/v68-kr-packshots, feature/v69-kr-complete-photos, feature/v70-kr-menu-completion, feature/v71-kr-photo-coverage, feature/v72-kr-packshot-completion, feature/v73-clean-menu, feature/v74-gas-listing, feature/v75-gas-assortment, feature/v77-internal-gas-product-pages, feature/v78-gas-root-approved-design, feature/v79-gas-hero-seo, main]
     paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php','scripts/fixture-kr-catalog-v58.php','scripts/fixture-regional-menu-v59.php']
   workflow_dispatch:
 permissions:
@@ -344,7 +344,16 @@ jobs:
               const rootPage=await browser.newPage({viewport:{width,height:1000}});
               const url=JSON.parse(fs.readFileSync('/tmp/sdc-v58.json')).root.replace(/\/?$/,'/')+'gazobeton/?sdc_q=UDK';
               await rootPage.goto(url,{waitUntil:'domcontentloaded'});
-              await rootPage.locator('[data-gas-root-release="78"]').waitFor();
+              await rootPage.locator('[data-gas-root-release="79"]').waitFor();
+              const geometry=await rootPage.locator('.sdc-gas-v78-art').evaluate(async art=>{
+                const imgs=[...art.querySelectorAll('img')];await Promise.all(imgs.map(i=>i.decode()));
+                const rects=imgs.map(i=>{const r=i.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,w:r.width,h:r.height,filter:getComputedStyle(i).filter};});
+                const overlap=rects.some((r,i)=>rects.slice(i+1).some(s=>Math.min(r.right,s.right)-Math.max(r.x,s.x)>1&&Math.min(r.bottom,s.bottom)-Math.max(r.y,s.y)>1));
+                return {count:imgs.length,overlap,blend:getComputedStyle(art).mixBlendMode,rects};
+              });
+              if(geometry.count!==3||geometry.overlap||geometry.blend!=='multiply'||geometry.rects.some(r=>r.filter!=='none'||r.w<20||r.h<20))throw Error('hero image geometry '+JSON.stringify(geometry));
+              const seo=rootPage.locator('[data-gas-seo="79"]');
+              if(await seo.locator('h3').count()!==6||(await seo.innerText()).trim().split(/\s+/).length<500||await seo.locator('a').count()!==4)throw Error('root editorial content');
               await rootPage.locator('[data-gas-quick]').waitFor({state:'visible'});
               if(await rootPage.locator('[data-gas-root-category]').count()!==4)throw Error('root category tiles');
               if(await rootPage.locator('[data-gas-card]:visible').count()!==9)throw Error('root quote catalogue count');
@@ -357,9 +366,9 @@ jobs:
               await rootPage.locator('[data-gas-all]').click();
               if(await rootPage.locator('[data-gas-card]:visible').count()!==9)throw Error('root reset');
               await rootPage.locator('[data-gas-sort]').selectOption('thickness');
-              if(!(await rootPage.locator('[data-gas-card]').first().getAttribute('data-gas-values')).includes('100 мм'))throw Error('root sort');
+              if(JSON.parse(await rootPage.locator('[data-gas-card]').first().getAttribute('data-gas-values')).thickness[0]!=='100 мм')throw Error('root sort');
               await rootPage.locator('[data-gas-sort]').selectOption('default');
-              await rootPage.screenshot({path:'gas-root-v78-'+width+'.png',fullPage:true});
+              await rootPage.screenshot({path:'gas-root-v79-'+width+'.png',fullPage:true});
               await rootPage.close();
             }
             await browser.close();
@@ -373,5 +382,5 @@ jobs:
             /tmp/sdc-v53.json
             /tmp/sdc-v58.json
             /tmp/sdc-v53-server.log
-            gas-root-v78-*.png
+            gas-root-v79-*.png
           if-no-files-found: ignore
