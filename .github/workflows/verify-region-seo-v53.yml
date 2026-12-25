@@ -183,7 +183,7 @@ jobs:
           body=urllib.request.urlopen(d['root'],timeout=25).read().decode()
           panel=body.split('data-mm-panel="gazobeton"',1)[1].split('<section class="sdc-mm-panel"',1)[0]
           assert 'data-mm-gas-v60' in panel and '/official/udk.webp' in panel
-          assert 'data-kr-menu-version="71"' in body
+          assert 'data-kr-menu-version="72"' in body
           assert panel.count('class="sdc-mm-tile-media"') >= 4
           assert 'data-mm-art-version=' not in panel and 'sdc-mm-material-tile-icon' not in panel
           assert ' data-mm-art>' in panel or 'data-mm-photo-missing' in panel
