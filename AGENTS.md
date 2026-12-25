@@ -31,3 +31,5 @@
 - V77: source-backed gas product references open internal SDC detail previews using approved PDP components; keep native WC permalinks for confirmed products. No legacy storefront links from product cards, no fake inventory or duplicate entities, noindex closed staging previews only.
 
 - V78: KR gas root follows approved UDK yellow/graphite/orange landing composition, four desktop product columns, actual facet counts, working links and controls. Do not copy fictional facts from the approved visual reference.
+
+- V79: gas root hero packshots use separate non-overlapping grid cells, no rectangular shadows; expanded crawlable Ukrainian SEO content below intro. Preserve V78/V77 behavior and existing metadata.

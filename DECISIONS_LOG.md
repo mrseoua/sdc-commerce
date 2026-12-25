@@ -59,3 +59,6 @@ User rejected links back to the legacy site. Use the approved existing V33 produ
 
 ## V78 — approved root gas visual reference
 User approved the 2026-12-25 rendered reference for /kryvyi-rih/gazobeton/ and requested exact implementation. Match the reference's layout and colors with existing SDC header, large yellow UDK panel and gas block art, four subcategory tiles, horizontal quick filters, sidebar and four product columns, benefits, article and FAQ. Use verified data only; example counts and D500 are not facts; no official-distributor or stock claims. Preserve source attribution, regional URLs, noindex gates and V77 product links. Do not alter child layouts or mega-menu.
+
+## V79 — gas hero visual refinement and SEO copy
+User rejected overlapping white photo rectangles and asked for more SEO content below the approved V78 intro. Retain verified category art, eliminate rectangular shadow/overlap, maintain UDK branding and existing layout. Add useful Ukrainian category copy about product types, choice, price, quantity, installation and local delivery with internal links; do not invent availability or technical promises. Keep manual WP content and index gates.

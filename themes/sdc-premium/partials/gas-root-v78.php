@@ -31,9 +31,9 @@ $gas_faq=[
  ['Як дізнатися актуальну ціну?','Натисніть «Дізнатися ціну» біля потрібного товару або зателефонуйте менеджеру SDC. Ціну та наявність підтверджує менеджер.'],
 ];
 ?>
-<main id="content" class="sp-wrap sdc-rseo-page sdc-gas-listing-v74 sdc-gas-root-v78" data-region-mode="multi" data-gas-root-release="78">
+<main id="content" class="sp-wrap sdc-rseo-page sdc-gas-listing-v74 sdc-gas-root-v78" data-region-mode="multi" data-gas-root-release="79">
   <nav class="sdc-rseo-crumb" aria-label="Хлібні крихти"><a href="<?php echo esc_url(home_url('/')); ?>">Головна</a> / <a href="<?php echo esc_url($root); ?>">Кривий Ріг</a> / <span>Газобетон</span></nav>
-  <div class="sdc-gas-v78-hero" data-gas-release="78">
+  <div class="sdc-gas-v78-hero" data-gas-release="79">
     <div class="sdc-gas-v78-hero-copy">
       <h1>Газобетон</h1>
       <p>Газоблоки для стін, перегородок, U-блоки та перемички. Газобетон UDK, консультація та доставка по Кривому Рогу.</p>
@@ -75,6 +75,7 @@ $gas_faq=[
       <ul><li>Стіни будинків і котеджів</li><li>Гаражі та господарські будівлі</li><li>Внутрішні перегородки</li><li>Комерційні будівлі за проєктом</li></ul>
     </div>
   </section>
+  <?php require get_template_directory().'/partials/gas-root-seo-v79.php'; ?>
   <section class="sdc-gas-v78-faq"><h2>Поширені запитання про газобетон</h2><div><?php foreach($gas_faq as [$question,$answer]): ?><details><summary><?php echo esc_html($question); ?></summary><p><?php echo esc_html($answer); ?></p></details><?php endforeach; ?></div></section>
   <div id="sdc-local-delivery" class="sdc-gas-v78-delivery"><h2>Доставка та консультація</h2><p><?php echo esc_html($d['delivery']?:'Умови доставки та самовивозу погоджуйте з менеджером SDC.'); ?></p><?php if($gas_phone): ?><a class="sdc-rseo-cta" href="<?php echo esc_url($gas_phone); ?>">Дізнатися ціну · <?php echo esc_html($region['phone_label']??$region['phone']); ?></a><?php endif; ?></div>
   <?php if(trim((string)get_post_field('post_content',$id))!==''): ?><div class="sdc-rseo-content"><?php the_content(); ?></div><?php endif; ?>
