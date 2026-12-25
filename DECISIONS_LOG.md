@@ -65,3 +65,6 @@ User rejected overlapping white photo rectangles and asked for more SEO content 
 
 ## V80 — reliable gas calculator
 User requested stylish accurate calculator on KR gas root. Use geometric estimate only (one thickness per calculation), subtract openings and non-block areas, optional user-specified horizontal/vertical joints, configurable 5% initial reserve (not manufacturer norm), round final theoretical amount upward. Actual order volume based on whole blocks; pallets only when user enters known packing count. Presets only from explicit ordinary block sizes in current listing, never U-block or lintel. Manual dimensions allowed. No engineering load, stock, price or adhesive assumptions. Reuse SDC colors and existing phone CTA; preserve content, navigation and indexability.
+
+## V81 — compact calculator reference approved
+Use the approved 2026-12-25 compact visual: larger typography, white left area and graphite right result, orange output/CTA, UDK logo. Bright button shadow plus hover, pressed, keyboard focus and visible successful calculation feedback. Area is default; detailed inputs remain accessible. A common joint input sets both joints; independent values are available under extra settings. Never hardcode the example result or incorrectly pair 2 mm seams with 525 blocks: V80 arithmetic remains unchanged.

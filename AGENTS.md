@@ -35,3 +35,5 @@
 - V79: gas root hero packshots use separate non-overlapping grid cells, no rectangular shadows; expanded crawlable Ukrainian SEO content below intro. Preserve V78/V77 behavior and existing metadata.
 
 - V80: gas calculator uses explicit geometry, validated numeric inputs, no inferred pallet/price/adhesive data, no structural engineering claim; keep root layout and SEO unchanged and cover calculations with deterministic tests.
+
+- V81: approved compact gas calculator with enlarged type and highlighted orange calculate button; keep V80 geometry and advanced controls, never hardcode illustrative results.

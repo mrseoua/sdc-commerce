@@ -32,73 +32,85 @@ uasort($calc_presets,static fn($a,$b)=>$a['dims'][2]<=>$b['dims'][2]?:$a['dims']
 $calc_asset='/assets/gas-calculator-v80.js';
 wp_enqueue_script('sdc-gas-calculator-v80',get_template_directory_uri().$calc_asset,[],substr(hash_file('sha256',get_template_directory().$calc_asset),0,16),true);
 ?>
-<section id="sdc-gas-calculator" class="sdc-gas-v80-calc" data-gas-calculator="80" aria-labelledby="sdc-gas-calc-title">
-  <header class="sdc-gas-v80-heading">
-    <div class="sdc-gas-v80-heading-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="3" width="20" height="26" rx="3"/><rect x="10" y="7" width="12" height="6" rx="1"/><path d="M10 17h3m6 0h3m-12 5h3m6 0h3m-12 4h3m6 0h3"/></svg></div>
-    <div><p class="sdc-gas-v80-eyebrow">SDC · РОЗРАХУНОК МАТЕРІАЛІВ</p><h2 id="sdc-gas-calc-title">Калькулятор газобетону</h2><p>Розрахуйте кількість газоблоків для стін або перегородок з урахуванням прорізів та запасу.</p></div>
-  </header>
+<section id="sdc-gas-calculator" class="sdc-gas-v80-calc sdc-gas-v81-calc" data-gas-calculator="81" aria-labelledby="sdc-gas-calc-title">
   <div class="sdc-gas-v80-layout">
-    <form class="sdc-gas-v80-form" data-calc-form novalidate>
-      <fieldset data-calc-fields disabled>
-        <div class="sdc-gas-v80-step"><span aria-hidden="true">1</span><h3>Розміри стін</h3></div>
-        <div class="sdc-gas-v80-mode" role="group" aria-label="Спосіб розрахунку">
-          <label><input type="radio" name="sdc_calc_mode" value="length" checked> За довжиною та висотою</label>
-          <label><input type="radio" name="sdc_calc_mode" value="area"> За загальною площею</label>
-        </div>
-        <div class="sdc-gas-v80-fields" data-calc-mode="length">
-          <label>Сумарна довжина стін, м<input type="number" data-calc-input="length" min="0.01" max="100000" step="any" inputmode="decimal" placeholder="Наприклад, 40" required></label>
-          <label>Висота стін, м<input type="number" data-calc-input="height" min="0.01" max="100" step="any" inputmode="decimal" placeholder="Наприклад, 3" required></label>
-        </div>
-        <div class="sdc-gas-v80-fields" data-calc-mode="area" hidden>
-          <label>Загальна площа стін до віднімання прорізів, м²<input type="number" data-calc-input="area" min="0.01" max="10000000" step="any" inputmode="decimal" placeholder="Наприклад, 120" required disabled></label>
-        </div>
-        <p class="sdc-gas-v80-hint">Один розрахунок — для стін однакової товщини. Якщо висота різна, оберіть загальну площу та введіть її за проєктом.</p>
-        <div class="sdc-gas-v80-step"><span aria-hidden="true">2</span><h3>Вікна, двері та інші ділянки без блоків</h3></div>
-        <div data-calc-openings class="sdc-gas-v80-openings"></div>
-        <button type="button" class="sdc-gas-v80-add" data-calc-add><span aria-hidden="true">+</span> Додати проріз</button>
-        <template data-calc-opening-template>
-          <div data-calc-opening class="sdc-gas-v80-opening">
-            <label>Ширина, м<input type="number" data-opening="width" min="0.01" max="1000" step="any" inputmode="decimal" required></label>
-            <label>Висота, м<input type="number" data-opening="height" min="0.01" max="100" step="any" inputmode="decimal" required></label>
-            <label>Кількість<input type="number" data-opening="count" min="1" max="10000" step="1" inputmode="numeric" value="1" required></label>
-            <button type="button" data-calc-remove class="sdc-gas-v80-remove" aria-label="Видалити проріз">×</button>
+    <div class="sdc-gas-v81-left">
+      <header class="sdc-gas-v80-heading">
+        <div class="sdc-gas-v80-heading-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="3" width="20" height="26" rx="3"/><rect x="10" y="7" width="12" height="6" rx="1"/><path d="M10 17h3m6 0h3m-12 5h3m6 0h3m-12 4h3m6 0h3"/></svg></div>
+        <div class="sdc-gas-v81-heading-copy"><h2 id="sdc-gas-calc-title">Калькулятор газобетону</h2><p>Розрахуйте необхідну кількість блоків для вашого проєкту</p></div>
+        <img class="sdc-gas-v81-logo" src="<?php echo esc_url(get_template_directory_uri().'/assets/menu/brands/official/udk.webp'); ?>" width="120" height="68" alt="UDK" loading="lazy" decoding="async">
+      </header>
+      <form class="sdc-gas-v80-form" data-calc-form novalidate>
+        <fieldset data-calc-fields disabled>
+          <div class="sdc-gas-v80-mode" role="group" aria-label="Спосіб розрахунку">
+            <label><input type="radio" name="sdc_calc_mode" value="area" checked> За площею</label>
+            <label><input type="radio" name="sdc_calc_mode" value="length"> За довжиною та висотою</label>
           </div>
-        </template>
-        <label class="sdc-gas-v80-other">Інша площа без газоблоків, м²<input type="number" data-calc-input="other" min="0" max="10000000" step="any" inputmode="decimal" value="0" required></label>
-        <p class="sdc-gas-v80-hint">Наприклад, армопояси чи колони. Не віднімайте ту саму ділянку двічі.</p>
-        <div class="sdc-gas-v80-step"><span aria-hidden="true">3</span><h3>Розмір газоблока</h3></div>
-        <?php if($calc_presets): ?><label>Розмір з поточного каталогу<select data-calc-preset><option value="">Власний розмір</option><?php foreach($calc_presets as $key=>$preset): ?><option value="<?php echo esc_attr($key); ?>" <?php selected($key,'600x200x300'); ?>><?php echo esc_html($preset['label']); ?></option><?php endforeach; ?></select></label><?php endif; ?>
-        <div class="sdc-gas-v80-fields sdc-gas-v80-three">
-          <label>Довжина, мм<input type="number" data-calc-input="blockLength" min="20" max="2000" step="any" inputmode="decimal" placeholder="600" required></label>
-          <label>Висота, мм<input type="number" data-calc-input="blockHeight" min="20" max="2000" step="any" inputmode="decimal" placeholder="200" required></label>
-          <label>Товщина стіни, мм<input type="number" data-calc-input="blockThickness" min="20" max="2000" step="any" inputmode="decimal" placeholder="300" required></label>
-        </div>
-        <label class="sdc-gas-v80-reserve">Запас на підрізання та втрати, %<input type="number" data-calc-input="reserve" min="0" max="50" step="any" inputmode="decimal" value="5" required></label>
-        <p class="sdc-gas-v80-hint">5% — початкове значення для оцінки, а не норма виробника. Змініть відповідно до проєкту.</p>
-        <details class="sdc-gas-v80-advanced"><summary>Додаткові параметри: шви та піддони</summary>
-          <div class="sdc-gas-v80-fields sdc-gas-v80-three">
-            <label>Вертикальний шов, мм<input type="number" data-calc-input="jointV" min="0" max="20" step="any" inputmode="decimal" value="0" required></label>
-            <label>Горизонтальний шов, мм<input type="number" data-calc-input="jointH" min="0" max="20" step="any" inputmode="decimal" value="0" required></label>
-            <label>Блоків на піддоні, шт.<input type="number" data-calc-input="pallet" min="1" max="10000" step="1" inputmode="numeric" placeholder="За даними виробника"></label>
-          </div><p class="sdc-gas-v80-hint">За замовчуванням — без швів. Вкажіть фактичні розміри швів і кількість блоків на піддоні лише за технічною документацією.</p>
-        </details>
-        <button type="submit" class="sdc-gas-v80-calculate">Розрахувати кількість <span aria-hidden="true">→</span></button>
-      </fieldset>
-      <noscript><p>Для інтерактивного розрахунку увімкніть JavaScript. Формула наведена нижче.</p></noscript>
-    </form>
+          <div class="sdc-gas-v81-primary">
+            <div class="sdc-gas-v81-main-fields">
+              <div class="sdc-gas-v81-field" data-calc-mode="area">
+                <label>Площа стін, м²<input type="number" data-calc-input="area" min="0.01" max="10000000" step="any" inputmode="decimal" placeholder="60" required></label>
+              </div>
+              <div class="sdc-gas-v81-field sdc-gas-v81-length" data-calc-mode="length" hidden>
+                <label>Довжина, м<input type="number" data-calc-input="length" min="0.01" max="100000" step="any" inputmode="decimal" placeholder="20" required disabled></label>
+                <label>Висота, м<input type="number" data-calc-input="height" min="0.01" max="100" step="any" inputmode="decimal" placeholder="3" required disabled></label>
+              </div>
+              <div class="sdc-gas-v81-field">
+                <?php if($calc_presets): ?><label>Розмір блока, мм<select data-calc-preset><option value="">Власний розмір</option><?php foreach($calc_presets as $key=>$preset): ?><option value="<?php echo esc_attr($key); ?>" <?php selected($key,'600x200x300'); ?>><?php echo esc_html(implode(' × ',$preset['dims'])); ?></option><?php endforeach; ?></select></label><?php else: ?><strong class="sdc-gas-v81-label">Власний розмір блока</strong><?php endif; ?>
+              </div>
+              <label>Товщина шва, мм<input type="number" data-calc-joint min="0" max="20" step="any" inputmode="decimal" value="0" aria-describedby="sdc-gas-v81-joint-note"></label>
+              <label>Запас на підрізку, %<input type="number" data-calc-input="reserve" min="0" max="50" step="any" inputmode="decimal" value="5" required></label>
+            </div>
+            <div class="sdc-gas-v81-submit"><button type="submit" class="sdc-gas-v80-calculate"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M7 6h10M8 11h2m4 0h2M8 15h2m4 0h2M8 19h2m4 0h2"/></svg> Розрахувати</button></div>
+          </div>
+          <div class="sdc-gas-v80-fields sdc-gas-v80-three sdc-gas-v81-custom" data-calc-custom<?php if($calc_presets&&isset($calc_presets['600x200x300']))echo ' hidden'; ?>>
+            <label>Довжина блока, мм<input type="number" data-calc-input="blockLength" min="20" max="2000" step="any" inputmode="decimal" placeholder="600" required></label>
+            <label>Висота блока, мм<input type="number" data-calc-input="blockHeight" min="20" max="2000" step="any" inputmode="decimal" placeholder="200" required></label>
+            <label>Товщина стіни, мм<input type="number" data-calc-input="blockThickness" min="20" max="2000" step="any" inputmode="decimal" placeholder="300" required></label>
+          </div>
+          <p class="sdc-gas-v80-hint" id="sdc-gas-v81-joint-note">Один розрахунок — одна товщина стіни. 0 мм — без швів; 5% — змінний запас, не норма виробника.</p>
+          <details class="sdc-gas-v80-advanced" data-calc-openings-details><summary>Вікна, двері та інші ділянки без блоків</summary>
+            <div data-calc-openings class="sdc-gas-v80-openings"></div>
+            <button type="button" class="sdc-gas-v80-add" data-calc-add><span aria-hidden="true">+</span> Додати проріз</button>
+            <template data-calc-opening-template><div data-calc-opening class="sdc-gas-v80-opening">
+              <label>Ширина, м<input type="number" data-opening="width" min="0.01" max="1000" step="any" inputmode="decimal" required></label>
+              <label>Висота, м<input type="number" data-opening="height" min="0.01" max="100" step="any" inputmode="decimal" required></label>
+              <label>Кількість<input type="number" data-opening="count" min="1" max="10000" step="1" inputmode="numeric" value="1" required></label>
+              <button type="button" data-calc-remove class="sdc-gas-v80-remove" aria-label="Видалити проріз">×</button>
+            </div></template>
+            <label class="sdc-gas-v80-other">Інша площа без газоблоків, м²<input type="number" data-calc-input="other" min="0" max="10000000" step="any" inputmode="decimal" value="0" required></label>
+            <p class="sdc-gas-v80-hint">Введіть загальну площу до віднімання прорізів. Не віднімайте ту саму ділянку двічі.</p>
+          </details>
+          <details class="sdc-gas-v80-advanced" data-calc-advanced><summary>Різні шви та кількість блоків на піддоні</summary>
+            <div class="sdc-gas-v80-fields sdc-gas-v80-three">
+              <label>Вертикальний шов, мм<input type="number" data-calc-input="jointV" min="0" max="20" step="any" inputmode="decimal" value="0" required></label>
+              <label>Горизонтальний шов, мм<input type="number" data-calc-input="jointH" min="0" max="20" step="any" inputmode="decimal" value="0" required></label>
+              <label>Блоків на піддоні, шт.<input type="number" data-calc-input="pallet" min="1" max="10000" step="1" inputmode="numeric" placeholder="За паспортом"></label>
+            </div><p class="sdc-gas-v80-hint">Вказуйте фактичні параметри за проєктом або документацією виробника.</p>
+          </details>
+        </fieldset>
+        <noscript><p>Для інтерактивного розрахунку увімкніть JavaScript. Формула наведена нижче.</p></noscript>
+      </form>
+    </div>
     <aside class="sdc-gas-v80-result" aria-label="Результат розрахунку">
-      <div class="sdc-gas-v80-result-top"><span>ВАШ РОЗРАХУНОК</span><h3>Потрібно газоблоків</h3><div class="sdc-gas-v80-big"><output data-calc-out="order">—</output><span>шт.</span></div><p>З урахуванням обраного запасу</p></div>
-      <p data-calc-status role="status" aria-live="polite" class="sdc-gas-v80-status">Введіть розміри стін і газоблока.</p>
+      <div class="sdc-gas-v80-result-top">
+        <h3>Необхідна кількість</h3>
+        <div class="sdc-gas-v81-number-row"><div class="sdc-gas-v80-big"><output data-calc-out="order">—</output><span>блоків</span></div>
+        <svg class="sdc-gas-v81-block" viewBox="0 0 150 100" aria-hidden="true"><defs><linearGradient id="sdc-v81-top" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dedede"/></linearGradient><linearGradient id="sdc-v81-front" x2="0" y2="1"><stop stop-color="#e0e0e0"/><stop offset="1" stop-color="#bababa"/></linearGradient></defs><path d="M6 32 103 7 144 27 46 53Z" fill="url(#sdc-v81-top)" stroke="#eee"/><path d="M6 32 46 53 46 94 6 72Z" fill="#a8a8a8" stroke="#d8d8d8"/><path d="M46 53 144 27 144 67 46 94Z" fill="url(#sdc-v81-front)" stroke="#ddd"/></svg></div>
+      </div>
+      <p data-calc-status role="status" aria-live="polite" class="sdc-gas-v80-status">Введіть площу та розмір блока.</p>
       <dl class="sdc-gas-v80-metrics">
         <div><dt>Чиста площа кладки</dt><dd><output data-calc-out="net">—</output> м²</dd></div>
-        <div><dt>Об’єм кладки без запасу</dt><dd><output data-calc-out="wallVolume">—</output> м³</dd></div>
+        <div><dt>Об’єм кладки</dt><dd><output data-calc-out="wallVolume">—</output> м³</dd></div>
+        <div><dt>Об’єм до замовлення</dt><dd><output data-calc-out="orderVolume">—</output> м³</dd></div>
+      </dl>
+      <details class="sdc-gas-v81-result-details"><summary>Деталі розрахунку</summary><dl class="sdc-gas-v80-metrics">
         <div><dt>Блоків без запасу</dt><dd><output data-calc-out="base">—</output> шт.</dd></div>
-        <div><dt>Об’єм блоків до замовлення</dt><dd><output data-calc-out="orderVolume">—</output> м³</dd></div>
         <div data-calc-pallet-result hidden><dt>Піддонів (цілими)</dt><dd><output data-calc-out="pallets">—</output> шт.</dd></div>
         <div data-calc-pallet-result hidden><dt>Блоків на цілих піддонах</dt><dd><output data-calc-out="packed">—</output> шт.</dd></div>
-      </dl>
-      <div class="sdc-gas-v80-result-actions"><?php if($gas_phone): ?><a class="sdc-rseo-cta sdc-gas-v80-price" href="<?php echo esc_url($gas_phone); ?>">Дізнатися ціну у менеджера</a><?php endif; ?><button type="button" data-calc-copy disabled>Скопіювати розрахунок</button></div>
-      <p class="sdc-gas-v80-result-note">Це геометрична оцінка, а не проєктний розрахунок кладки чи підтвердження наявності. U-блоки, перемички та армовані елементи розраховуються окремо.</p>
+      </dl></details>
+      <div class="sdc-gas-v80-result-actions"><?php if($gas_phone): ?><a class="sdc-rseo-cta sdc-gas-v80-price" href="<?php echo esc_url($gas_phone); ?>">Дізнатися ціну</a><?php endif; ?><button type="button" data-calc-copy disabled>Скопіювати</button></div>
+      <p class="sdc-gas-v80-result-note">Орієнтовна геометрична оцінка. U-блоки, перемички та армовані елементи розраховують окремо.</p>
     </aside>
   </div>
   <details class="sdc-gas-v80-formula"><summary>Як працює калькулятор газобетону?</summary>
