@@ -51,3 +51,6 @@ Remove all separate manufacturer blocks, UDK banner, image notes and source deta
 
 ## Planned V74 — category/listing template (design direction approved 2026-12-25)
 Approved reference: existing SDC header, breadcrumbs and category H1, horizontal quick SEO links, collapsible left filter sidebar, white product cards and orange details CTA. Mobile adaptation and real data required. Keep 21 KR directions as working baseline, extend actual product-type subcategories only where justified by CommerceML audit and search demand; attributes normally become facets, selected facets become SEO landings only after validation. The screenshot is illustrative; final category count, actual filters and product values remain unverified. Implementation, taxonomy changes and staging tests are pending. Documentation approval only; storefront release remains V73.
+
+## V74 — KR gas concrete listing implementation (2026-12-25)
+Approved category layout on gas root and four gas groups. Existing header, URLs and SEO preserved. Product cards use actual WC images only, price CTA «Дізнатися ціну» calls regional manager. Facets and quick buttons use explicit product attributes and offer states from a bounded listing (up to 120); absent price/attributes are not fabricated, no indexable facet URLs yet. Real assortment and staging deployment unverified.

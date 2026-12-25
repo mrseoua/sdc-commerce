@@ -1,7 +1,7 @@
 name: Verify V53 regional SEO
 on:
   push:
-    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront, feature/v63-kr-approved-menu, feature/v64-kr-menu-icons, feature/v66-kr-tile-layout, feature/v67-kr-photo-tiles, feature/v68-kr-packshots, feature/v69-kr-complete-photos, feature/v70-kr-menu-completion, feature/v71-kr-photo-coverage, feature/v72-kr-packshot-completion, feature/v73-clean-menu, main]
+    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront, feature/v63-kr-approved-menu, feature/v64-kr-menu-icons, feature/v66-kr-tile-layout, feature/v67-kr-photo-tiles, feature/v68-kr-packshots, feature/v69-kr-complete-photos, feature/v70-kr-menu-completion, feature/v71-kr-photo-coverage, feature/v72-kr-packshot-completion, feature/v73-clean-menu, feature/v74-gas-listing, main]
     paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php','scripts/fixture-kr-catalog-v58.php','scripts/fixture-regional-menu-v59.php']
   workflow_dispatch:
 permissions:
@@ -26,6 +26,7 @@ jobs:
           php -l scripts/fixture-region-seo-v53.php
           php -l scripts/fixture-kr-catalog-v58.php
           php -l scripts/fixture-regional-menu-v59.php
+          node --check themes/sdc-premium/assets/gas-listing-v74.js
           node --check themes/sdc-premium/assets/regions.js
           node --check themes/sdc-premium/assets/store-header.js
           node --check themes/sdc-premium/assets/storefront-v62.js
@@ -100,6 +101,8 @@ jobs:
                       assert 'Fixture KR-ONLY' in body and 'Fixture DN-ONLY' not in body
                   if key=='gas':
                       assert p.desc==[d['description']],p.desc
+                      assert 'sdc-gas-listing-v74' in body and 'Дізнатися ціну' in body
+                      assert 'data-gas-filter="density"' in body and 'D400' in body
                       assert d['nested'] in p.links
                       assert d['title'] in body
                       assert 'Fixture KR-ONLY' in body and 'Fixture DN-ONLY' not in body and 'Fixture UNASSIGNED' not in body
