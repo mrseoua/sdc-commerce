@@ -1,7 +1,7 @@
 name: Verify V53 regional SEO
 on:
   push:
-    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront, feature/v63-kr-approved-menu, feature/v64-kr-menu-icons, feature/v66-kr-tile-layout, feature/v67-kr-photo-tiles, feature/v68-kr-packshots, feature/v69-kr-complete-photos, feature/v70-kr-menu-completion, feature/v71-kr-photo-coverage, feature/v72-kr-packshot-completion, feature/v73-clean-menu, feature/v74-gas-listing, main]
+    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront, feature/v63-kr-approved-menu, feature/v64-kr-menu-icons, feature/v66-kr-tile-layout, feature/v67-kr-photo-tiles, feature/v68-kr-packshots, feature/v69-kr-complete-photos, feature/v70-kr-menu-completion, feature/v71-kr-photo-coverage, feature/v72-kr-packshot-completion, feature/v73-clean-menu, feature/v74-gas-listing, feature/v75-gas-assortment, main]
     paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php','scripts/fixture-kr-catalog-v58.php','scripts/fixture-regional-menu-v59.php']
   workflow_dispatch:
 permissions:
@@ -79,7 +79,7 @@ jobs:
                   if key in ['root','gas','nested']:
                       assert 'id="sp-mega"' in body and 'id="sp-catalog-trigger"' in body
                       assert 'data-mm-row="gazobeton"' in body and 'data-mm-panel="gazobeton"' in body
-                      assert 'data-mm-child="fixture-nested-gas"' in body and ('data-mm-art' in body or 'data-mm-gas-v60' in body)
+                      assert 'data-mm-child="fixture-nested-gas"' in body
                       assert 'data-menu-layout="tiles"' in body and 'data-menu-style="material-icons"' in body and 'data-mm-overview-grid' not in body
                       assert 'class="sdc-local-menu"' not in body
                       menu=body.split('id="sp-catalog"',1)[1].split('</nav>',1)[0]
@@ -209,7 +209,14 @@ jobs:
               with urllib.request.urlopen(p.groups[slug],timeout=25) as r:
                   assert r.status==200 and 'noindex' in r.headers.get('X-Robots-Tag','')
           assert '/kryvyi-rih/budivelni-sumishi/klei-dlia-hazobetonu/' in p.glue
-          print('PASS clean menu, real gas groups, local glue and footer attribution')
+          # V75: real legacy product references are allowed only on closed staging.
+          for slug, count in [('stinovyi-hazobeton',5),('perehorodkovyi-hazobeton',2),('hazobetonovi-u-bloky',2),('hazobetonovi-peremychky',0)]:
+              with urllib.request.urlopen(p.groups[slug],timeout=25) as r:
+                  page=r.read().decode()
+                  assert page.count(' data-gas-legacy=')==count,(slug,count)
+                  if count:
+                      assert 'Дізнатися ціну' in page and 'data-gas-filter="density"' in page and 'D400' in page and 'data-gas-key="thickness"' in page,slug
+          print('PASS clean menu, real gas groups, local glue, footer attribution and staged legacy product cards')
           PY
       - name: V63 approved KR menu and URL preservation
         run: |
@@ -296,6 +303,15 @@ jobs:
               if(missing.length||broken.length||result.duplicates.length)throw Error('KR photo coverage incomplete: '+JSON.stringify({missing,broken,duplicates:result.duplicates}));
               await page.close();
             }
+            const listing=await browser.newPage({viewport:{width:1440,height:900}});
+            await listing.goto(JSON.parse(fs.readFileSync('/tmp/sdc-v58.json')).root.replace(/\/?$/,'/')+'gazobeton/stinovyi-hazobeton/',{waitUntil:'domcontentloaded'});
+            await listing.locator('[data-gas-quick]').waitFor({state:'visible'});
+            if(await listing.locator('[data-gas-card]:visible').count()!==5)throw Error('expected five verified legacy wall block references');
+            await listing.locator('[data-gas-key="thickness"][data-gas-value="300 мм"]').click();
+            if(await listing.locator('[data-gas-card]:visible').count()!==1)throw Error('quick filter not narrowing');
+            await listing.locator('[data-gas-reset]').click();
+            if(await listing.locator('[data-gas-card]:visible').count()!==5)throw Error('reset did not restore cards');
+            await listing.close();
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS

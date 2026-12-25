@@ -47,3 +47,6 @@ Anton approved the category-page layout shown in the chat reference for «Сті
 
 ## V74 — gas concrete visual design and price inquiry
 Approved refined SDC mockup with «Дізнатися ціну». Implement on KR gas root and four gas groups with real product data and regional manager phone. Existing category art substitutes for mockup hero, no fake product photos, prices or facet values. Quick filters are client-side controls, not indexable SEO landings until demand and assortment review. Price range awaits verified regional price source.
+
+## V75 — source-backed gas catalogue preview
+Use public sdc.kr.ua gas product references for nine real UDK products as an explicitly closed-staging, quote-only fallback in empty gas categories; no production activation, fake warehouse data, duplicate WooCommerce entities or prices. Use actual source dimensions and manufacturer density; do not add D500/200 mm or lintels without a matching SDC product. Real WC records take priority. Reconcile legacy article and source URL to 1C external identity before import. Quick filters are client-side UX and no indexable facet pages yet.

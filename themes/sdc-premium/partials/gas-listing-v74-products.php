@@ -10,7 +10,7 @@
           <?php if($key==='price'): ?><p>Ціну уточнюйте у менеджера.</p>
           <?php elseif(!$gas_listing['options'][$key]): ?><p>Характеристики уточнюються.</p>
           <?php else:foreach($gas_listing['options'][$key] as $value): ?>
-            <label><input type="checkbox" data-gas-filter="<?php echo esc_attr($key); ?>" value="<?php echo esc_attr($value); ?>"> <span><?php echo esc_html($value); ?></span></label>
+            <label><input type="checkbox" data-gas-filter="<?php echo esc_attr($key); ?>" value="<?php echo esc_attr($value); ?>"> <span><?php echo esc_html($value); ?></span><small data-gas-facet-count><?php echo count(array_filter($gas_listing['rows'],static fn($row)=>in_array($value,$row['values'][$key]??[],true))); ?></small></label>
           <?php endforeach;endif; ?>
         </details>
       <?php endforeach; ?>
@@ -22,20 +22,35 @@
       <?php if($search!==''): ?><h2><?php echo esc_html('Результати пошуку: '.$search); ?></h2><?php endif; ?>
       <div class="sdc-gas-v74-count" data-gas-count aria-live="polite"><?php echo esc_html('Товарів: '.count($gas_listing['rows'])); ?></div>
       <div class="sdc-gas-v74-grid">
-        <?php foreach($gas_listing['rows'] as $row):$product=$row['product'];$values=$row['values'];$url=$product->get_permalink(); ?>
-        <article class="sdc-gas-v74-card" data-gas-card data-gas-values="<?php echo esc_attr(wp_json_encode($values)); ?>">
+        <?php foreach($gas_listing['rows'] as $row):
+          $product=$row['product'];$values=$row['values'];$legacy=$row['legacy']??null;
+          $url=$legacy?$legacy['source_url']:$product->get_permalink();
+          $name=$legacy?$legacy['name']:$product->get_name();
+          $photo='';$fallback='';$representative=false;
+          if($legacy){
+              $image=$legacy['image'];$base=get_template_directory_uri().'/assets/menu/kr-packshots/';
+              $fallback=$base.$legacy['category'].'.webp';
+              $photo=!empty($image['local'])?$base.$image['local']:($image['remote']??$fallback);
+              $representative=empty($image['local'])&&empty($image['remote']);
+          }
+        ?>
+        <article class="sdc-gas-v74-card" data-gas-card<?php if($legacy): ?> data-gas-legacy="<?php echo esc_attr($legacy['article']); ?>"<?php endif; ?> data-gas-values="<?php echo esc_attr(wp_json_encode($values)); ?>">
           <a class="sdc-gas-v74-photo" href="<?php echo esc_url($url); ?>">
-            <?php if($product->get_image_id()):echo wp_kses_post($product->get_image('woocommerce_thumbnail',['loading'=>'lazy','decoding'=>'async']));else: ?><span>Фото уточнюється</span><?php endif; ?>
+            <?php if($legacy): ?>
+              <img src="<?php echo esc_url($photo); ?>" <?php if($photo!==$fallback): ?>data-gas-photo-fallback="<?php echo esc_url($fallback); ?>"<?php endif; ?> width="336" height="220" alt="<?php echo esc_attr($representative?'Зображення типу блоку':$name); ?>" loading="lazy" decoding="async">
+            <?php elseif($product->get_image_id()):echo wp_kses_post($product->get_image('woocommerce_thumbnail',['loading'=>'lazy','decoding'=>'async']));else: ?><span>Фото уточнюється</span><?php endif; ?>
           </a>
           <div class="sdc-gas-v74-card-body">
-            <a class="sdc-gas-v74-name" href="<?php echo esc_url($url); ?>"><?php echo esc_html($product->get_name()); ?></a>
-            <p class="sdc-gas-v74-meta"><?php echo esc_html(implode(' · ',array_merge($values['density']??[],$values['thickness']??[],$values['size']??[]))); ?></p>
+            <a class="sdc-gas-v74-name" href="<?php echo esc_url($url); ?>"><?php echo esc_html($name); ?></a>
+            <p class="sdc-gas-v74-meta"><?php echo esc_html(implode(' · ',array_merge($values['density']??[],$values['size']??[]))); ?></p>
+            <?php if($legacy): ?><small class="sdc-gas-v75-photo-note" data-gas-photo-note <?php if(!$representative)echo 'hidden'; ?>>Зображення типу блоку</small><?php endif; ?>
             <p class="sdc-gas-v74-stock"><?php echo esc_html(implode(' · ',$values['availability']??[])); ?></p>
-            <a class="sdc-gas-v74-quote" href="<?php echo esc_url(!empty($region['phone'])?'tel:'.$region['phone']:$url); ?>" aria-label="<?php echo esc_attr('Дізнатися ціну: '.$product->get_name()); ?>">Дізнатися ціну <span aria-hidden="true">›</span></a>
+            <a class="sdc-gas-v74-quote" href="<?php echo esc_url(!empty($region['phone'])?'tel:'.$region['phone']:$url); ?>" aria-label="<?php echo esc_attr('Дізнатися ціну: '.$name); ?>">Дізнатися ціну <span aria-hidden="true">›</span></a>
           </div>
         </article>
         <?php endforeach; ?>
       </div>
+      <?php if($gas_listing['legacy']): ?><p class="sdc-gas-v75-source">Асортимент за <a href="https://sdc.kr.ua/gazobeton/">каталогом SDC</a>. Актуальну наявність та ціну уточнюйте у менеджера. Фото виробника: <a href="https://udk.ua/">ТОВ «ЮДК»</a>; окремі зображення показують тип блоку.</p><?php endif; ?>
       <p class="sdc-gas-v74-empty" data-gas-empty <?php if($gas_listing['rows'])echo 'hidden'; ?>><?php echo $gas_listing['rows']?'За обраними фільтрами товарів не знайдено.':'Підтверджені регіональні пропозиції ще не додані.'; ?></p>
       <?php if(count($gas_listing['rows'])>=120): ?><p>Показано перші 120 товарів. Скористайтеся пошуком для уточнення.</p><?php endif; ?>
     </div>

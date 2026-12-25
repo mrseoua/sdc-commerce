@@ -1,0 +1,132 @@
+{
+  "source": "https://sdc.kr.ua/gazobeton/",
+  "manufacturer": [
+    "https://udk.ua/gazobeton/stinovyj-udk-block/",
+    "https://udk.ua/gazobeton/udk-u-block/"
+  ],
+  "checked": "2026-12-25",
+  "status": "Public legacy catalogue preview only. Not a stock, price, 1C identity or order availability assertion. Product photos may fall back to explicitly labelled category photos.",
+  "products": [
+    {
+      "article": "600×200×100",
+      "name": "Газоблок UDK Block D400 600×200×100 мм",
+      "category": "perehorodkovyi-hazobeton",
+      "brand": "UDK",
+      "density": "D400",
+      "thickness": "100 мм",
+      "size": "600×200×100 мм",
+      "source_url": "https://sdc.kr.ua/hazobetonnyi-blok-hazoblok-udk-block-400-600200100-mm/",
+      "image": {
+        "local": "gazobeton.webp",
+        "exact": true
+      }
+    },
+    {
+      "article": "600×200×150",
+      "name": "Газоблок UDK Block D400 600×200×150 мм",
+      "category": "perehorodkovyi-hazobeton",
+      "brand": "UDK",
+      "density": "D400",
+      "thickness": "150 мм",
+      "size": "600×200×150 мм",
+      "source_url": "https://sdc.kr.ua/hazobetonnyi-blok-hazoblok-udk-block-400-600200150-mm/",
+      "image": {
+        "remote": "https://sdc.kr.ua/content/images/8/500x500l80mc0/hazobetonnyi-blok-hazoblok-udk-block-400-600200150-mm-92163251797548.webp"
+      }
+    },
+    {
+      "article": "600×200×250",
+      "name": "Газоблок UDK Block D400 600×200×250 мм",
+      "category": "stinovyi-hazobeton",
+      "brand": "UDK",
+      "density": "D400",
+      "thickness": "250 мм",
+      "size": "600×200×250 мм",
+      "source_url": "https://sdc.kr.ua/hazobetonnyi-blok-hazoblok-udk-block-400-600200250-mm/",
+      "image": {
+        "remote": "https://udk.ua/wp-content/uploads/2025/03/xUDK-600x200x250.jpeg.pagespeed.ic.cdmEqN9ngk.webp",
+        "credit": "ТОВ «ЮДК»"
+      }
+    },
+    {
+      "article": "600×200×300",
+      "name": "Газоблок UDK Block D400 600×200×300 мм",
+      "category": "stinovyi-hazobeton",
+      "brand": "UDK",
+      "density": "D400",
+      "thickness": "300 мм",
+      "size": "600×200×300 мм",
+      "source_url": "https://sdc.kr.ua/hazobetonnyi-blok-hazoblok-udk-block-400-600200300-mm/",
+      "image": {
+        "local": "stinovyi-hazobeton.webp",
+        "exact": true,
+        "credit": "ТОВ «ЮДК»"
+      }
+    },
+    {
+      "article": "600×200×375",
+      "name": "Газоблок UDK Block D400 600×200×375 мм",
+      "category": "stinovyi-hazobeton",
+      "brand": "UDK",
+      "density": "D400",
+      "thickness": "375 мм",
+      "size": "600×200×375 мм",
+      "source_url": "https://sdc.kr.ua/hazobetonnyi-blok-hazoblok-udk-block-400-600200375-mm/",
+      "image": {}
+    },
+    {
+      "article": "600×200×400",
+      "name": "Газоблок UDK Block D400 600×200×400 мм",
+      "category": "stinovyi-hazobeton",
+      "brand": "UDK",
+      "density": "D400",
+      "thickness": "400 мм",
+      "size": "600×200×400 мм",
+      "source_url": "https://sdc.kr.ua/hazobetonnyi-blok-hazoblok-udk-block-400-600200400-mm/",
+      "image": {
+        "remote": "https://udk.ua/wp-content/uploads/2025/03/xUDK-600x200x400.jpeg.pagespeed.ic.qE5IkQpATd.webp",
+        "credit": "ТОВ «ЮДК»"
+      }
+    },
+    {
+      "article": "600×200×500",
+      "name": "Газоблок UDK Block D400 600×200×500 мм",
+      "category": "stinovyi-hazobeton",
+      "brand": "UDK",
+      "density": "D400",
+      "thickness": "500 мм",
+      "size": "600×200×500 мм",
+      "source_url": "https://sdc.kr.ua/hazobetonnyi-blok-hazoblok-udk-block-400-600200500-mm/",
+      "image": {
+        "remote": "https://sdc.kr.ua/content/images/13/500x500l80mc0/hazobetonnyi-blok-hazoblok-udk-block-400-600200500-mm-55362475548366.webp"
+      }
+    },
+    {
+      "article": "U-Block",
+      "name": "UDK U-блок 500×200×300 мм",
+      "category": "hazobetonovi-u-bloky",
+      "brand": "UDK",
+      "density": "D400",
+      "thickness": "300 мм",
+      "size": "500×200×300 мм",
+      "source_url": "https://sdc.kr.ua/hazobetonnyi-blok-hazoblok-udk-u-block/",
+      "image": {
+        "remote": "https://sdc.kr.ua/content/images/14/1000x923l80mc0/hazobetonnyi-blok-hazoblok-udk-u-block-21010127450588.webp"
+      }
+    },
+    {
+      "article": "U-Block-400",
+      "name": "UDK U-блок 500×200×400 мм",
+      "category": "hazobetonovi-u-bloky",
+      "brand": "UDK",
+      "density": "D400",
+      "thickness": "400 мм",
+      "size": "500×200×400 мм",
+      "source_url": "https://sdc.kr.ua/udk-u-blok-dlia-armovannykh-elementiv-500kh200kh400/",
+      "image": {
+        "remote": "https://udk.ua/wp-content/uploads/2025/03/xUDK-U-500x200x400.jpeg.pagespeed.ic.tJPQK5vg-K.webp",
+        "credit": "ТОВ «ЮДК»"
+      }
+    }
+  ]
+}

@@ -21,7 +21,7 @@ if($gas_v74){
     }
     $products=array_values(array_filter($products,static fn($p)=>$p->is_visible()));
     require_once get_template_directory().'/inc/gas-listing-v74-data.php';
-    $gas_listing=sdc_gas_listing_data_v74($products);
+    $gas_listing=sdc_gas_listing_data_v74($products,$active_term->slug,$search);
     $asset='/assets/gas-listing-v74.js';
     wp_enqueue_script('sdc-gas-listing-v74',get_template_directory_uri().$asset,[],substr(hash_file('sha256',get_template_directory().$asset),0,16),true);
 }
@@ -34,7 +34,7 @@ if(!$term&&!$single){require get_template_directory().'/partials/kryvyi-rih-home
 <?php if(!empty($region['phone'])): ?><a class="sdc-rseo-cta" href="<?php echo esc_url('tel:'.$region['phone']); ?>">Зателефонувати · <?php echo esc_html($region['phone_label']??$region['phone']); ?></a><?php endif; ?>
 </div><aside id="sdc-local-delivery"><h2>Доставка та консультація</h2><p><?php echo esc_html($d['delivery']?:'Умови доставки та самовивозу необхідно погодити з менеджером.'); ?></p></aside></section>
 <?php endif; ?>
-<?php if(!sdc_rseo_ready($id)): ?><p class="sdc-rseo-note">Регіональна сторінка готується. Асортимент та місцеві умови ще потребують підтвердження.</p><?php endif; ?>
+<?php if(!sdc_rseo_ready($id)&&!($gas_v74&&!empty($gas_listing['legacy']))): ?><p class="sdc-rseo-note">Регіональна сторінка готується. Асортимент та місцеві умови ще потребують підтвердження.</p><?php endif; ?>
 <?php if(!$single&&$categories):
 $category_groups=[['id'=>'sdc-local-categories','title'=>$term?'Підкатегорії':'Каталог','pages'=>$categories]];
 $active_term=$term?get_term($term,'product_cat'):null;
