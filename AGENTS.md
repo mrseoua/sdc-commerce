@@ -25,3 +25,5 @@
 - Approved category/listing design (2026-12-25): existing header, breadcrumbs/H1, horizontal SEO quick links, left collapsible filters, white real-product grid and orange details CTA; responsive mobile controls. Keep the mega-menu clean. Do not create deeper taxonomy for ordinary attributes or index every facet; validate real regional assortment and search demand. See DECISIONS_LOG.md. No fabricated values from the schematic reference.
 
 - V74 gas listing CTA «Дізнатися ціну» calls regional manager; use real product media and attributes, preserve shared header and regional SEO.
+
+- V75: old KR public product references are staging-only read-only quote previews, not verified WC/1C records. No fake warehouse offers or automatic duplicate SKU creation. Reconcile actual source identities before importing.

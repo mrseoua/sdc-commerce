@@ -68,3 +68,6 @@
 .sdc-gas-v74-layout :focus-visible,.sdc-gas-v74-quick :focus-visible{outline:2px solid var(--gas-orange);outline-offset:3px}
 @media(max-width:1050px){.sdc-gas-v74-layout{grid-template-columns:210px minmax(0,1fr);gap:14px}.sdc-gas-v74-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.sdc-gas-v74-layout{grid-template-columns:minmax(0,1fr)}.sdc-gas-v74-hero{min-height:145px;padding:20px 14px}.sdc-gas-v74-hero-art{opacity:.45;width:48%}.sdc-gas-v74-quick{max-width:100%;gap:6px}.sdc-gas-v74-quick button{padding:9px 11px;font-size:13px}.sdc-gas-v74-filters{padding:14px}.sdc-gas-v74-filters h2{font-size:20px}.sdc-gas-v74-filters summary{padding:12px 0}.sdc-gas-v74-grid{gap:8px}.sdc-gas-v74-card{padding:5px}.sdc-gas-v74-card-body{padding:8px 5px 5px}.sdc-gas-listing-v74 .sdc-gas-v74-quote{font-size:13px;padding:10px 5px}.sdc-gas-v74-photo{aspect-ratio:1.25}}
+
+/* V75: available facet counts and sourced quote cards. */
+.sdc-gas-v74-filters label span{flex:1;min-width:0}.sdc-gas-v74-filters label small{color:#767676;font-size:12px;flex:none}.sdc-gas-v74-filters label:has(input:disabled){opacity:.45;cursor:default}.sdc-gas-v74-quick button:disabled{opacity:.45;cursor:default}.sdc-gas-v75-photo-note,.sdc-gas-v75-source{font-size:12px;line-height:1.5;color:#6e7375}.sdc-gas-v75-source{margin:16px 0 0}.sdc-gas-v74-photo img{max-height:240px}

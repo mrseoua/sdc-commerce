@@ -1,9 +1,14 @@
 (()=>{const listing=document.querySelector('[data-gas-listing]');if(!listing)return;
 const controls=listing.querySelector('[data-gas-controls]'),quick=document.querySelector('[data-gas-quick]');
+for(const img of listing.querySelectorAll('[data-gas-photo-fallback]')){
+ const fallback=()=>{if(!img.dataset.gasPhotoFallback)return;img.src=img.dataset.gasPhotoFallback;delete img.dataset.gasPhotoFallback;img.alt='Зображення типу блоку';const note=img.closest('[data-gas-card]').querySelector('[data-gas-photo-note]');if(note)note.hidden=false;};
+ img.addEventListener('error',fallback,{once:true});if(img.complete&&!img.naturalWidth)fallback();
+}
 const inputs=[...listing.querySelectorAll('[data-gas-filter]')],chips=[...document.querySelectorAll('[data-gas-key]')],cards=[...listing.querySelectorAll('[data-gas-card]')].map(el=>({el,values:JSON.parse(el.dataset.gasValues)}));
 function update(){const chosen={};for(const input of inputs)if(input.checked)(chosen[input.dataset.gasFilter]??=[]).push(input.value);
 let count=0;for(const {el,values} of cards){const show=Object.entries(chosen).every(([key,items])=>items.some(v=>(values[key]||[]).includes(v)));el.hidden=!show;if(show)count++;}
-for(const chip of chips)chip.setAttribute('aria-pressed',String((chosen[chip.dataset.gasKey]||[]).includes(chip.dataset.gasValue)));
+for(const input of inputs){const key=input.dataset.gasFilter;const n=cards.filter(({values})=>(values[key]||[]).includes(input.value)&&Object.entries(chosen).every(([k,items])=>k===key||items.some(v=>(values[k]||[]).includes(v)))).length;const countEl=input.closest('label').querySelector('[data-gas-facet-count]');if(countEl)countEl.textContent=String(n);input.disabled=!input.checked&&n===0;}
+for(const chip of chips){const input=inputs.find(i=>i.dataset.gasFilter===chip.dataset.gasKey&&i.value===chip.dataset.gasValue);chip.setAttribute('aria-pressed',String(!!input?.checked));chip.disabled=!!input?.disabled;}
 listing.querySelector('[data-gas-count]').textContent='Товарів: '+count;listing.querySelector('[data-gas-empty]').hidden=count>0;}
 for(const input of inputs)input.addEventListener('change',update);
 for(const chip of chips)chip.addEventListener('click',()=>{const input=inputs.find(i=>i.dataset.gasFilter===chip.dataset.gasKey&&i.value===chip.dataset.gasValue);if(input){input.checked=!input.checked;update();}});
