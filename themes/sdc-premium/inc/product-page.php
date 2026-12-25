@@ -9,6 +9,13 @@ function sdc_pdp_enabled($p): bool {
     if(!$p instanceof WC_Product)return false;
     $host=rtrim(home_url('/'),'/');
     if((string)get_option('blog_public')!=='0')return false;
+    // Reuse the approved quote layout for real unpriced KR gas products when imported.
+    if(function_exists('sdc_gas_legacy_preview_allowed_v75')&&sdc_gas_legacy_preview_allowed_v75()&&$p->is_type('simple')&&$p->get_price()===''&&isset(sdc_region_product_summary($p)['kr'])){
+        foreach($p->get_category_ids() as $id){
+            $t=get_term($id,'product_cat');
+            if($t&&!is_wp_error($t)&&in_array($t->slug,['gazobeton','stinovyi-hazobeton','perehorodkovyi-hazobeton','hazobetonovi-u-bloky','hazobetonovi-peremychky'],true))return true;
+        }
+    }
     if(in_array($host,['https://www.sdc-dev.mrseo.com.ua','http://127.0.0.1:8080'],true)&&$p->get_sku()==='SDC-PILOT-BRICK-M100'&&sdc_is_quote_pilot($p))return true;
     return rtrim(home_url('/'),'/')==='http://127.0.0.1:8080' && (string)get_option('blog_public')==='0' && $p->get_sku()==='LOCAL-V31-ONLY';
 }
@@ -53,12 +60,16 @@ function sdc_pdp_heading(): void {
 }
 function sdc_pdp_quick_specs(): void {
     $p=sdc_pdp_current();if(!$p)return;
-    $rows=sdc_pdp_specs($p);if(!$rows)return;
+    $rows=sdc_pdp_specs($p);
+    sdc_pdp_specs_markup($rows,$p);
+}
+function sdc_pdp_specs_markup(array $rows,?WC_Product $p=null): void {
+    if(!$rows)return;
     echo '<section class="sdc-pdp-specs" aria-label="'.esc_attr__('Основні характеристики','sdc-premium').'"><h2>'.esc_html__('Основні характеристики','sdc-premium').'</h2><dl>';
     foreach($rows as [$label,$value]){
         if($label==='Формат')$value=preg_replace('/\s*[хx×]\s*/u',' × ',$value).' мм';
         echo '<div><dt>'.esc_html($label).'</dt><dd>'.esc_html($value);
-        if($label==='Бренд'&&sdc_is_quote_pilot($p)&&$p->get_attribute('pa_brand')==='Кировоград №1'){
+        if($p&&$label==='Бренд'&&sdc_is_quote_pilot($p)&&$p->get_attribute('pa_brand')==='Кировоград №1'){
             $file='/assets/menu/brands/official/kirovohrad.webp';
             if(is_file(get_template_directory().$file))echo '<img class="sdc-pdp-brand-mark" src="'.esc_url(get_template_directory_uri().$file).'" alt="'.esc_attr__('Кіровоград №1 — архівний знак виробника','sdc-premium').'" width="42" height="30">';
         }
@@ -67,8 +78,11 @@ function sdc_pdp_quick_specs(): void {
     echo '</dl>';
     echo '<a class="sdc-pdp-detail-link" href="#tab-additional_information">'.esc_html__('Усі характеристики','sdc-premium').' <span aria-hidden="true">↓</span></a></section>';
 }
-function sdc_pdp_phone_button(bool $primary=false): void {
-    echo '<a class="'.($primary?'button alt sdc-pdp-primary':'sdc-pdp-call'). ' sdc-pdp-phone-cta" data-pdp-phone href="tel:+380675644002"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-7.9A2 2 0 0 1 5.6 3h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 2l-1.3 1.3a14 14 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 2-.6l3 .5a2 2 0 0 1 1 1.8z"/></svg><span class="sdc-pdp-phone-label"><strong>'.esc_html__('Зателефонувати','sdc-premium').'</strong><span data-pdp-phone-number>067 564 40 02</span></span></a>';
+function sdc_pdp_phone_button(bool $primary=false,?array $contact=null,string $label=''): void {
+    if($contact!==null&&empty($contact['phone']))return;
+    $phone=$contact['phone']??'+380675644002';$phone_label=$contact['phone_label']??($contact===null?'067 564 40 02':$phone);
+    $label=$label!==''?$label:__('Зателефонувати','sdc-premium');
+    echo '<a class="'.($primary?'button alt sdc-pdp-primary':'sdc-pdp-call'). ' sdc-pdp-phone-cta" data-pdp-phone href="'.esc_url('tel:'.$phone).'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-7.9A2 2 0 0 1 5.6 3h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 2l-1.3 1.3a14 14 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 2-.6l3 .5a2 2 0 0 1 1 1.8z"/></svg><span class="sdc-pdp-phone-label"><strong>'.esc_html($label).'</strong><span data-pdp-phone-number>'.esc_html($phone_label).'</span></span></a>';
 }
 function sdc_pdp_quote_action(): void {
     $p=sdc_pdp_current();if(!$p||!sdc_pdp_quote($p))return;
@@ -122,8 +136,8 @@ function sdc_pdp_why_sdc(): void {
     }
     echo '</ul></section>';
 }
-function sdc_pdp_service_summary(): void {
-    echo '<section class="sdc-pdp-service"><div class="sdc-pdp-service-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4h13v13H2zM15 8h4l3 5v4h-7"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg><div><h2>'.esc_html__('Доставка на об’єкт','sdc-premium').'</h2><p>'.esc_html__('Розрахунок за обсягом, вагою та адресою.','sdc-premium').'</p></div></div><div class="sdc-pdp-service-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4m-9 4v10"/></svg><div><h2>'.esc_html__('Самовивіз та розвантаження','sdc-premium').'</h2><p>'.esc_html__('Умови уточнюйте у менеджера.','sdc-premium').'</p></div></div><a href="'.esc_url(home_url('/').'#sp-delivery').'">'.esc_html__('Умови та контакти SDC','sdc-premium').' →</a></section>';
+function sdc_pdp_service_summary(string $delivery_url=''): void {
+    echo '<section class="sdc-pdp-service"><div class="sdc-pdp-service-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4h13v13H2zM15 8h4l3 5v4h-7"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg><div><h2>'.esc_html__('Доставка на об’єкт','sdc-premium').'</h2><p>'.esc_html__('Розрахунок за обсягом, вагою та адресою.','sdc-premium').'</p></div></div><div class="sdc-pdp-service-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4m-9 4v10"/></svg><div><h2>'.esc_html__('Самовивіз та розвантаження','sdc-premium').'</h2><p>'.esc_html__('Умови уточнюйте у менеджера.','sdc-premium').'</p></div></div><a href="'.esc_url($delivery_url?:home_url('/').'#sp-delivery').'">'.esc_html__('Умови та контакти SDC','sdc-premium').' →</a></section>';
 }
 add_action('wp',static function(){
     if(!function_exists('is_product')||!is_product()||!sdc_pdp_enabled(wc_get_product(get_queried_object_id())))return;
@@ -131,6 +145,7 @@ add_action('wp',static function(){
     if(!sdc_pdp_quote(wc_get_product(get_queried_object_id()))&&!sdc_m100_test_purchase(wc_get_product(get_queried_object_id())))add_action('woocommerce_before_single_product_summary','sdc_pdp_heading',3);
     $p=wc_get_product(get_queried_object_id());
     if(sdc_pdp_quote($p)||sdc_m100_test_purchase($p)){
+        if(sdc_pdp_quote($p)&&!sdc_m100_test_purchase($p))remove_action('woocommerce_single_product_summary','woocommerce_template_single_add_to_cart',30);
         add_action('woocommerce_single_product_summary',static function(){echo '<div class="sdc-pdp-buy"><div class="sdc-pdp-order">';},6);
         if(sdc_m100_test_purchase($p)){
             remove_action('woocommerce_single_product_summary','woocommerce_template_single_add_to_cart',30);

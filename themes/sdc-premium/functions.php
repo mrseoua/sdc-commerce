@@ -140,6 +140,7 @@ add_action('wp_enqueue_scripts',static function(){
 require_once get_template_directory() . '/inc/url-standard.php';
 
 require_once get_template_directory() . '/inc/region-seo.php';
+require_once get_template_directory() . '/inc/gas-product-preview-v77.php';
 
 /* V62: reference storefront layout and browser-local wishlist. */
 add_action('wp_enqueue_scripts',static function(){

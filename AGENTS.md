@@ -27,3 +27,5 @@
 - V74 gas listing CTA «Дізнатися ціну» calls regional manager; use real product media and attributes, preserve shared header and regional SEO.
 
 - V75: old KR public product references are staging-only read-only quote previews, not verified WC/1C records. No fake warehouse offers or automatic duplicate SKU creation. Reconcile actual source identities before importing.
+
+- V77: source-backed gas product references open internal SDC detail previews using approved PDP components; keep native WC permalinks for confirmed products. No legacy storefront links from product cards, no fake inventory or duplicate entities, noindex closed staging previews only.
