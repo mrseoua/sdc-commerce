@@ -1,12 +1,14 @@
 name: Verify live KR gas category listing
 on:
   push:
-    branches: [main, feature/v76-gas-live-verification]
+    branches: [main, feature/v77-internal-gas-product-pages]
     paths:
       - 'themes/sdc-premium/partials/gas-listing-v74-*.php'
       - 'themes/sdc-premium/inc/gas-listing-v74-data.php'
       - 'themes/sdc-premium/assets/gas-legacy-v75.json'
       - 'themes/sdc-premium/assets/gas-listing-v74.js'
+      - 'themes/sdc-premium/inc/gas-product-preview-v77.php'
+      - 'themes/sdc-premium/partials/gas-product-v77.php'
       - '.github/workflows/verify-gas-live-v76.yml'
   workflow_dispatch:
 permissions:
@@ -25,14 +27,14 @@ jobs:
           for attempt in range(3):
               try:
                   for slug in ['stinovyi-hazobeton','perehorodkovyi-hazobeton','hazobetonovi-u-bloky']:
-                      url=base+slug+'/?sdc_qa=v76'
+                      url=base+slug+'/?sdc_qa=v77'
                       req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 SDC staging QA','Cache-Control':'no-cache'})
                       with urllib.request.urlopen(req,timeout=15) as r:
                           html=r.read(2000000).decode('utf-8','replace')
                           cards=len(re.findall(r'\bdata-gas-card\b',html))
-                          marker='data-gas-release="76"' in html
+                          marker='data-gas-release="77"' in html
                           chips=len(re.findall(r'data-gas-key=',html))
-                          print(f'{slug}: HTTP {r.status}; release76={marker}; cards={cards}; quick={chips}',flush=True)
+                          print(f'{slug}: HTTP {r.status}; release77={marker}; cards={cards}; quick={chips}',flush=True)
                           assert marker and cards>0 and chips>0 and 'Дізнатися ціну' in html and 'data-gas-filter=' in html, 'Deployed page does not meet acceptance'
                           assert 'noindex' in (r.headers.get('X-Robots-Tag','')+' '+html).lower(), 'Missing staging noindex'
                   break
@@ -53,7 +55,7 @@ jobs:
               for(const width of [1440,390]){
                 const page=await browser.newPage({viewport:{width,height:1000}});
                 for(const slug of ['stinovyi-hazobeton','perehorodkovyi-hazobeton','hazobetonovi-u-bloky']){
-                  await page.goto('https://www.sdc-dev.mrseo.com.ua/kryvyi-rih/gazobeton/'+slug+'/?sdc_qa=v76',{waitUntil:'domcontentloaded'});
+                  await page.goto('https://www.sdc-dev.mrseo.com.ua/kryvyi-rih/gazobeton/'+slug+'/?sdc_qa=v77',{waitUntil:'domcontentloaded'});
                   await page.locator('[data-gas-quick]').waitFor({state:'visible',timeout:10000});
                   const cards=page.locator('[data-gas-card]:visible');
                   const count=await cards.count();
@@ -65,6 +67,13 @@ jobs:
                   if(filtered<1||filtered>count||await chip.getAttribute('aria-pressed')!=='true')throw Error('Filter failed: '+slug);
                   await page.locator('[data-gas-reset]').click();
                   if(await cards.count()!==count)throw Error('Reset failed: '+slug);
+                  const first=page.locator('[data-gas-card][data-gas-legacy] .sdc-gas-v74-name').first();
+                  if(await first.count()){
+                    await first.click();
+                    await page.locator('[data-gas-product-preview="77"]').waitFor({state:'visible',timeout:10000});
+                    if(new URL(page.url()).hostname!=='www.sdc-dev.mrseo.com.ua'&&new URL(page.url()).hostname!=='sdc-dev.mrseo.com.ua')throw Error('external product link');
+                    await page.screenshot({path:'gas-live-product-'+slug+'-'+width+'.png',fullPage:true});
+                  }
                   console.log(slug,width,count,filtered);
                 }
                 await page.close();

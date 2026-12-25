@@ -9,12 +9,17 @@ function sdc_gas_legacy_preview_allowed_v75(): bool {
     $fixture=$home==='http://127.0.0.1:8080'&&$site===$home&&get_option('sdc_kr_v58_fixture')==='yes';
     return (string)get_option('blog_public')==='0'&&(sdc_v52_staging_enabled()||$fixture);
 }
-function sdc_gas_legacy_rows_v75(string $slug,string $search): array {
-    if(!sdc_gas_legacy_preview_allowed_v75())return [];
+function sdc_gas_legacy_catalog_v77(): array {
+    static $products=null;
+    if($products!==null)return $products;
     $file=get_template_directory().'/assets/gas-legacy-v75.json';
     $data=is_readable($file)?json_decode((string)file_get_contents($file),true):null;
+    return $products=is_array($data['products']??null)?$data['products']:[];
+}
+function sdc_gas_legacy_rows_v75(string $slug,string $search): array {
+    if(!sdc_gas_legacy_preview_allowed_v75())return [];
     $rows=[];
-    foreach($data['products']??[] as $r){
+    foreach(sdc_gas_legacy_catalog_v77() as $r){
         if($slug!=='gazobeton'&&$slug!==$r['category'])continue;
         if($search!==''&&mb_stripos($r['name'].' '.$r['article'].' '.$r['brand'],$search,0,'UTF-8')===false)continue;
         $values=['brand'=>[$r['brand']],'density'=>[$r['density']],'thickness'=>[$r['thickness']],'size'=>[$r['size']],'availability'=>['Уточнити наявність']];

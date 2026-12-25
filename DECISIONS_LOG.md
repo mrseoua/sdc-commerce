@@ -53,3 +53,6 @@ Use public sdc.kr.ua gas product references for nine real UDK products as an exp
 
 ## V76 — acceptance must inspect deployed page
 Use category-specific block imagery rather than packaging in gas hero. Add release marker and independent live browser checks for populated gas categories and filters. Do not declare hosting updated from local CI or a merged commit. Keep staging-only preview and noindex safeguards.
+
+## V77 — gas product cards stay on SDC 2.0
+User rejected links back to the legacy site. Use the approved existing V33 product-detail layout for all nine source-backed staging references with local query URLs, real photos/specs, price phone CTA, delivery, benefits and related sizes. Do not create WooCommerce products without identity reconciliation. Confirmed WC products retain their canonical native URLs. Temporary preview pages stay noindex and on closed staging; do not index or migrate them as permanent product URLs.

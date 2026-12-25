@@ -1,7 +1,7 @@
 name: Verify V53 regional SEO
 on:
   push:
-    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront, feature/v63-kr-approved-menu, feature/v64-kr-menu-icons, feature/v66-kr-tile-layout, feature/v67-kr-photo-tiles, feature/v68-kr-packshots, feature/v69-kr-complete-photos, feature/v70-kr-menu-completion, feature/v71-kr-photo-coverage, feature/v72-kr-packshot-completion, feature/v73-clean-menu, feature/v74-gas-listing, feature/v75-gas-assortment, main]
+    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront, feature/v63-kr-approved-menu, feature/v64-kr-menu-icons, feature/v66-kr-tile-layout, feature/v67-kr-photo-tiles, feature/v68-kr-packshots, feature/v69-kr-complete-photos, feature/v70-kr-menu-completion, feature/v71-kr-photo-coverage, feature/v72-kr-packshot-completion, feature/v73-clean-menu, feature/v74-gas-listing, feature/v75-gas-assortment, feature/v77-internal-gas-product-pages, main]
     paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php','scripts/fixture-kr-catalog-v58.php','scripts/fixture-regional-menu-v59.php']
   workflow_dispatch:
 permissions:
@@ -216,7 +216,29 @@ jobs:
                   assert page.count(' data-gas-legacy=')==count,(slug,count)
                   if count:
                       assert 'Дізнатися ціну' in page and 'data-gas-filter="density"' in page and 'D400' in page and 'data-gas-key="thickness"' in page,slug
-          print('PASS clean menu, real gas groups, local glue, footer attribution and staged legacy product cards')
+          import urllib.parse, urllib.error
+          class Cards(HTMLParser):
+              def __init__(self): super().__init__();self.links=[]
+              def handle_starttag(self,t,attrs):
+                  a=dict(attrs)
+                  if t=='a' and a.get('class')=='sdc-gas-v74-name':self.links.append(a['href'])
+          all_links=[]
+          for slug in ['stinovyi-hazobeton','perehorodkovyi-hazobeton','hazobetonovi-u-bloky']:
+              with urllib.request.urlopen(p.groups[slug],timeout=25) as r:
+                  parser=Cards();parser.feed(r.read().decode());all_links.extend(parser.links)
+          assert len(all_links)==9 and len(set(all_links))==9,all_links
+          for url in all_links:
+              assert urllib.parse.urlsplit(url).netloc=='127.0.0.1:8080' and 'sdc_gas_product=' in url,url
+              with urllib.request.urlopen(url,timeout=25) as r:
+                  detail=r.read().decode()
+                  assert r.status==200 and 'noindex' in r.headers.get('X-Robots-Tag',''),url
+                  assert 'data-gas-product-preview="77"' in detail and 'sdc-pdp-facts' in detail and 'Дізнатися ціну' in detail,url
+                  assert 'single_add_to_cart_button' not in detail and 'data-pdp-heading' in detail,url
+          try:
+              urllib.request.urlopen(p.groups['stinovyi-hazobeton']+'?sdc_gas_product=nonexistent',timeout=25)
+              raise AssertionError('unknown reference should 404')
+          except urllib.error.HTTPError as e: assert e.code==404
+          print('PASS nine internal product detail views, noindex and unknown reference 404')
           PY
       - name: V63 approved KR menu and URL preservation
         run: |
@@ -311,6 +333,12 @@ jobs:
             if(await listing.locator('[data-gas-card]:visible').count()!==1)throw Error('quick filter not narrowing');
             await listing.locator('[data-gas-reset]').click();
             if(await listing.locator('[data-gas-card]:visible').count()!==5)throw Error('reset did not restore cards');
+            await listing.locator('[data-gas-card] .sdc-gas-v74-name').first().click();
+            await listing.locator('[data-gas-product-preview="77"]').waitFor({state:'visible'});
+            if(!listing.url().startsWith('http://127.0.0.1:8080/'))throw Error('external product navigation');
+            if(!await listing.locator('.sdc-pdp-primary[href^="tel:"]').count())throw Error('missing product price inquiry');
+            await listing.goBack();
+            await listing.locator('[data-gas-card]').first().waitFor({state:'visible'});
             await listing.close();
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});

@@ -247,3 +247,19 @@ body.sdc-pdp-test-purchase #content .sdc-pdp-order .sdc-pdp-phone-label strong{f
 body.sdc-pdp-test-purchase #content .sdc-pdp-order .sdc-pdp-phone-label [data-pdp-phone-number]{font-size:12px}
 body.sdc-pdp-test-purchase #content .sdc-pdp-calc [data-pdp-apply]{grid-column:1/-1;justify-self:end;background:#fff!important;color:#a8440c!important;border:1px solid #d65a18;border-radius:6px;padding:10px 14px}
 body.sdc-pdp-test-purchase #content .sdc-pdp-calc [data-pdp-apply]:disabled{opacity:.55}
+
+/* V77 — reuse the approved V33 detail layout for read-only gas catalogue references. */
+body.sdc-gas-pdp-preview #content{padding-bottom:50px}
+body.sdc-gas-pdp-preview #content.sdc-single-store div.sdc-gas-pdp-product>*{min-width:0}
+body.sdc-gas-pdp-preview #content .sdc-pdp-heading .product_title{overflow-wrap:anywhere}
+body.sdc-gas-pdp-preview #content .sdc-gas-pdp-image-note{font-size:12px;color:#526174;text-align:center;margin:8px 12px}
+body.sdc-gas-pdp-preview #content .sdc-gas-pdp-image-note[hidden]{display:none!important}
+body.sdc-gas-pdp-preview #content .sdc-gas-pdp-spec-table{margin:0 0 18px}
+body.sdc-gas-pdp-preview #content .sdc-gas-pdp-spec-table>div{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-bottom:1px solid #e9ebef;padding:10px 0}
+body.sdc-gas-pdp-preview #content .sdc-gas-pdp-spec-table dd{margin:0;font-weight:650;overflow-wrap:anywhere}
+body.sdc-gas-pdp-preview #content .sdc-gas-pdp-source{font-size:12px;color:#526174}
+body.sdc-gas-pdp-preview #content .sdc-gas-pdp-related .woocommerce-loop-product__title{display:block;overflow-wrap:anywhere}
+body.sdc-gas-pdp-preview #content .sdc-gas-pdp-related li.product{display:flow-root!important}
+body.sdc-gas-pdp-preview #content .sdc-gas-pdp-back{display:block;margin-top:14px;color:#a8440c;font-weight:650}
+@media(min-width:1151px){body.sdc-gas-pdp-preview #content .sdc-gas-pdp-details{grid-row:2}body.sdc-gas-pdp-preview #content .sdc-gas-pdp-related{grid-row:3}}
+@media(min-width:761px) and (max-width:1150px){body.sdc-gas-pdp-preview #content .sdc-pdp-buy{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr))}}

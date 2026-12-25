@@ -20,7 +20,8 @@
         "local": "perehorodkovyi-hazobeton.webp",
         "exact": true,
         "credit": "ТОВ «ЮДК»"
-      }
+      },
+      "preview_slug": "udk-block-d400-600-200-100"
     },
     {
       "article": "600×200×150",
@@ -33,7 +34,8 @@
       "source_url": "https://sdc.kr.ua/hazobetonnyi-blok-hazoblok-udk-block-400-600200150-mm/",
       "image": {
         "remote": "https://sdc.kr.ua/content/images/8/500x500l80mc0/hazobetonnyi-blok-hazoblok-udk-block-400-600200150-mm-92163251797548.webp"
-      }
+      },
+      "preview_slug": "udk-block-d400-600-200-150"
     },
     {
       "article": "600×200×250",
@@ -47,7 +49,8 @@
       "image": {
         "remote": "https://udk.ua/wp-content/uploads/2025/03/xUDK-600x200x250.jpeg.pagespeed.ic.cdmEqN9ngk.webp",
         "credit": "ТОВ «ЮДК»"
-      }
+      },
+      "preview_slug": "udk-block-d400-600-200-250"
     },
     {
       "article": "600×200×300",
@@ -62,7 +65,8 @@
         "local": "stinovyi-hazobeton.webp",
         "exact": true,
         "credit": "ТОВ «ЮДК»"
-      }
+      },
+      "preview_slug": "udk-block-d400-600-200-300"
     },
     {
       "article": "600×200×375",
@@ -73,7 +77,8 @@
       "thickness": "375 мм",
       "size": "600×200×375 мм",
       "source_url": "https://sdc.kr.ua/hazobetonnyi-blok-hazoblok-udk-block-400-600200375-mm/",
-      "image": {}
+      "image": {},
+      "preview_slug": "udk-block-d400-600-200-375"
     },
     {
       "article": "600×200×400",
@@ -87,7 +92,8 @@
       "image": {
         "remote": "https://udk.ua/wp-content/uploads/2025/03/xUDK-600x200x400.jpeg.pagespeed.ic.qE5IkQpATd.webp",
         "credit": "ТОВ «ЮДК»"
-      }
+      },
+      "preview_slug": "udk-block-d400-600-200-400"
     },
     {
       "article": "600×200×500",
@@ -100,7 +106,8 @@
       "source_url": "https://sdc.kr.ua/hazobetonnyi-blok-hazoblok-udk-block-400-600200500-mm/",
       "image": {
         "remote": "https://sdc.kr.ua/content/images/13/500x500l80mc0/hazobetonnyi-blok-hazoblok-udk-block-400-600200500-mm-55362475548366.webp"
-      }
+      },
+      "preview_slug": "udk-block-d400-600-200-500"
     },
     {
       "article": "U-Block",
@@ -113,7 +120,8 @@
       "source_url": "https://sdc.kr.ua/hazobetonnyi-blok-hazoblok-udk-u-block/",
       "image": {
         "remote": "https://sdc.kr.ua/content/images/14/1000x923l80mc0/hazobetonnyi-blok-hazoblok-udk-u-block-21010127450588.webp"
-      }
+      },
+      "preview_slug": "udk-u-block-500-200-300"
     },
     {
       "article": "U-Block-400",
@@ -127,7 +135,8 @@
       "image": {
         "remote": "https://udk.ua/wp-content/uploads/2025/03/xUDK-U-500x200x400.jpeg.pagespeed.ic.tJPQK5vg-K.webp",
         "credit": "ТОВ «ЮДК»"
-      }
+      },
+      "preview_slug": "udk-u-block-500-200-400"
     }
   ]
 }

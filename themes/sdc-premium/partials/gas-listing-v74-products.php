@@ -24,14 +24,13 @@
       <div class="sdc-gas-v74-grid">
         <?php foreach($gas_listing['rows'] as $row):
           $product=$row['product'];$values=$row['values'];$legacy=$row['legacy']??null;
-          $url=$legacy?$legacy['source_url']:$product->get_permalink();
+          $url=$legacy?sdc_gas_preview_url_v77($legacy):$product->get_permalink();
+          if(!$url)continue;
           $name=$legacy?$legacy['name']:$product->get_name();
           $photo='';$fallback='';$representative=false;
           if($legacy){
-              $image=$legacy['image'];$base=get_template_directory_uri().'/assets/menu/kr-packshots/';
-              $fallback=$base.$legacy['category'].'.webp';
-              $photo=!empty($image['local'])?$base.$image['local']:($image['remote']??$fallback);
-              $representative=empty($image['local'])&&empty($image['remote']);
+              $image=sdc_gas_preview_image_v77($legacy);
+              $fallback=$image['fallback'];$photo=$image['src'];$representative=$image['representative'];
           }
         ?>
         <article class="sdc-gas-v74-card" data-gas-card<?php if($legacy): ?> data-gas-legacy="<?php echo esc_attr($legacy['article']); ?>"<?php endif; ?> data-gas-values="<?php echo esc_attr(wp_json_encode($values)); ?>">
@@ -50,7 +49,7 @@
         </article>
         <?php endforeach; ?>
       </div>
-      <?php if($gas_listing['legacy']): ?><p class="sdc-gas-v75-source">Асортимент за <a href="https://sdc.kr.ua/gazobeton/">каталогом SDC</a>. Актуальну наявність та ціну уточнюйте у менеджера. Фото виробника: <a href="https://udk.ua/">ТОВ «ЮДК»</a>; окремі зображення показують тип блоку.</p><?php endif; ?>
+      <?php if($gas_listing['legacy']): ?><p class="sdc-gas-v75-source">Асортимент за каталогом SDC. Актуальну наявність та ціну уточнюйте у менеджера. Фото виробника: <a href="https://udk.ua/">ТОВ «ЮДК»</a>; окремі зображення показують тип блоку.</p><?php endif; ?>
       <p class="sdc-gas-v74-empty" data-gas-empty <?php if($gas_listing['rows'])echo 'hidden'; ?>><?php echo $gas_listing['rows']?'За обраними фільтрами товарів не знайдено.':'Підтверджені регіональні пропозиції ще не додані.'; ?></p>
       <?php if(count($gas_listing['rows'])>=120): ?><p>Показано перші 120 товарів. Скористайтеся пошуком для уточнення.</p><?php endif; ?>
     </div>
