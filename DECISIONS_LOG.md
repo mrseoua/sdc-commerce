@@ -38,3 +38,6 @@ Use actual category-specific local product photography beyond the bounded initia
 
 ## V72 — full visual coverage for staging review
 Following the request to complete and publish for inspection, use generic material illustrations only for the 26 categories without suitable sourced photographs, with explicit provenance in the registry and a visible illustrative-image note on the relevant panels. These are not photographs of specific products; keep real product images and data untouched. Preserve the V70/V71 menu layout and regional SEO. Require zero empty, broken or duplicate category images before merging; verify actual staging separately.
+
+## V73 — category-only menu (2026-12-25)
+User requested removal of the UDK banner, explanatory/photo-source blocks and manufacturers from the dropdown. Apply to the shared mega-menu; preserve manufacturer data and the separate homepage brand strip. Keep licensed-image attribution and illustrative-image disclosure in the KR footer outside the dropdown, and retain existing regional category-page attribution. Do not change tile geometry or URLs.

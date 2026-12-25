@@ -45,3 +45,6 @@ Added six visually checked real photographs, registry now contains 95 source rec
 
 ## V72 — KR category visual completion
 Six additional reviewed source photographs plus 26 distinct generic category illustrations installed; 127 registered assets total (101 photo-source records, 26 explicitly marked illustrations). The latter are category navigation artwork only, not actual product photos, and include generated packshots, crops of the approved category reference, and seven modeled material renders. No change to actual products, stock, URLs, or regional SEO. Preserved V70/V71 category grouping and fixed grid. Strict release check requires zero empty, broken or duplicate real-category images in the KR fixture; runtime test and live staging verification tracked separately. Temporary review files excluded from the release.
+
+## V73 — clean category dropdown (2026-12-25)
+Remove all separate manufacturer blocks, UDK banner, image notes and source details from the shared mega-menu. Preserve V72 tile geometry, category and product links, images, regional isolation and SEO. Move KR category image provenance to the local page footer; category-page credits and home brand strip remain intact. Runtime and live staging verification pending.

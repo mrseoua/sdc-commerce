@@ -30,6 +30,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   const originalTop=await content.evaluate(e=>e.getBoundingClientRect().top+scrollY);
   const menu=page.locator('#sp-mega[data-menu-layout="tiles"].is-enhanced');
   await page.locator('#sp-catalog-trigger').click();await menu.waitFor({state:'visible'});await page.waitForTimeout(250);
+  assert.equal(await menu.locator('.sdc-mm-brands,.sdc-mm-gas-brand,.sdc-kr-photo-credits,.sdc-kr-photo-note,[data-mm-brand]').count(),0,'menu contains only navigation, not brand/credit blocks');
   const overview=menu.locator('[data-mm-overview-grid]');
   await overview.waitFor({state:'visible'});
   assert.equal(await menu.locator('[data-mm-row]').count(),roots.length+1);

@@ -107,6 +107,10 @@ function sdc_mm_tile_image($term,string $root_slug,array $directions,array $grou
 }
 function sdc_mm_tile($term,string $url,string $image,string $root_slug,bool $child=false,string $label='',string $attribute='',bool $material_icon=false):void {
     if(!$url)return;
+    // V73: retain attribution for actual registered category visuals outside the menu.
+    if($material_icon&&$image&&$image===sdc_kr_packshot_url((string)$term->slug)){
+        $GLOBALS['sdc_menu_credit_terms'][(string)$term->slug]=$term;
+    }
     ?>
     <a class="sdc-mm-tile" href="<?php echo esc_url($url); ?>" <?php if($child): ?>data-mm-child="<?php echo esc_attr($term->slug); ?>"<?php else: ?>data-mm-catalog-tile="<?php echo esc_attr($term->slug); ?>"<?php endif; ?><?php if($attribute==='leaf')echo ' data-mm-local-leaf';if($attribute==='related')echo ' data-mm-gas-related'; ?>>
       <span class="sdc-mm-tile-media"><?php if($material_icon&&!$image): ?><span data-mm-photo-missing aria-hidden="true"></span><?php elseif($image): ?><img src="<?php echo esc_url($image); ?>" width="210" height="126" alt="" loading="lazy" decoding="async" data-mm-art><?php else:sdc_menu_material_icon($root_slug);endif; ?></span>
