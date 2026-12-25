@@ -33,3 +33,5 @@
 - V78: KR gas root follows approved UDK yellow/graphite/orange landing composition, four desktop product columns, actual facet counts, working links and controls. Do not copy fictional facts from the approved visual reference.
 
 - V79: gas root hero packshots use separate non-overlapping grid cells, no rectangular shadows; expanded crawlable Ukrainian SEO content below intro. Preserve V78/V77 behavior and existing metadata.
+
+- V80: gas calculator uses explicit geometry, validated numeric inputs, no inferred pallet/price/adhesive data, no structural engineering claim; keep root layout and SEO unchanged and cover calculations with deterministic tests.

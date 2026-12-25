@@ -62,3 +62,6 @@ User approved the 2026-12-25 rendered reference for /kryvyi-rih/gazobeton/ and r
 
 ## V79 — gas hero visual refinement and SEO copy
 User rejected overlapping white photo rectangles and asked for more SEO content below the approved V78 intro. Retain verified category art, eliminate rectangular shadow/overlap, maintain UDK branding and existing layout. Add useful Ukrainian category copy about product types, choice, price, quantity, installation and local delivery with internal links; do not invent availability or technical promises. Keep manual WP content and index gates.
+
+## V80 — reliable gas calculator
+User requested stylish accurate calculator on KR gas root. Use geometric estimate only (one thickness per calculation), subtract openings and non-block areas, optional user-specified horizontal/vertical joints, configurable 5% initial reserve (not manufacturer norm), round final theoretical amount upward. Actual order volume based on whole blocks; pallets only when user enters known packing count. Presets only from explicit ordinary block sizes in current listing, never U-block or lintel. Manual dimensions allowed. No engineering load, stock, price or adhesive assumptions. Reuse SDC colors and existing phone CTA; preserve content, navigation and indexability.

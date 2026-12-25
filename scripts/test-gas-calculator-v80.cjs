@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');
+const {calculate}=require('../themes/sdc-premium/assets/gas-calculator-v80.js');
+const defaults={mode:'length',length:40,height:3,area:NaN,other:0,openings:[],blockLength:600,blockHeight:200,blockThickness:300,reserve:5,jointV:0,jointH:0,pallet:null};
+const run=(changes={})=>calculate({...defaults,...changes});
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
+let r=run({length:20});assert.equal(r.ok,true);assert.equal(r.base,500);assert.equal(r.order,525);near(r.wallVolume,18);near(r.orderVolume,18.9);
+r=run({openings:[{width:1.5,height:1.4,count:4},{width:.9,height:2.1,count:2}],other:2.4,pallet:40});near(r.openings,12.18);near(r.net,105.42);assert.equal(r.base,879);assert.equal(r.order,923);near(r.wallVolume,31.626);near(r.orderVolume,33.228);assert.equal(r.pallets,24);assert.equal(r.packed,960);
+r=run({mode:'area',area:60,blockThickness:100,reserve:0});assert.equal(r.order,500);near(r.orderVolume,6);
+r=run({mode:'area',area:60,jointV:2,jointH:2,reserve:0});assert.equal(r.order,494);near(r.wallVolume,18);
+r=run({mode:'area',area:.12,reserve:0});assert.equal(r.order,1);
+r=run({mode:'area',area:.01,blockLength:2000,blockHeight:2000,blockThickness:100,reserve:0});assert.equal(r.order,1);
+for(const invalid of [{length:NaN},{height:0},{mode:'bad'},{mode:'area',area:0},{other:120},{other:-1},{other:121},{openings:[{width:1,height:1,count:1.5}]},{openings:[{width:1,height:NaN,count:1}]},{blockLength:0},{blockThickness:NaN},{reserve:-1},{reserve:51},{jointV:21},{jointH:-1},{pallet:0},{pallet:1.5},{pallet:Infinity}])assert.equal(run(invalid).ok,false,JSON.stringify(invalid));
+console.log('PASS V80 gas calculator: geometry, openings, reserve, seams, pallet rounding and validation');

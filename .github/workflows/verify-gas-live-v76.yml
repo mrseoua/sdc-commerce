@@ -1,11 +1,13 @@
 name: Verify live KR gas category listing
 on:
   push:
-    branches: [main, feature/v79-gas-hero-seo]
+    branches: [main, feature/v80-gas-calculator]
     paths:
       - 'themes/sdc-premium/partials/gas-listing-v74-*.php'
       - 'themes/sdc-premium/partials/gas-root-v78.php'
       - 'themes/sdc-premium/partials/gas-root-seo-v79.php'
+      - 'themes/sdc-premium/partials/gas-calculator-v80.php'
+      - 'themes/sdc-premium/assets/gas-calculator-v80.js'
       - 'themes/sdc-premium/assets/region-seo.css'
       - 'themes/sdc-premium/inc/gas-listing-v74-data.php'
       - 'themes/sdc-premium/assets/gas-legacy-v75.json'
@@ -30,12 +32,12 @@ jobs:
           for attempt in range(3):
               try:
                   for slug in ['', 'stinovyi-hazobeton','perehorodkovyi-hazobeton','hazobetonovi-u-bloky']:
-                      url=base+(slug+'/' if slug else '')+'?sdc_qa=v79'
+                      url=base+(slug+'/' if slug else '')+'?sdc_qa=v80'
                       req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 SDC staging QA','Cache-Control':'no-cache'})
                       with urllib.request.urlopen(req,timeout=15) as r:
                           html=r.read(2000000).decode('utf-8','replace')
                           cards=len(re.findall(r'\bdata-gas-card\b',html))
-                          marker=('data-gas-release="77"' if slug else 'data-gas-root-release="79"') in html
+                          marker=('data-gas-release="77"' if slug else 'data-gas-root-release="80"') in html
                           chips=len(re.findall(r'data-gas-key=',html))
                           print(f'{slug}: HTTP {r.status}; release77={marker}; cards={cards}; quick={chips}',flush=True)
                           assert marker and cards>0 and chips>0 and 'Дізнатися ціну' in html and 'data-gas-filter=' in html, 'Deployed page does not meet acceptance'
@@ -58,9 +60,16 @@ jobs:
               for(const width of [1440,390]){
                 const page=await browser.newPage({viewport:{width,height:1000}});
                 for(const slug of ['', 'stinovyi-hazobeton','perehorodkovyi-hazobeton','hazobetonovi-u-bloky']){
-                  await page.goto('https://www.sdc-dev.mrseo.com.ua/kryvyi-rih/gazobeton/'+(slug?slug+'/':'')+'?sdc_qa=v79',{waitUntil:'domcontentloaded'});
+                  await page.goto('https://www.sdc-dev.mrseo.com.ua/kryvyi-rih/gazobeton/'+(slug?slug+'/':'')+'?sdc_qa=v80',{waitUntil:'domcontentloaded'});
                   await page.locator('[data-gas-quick]').waitFor({state:'visible',timeout:10000});
-                  if(!slug){await page.locator('[data-gas-root-release="79"]').waitFor();if(await page.locator('[data-gas-root-category]').count()!==4||await page.locator('[data-gas-seo="79"] h3').count()!==6)throw Error('root content');}
+                  if(!slug){await page.locator('[data-gas-root-release="80"]').waitFor();if(await page.locator('[data-gas-root-category]').count()!==4||await page.locator('[data-gas-seo="79"] h3').count()!==6)throw Error('root content');
+                    const calc=page.locator('[data-gas-calculator="80"]');
+                    await calc.locator('[data-calc-input="length"]').fill('20');
+                    await calc.locator('[data-calc-input="height"]').fill('3');
+                    for(const [key,value] of Object.entries({blockLength:600,blockHeight:200,blockThickness:300}))await calc.locator('[data-calc-input="'+key+'"]').fill(String(value));
+                    if((await calc.locator('[data-calc-out="order"]').innerText()).trim()!=='525')throw Error('live calculator result');
+                    await calc.screenshot({path:'gas-live-calculator-'+width+'.png'});
+                  }
                   const cards=page.locator('[data-gas-card]:visible');
                   const count=await cards.count();
                   if(!count)throw Error('Empty listing: '+slug);
