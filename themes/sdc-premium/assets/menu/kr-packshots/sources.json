@@ -4,6 +4,16 @@
     "source_image": "https://sdc.kr.ua/content/images/4/500x436l85nn0/emal-akrylova-metalik-belife-zelene-zoloto-bronza-400ml-139-21759086520320.webp",
     "source_page": "https://sdc.kr.ua/emal-akrylova/"
   },
+  "aksesuary-dlia-mansardnykh-vikon": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "045a87689b1502208c96a7900345bbddb974dfba6fe18dce576d735ac17a1c52",
+    "source_image": "",
+    "source_note": "AI-generated generic material illustration; source sheet A, cell 16",
+    "source_page": "",
+    "source_type": "category_illustration"
+  },
   "aksesuary-dlia-pokrivli": {
     "sha256": "b969a2fdffc50252613b3d551545238e4b531451eadf43fd1479d200ba5e3d48",
     "source_image": "https://sdc.ua/content/images/24/400x267l90nn0/krovelnaya-membrana-ruukki-125-18058731030768.webp",
@@ -15,21 +25,31 @@
     "source_page": "https://sdc.ua/betonnaya-plitka-zolotoy-mandarin-plita-900kh450-greys/"
   },
   "betonni-bloky": {
-    "source_page": "https://commons.wikimedia.org/wiki/File:Concrete_Masonry_blocks.jpg",
-    "source_image": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Concrete_Masonry_blocks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "credit": "Salil Kumar Mukherjee",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source_title": "File:Concrete Masonry blocks.jpg",
-    "transformation": "isolated actual photographic subject on white; normalized to category tile",
+    "reviewed": true,
     "sha256": "a9fc1642407bbe7f46663da969d910ce71660a9d5dcd434dbcdb5071ec1dcc16",
-    "reviewed": true
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Concrete_Masonry_blocks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Concrete_Masonry_blocks.jpg",
+    "source_title": "File:Concrete Masonry blocks.jpg",
+    "transformation": "isolated actual photographic subject on white; normalized to category tile"
   },
   "bitumna-cherepytsia": {
     "product_title": "Битумная черепица",
     "sha256": "a135a60dde3042188d321c25f8e6b88a0222535870b337db0c717938590b3775",
     "source_image": "https://sdc.ua/content/images/29/167x100l80mc0/71974454597597.webp",
     "source_page": "https://sdc.ua/bitumnaya-cherepitsa/"
+  },
+  "bordyury": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "c71f7f3ae62169b082e8e5e67816998460c63bc2669dbd061cfc06d1377b2e53",
+    "source_image": "",
+    "source_note": "AI-generated generic material illustration; source sheet A, cell 4",
+    "source_page": "",
+    "source_type": "category_illustration"
   },
   "budivelni-sumishi": {
     "sha256": "87c444f172b77bafe0aa7e779287f96200d04eb200f73b85a28c5648ca4a262b",
@@ -61,23 +81,33 @@
     "source_image": "https://sdc.kr.ua/content/images/31/500x466l85nn0/27175728957701.webp",
     "source_page": "https://sdc.kr.ua/shtukaturky-dekoratyvni/"
   },
+  "dekoratyvnyi-kamin": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "efeb9483a8bb00b4ef48697bfe10669e8474be2da4ed830a0997abaffe29934e",
+    "source_image": "",
+    "source_note": "Material illustration cropped from user-approved category-design reference",
+    "source_page": "",
+    "source_type": "category_illustration"
+  },
   "ekstrudovanyi-pinopolistyrol": {
-    "source_page": "https://sdc.kr.ua/utepliuvach-ekstrudovanyi-xps-styroplit-tekhnopleks-pinopolistyrol-118058040-upakovka-10-plyt/",
-    "source_image": "https://sdc.kr.ua/content/images/14/550x550l80mc0/20561361905975.webp",
     "product_title": "Утеплювач екструдований XPS STYROPLIT (ТЕХНОПЛЕКС) (пінополістирол) 1180*580*40 (упаковка 10 плит)",
+    "reviewed": true,
     "sha256": "e039e3acd80992f32a57c7b0b0e98c6459d67b4687c5a20e55efe92cacfcc7b6",
-    "reviewed": true
+    "source_image": "https://sdc.kr.ua/content/images/14/550x550l80mc0/20561361905975.webp",
+    "source_page": "https://sdc.kr.ua/utepliuvach-ekstrudovanyi-xps-styroplit-tekhnopleks-pinopolistyrol-118058040-upakovka-10-plyt/"
   },
   "fanera": {
-    "source_page": "https://commons.wikimedia.org/wiki/File:Birch_plywood.jpg",
-    "source_image": "https://upload.wikimedia.org/wikipedia/commons/7/73/Birch_plywood.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "credit": "Bystander",
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source_title": "File:Birch plywood.jpg",
-    "transformation": "background isolated; resized to category tile",
+    "reviewed": true,
     "sha256": "3caa5fb99c92fef5986e4af5e224d186f77c8b0af57796c346c9278055a93b3d",
-    "reviewed": true
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/7/73/Birch_plywood.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Birch_plywood.jpg",
+    "source_title": "File:Birch plywood.jpg",
+    "transformation": "background isolated; resized to category tile"
   },
   "fasadna-plytka": {
     "product_title": "Фасадная плитка клинкер",
@@ -91,10 +121,30 @@
     "source_image": "https://sdc.ua/content/images/25/400x127l90nn0/fasadnaya-panel-kmew-yaponiya-ah5354u-95740085086213.webp",
     "source_page": "https://sdc.ua/fasadnye-paneli-kmew/"
   },
+  "fibrotsementnyi-saiding": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "055fb2bac7441c6442faadb592c055a0a50c03dc6c64c52c4508592123a19f61",
+    "source_image": "",
+    "source_note": "AI-generated generic material illustration; source sheet A, cell 13",
+    "source_page": "",
+    "source_type": "category_illustration"
+  },
   "gazobeton": {
     "sha256": "278c2c7ceb53eedae38471784cabe1cca5243b982f8dfdee3168d99ed9f3b6b7",
     "source_image": "https://sdc.kr.ua/content/images/7/500x500l85nn0/hazobetonnyi-blok-hazoblok-udk-block-400-600200100-mm-57202911732316.webp",
     "source_page": "https://sdc.kr.ua/gazobeton/"
+  },
+  "hazobetonovi-peremychky": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "a9a27ebc805b14262bae1a306e887aed4a5e41c7f48c309343ad5d89f56ca820",
+    "source_image": "",
+    "source_note": "AI-generated generic AAC lintel illustration, isolated from the generated material preview",
+    "source_page": "",
+    "source_type": "category_illustration"
   },
   "hazobetonovi-u-bloky": {
     "product_title": "Газобетонный блок (Газоблок) UDK U-Block",
@@ -124,15 +174,15 @@
     "source_page": "https://sdc.kr.ua/gipsokarton/"
   },
   "inshi-kriplennia": {
-    "source_page": "https://commons.wikimedia.org/wiki/File:Two_spire_clips.jpg",
-    "source_image": "https://upload.wikimedia.org/wikipedia/commons/4/49/Two_spire_clips.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "credit": "Lithopsian",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source_title": "File:Two spire clips.jpg",
-    "transformation": "isolated actual photographic subject on white; normalized to category tile",
+    "reviewed": true,
     "sha256": "62f0a855330d5d4aa0316d4d995fab5a3fca8e66f633e63adaf8f3471c50acf9",
-    "reviewed": true
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/4/49/Two_spire_clips.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Two_spire_clips.jpg",
+    "source_title": "File:Two spire clips.jpg",
+    "transformation": "isolated actual photographic subject on white; normalized to category tile"
   },
   "izoliatsiia-dlia-kamina": {
     "sha256": "aad4237b12c27ef5381a1d19f05f55ca28bb41c71280c5d8ea4ae9605ba65e17",
@@ -148,6 +198,16 @@
     "sha256": "b827dbc83d12be01afd59277e595d6681a2044346957008fb45b35f955630db7",
     "source_image": "https://sdc.ua/content/images/47/400x400l90nn0/64205809053229.webp",
     "source_page": "https://sdc.ua/keramicheskie-bloki/"
+  },
+  "kladochni-sumishi": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "c8bdeb5ad1ea1966934571131ea2e1b114f9de5ad8da4029dd26defe8331ebd9",
+    "source_image": "",
+    "source_note": "AI-generated generic material illustration; source sheet A, cell 8",
+    "source_page": "",
+    "source_type": "category_illustration"
   },
   "klei-dlia-hazobetonu": {
     "sha256": "e27fafd0ffb40ab5653478bb5695e2a4f0673a2d4ed79721694a72dbec01591a",
@@ -170,11 +230,11 @@
     "source_page": "https://sdc.kr.ua/klei-dlia-plytky/"
   },
   "klei-dlia-teploizoliatsii": {
-    "source_page": "https://sdc.kr.ua/udk-tig-kleyova-sumish-dlya-teploizolyatsiyi-pps-ta-mv/",
-    "source_image": "https://sdc.kr.ua/content/images/38/940x940l80mc0/49996319860929.webp",
     "product_title": "UDK TIG Клейова суміш для теплоізоляції ППС та МВ",
+    "reviewed": true,
     "sha256": "ee7a13e3c4c7368bf8172b0a9e45f293c8ad8ec5aa44faa31905cff0765a8a2c",
-    "reviewed": true
+    "source_image": "https://sdc.kr.ua/content/images/38/940x940l80mc0/49996319860929.webp",
+    "source_page": "https://sdc.kr.ua/udk-tig-kleyova-sumish-dlya-teploizolyatsiyi-pps-ta-mv/"
   },
   "klinkerna-brukivka": {
     "product_title": "Клинкерная брусчатка",
@@ -203,17 +263,37 @@
     "source_image": "https://sdc.kr.ua/content/images/31/600x600l80mc0/40733909023706.webp",
     "source_page": "https://sdc.kr.ua/klinkerna-tsehla-kerameiia/"
   },
+  "komplektuiuchi-dlia-ohorozhi": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "c6f4c61aea1a4e45ef89491ca9725ba3b44052a94dbf53c5947d2d9304c310d9",
+    "source_image": "",
+    "source_note": "AI-generated generic material illustration; source sheet A, cell 15",
+    "source_page": "",
+    "source_type": "category_illustration"
+  },
+  "komplektuiuchi-polikarbonatu": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "0e70298dfb44049548de8bbd3aa4bf6b853868b4efbeed83f10f179ff1212efc",
+    "source_image": "",
+    "source_note": "Original generic 3D material illustration, modeled and rendered for category navigation (not an actual product photograph)",
+    "source_page": "",
+    "source_type": "category_illustration"
+  },
   "kompozytna-armatura": {
     "sha256": "f4e4e5aa78fafad95195d18e61b5cd7f0420bc233f77ff51766b4d36d7831ba5",
     "source_image": "https://sdc.kr.ua/content/images/36/500x277l85nn0/50535043334237.webp",
     "source_page": "https://sdc.kr.ua/kompozitnaya-armatura/"
   },
   "kompozytna-armatura-arvit": {
-    "source_page": "https://sdc.kr.ua/ru/kompozytna-armatura-skloplastykova-arvit-12-mm/",
-    "source_image": "https://sdc.kr.ua/content/images/46/750x350l80mc0/kompozytna-armatura-skloplastykova-arvit-12-mm-28899378292690.webp",
     "product_title": "Композитная арматура (стеклопластиковая) Arvit 12 мм",
+    "reviewed": true,
     "sha256": "b2cb504c8b489462050d754aaaf79e45b7289faf14360ce6ede213368abd5926",
-    "reviewed": true
+    "source_image": "https://sdc.kr.ua/content/images/46/750x350l80mc0/kompozytna-armatura-skloplastykova-arvit-12-mm-28899378292690.webp",
+    "source_page": "https://sdc.kr.ua/ru/kompozytna-armatura-skloplastykova-arvit-12-mm/"
   },
   "kompozytna-armatura-hard": {
     "sha256": "e8e4e9a77c4ecfaebe16adf23f482e07e3f3a8ceb87d106b8b715eec4cbe5c22",
@@ -241,22 +321,42 @@
     "source_image": "https://sdc.kr.ua/content/images/49/500x500l85nn0/sitka-kompozytna-kladkova-hardplus-50kh50d-2-0.5-93672317083185.webp",
     "source_page": "https://sdc.kr.ua/kompozytna-sitka-hard/"
   },
+  "kriplennia-fasadnykh-panelei": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "3ff230c7c6c7398d8e6b752446a7a42a99fe1e8ee13f615d6441e57de338def9",
+    "source_image": "",
+    "source_note": "AI-generated generic material illustration; source sheet A, cell 11",
+    "source_page": "",
+    "source_type": "category_illustration"
+  },
   "kronshteiny-vodostoku": {
     "product_title": "Кронштейн желоба ПВХ Galeco темно-коричневый",
     "sha256": "1b2c564994be93c6f0938b8e28e71b9e596ebd93cc0bc0fd6ba2087f67f0d3a7",
     "source_image": "https://sdc.ua/content/images/18/400x400l90nn0/kronshteyn-zheloba-pvkh-galeco-temno-korichnevyy-87291425855197.webp",
     "source_page": "https://sdc.ua/vodostochnye-sistemy/"
   },
+  "kutova-klinkerna-plytka": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "81f9b4c6ffad460353c9b57eea0df26e60d43d7e9e4a2b9918a940d448f121f3",
+    "source_image": "",
+    "source_note": "AI-generated generic material illustration; source sheet A, cell 5",
+    "source_page": "",
+    "source_type": "category_illustration"
+  },
   "lysty-polikarbonatu": {
-    "source_page": "https://commons.wikimedia.org/wiki/File:Twinwall_Polycarbonate_Sheet.jpg",
-    "source_image": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Twinwall_Polycarbonate_Sheet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "credit": "MaterialScience100",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source_title": "File:Twinwall Polycarbonate Sheet.jpg",
-    "transformation": "isolated actual photographic subject on white; normalized to category tile",
+    "reviewed": true,
     "sha256": "850feac3c8dbea45b5d3d88a22af31ae8cc44846281edb728b7118ad6d281b4f",
-    "reviewed": true
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Twinwall_Polycarbonate_Sheet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Twinwall_Polycarbonate_Sheet.jpg",
+    "source_title": "File:Twinwall Polycarbonate Sheet.jpg",
+    "transformation": "isolated actual photographic subject on white; normalized to category tile"
   },
   "mansardni-vikna": {
     "sha256": "a3d7a9e8a55188131e28a0a856d0223a0249f511736c3b1b5d699a3fb3785b40",
@@ -264,15 +364,35 @@
     "source_page": "https://sdc.ua/mansardnye-okna/"
   },
   "marmur": {
-    "source_page": "https://commons.wikimedia.org/wiki/File:Brown_marble_(GeoDIL_number_-_508).jpg",
-    "source_image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Brown_marble_%28GeoDIL_number_-_508%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "credit": "Nessa Eull",
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source_title": "File:Brown marble (GeoDIL number - 508).jpg",
-    "transformation": "background isolated; resized to category tile",
+    "reviewed": true,
     "sha256": "46929b0e977a033e09f053977cc498f0e024f0a446af6ae436baf6b05951a2c7",
-    "reviewed": true
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Brown_marble_%28GeoDIL_number_-_508%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Brown_marble_(GeoDIL_number_-_508).jpg",
+    "source_title": "File:Brown marble (GeoDIL number - 508).jpg",
+    "transformation": "background isolated; resized to category tile"
+  },
+  "metaleva-sitka": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "0e7f63a9c40af5671ee43bde50fbe7e86ebe6b3335f8fd6d213d8722a7348e78",
+    "source_image": "",
+    "source_note": "Original generic 3D material illustration, modeled and rendered for category navigation (not an actual product photograph)",
+    "source_page": "",
+    "source_type": "category_illustration"
+  },
+  "metalevi-lysty": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "1ca2004887ea6c8424c67ae0c4382a3fa5fd1b90b2b354b67645e07681d16370",
+    "source_image": "",
+    "source_note": "Original generic 3D material illustration, modeled and rendered for category navigation (not an actual product photograph)",
+    "source_page": "",
+    "source_type": "category_illustration"
   },
   "metalevi-vodostoky": {
     "sha256": "462ff9421c6264fa73453d2133a8040daa6e6ec85d64f3dc57dcd180e9d22db8",
@@ -289,10 +409,30 @@
     "source_image": "https://sdc.kr.ua/content/images/14/477x476l85nn0/mineralna-vata-utepluvach-tekhnonikol-tekhnoblok-1200600100-upakovka-4-plyty-21871619955801.webp",
     "source_page": "https://sdc.kr.ua/mineralna-vata/"
   },
+  "montazhna-pina": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "e54701ef96daea903c2eae7d443ac64bf0162f740ae93964d67f9ade72ae2406",
+    "source_image": "",
+    "source_note": "AI-generated generic material illustration; source sheet A, cell 9",
+    "source_page": "",
+    "source_type": "category_illustration"
+  },
   "oblytsiuvalna-tsehla": {
     "sha256": "96bc3002b6531af86a70baa8091037599d7f815d814bfd272ac04e88459f9051",
     "source_image": "https://sdc.kr.ua/content/images/7/500x500l85nn0/oblytsiuvalna-tsehla-hladka-250kh120kh65-zhovta-88699977708110.webp",
     "source_page": "https://sdc.kr.ua/oblytsiuvalna-hiperpresovana-tsehla-yevrotsehla/"
+  },
+  "oklady-dlia-mansardnykh-vikon": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "f04c2df7dcc20fe35701072cbbd5cc46cd7bba849072a053f35fa4bf34f6e036",
+    "source_image": "",
+    "source_note": "Original generic 3D material illustration, modeled and rendered for category navigation (not an actual product photograph)",
+    "source_page": "",
+    "source_type": "category_illustration"
   },
   "osb-plyty": {
     "sha256": "d1f97609051aa4b915df9137653505eaad43c7e3b66c05f49690b0e0a4c706c8",
@@ -300,15 +440,15 @@
     "source_page": "https://sdc.kr.ua/osb-plyta/"
   },
   "paroizoliatsiini-plivky": {
-    "source_page": "https://commons.wikimedia.org/wiki/File:Dampfbremsfolie_Dachabdichtung_baupark24.jpg",
-    "source_image": "https://upload.wikimedia.org/wikipedia/commons/5/51/Dampfbremsfolie_Dachabdichtung_baupark24.jpg",
     "credit": "Baumeister2012",
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source_title": "File:Dampfbremsfolie Dachabdichtung baupark24.jpg",
-    "transformation": "isolated actual photographic subject on white; normalized to category tile",
+    "reviewed": true,
     "sha256": "b6e1e1297573221262229175f2ab30d5cff9d098f8c80e84fcf4a4ec172919f2",
-    "reviewed": true
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/5/51/Dampfbremsfolie_Dachabdichtung_baupark24.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dampfbremsfolie_Dachabdichtung_baupark24.jpg",
+    "source_title": "File:Dampfbremsfolie Dachabdichtung baupark24.jpg",
+    "transformation": "isolated actual photographic subject on white; normalized to category tile"
   },
   "perehorodkovyi-hazobeton": {
     "credit": "ТОВ «ЮДК»",
@@ -342,15 +482,15 @@
     "source_page": "https://sdc.kr.ua/pinoplast-dlia-uteplennia/"
   },
   "piskovyk": {
-    "source_page": "https://commons.wikimedia.org/wiki/File:Jacobsville_Sandstone_sample.jpg",
-    "source_image": "https://upload.wikimedia.org/wikipedia/commons/6/60/Jacobsville_Sandstone_sample.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "credit": "Chris857",
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source_title": "File:Jacobsville Sandstone sample.jpg",
-    "transformation": "background isolated; resized to category tile",
+    "reviewed": true,
     "sha256": "a4bf4c9ce5eff460a8223c921d8af6cfdb39b656223850526bf4efb849c2f246",
-    "reviewed": true
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/6/60/Jacobsville_Sandstone_sample.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Jacobsville_Sandstone_sample.jpg",
+    "source_title": "File:Jacobsville Sandstone sample.jpg",
+    "transformation": "background isolated; resized to category tile"
   },
   "pisok-u-mishkakh": {
     "sha256": "7c412fb93429dad21959d8878112ff113a1bf297d5d9b4f350dd086f8a5ef5fd",
@@ -367,26 +507,46 @@
     "source_image": "https://sdc.ua/content/images/16/400x267l85nn0/gresmanc-aldonza-14138371440235.webp",
     "source_page": "https://sdc.ua/klinkernye-stupeni/"
   },
+  "plytka-ruchnoho-formuvannia": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "bda8feac3fad86618b72fee7370e9f9fde10f695b2f707d71f0c1972bbd9d8c7",
+    "source_image": "",
+    "source_note": "AI-generated generic material illustration; source sheet A, cell 6",
+    "source_page": "",
+    "source_type": "category_illustration"
+  },
   "plyty-dlia-pechi": {
     "sha256": "ec55328e0bda81e5a6c121fd6d27e3c179858d75dff5832f1e51eac310c7c438",
     "source_image": "https://sdc.kr.ua/content/images/32/500x500l85nn0/plyta-dlia-pechi-chavunna-bdk-550550-mm-235kh-6-kilets-47958065965913.webp",
     "source_page": "https://sdc.kr.ua/plyty-dlia-pechi/"
   },
   "pokrivelna-ventyliatsiia": {
-    "source_page": "https://commons.wikimedia.org/wiki/File:Gravity_Roof_Vent.jpg",
-    "source_image": "https://upload.wikimedia.org/wikipedia/commons/9/94/Gravity_Roof_Vent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "credit": "Roofvents",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source_title": "File:Gravity Roof Vent.jpg",
-    "transformation": "background isolated; resized to category tile",
+    "reviewed": true,
     "sha256": "78fab503cf022fa2d35bf5f26b9312e9ad1a1a435f45620ce441bbc5003a177f",
-    "reviewed": true
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/9/94/Gravity_Roof_Vent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Gravity_Roof_Vent.jpg",
+    "source_title": "File:Gravity Roof Vent.jpg",
+    "transformation": "background isolated; resized to category tile"
   },
   "pokrivelni-membrany": {
     "sha256": "216ea13fbd1c34fa1b5ce258c161d0480d36d3f718cd7f6fd83097b7aba1f11c",
     "source_image": "https://sdc.ua/content/images/25/400x302l90nn0/krovelnaya-membrana-ruukki-170-55439303651457.webp",
     "source_page": "https://sdc.ua/krovelnye-membrany/"
+  },
+  "pokrivelni-planky": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "cad32c0a01d0d7f4f7cf3af9dbf2bb637a35102fa08192fb0244815ddc8080dd",
+    "source_image": "",
+    "source_note": "AI-generated generic material illustration; source sheet A, cell 3",
+    "source_page": "",
+    "source_type": "category_illustration"
   },
   "pokrivlia": {
     "sha256": "935aeb67c6f63b3c53acdfa2a099f368f1dcc9a1d3c0a1c510124ad59fe9acd6",
@@ -398,21 +558,51 @@
     "source_image": "https://sdc.kr.ua/content/images/22/460x345l85nn0/profil-dlia-hipsokartonu-cd-60-27-3m.-040-mm-65101264587519.webp",
     "source_page": "https://sdc.kr.ua/profil-dlia-hipsokartonu/"
   },
+  "profili-polikarbonatu": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "804cd394cb1251ddefe8ee8fbebe03227a601b7881f6e50bdd0dddcb5e2870af",
+    "source_image": "",
+    "source_note": "Original generic 3D material illustration, modeled and rendered for category navigation (not an actual product photograph)",
+    "source_page": "",
+    "source_type": "category_illustration"
+  },
+  "profilni-truby": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "b23822a11982713a081f01e32a96d6e4b5a5d1ebfd0f47d763036511232c289c",
+    "source_image": "",
+    "source_note": "Original generic 3D material illustration, modeled and rendered for category navigation (not an actual product photograph)",
+    "source_page": "",
+    "source_type": "category_illustration"
+  },
   "profnastyl": {
     "sha256": "27f8aabc40288b7ddb675531dcea6a0967ac891fd767962871570625347fa53e",
     "source_image": "https://sdc.kr.ua/content/images/36/500x333l85nn0/profnastyl-t07-76291779673891.webp",
     "source_page": "https://sdc.kr.ua/profnastil/"
   },
   "pryrodnyi-kamin": {
-    "source_page": "https://commons.wikimedia.org/wiki/File:Marble_breccia_(GeoDIL_number_-_467).jpg",
-    "source_image": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Marble_breccia_%28GeoDIL_number_-_467%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "credit": "Darla Sondrol",
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source_title": "File:Marble breccia (GeoDIL number - 467).jpg",
-    "transformation": "background isolated; resized to category tile",
+    "reviewed": true,
     "sha256": "bb53173ab532d237685fa7f749d783fc38d2995f3cf3659f3764798b6833c10b",
-    "reviewed": true
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Marble_breccia_%28GeoDIL_number_-_467%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Marble_breccia_(GeoDIL_number_-_467).jpg",
+    "source_title": "File:Marble breccia (GeoDIL number - 467).jpg",
+    "transformation": "background isolated; resized to category tile"
+  },
+  "pylomaterialy": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "aa1003f544f2d160e3cfc4dba913f8d3417411c47027029667d40d983789cd47",
+    "source_image": "",
+    "source_note": "Material illustration cropped from user-approved category-design reference",
+    "source_page": "",
+    "source_type": "category_illustration"
   },
   "riadova-tsehla": {
     "sha256": "67a92c1613d67f1f60fbda13fcda0c3ef6ebd1d3486761043a89351a44a5965b",
@@ -420,20 +610,30 @@
     "source_page": "https://sdc.kr.ua/zahalnobudivelna-tsehla-m100/"
   },
   "samorizy": {
-    "source_page": "https://commons.wikimedia.org/wiki/File:Selftap.jpg",
-    "source_image": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Selftap.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "credit": "在原ヶ谷戸",
     "license": "CC BY-SA 3.0",
     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "source_title": "File:Selftap.jpg",
-    "transformation": "isolated actual photographic subject on white; normalized to category tile",
+    "reviewed": true,
     "sha256": "a295cafa7bfb470d54e37f68570933be6b6a5e31b80fdde5bcf9f2432f991fa4",
-    "reviewed": true
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Selftap.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Selftap.jpg",
+    "source_title": "File:Selftap.jpg",
+    "transformation": "isolated actual photographic subject on white; normalized to category tile"
   },
   "shchebin-u-mishkakh": {
     "sha256": "7c9d2773c5de1f0d56f8b4fc039ce36474be91739330a295ef7488710566e33f",
     "source_image": "https://sdc-stroy.com.ua/content/images/11/435x480l85nn0/shchebin-u-mishkakh-40-kh-77961802472689.webp",
     "source_page": "https://sdc-stroy.com.ua/shchebin-u-mishkakh/"
+  },
+  "shlakobloky": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "52a9bc2bf833b511f3c93b9af5d287175a942b4c7270132243cc83ee3a51380b",
+    "source_image": "",
+    "source_note": "AI-generated generic material illustration; source sheet A, cell 2",
+    "source_page": "",
+    "source_type": "category_illustration"
   },
   "shtakhetnyk": {
     "sha256": "9b408484dbe1e3ad6a61be9ecb8d6f24281c43e991404f543fff17aca4b25737",
@@ -456,15 +656,35 @@
     "source_page": "https://sdc.ua/cherdachnye-lestnitsy/"
   },
   "snihzatrymuvachi": {
-    "source_page": "https://commons.wikimedia.org/wiki/File:Roofing-Snow-Fence.jpg",
-    "source_image": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Roofing-Snow-Fence.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "credit": "CNWPhoto",
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source_title": "File:Roofing-Snow-Fence.jpg",
-    "transformation": "background isolated; resized to category tile",
+    "reviewed": true,
     "sha256": "996c815739585378df000fef7477c0c60826b35ee58708248dabd3080551d22f",
-    "reviewed": true
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Roofing-Snow-Fence.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Roofing-Snow-Fence.jpg",
+    "source_title": "File:Roofing-Snow-Fence.jpg",
+    "transformation": "background isolated; resized to category tile"
+  },
+  "sofity": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "9c4b53c5feec2e4f7206fa953926e6cdc5d21ebbc7e524f8bd7df431a4570a21",
+    "source_image": "",
+    "source_note": "AI-generated generic material illustration; source sheet A, cell 12",
+    "source_page": "",
+    "source_type": "category_illustration"
+  },
+  "staleva-armatura": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "69a9f6cf1f9a6eb421c39e622100d0b36a78736d267c66c0d16774b1ffccd0bb",
+    "source_image": "",
+    "source_note": "Material illustration cropped from user-approved category-design reference",
+    "source_page": "",
+    "source_type": "category_illustration"
   },
   "stelovyi-hipsokarton": {
     "sha256": "a85577b3cee858b0422fff422e94617e82c34b8663bfe9eadfc053436b17ef56",
@@ -502,11 +722,11 @@
     "source_page": "https://sdc-stroy.com.ua/sypuchi-materialy/"
   },
   "teploizoliatsiinyi-karton": {
-    "source_page": "https://sdc.kr.ua/karton-bazaltovyi-teploizoliatsiinyi-zhorstkyi-tk-1-5-118085010/",
-    "source_image": "https://sdc.kr.ua/content/images/29/700x451l80mc0/44707653254011.webp",
     "product_title": "Картон базальтовий теплоізоляційний",
+    "reviewed": true,
     "sha256": "9bc52551ff1429234a7a3ee8af53b44aba67fd6562a34601167eeae1a5fd12f4",
-    "reviewed": true
+    "source_image": "https://sdc.kr.ua/content/images/29/700x451l80mc0/44707653254011.webp",
+    "source_page": "https://sdc.kr.ua/karton-bazaltovyi-teploizoliatsiinyi-zhorstkyi-tk-1-5-118085010/"
   },
   "termostiiki-hermetyky": {
     "sha256": "6bfdc39466265a23ede3b5dffdb7c63f1a4f74fc09768dffce3cd8b9d5db10d3",
@@ -514,15 +734,15 @@
     "source_page": "https://sdc-stroy.com.ua/termostiiki-hermetyky/"
   },
   "travertyn": {
-    "source_page": "https://commons.wikimedia.org/wiki/File:Travertine_(GeoDIL_number_-_489).jpg",
-    "source_image": "https://upload.wikimedia.org/wikipedia/commons/0/04/Travertine_%28GeoDIL_number_-_489%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "credit": "Nessa Eull",
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source_title": "File:Travertine (GeoDIL number - 489).jpg",
-    "transformation": "background isolated; resized to category tile",
+    "reviewed": true,
     "sha256": "40fc2cc979c7f7a3a808e1670aa3eed67442a4c840c48f59ba4b3d322ed3d899",
-    "reviewed": true
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/0/04/Travertine_%28GeoDIL_number_-_489%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Travertine_(GeoDIL_number_-_489).jpg",
+    "source_title": "File:Travertine (GeoDIL number - 489).jpg",
+    "transformation": "background isolated; resized to category tile"
   },
   "tsehla-m100": {
     "sha256": "6ab829171e0d9674b6d0649957a7173b4df05176e452b20599fce0d6ca39afa5",
@@ -556,6 +776,26 @@
     "source_image": "https://sdc.kr.ua/content/images/17/500x500l85nn0/tsementno-pishchana-sumish-vss-15-vanmix-50744567517024.webp",
     "source_page": "https://sdc.kr.ua/tsementno-pishchana-sumish/"
   },
+  "tsviakhy": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "901b4838082a40da7aece8fd8f1ba993241171478bf53d0a247199d146e0299b",
+    "source_image": "",
+    "source_note": "Original generic 3D material illustration, modeled and rendered for category navigation (not an actual product photograph)",
+    "source_page": "",
+    "source_type": "category_illustration"
+  },
+  "vinilovyi-saiding": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "663b84caaa07e136e2b9088d8893685c4580acf2b340bfc94d7f728dc97618de",
+    "source_image": "",
+    "source_note": "AI-generated generic material illustration; source sheet A, cell 10",
+    "source_page": "",
+    "source_type": "category_illustration"
+  },
   "vodostichni-kolina": {
     "product_title": "Колено 67° Galeco темно-коричневый",
     "sha256": "a93df776ad0e3645e1680701dcf23c224b58adabb451465d73fc373f460c1232",
@@ -585,15 +825,15 @@
     "source_page": "https://sdc.ua/zhelob-vodostochnyy/"
   },
   "vodovidvidni-lotky": {
-    "source_page": "https://commons.wikimedia.org/wiki/File:Beton_channel_super_300.jpg",
-    "source_image": "https://upload.wikimedia.org/wikipedia/commons/6/65/Beton_channel_super_300.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "credit": "Belt777",
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source_title": "File:Beton channel super 300.jpg",
-    "transformation": "background isolated; resized to category tile",
+    "reviewed": true,
     "sha256": "028e541c2f3fe751a1d20ed1697fd0acc0f80674608356b3677a7cebe731e354",
-    "reviewed": true
+    "source_image": "https://upload.wikimedia.org/wikipedia/commons/6/65/Beton_channel_super_300.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Beton_channel_super_300.jpg",
+    "source_title": "File:Beton channel super 300.jpg",
+    "transformation": "background isolated; resized to category tile"
   },
   "vohnestiikyi-hipsokarton": {
     "sha256": "0065aa3c07e010423faf30b066a17d3759984ee324f6ed84a8f85db44969b507",
@@ -610,10 +850,30 @@
     "source_image": "https://sdc.kr.ua/content/images/35/500x500l85nn0/shnur-hrafitovyi-zi-sklovolokna-diametr-12mm-europolit-43033204243483.webp",
     "source_page": "https://sdc.kr.ua/shnury-vohnetryvki/"
   },
+  "yevroparkany": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "d38cbf2e820c8d5e0c478a2f3fd53aed1ebd608d64163022a55df6c78f1e7d4e",
+    "source_image": "",
+    "source_note": "AI-generated generic material illustration; source sheet A, cell 14",
+    "source_page": "",
+    "source_type": "category_illustration"
+  },
   "zahylushky-vodostoku": {
     "product_title": "Заглушка желоба правая Galeco темно-коричневый",
     "sha256": "2cf2be131e5d25ab9a88b5198887c6ed736b9307152ea99d8135bea5c0de7f5a",
     "source_image": "https://sdc.ua/content/images/20/400x400l90nn0/zaglushka-zheloba-pravaya-galeco-temno-korichnevyy-75520216034991.webp",
     "source_page": "https://sdc.ua/vodostochnye-sistemy/"
+  },
+  "zatyrky-dlia-shviv": {
+    "generated": true,
+    "license": "SDC category artwork; not a product photograph",
+    "reviewed": true,
+    "sha256": "9cde2f03fe35420f06c26af74148517c2e47eccc62c9755f0601ffdfa60e851c",
+    "source_image": "",
+    "source_note": "AI-generated generic material illustration; source sheet A, cell 7",
+    "source_page": "",
+    "source_type": "category_illustration"
   }
 }
