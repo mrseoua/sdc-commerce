@@ -19,3 +19,5 @@
 - Preserve V62 graphite/orange design, regional independence, one WooCommerce product identity, existing URLs and SEO gates.
 - 1C/BAS integration is strictly one-way into SDC: assortment, groups, prices, warehouses, stock. No order export, reservation writeback or other writes to 1C. Use least-privilege read/export access. Protect SEO fields and manual site price overrides. No live integration until sample data and access are verified.
 - Never skip security, data integrity or SEO tests to save usage. Do not treat a merged commit as a verified deployment.
+
+- V73: keep mega-menu panels free of separate brand logos, image notes and source-credit blocks. Preserve licensed-image attribution outside the dropdown and the independent homepage brand strip.

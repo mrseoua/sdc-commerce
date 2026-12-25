@@ -859,5 +859,8 @@ body .sp-site-header.sdc-header-v47 .sp-nav a:hover{color:#ffad70}
 /* V70: maintain identical panel geometry, including long titles and labels. */
 .sp-site-header .sdc-mm-flow .sp-mega-v7[data-kr-menu-version="72"] .sdc-mm-panel{animation:none!important}
 
-/* V72: category art provenance, outside the fixed tile grid. */
-.sp-mega-v7[data-kr-menu-version="72"] .sdc-kr-photo-note{font-size:11px;line-height:1.4;color:#686868;margin:12px 0 4px;text-align:left}
+/* V73: category image provenance belongs in the footer, never in the dropdown. */
+.sdc-catalog-footer .sdc-menu-image-provenance{display:block;font-size:12px;line-height:1.5;padding-block:10px;text-align:left}
+.sdc-menu-image-provenance .sdc-kr-photo-note{margin:0 0 4px}
+.sdc-menu-image-provenance summary{cursor:pointer}
+.sdc-menu-image-provenance a{text-decoration:underline}

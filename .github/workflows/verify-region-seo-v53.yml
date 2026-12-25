@@ -1,7 +1,7 @@
 name: Verify V53 regional SEO
 on:
   push:
-    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront, feature/v63-kr-approved-menu, feature/v64-kr-menu-icons, feature/v66-kr-tile-layout, feature/v67-kr-photo-tiles, feature/v68-kr-packshots, feature/v69-kr-complete-photos, feature/v70-kr-menu-completion, feature/v71-kr-photo-coverage, feature/v72-kr-packshot-completion, main]
+    branches: [seo/v53, seo/v54, feature/v55-kryvyi-rih-home, feature/v56-kr-catalog, feature/v57-shared-mega-menu, feature/v58-regional-subcategories, feature/v59-dynamic-regional-menu, feature/v60-kr-gas-menu, feature/v61-epicentr-catalog-grid, feature/v62-full-storefront, feature/v63-kr-approved-menu, feature/v64-kr-menu-icons, feature/v66-kr-tile-layout, feature/v67-kr-photo-tiles, feature/v68-kr-packshots, feature/v69-kr-complete-photos, feature/v70-kr-menu-completion, feature/v71-kr-photo-coverage, feature/v72-kr-packshot-completion, feature/v73-clean-menu, main]
     paths: ['.github/workflows/verify-region-seo-v53.yml','themes/sdc-premium/**','scripts/fixture-region-seo-v53.php','scripts/fixture-kr-catalog-v58.php','scripts/fixture-regional-menu-v59.php']
   workflow_dispatch:
 permissions:
@@ -170,10 +170,10 @@ jobs:
           assert 'data-mm-local-product' in panel and 'Fixture V59 local sheet' in panel
           assert 'Fixture V59 other city sheet' not in panel
           assert 'data-mm-local-leaf' not in panel
-          assert 'data-mm-brand="fixture-v59-brand"' in panel and 'filter_brand=' not in panel
-          print('PASS: leaf automatically shows regional product and real manufacturer, without other-city products')
+          assert 'data-mm-brand=' not in panel and 'filter_brand=' not in panel
+          print('PASS: leaf automatically shows regional product, without manufacturer blocks or other-city products')
           PY
-      - name: V60 gas concrete icon groups and UDK
+      - name: V73 gas concrete groups without brand blocks
         run: |
           /tmp/wp-cli.phar eval '$missing=sdc_kr_gas_seed_v60(); if($missing)throw new RuntimeException(wp_json_encode($missing)); $missing=sdc_kr_gas_seed_v60(); if($missing)throw new RuntimeException(wp_json_encode($missing));' --path=/tmp/sdc-wp --url=http://127.0.0.1:8080
           python - <<'PY'
@@ -182,12 +182,16 @@ jobs:
           d=json.load(open('/tmp/sdc-v58.json'))
           body=urllib.request.urlopen(d['root'],timeout=25).read().decode()
           panel=body.split('data-mm-panel="gazobeton"',1)[1].split('<section class="sdc-mm-panel"',1)[0]
-          assert 'data-mm-gas-v60' in panel and '/official/udk.webp' in panel
+          assert 'data-mm-gas-v60' not in panel and '/official/udk.webp' not in panel
+          assert 'data-menu-content-version="73"' in body
+          menu=body.split('id="sp-mega"',1)[1].split('</nav>',1)[0]
+          for forbidden in ['sdc-mm-brands','sdc-mm-gas-brand','sdc-kr-photo-credits','sdc-kr-photo-note','data-mm-brand=']:
+              assert forbidden not in menu, forbidden
+          assert 'sdc-menu-image-provenance' in body and 'sdc-kr-photo-credits' in body.split('sdc-menu-image-provenance',1)[1]
           assert 'data-kr-menu-version="72"' in body
           assert panel.count('class="sdc-mm-tile-media"') >= 4
           assert 'data-mm-art-version=' not in panel and 'sdc-mm-material-tile-icon' not in panel
           assert ' data-mm-art>' in panel or 'data-mm-photo-missing' in panel
-          assert panel.index('data-mm-groups') < panel.index('data-mm-gas-v60')
           assert 'data-mm-local-leaf' not in panel
           class Links(HTMLParser):
               def __init__(self): super().__init__(); self.groups={}; self.glue=''
@@ -202,7 +206,7 @@ jobs:
               with urllib.request.urlopen(p.groups[slug],timeout=25) as r:
                   assert r.status==200 and 'noindex' in r.headers.get('X-Robots-Tag','')
           assert '/kryvyi-rih/budivelni-sumishi/klei-dlia-hazobetonu/' in p.glue
-          print('PASS UDK, real gas groups and relevant local glue')
+          print('PASS clean menu, real gas groups, local glue and footer attribution')
           PY
       - name: V63 approved KR menu and URL preservation
         run: |
@@ -252,6 +256,7 @@ jobs:
               const result=await page.evaluate(async()=>{
                 const nav=document.querySelector('#sp-mega');
                 if(!nav)throw Error('menu absent');
+                if(nav.querySelector('.sdc-mm-brands,.sdc-mm-gas-brand,.sdc-kr-photo-credits,.sdc-kr-photo-note,[data-mm-brand]'))throw Error('unwanted dropdown content');
                 const rows=[...nav.querySelectorAll('[data-mm-panel]')];
                 const positions=[],missing=[],duplicates=[],broken=[];
                 for(const panel of rows){
