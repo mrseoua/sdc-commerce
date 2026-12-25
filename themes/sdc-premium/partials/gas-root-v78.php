@@ -31,9 +31,9 @@ $gas_faq=[
  ['Як дізнатися актуальну ціну?','Натисніть «Дізнатися ціну» біля потрібного товару або зателефонуйте менеджеру SDC. Ціну та наявність підтверджує менеджер.'],
 ];
 ?>
-<main id="content" class="sp-wrap sdc-rseo-page sdc-gas-listing-v74 sdc-gas-root-v78" data-region-mode="multi" data-gas-root-release="79">
+<main id="content" class="sp-wrap sdc-rseo-page sdc-gas-listing-v74 sdc-gas-root-v78" data-region-mode="multi" data-gas-root-release="80">
   <nav class="sdc-rseo-crumb" aria-label="Хлібні крихти"><a href="<?php echo esc_url(home_url('/')); ?>">Головна</a> / <a href="<?php echo esc_url($root); ?>">Кривий Ріг</a> / <span>Газобетон</span></nav>
-  <div class="sdc-gas-v78-hero" data-gas-release="79">
+  <div class="sdc-gas-v78-hero" data-gas-release="80">
     <div class="sdc-gas-v78-hero-copy">
       <h1>Газобетон</h1>
       <p>Газоблоки для стін, перегородок, U-блоки та перемички. Газобетон UDK, консультація та доставка по Кривому Рогу.</p>
@@ -58,6 +58,7 @@ $gas_faq=[
     <?php foreach(['density','thickness'] as $key):foreach($gas_listing['options'][$key] as $value): ?><button type="button" data-gas-key="<?php echo esc_attr($key); ?>" data-gas-value="<?php echo esc_attr($value); ?>" aria-pressed="false"><?php echo esc_html($value); ?></button><?php endforeach;endforeach; ?>
   </div>
   <?php require get_template_directory().'/partials/gas-listing-v74-products.php'; ?>
+  <?php require get_template_directory().'/partials/gas-calculator-v80.php'; ?>
   <section class="sdc-gas-v78-benefits" aria-label="Переваги газобетону UDK">
     <div class="sdc-gas-v78-benefits-logo"><img src="<?php echo esc_url($gas_logo); ?>" alt="UDK" width="160" height="90" loading="lazy" decoding="async"></div>
     <div class="sdc-gas-v78-benefits-body"><h2>Чому обирають газобетон UDK</h2><div class="sdc-gas-v78-benefits-grid">
