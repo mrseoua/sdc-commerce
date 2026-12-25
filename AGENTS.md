@@ -21,3 +21,5 @@
 - Never skip security, data integrity or SEO tests to save usage. Do not treat a merged commit as a verified deployment.
 
 - V73: keep mega-menu panels free of separate brand logos, image notes and source-credit blocks. Preserve licensed-image attribution outside the dropdown and the independent homepage brand strip.
+
+- Approved category/listing design (2026-12-25): existing header, breadcrumbs/H1, horizontal SEO quick links, left collapsible filters, white real-product grid and orange details CTA; responsive mobile controls. Keep the mega-menu clean. Do not create deeper taxonomy for ordinary attributes or index every facet; validate real regional assortment and search demand. See DECISIONS_LOG.md. No fabricated values from the schematic reference.

@@ -48,3 +48,6 @@ Six additional reviewed source photographs plus 26 distinct generic category ill
 
 ## V73 — clean category dropdown (2026-12-25)
 Remove all separate manufacturer blocks, UDK banner, image notes and source details from the shared mega-menu. Preserve V72 tile geometry, category and product links, images, regional isolation and SEO. Move KR category image provenance to the local page footer; category-page credits and home brand strip remain intact. Runtime and live staging verification pending.
+
+## Planned V74 — category/listing template (design direction approved 2026-12-25)
+Approved reference: existing SDC header, breadcrumbs and category H1, horizontal quick SEO links, collapsible left filter sidebar, white product cards and orange details CTA. Mobile adaptation and real data required. Keep 21 KR directions as working baseline, extend actual product-type subcategories only where justified by CommerceML audit and search demand; attributes normally become facets, selected facets become SEO landings only after validation. The screenshot is illustrative; final category count, actual filters and product values remain unverified. Implementation, taxonomy changes and staging tests are pending. Documentation approval only; storefront release remains V73.
