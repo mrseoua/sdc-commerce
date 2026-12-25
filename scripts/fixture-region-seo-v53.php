@@ -20,7 +20,9 @@ verify_v53(get_page_uri($gas)==='kryvyi-rih/gazobeton','Nested path');
 foreach(['KR-ONLY'=>['kr-test'=>'local'],'DN-ONLY'=>['dn-test'=>'local'],'DISABLED'=>['kr-disabled'=>'local'],'UNASSIGNED'=>[]] as $sku=>$offers){
  $p=new WC_Product_Simple();$p->set_name('Fixture '.$sku);$p->set_sku($sku);$p->set_status('publish');$p->set_regular_price('10');$p->set_category_ids([$term]);
  $data=[];foreach($offers as $warehouse=>$status)$data[$warehouse]=['status'=>$status];
- $p->update_meta_data('_sdc_warehouse_offers_v1',$data);$p->save();
+ $p->update_meta_data('_sdc_warehouse_offers_v1',$data);
+ if($sku==='KR-ONLY'){$attr=new WC_Product_Attribute();$attr->set_name('Щільність');$attr->set_options(['D400']);$attr->set_visible(true);$p->set_attributes([$attr]);}
+ $p->save();
 }
 verify_v53(array_map(static fn($p)=>$p->get_sku(),sdc_rseo_products('kr',$term))===['KR-ONLY'],'Exact city product isolation');
 verify_v53(array_map(static fn($p)=>$p->get_sku(),sdc_rseo_products('dn',$term))===['DN-ONLY'],'Other city isolation');

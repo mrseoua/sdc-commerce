@@ -20,3 +20,51 @@
 @media(max-width:1100px){.sdc-mm-gas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.sdc-mm-gas{gap:12px}.sdc-mm-gas-brand{padding:10px;gap:10px}.sdc-mm-gas-brand img{width:100px;height:44px}.sdc-mm-gas-brand strong{font-size:14px}.sdc-mm-gas-grid{gap:8px}.sdc-mm-gas-card>a{min-height:88px;padding:10px;gap:8px}.sdc-mm-gas-symbol{width:34px;height:34px}.sdc-mm-gas-symbol svg{width:24px;height:24px}.sdc-mm-gas-card strong{font-size:12px}}
 @media(max-width:370px){.sdc-mm-gas-grid{grid-template-columns:1fr}}
+
+/* V74: approved KR gas concrete listing. */
+.sdc-gas-listing-v74{--gas-orange:#d65a18;--gas-ink:#20272b;max-width:1500px;color:var(--gas-ink)}
+.sdc-gas-listing-v74 [hidden]{display:none!important}
+.sdc-gas-listing-v74 .sdc-rseo-crumb{margin-bottom:12px;color:#6d7375}
+.sdc-gas-v74-hero{position:relative;isolation:isolate;overflow:hidden;min-height:180px;display:flex;align-items:center;background:linear-gradient(110deg,#f6f3f0 40%,#e6e1db);border:1px solid #ebe6e0;border-radius:12px;padding:clamp(20px,3vw,44px)}
+.sdc-gas-v74-hero-art{position:absolute;right:0;top:0;width:44%;height:100%;object-fit:contain;object-position:right center;mix-blend-mode:multiply;z-index:-2}
+.sdc-gas-v74-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f6f3f0 35%,#f6f3f0e8 52%,transparent 85%);z-index:-1}
+.sdc-gas-v74-hero-copy{width:100%;min-width:0}
+.sdc-gas-v74-hero h1{font-size:clamp(30px,4vw,54px);line-height:1.1;letter-spacing:-.035em;margin:0;color:var(--gas-ink);font-weight:800}
+.sdc-gas-v74-accent{height:5px;width:78px;border-radius:3px;background:var(--gas-orange);margin:14px 0 20px}
+.sdc-gas-v74-quick{display:flex;gap:10px;flex-wrap:wrap;max-width:76%}
+.sdc-gas-v74-quick button{border:1px solid #e4dfda;background:#fff;border-radius:8px;padding:12px 19px;color:var(--gas-ink);font-size:15px;font-weight:650;box-shadow:0 3px 9px #2620180c;cursor:pointer}
+.sdc-gas-v74-quick button[aria-pressed=true]{border-color:var(--gas-orange);background:#fff2e8;color:#a44512}
+.sdc-gas-listing-v74 .sdc-gas-v74-offers{margin:24px 0 34px}
+.sdc-gas-v74-layout{display:grid;grid-template-columns:minmax(210px,250px) minmax(0,1fr);gap:20px;align-items:start}
+.sdc-gas-v74-filters,.sdc-gas-v74-card{background:#fff;border:1px solid #e7e3df;border-radius:12px;box-shadow:0 5px 15px #26201809}
+.sdc-gas-v74-filters{padding:20px}
+.sdc-gas-v74-filters h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 14px;color:var(--gas-ink);font-weight:800}
+.sdc-gas-v74-filters h2 svg{color:var(--gas-orange);flex:none}
+.sdc-gas-v74-filters details{border-top:1px solid #e6e3e0;padding:0}
+.sdc-gas-v74-filters summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;font-weight:650;padding:16px 0;font-size:16px}
+.sdc-gas-v74-filters summary::-webkit-details-marker{display:none}
+.sdc-gas-v74-filters summary:after{content:"";width:8px;height:8px;transform:rotate(45deg);border-bottom:2px solid currentColor;border-right:2px solid currentColor;margin-right:4px}
+.sdc-gas-v74-filters details[open] summary:after{transform:rotate(225deg)}
+.sdc-gas-v74-filters label{display:flex;align-items:start;gap:8px;margin:0 0 12px;font-size:14px;cursor:pointer;overflow-wrap:anywhere}
+.sdc-gas-v74-filters input{accent-color:var(--gas-orange);margin:3px 0}
+.sdc-gas-v74-filters p{font-size:13px;color:#62696b;margin:0 0 12px}
+.sdc-gas-v74-reset{border:1px solid #ddd;background:white;border-radius:7px;padding:10px;width:100%;font-weight:650;color:var(--gas-ink);cursor:pointer}
+.sdc-gas-v74-results{min-width:0}
+.sdc-gas-v74-count{color:#62696b;font-size:13px;margin:0 0 10px}
+.sdc-gas-v74-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.sdc-gas-v74-card{display:flex;flex-direction:column;min-width:0;padding:8px;overflow:hidden;transition:border-color .15s}
+.sdc-gas-v74-card:hover{border-color:#d9a184}
+.sdc-gas-v74-photo{display:grid;place-items:center;aspect-ratio:1.58;background:#faf9f7;border-radius:8px;overflow:hidden;color:#777!important;font-size:14px;text-decoration:none}
+.sdc-gas-v74-photo img{display:block;width:100%;height:100%;object-fit:contain}
+.sdc-gas-v74-card-body{display:flex;flex:1;flex-direction:column;padding:10px 10px 6px;gap:8px}
+.sdc-gas-listing-v74 .sdc-gas-v74-name{color:var(--gas-ink)!important;text-decoration:none;font-size:clamp(15px,1.5vw,20px);line-height:1.25;font-weight:750;overflow-wrap:anywhere}
+.sdc-gas-v74-name:hover{text-decoration:underline}
+.sdc-gas-v74-meta,.sdc-gas-v74-stock{font-size:13px;color:#62696b;margin:0;line-height:1.35}
+.sdc-gas-v74-meta:empty,.sdc-gas-v74-stock:empty{display:none}
+.sdc-gas-listing-v74 .sdc-gas-v74-quote{display:flex;justify-content:center;align-items:center;gap:8px;background:var(--gas-orange);color:#fff!important;text-decoration:none;border-radius:7px;font-weight:700;font-size:15px;padding:12px 8px;min-height:44px;margin-top:auto;text-align:center}
+.sdc-gas-v74-quote:hover{background:#b84a10}
+.sdc-gas-v74-empty,.sdc-gas-v74-delivery{padding:22px;background:#f7f5f2;border:1px solid #e7e3df;border-radius:10px;color:#444}
+.sdc-gas-v74-delivery h2{font-size:21px;margin:0 0 10px}
+.sdc-gas-v74-layout :focus-visible,.sdc-gas-v74-quick :focus-visible{outline:2px solid var(--gas-orange);outline-offset:3px}
+@media(max-width:1050px){.sdc-gas-v74-layout{grid-template-columns:210px minmax(0,1fr);gap:14px}.sdc-gas-v74-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.sdc-gas-v74-layout{grid-template-columns:minmax(0,1fr)}.sdc-gas-v74-hero{min-height:145px;padding:20px 14px}.sdc-gas-v74-hero-art{opacity:.45;width:48%}.sdc-gas-v74-quick{max-width:100%;gap:6px}.sdc-gas-v74-quick button{padding:9px 11px;font-size:13px}.sdc-gas-v74-filters{padding:14px}.sdc-gas-v74-filters h2{font-size:20px}.sdc-gas-v74-filters summary{padding:12px 0}.sdc-gas-v74-grid{gap:8px}.sdc-gas-v74-card{padding:5px}.sdc-gas-v74-card-body{padding:8px 5px 5px}.sdc-gas-listing-v74 .sdc-gas-v74-quote{font-size:13px;padding:10px 5px}.sdc-gas-v74-photo{aspect-ratio:1.25}}
