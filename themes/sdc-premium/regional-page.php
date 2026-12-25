@@ -26,6 +26,8 @@ if($gas_v74){
     wp_enqueue_script('sdc-gas-listing-v74',get_template_directory_uri().$asset,[],substr(hash_file('sha256',get_template_directory().$asset),0,16),true);
 }
 if(!$term&&!$single){require get_template_directory().'/partials/kryvyi-rih-home.php';continue;}
+$gas_root_v78=$gas_v74&&$active_term->slug==='gazobeton';
+if($gas_root_v78){require get_template_directory().'/partials/gas-root-v78.php';continue;}
 ?>
 <main id="content" class="sp-wrap sdc-rseo-page<?php echo $single?' sdc-rseo-single':''; ?><?php echo $gas_v74?' sdc-gas-listing-v74':''; ?>" data-region-mode="<?php echo esc_attr($layout['mode']); ?>">
 <nav class="sdc-rseo-crumb" aria-label="Хлібні крихти"><a href="<?php echo esc_url(home_url('/')); ?>">Головна</a> / <?php if($term&&$root): ?><a href="<?php echo esc_url($root); ?>"><?php echo esc_html($region['label']??'Регіон'); ?></a> / <?php endif; ?><?php if($gas_v74&&$active_term->slug!=='gazobeton'): $gas_root=get_term_by('slug','gazobeton','product_cat');$gas_url=$gas_root&&!is_wp_error($gas_root)?sdc_rseo_url('kr',(int)$gas_root->term_id):'';if($gas_url): ?><a href="<?php echo esc_url($gas_url); ?>">Газобетон</a> / <?php endif;endif; ?><span><?php echo esc_html($gas_v74?sdc_rseo_catalog_label($id):get_the_title()); ?></span></nav>

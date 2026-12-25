@@ -56,3 +56,6 @@ Use category-specific block imagery rather than packaging in gas hero. Add relea
 
 ## V77 — gas product cards stay on SDC 2.0
 User rejected links back to the legacy site. Use the approved existing V33 product-detail layout for all nine source-backed staging references with local query URLs, real photos/specs, price phone CTA, delivery, benefits and related sizes. Do not create WooCommerce products without identity reconciliation. Confirmed WC products retain their canonical native URLs. Temporary preview pages stay noindex and on closed staging; do not index or migrate them as permanent product URLs.
+
+## V78 — approved root gas visual reference
+User approved the 2026-12-25 rendered reference for /kryvyi-rih/gazobeton/ and requested exact implementation. Match the reference's layout and colors with existing SDC header, large yellow UDK panel and gas block art, four subcategory tiles, horizontal quick filters, sidebar and four product columns, benefits, article and FAQ. Use verified data only; example counts and D500 are not facts; no official-distributor or stock claims. Preserve source attribution, regional URLs, noindex gates and V77 product links. Do not alter child layouts or mega-menu.
