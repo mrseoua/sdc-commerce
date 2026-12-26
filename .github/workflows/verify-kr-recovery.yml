@@ -1,0 +1,22 @@
+name: Audit KR staging recovery
+on:
+  push:
+    branches: [fix/v81-recovery-audit, main]
+    paths: ['.github/workflows/verify-kr-recovery.yml','scripts/verify-kr-recovery.cjs','themes/sdc-premium/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save playwright && npx playwright install chromium
+      - run: node scripts/verify-kr-recovery.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kr-recovery-evidence
+          path: kr-recovery-*.png
+          if-no-files-found: ignore
