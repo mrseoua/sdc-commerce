@@ -68,3 +68,6 @@ User requested stylish accurate calculator on KR gas root. Use geometric estimat
 
 ## V81 — compact calculator reference approved
 Use the approved 2026-12-25 compact visual: larger typography, white left area and graphite right result, orange output/CTA, UDK logo. Bright button shadow plus hover, pressed, keyboard focus and visible successful calculation feedback. Area is default; detailed inputs remain accessible. A common joint input sets both joints; independent values are available under extra settings. Never hardcode the example result or incorrectly pair 2 mm seams with 525 blocks: V80 arithmetic remains unchanged.
+
+## 2026-12-26 — preserve V81 during staging recovery
+Do not restore an older database or theme over V81 merely because WooCommerce Coming Soon appeared. Distinguish national versus KR storefront, stale assets, caches, and actual server checkout. Audit live KR HTML and asset bytes; keep noindex and existing data. No redesign or invented availability in recovery.
